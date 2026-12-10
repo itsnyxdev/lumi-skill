@@ -12,6 +12,7 @@ build/
 
 # Lumi generated outputs & temp artifacts
 generation-report.md
+.lumi-state.json
 .tmp/
 *.tmp
 

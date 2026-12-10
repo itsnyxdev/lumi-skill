@@ -1,8 +1,8 @@
 # `/lumi-help` — Command Discovery
 
-Display only commands **actually implemented** in the current release (`v0.4.0`).
+All 18 core commands (`LUMI.md` §21.1) are implemented in `v0.5.0`.
 
-## Available Commands (v0.4.0)
+## Available Commands (v0.5.0)
 
 | Command | Description | Example |
 |---|---|---|
@@ -18,10 +18,9 @@ Display only commands **actually implemented** in the current release (`v0.4.0`)
 | `/lumi-quiz` | Generate diagnostic quizzes and assessments | `/lumi-quiz chapter2.md` |
 | `/lumi-practice` | Solve exercises with progressive hints | `/lumi-practice "Dynamic programming"` |
 | `/lumi-map` | Generate and validate SVG concept maps and diagrams | `/lumi-map "HTTP lifecycle"` |
+| `/lumi-plan` | Create personalized, adjustable study plans | `/lumi-plan --exam 2026-12-20` |
+| `/lumi-exam` | Prepare for exams and estimate readiness | `/lumi-exam syllabus.md` |
+| `/lumi-progress` | Review persistent progress, mastery estimates, and misconceptions | `/lumi-progress` |
+| `/lumi-review` | Conduct spaced-repetition review of due topics | `/lumi-review` |
 | `/lumi-audit` | Audit source coverage and claim grounding of study material | `/lumi-audit source.md summary.md` |
 | `/lumi-report` | Generate a structured `generation-report.md` from analysis/audit data | `/lumi-report analysis.json` |
-
-## Not Yet Implemented (Planned in Roadmap)
-
-Do not advertise these as active until their release ships:
-- v0.5.0: `/lumi-plan`, `/lumi-exam`, `/lumi-progress`, `/lumi-review`

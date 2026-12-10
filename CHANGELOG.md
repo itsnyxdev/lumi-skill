@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-10
+
+### Added
+- Phase 5 commands: `/lumi-plan`, `/lumi-exam`, `/lumi-progress`, `/lumi-review` (all 18 `LUMI.md` §21.1 commands now implemented).
+- Workflows: `workflows/adaptive-learning.md`, `workflows/study-planning.md`, `workflows/progress-tracking.md`.
+- Script: `scripts/learning_state.py` (JSON session persistence, evidence-based mastery estimates, misconception tracking, and spaced-repetition scheduling).
+- Spec Kit artifacts: `specs/005-adaptive-learning/{spec,plan,tasks}.md`.
+- Test suite: `tests/test_v0_5_0.py` (4 new tests; 29 total).
+
 ## [0.4.0] - 2026-12-10
 
 ### Added
