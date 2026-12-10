@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-10
+
+### Added
+- Phase 4 commands: `/lumi-cards`, `/lumi-quiz`, `/lumi-practice`, `/lumi-map`.
+- Workflows: `workflows/flashcard-generation.md`, `workflows/assessment.md`, `workflows/visual-generation.md`.
+- References: `references/anki-format.md`, `references/svg-guidelines.md`.
+- Scripts: `scripts/generate_anki.py` (`.tsv`/`.csv`/`.txt`/`.json` + duplicate detection + RTL + probed `genanki` `.apkg`) and `scripts/validate_svg.py`.
+- Spec Kit artifacts: `specs/004-active-learning/{spec,plan,tasks}.md`.
+- Test suite: `tests/test_v0_4_0.py` (7 new tests; 25 total).
+
 ## [0.3.0] - 2026-12-10
 
 ### Added
