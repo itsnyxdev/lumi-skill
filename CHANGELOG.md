@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-10
+
+### Added
+- Repository-root Agent Skill structure (`SKILL.md` compliant with `agentskills.io`).
+- Antigravity discovery symlink (`.agents/skills/lumi -> ../..`).
+- GitHub Spec Kit constitution (`.specify/memory/constitution.md`) and `001-core-infrastructure` spec/plan/tasks.
+- Phase 1 commands: `/lumi-help`, `/lumi-analyze`, `/lumi-audit`, `/lumi-report`.
+- Core references (`source-grounding.md`, `quality-standards.md`, `document-formats.md`) and workflows (`source-analysis.md`, `quality-audit.md`).
+- Deterministic stdlib-first scripts: `validate_skill.py`, `extract_source.py`, `generate_report.py`.
+- Unit and integration test suite (`tests/test_v0_1_0.py`).
+- Project documentation: `README.md`, `LICENSE`, `CONTRIBUTING.md`, `.gitignore`.

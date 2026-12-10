@@ -1,0 +1,38 @@
+# Lumi — Personal Learning & Study Agent Skill
+
+A standalone, repository-root [Agent Skill](https://agentskills.io/) implementing the **Lumi** Personal Learning & Study Agent defined in [LUMI.md](./LUMI.md).
+
+## Architecture
+
+The repository root **is** the Skill package (`SKILL.md` at root):
+
+- `SKILL.md` — Concise Agent Skills entrypoint and `/lumi-*` command router.
+- `LUMI.md` — Authoritative product requirements and technical specification.
+- `commands/` — Progressive-disclosure command specifications.
+- `workflows/` — Step-by-step engine workflows.
+- `references/` — Source-grounding, quality-audit, and format-status rules.
+- `scripts/` — Stdlib-first Python utilities (`validate_skill.py`, `extract_source.py`, `generate_report.py`).
+- `tests/` — Automated verification suite.
+- `.specify/` & `specs/` — GitHub Spec Kit constitution, specs, plans, and tasks.
+
+## Platform Compatibility & Installation
+
+- **Antigravity**: Automatically discovered via `.agents/skills/lumi -> ../..` (no duplicate copy).
+- **Claude Code / Gemini CLI / Other Agent Skills Harnesses**: Symlink or copy this repository root into the target platform's skills directory (e.g., `~/.claude/skills/lumi` or `.gemini/skills/lumi`).
+- **Requirements**: Python 3.10+ (stdlib-first; optional PDF/DOCX extractors are probed at runtime via `python3 scripts/extract_source.py --check-capabilities`).
+
+## Implemented Commands (v0.1.0)
+
+- `/lumi-help` — Display implemented commands and environment capabilities.
+- `/lumi-analyze` — Analyze source documents with explicit per-segment extraction statuses.
+- `/lumi-audit` — Audit source coverage and claim grounding.
+- `/lumi-report` — Generate `generation-report.md` per `LUMI.md` §19.1.
+
+See [CHANGELOG.md](./CHANGELOG.md) for the release roadmap (v0.1.0–v0.6.0).
+
+## Verification
+
+```bash
+python3 scripts/validate_skill.py
+python3 -m unittest discover -s tests -v
+```
