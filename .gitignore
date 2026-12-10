@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Lumi generated outputs & temp artifacts
+generation-report.md
+.tmp/
+*.tmp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*~
