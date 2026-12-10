@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-10
+
+### Added
+- Phase 3 commands: `/lumi-learn` and `/lumi-explain`.
+- Workflow: `workflows/interactive-learning.md` (Source-Based, Model-Based, Hybrid modes, diagnostic, one-lesson-at-a-time loop, misconception detection, learner controls).
+- Reference: `references/educational-methods.md` (all 10 teaching methodologies from `LUMI.md` §6).
+- Spec Kit artifacts: `specs/003-interactive-learning/{spec,plan,tasks}.md`.
+- Test suite: `tests/test_v0_3_0.py` (4 new tests; 18 total).
+
 ## [0.2.0] - 2026-12-10
 
 ### Added
