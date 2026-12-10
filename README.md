@@ -8,7 +8,7 @@
 
 <p><strong>English</strong> · <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v0.9.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.0.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -109,8 +109,12 @@ All **18 commands** from [LUMI.md](./LUMI.md) §21.1 are implemented and routed 
 
 The repository root **is** the Skill package (`SKILL.md` at root).
 
-- **Antigravity**: Discovered automatically via `.agents/skills/lumi -> ../..` when you open this repository.
-- **Claude Code / Gemini CLI / Other Agent Skills Harnesses**: Symlink or copy this repository root into your platform's skills directory:
+- **Skills CLI (Recommended — Claude Code, Cursor, Antigravity, Gemini CLI & more)**:
+  ```bash
+  npx skills add itsnyxdev/lumi-skill
+  ```
+- **Antigravity (Local Clone)**: Discovered automatically via `.agents/skills/lumi -> ../..` when you open this repository.
+- **Manual Symlink / Copy**: Symlink or copy this repository root into your platform's skills directory:
   ```bash
   # Example: symlink for Claude Code or Gemini CLI
   ln -s /path/to/lumi-skill ~/.claude/skills/lumi
@@ -200,6 +204,7 @@ lumi-skill/
 ├── tests/                    # Automated unit & end-to-end test suites (v0.1.0–v0.6.0)
 ├── specs/                    # GitHub Spec Kit feature specs, plans, and tasks
 ├── .specify/                 # Spec Kit constitution and templates
+├── .github/workflows/        # Release automation (lumi-skill.skill packaging)
 └── .agents/skills/lumi       # Symlink to repository root for Antigravity discovery
 ```
 

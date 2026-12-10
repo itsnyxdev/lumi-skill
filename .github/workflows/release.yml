@@ -1,0 +1,34 @@
+name: Release Skill Package
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package-skill:
+    name: Build and upload lumi-skill.skill
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone released tag
+        run: |
+          git clone --depth 1 --branch "${{ github.event.release.tag_name }}" \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+
+      - name: Package lumi-skill.zip and rename to lumi-skill.skill
+        run: |
+          zip -r lumi-skill.zip . \
+            -x ".git/*" ".git" \
+            -x ".specify/*" ".specify" \
+            -x ".agents/*" ".agents" \
+            -x "specs/*" "specs" \
+            -x "tests/*" "tests"
+          mv lumi-skill.zip lumi-skill.skill
+
+      - name: Upload lumi-skill.skill to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" lumi-skill.skill --clobber

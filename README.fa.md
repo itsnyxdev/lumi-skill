@@ -8,7 +8,7 @@
 
 <p><a href="README.md">English</a> · <strong>فارسی</strong> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v0.9.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.0.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -113,8 +113,12 @@
 
 ریشهٔ مخزن **خودش** بستهٔ مهارت (`SKILL.md` در ریشه) است:
 
-- **Antigravity**: با باز کردن این مخزن، به‌صورت خودکار از مسیر `.agents/skills/lumi -> ../..` شناسایی می‌شود.
-- **Claude Code / Gemini CLI / سایر پلتفرم‌های Agent Skills**: کافی است ریشهٔ مخزن را به پوشهٔ مهارت‌های ابزار خود پیوند (symlink) بزنید یا کپی کنید:
+- **رابط خط فرمان Skills (پیشنهادی — Claude Code، Cursor، Antigravity، Gemini CLI و سایر ابزارها)**:
+  ```bash
+  npx skills add itsnyxdev/lumi-skill
+  ```
+- **Antigravity (مخزن محلی)**: با باز کردن این مخزن، به‌صورت خودکار از مسیر `.agents/skills/lumi -> ../..` شناسایی می‌شود.
+- **نصب دستی (Symlink / کپی)**: ریشهٔ مخزن را به پوشهٔ مهارت‌های ابزار خود پیوند (symlink) بزنید یا کپی کنید:
   ```bash
   # نمونه: ایجاد symlink برای Claude Code یا Gemini CLI
   ln -s /path/to/lumi-skill ~/.claude/skills/lumi
@@ -206,6 +210,7 @@ lumi-skill/
 ├── tests/                    # آزمون‌های خودکار واحد و سرتاسری (v0.1.0–v0.6.0)
 ├── specs/                    # مشخصات، برنامه‌ها و وظایف GitHub Spec Kit
 ├── .specify/                 # اصول و قالب‌های Spec Kit
+├── .github/workflows/        # خودکارسازی انتشار (ساخت بستهٔ lumi-skill.skill)
 └── .agents/skills/lumi       # پیوند نمادین به ریشهٔ مخزن برای شناسایی در Antigravity
 ```
 

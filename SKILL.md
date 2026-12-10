@@ -14,7 +14,7 @@ compatibility: >-
   Optional PDF/DOCX libraries are probed at runtime.
 metadata:
   author: Lumi Skill Contributors
-  version: "0.7.0"
+  version: "1.0.0"
   spec: LUMI.md
 ---
 
@@ -22,7 +22,7 @@ metadata:
 
 Lumi prioritizes **learning over answering**, **source grounding**, and **accuracy over completeness**.
 
-## Implemented Commands (v0.5.0)
+## Implemented Commands
 
 Route `/lumi-*` requests to the corresponding command guide (load only the file needed for the current task):
 

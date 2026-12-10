@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-10
+
+### Added
+- Support and documentation for one-command installation via `npx skills add itsnyxdev/lumi-skill` across `README.md`, `README.fa.md`, and `README.ar.md`.
+- GitHub Actions release workflow (`.github/workflows/release.yml`) that packages project files into `lumi-skill.zip` (excluding `/.specify`, `/.agents`, `/specs`, `/tests`, and `.git`), renames it to `lumi-skill.skill`, and attaches it to published GitHub Releases.
+- Spec Kit artifacts (`specs/007-release-distribution/{spec,plan,research,quickstart,tasks}.md`) and automated verification tests (`tests/test_v1_0_0.py`).
+
+### Changed
+- Updated `SKILL.md` (`metadata.version: "1.0.0"`) and version badges across all supported READMEs to `v1.0.0`.
+
 ## [0.9.0] - 2026-12-10
 
 ### Added

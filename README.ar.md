@@ -8,7 +8,7 @@
 
 <p><a href="README.md">English</a> · <a href="README.fa.md">فارسی</a> · <strong>العربية</strong></p>
 
-![Version](https://img.shields.io/badge/version-v0.9.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.0.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -113,8 +113,12 @@
 
 جذر المستودع **نفسه** هو حزمة المهارة (`SKILL.md` في الجذر):
 
-- **Antigravity**: يتعرّف عليه تلقائيًا عبر `.agents/skills/lumi -> ../..` بمجرّد فتح المستودع.
-- **Claude Code / Gemini CLI / المنصات الأخرى الداعمة لـ Agent Skills**: اربط جذر المستودع رمزيًا (symlink) أو انسخه إلى مجلد المهارات في أداتك:
+- **أداة سطر الأوامر Skills (موصى به — Claude Code وCursor وAntigravity وGemini CLI وغيرها)**:
+  ```bash
+  npx skills add itsnyxdev/lumi-skill
+  ```
+- **Antigravity (نسخة محلية)**: يتعرّف عليه تلقائيًا عبر `.agents/skills/lumi -> ../..` بمجرّد فتح المستودع.
+- **التثبيت اليدوي (Symlink / نسخ)**: اربط جذر المستودع رمزيًا (symlink) أو انسخه إلى مجلد المهارات في أداتك:
   ```bash
   # مثال: إنشاء رابط رمزي لـ Claude Code أو Gemini CLI
   ln -s /path/to/lumi-skill ~/.claude/skills/lumi
@@ -206,6 +210,7 @@ lumi-skill/
 ├── tests/                    # اختبارات آلية للوحدات والتكامل (v0.1.0–v0.6.0)
 ├── specs/                    # مواصفات وخطط ومهام GitHub Spec Kit
 ├── .specify/                 # مبادئ Spec Kit وقوالبه
+├── .github/workflows/        # أتمتة الإصدارات (تغليف حزمة lumi-skill.skill)
 └── .agents/skills/lumi       # رابط رمزي لجذر المستودع لاكتشافه في Antigravity
 ```
 
