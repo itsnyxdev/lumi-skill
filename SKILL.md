@@ -14,7 +14,7 @@ compatibility: >-
   Optional PDF/DOCX libraries are probed at runtime.
 metadata:
   author: Lumi Skill Contributors
-  version: "0.5.0"
+  version: "0.6.0"
   spec: LUMI.md
 ---
 

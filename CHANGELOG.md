@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-10
+
+### Added
+- Script: `scripts/audit_coverage.py` for deterministic segment-level coverage auditing (`FULLY_COVERED`, `PARTIALLY_COVERED`, `OMITTED`, `UNREADABLE`).
+- Updated `workflows/quality-audit.md` and `commands/audit.md` to integrate `audit_coverage.py`.
+- Updated `README.md` with full capability & platform compatibility matrix (`LUMI.md` §29).
+- Spec Kit artifacts: `specs/006-quality-integration/{spec,plan,tasks}.md`.
+- End-to-end test suite: `tests/test_v0_6_0.py` (5 new tests; 34 total).
+
 ## [0.5.0] - 2026-12-10
 
 ### Added
