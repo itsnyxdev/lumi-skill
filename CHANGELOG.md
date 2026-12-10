@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-10
+
+### Added
+- Phase 2 commands: `/lumi-create`, `/lumi-summary`, `/lumi-translate`, `/lumi-notes`.
+- Workflows: `workflows/content-generation.md`, `workflows/translation.md`.
+- Reference: `references/persian-typography.md` (RTL, ZWNJ, mixed-script bidi rules, open-source font guidance).
+- Exporter: `scripts/export_document.py` (Markdown, RTL-aware HTML, runtime-probed PDF/DOCX).
+- Spec Kit artifacts: `specs/002-educational-content/{spec,plan,tasks}.md`.
+- Test suite: `tests/test_v0_2_0.py` (6 new tests; 14 total).
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
