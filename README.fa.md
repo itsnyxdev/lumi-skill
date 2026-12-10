@@ -6,9 +6,9 @@
 
 <p>یک مهارت هوش مصنوعی منبع‌محور (Agent Skill) برای دانشجویان و توسعه‌دهندگان که کتاب‌های درسی، جزوه‌ها و فایل‌های آموزشی را به آموزش تعاملی، فلش‌کارت، آزمون، برنامهٔ مطالعه و جزوه‌های مستند تبدیل می‌کند.</p>
 
-<p><a href="README.md">English</a> · <strong>فارسی</strong></p>
+<p><a href="README.md">English</a> · <strong>فارسی</strong> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v0.8.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v0.9.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -194,6 +194,7 @@ lumi-skill/
 ├── LUMI.md                   # سند مرجع نیازمندی‌ها و مشخصات فنی محصول
 ├── README.md                 # معرفی پروژه، راهنمای شروع سریع و مرجع (انگلیسی)
 ├── README.fa.md              # معرفی پروژه، راهنمای شروع سریع و مرجع (فارسی)
+├── README.ar.md              # معرفی پروژه، راهنمای شروع سریع و مرجع (عربی)
 ├── CHANGELOG.md              # تاریخچهٔ نسخه‌ها (Keep a Changelog)
 ├── CONTRIBUTING.md           # قوانین مشارکت، چرخهٔ Spec Kit و قالب کامیت‌ها
 ├── LICENSE                   # مجوز MIT

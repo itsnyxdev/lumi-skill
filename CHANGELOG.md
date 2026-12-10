@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-10
+
+### Added
+- Arabic README (`README.ar.md`) authored with natural Modern Standard Arabic and RTL best practices (`ux-writing-arabic`, `arabic-writing`, `arabic-rtl-fixer-ai-skill`), following the `readme-generator` layout and `#00A8FF` / `#0EA5E9` visual identity.
+
+### Changed
+- Added bidirectional language switcher links (`English · فارسی · العربية`), `README.ar.md` project structure entries, and `v0.9.0` version badges in `README.md` and `README.fa.md`.
+
 ## [0.8.0] - 2026-12-10
 
 ### Added

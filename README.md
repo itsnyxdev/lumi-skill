@@ -6,9 +6,9 @@
 
 <p>A source-grounded AI Agent Skill built for students and developers to turn textbooks, notes, and lectures into interactive tutoring, flashcards, quizzes, study plans, and verified study materials.</p>
 
-<p><strong>English</strong> · <a href="README.fa.md">فارسی</a></p>
+<p><strong>English</strong> · <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v0.8.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v0.9.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -188,6 +188,7 @@ lumi-skill/
 ├── LUMI.md                   # Authoritative product requirements & technical spec
 ├── README.md                 # Project overview, quick start, and reference
 ├── README.fa.md              # Persian README (فارسی)
+├── README.ar.md              # Arabic README (العربية)
 ├── CHANGELOG.md              # Release history (Keep a Changelog)
 ├── CONTRIBUTING.md           # Contribution rules, Spec Kit workflow, and commit format
 ├── LICENSE                   # MIT License
