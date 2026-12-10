@@ -1,13 +1,15 @@
 # `/lumi-help` — Command Discovery
 
-Display only commands **actually implemented** in the current release (`v0.2.0`).
+Display only commands **actually implemented** in the current release (`v0.3.0`).
 
-## Available Commands (v0.2.0)
+## Available Commands (v0.3.0)
 
 | Command | Description | Example |
 |---|---|---|
 | `/lumi-help` | Show available commands, supported inputs, and status | `/lumi-help` |
 | `/lumi-analyze` | Analyze a source document, probe extractors, and report segment statuses | `/lumi-analyze notes.md` |
+| `/lumi-learn` | Start an interactive, adaptive learning session | `/lumi-learn "Big-O notation"` |
+| `/lumi-explain` | Explain a difficult concept using tailored teaching methods | `/lumi-explain recursion --style analogy` |
 | `/lumi-create` | Generate educational textbooks, revision notes, workbooks, and guides | `/lumi-create chapter1.md` |
 | `/lumi-summary` | Generate multi-depth summaries (`one-page`, `concise`, `standard`, etc.) | `/lumi-summary lecture.md` |
 | `/lumi-translate` | Translate educational content (`FAITHFUL`, `EDUCATIONAL`, `BILINGUAL`, etc.) | `/lumi-translate ch1.md --to fa` |
@@ -24,6 +26,5 @@ Display only commands **actually implemented** in the current release (`v0.2.0`)
 ## Not Yet Implemented (Planned in Roadmap)
 
 Do not advertise these as active until their release ships:
-- v0.3.0: `/lumi-learn`, `/lumi-explain`
 - v0.4.0: `/lumi-cards`, `/lumi-quiz`, `/lumi-practice`, `/lumi-map`
 - v0.5.0: `/lumi-plan`, `/lumi-exam`, `/lumi-progress`, `/lumi-review`

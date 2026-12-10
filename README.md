@@ -21,10 +21,12 @@ The repository root **is** the Skill package (`SKILL.md` at root):
 - **Claude Code / Gemini CLI / Other Agent Skills Harnesses**: Symlink or copy this repository root into the target platform's skills directory (e.g., `~/.claude/skills/lumi` or `.gemini/skills/lumi`).
 - **Requirements**: Python 3.10+ (stdlib-first; optional PDF/DOCX extractors are probed at runtime via `python3 scripts/extract_source.py --check-capabilities`).
 
-## Implemented Commands (v0.2.0)
+## Implemented Commands (v0.3.0)
 
 - `/lumi-help` — Display implemented commands and environment capabilities.
 - `/lumi-analyze` — Analyze source documents with explicit per-segment extraction statuses.
+- `/lumi-learn` — Start an interactive, adaptive learning session.
+- `/lumi-explain` — Explain difficult concepts using tailored teaching methods.
 - `/lumi-create` — Generate textbooks, revision notes, workbooks, and study guides.
 - `/lumi-summary` — Generate multi-depth, source-grounded summaries.
 - `/lumi-translate` — Translate educational content (with first-class Persian RTL).
