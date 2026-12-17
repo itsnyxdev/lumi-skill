@@ -7,17 +7,23 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
 jobs:
   package-skill:
     name: Build and upload lumi-skill.skill
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Clone released tag
-        run: |
-          git clone --depth 1 --branch "${{ github.event.release.tag_name }}" \
-            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+      - name: Checkout released tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
 
-      - name: Package lumi-skill.zip and rename to lumi-skill.skill
+      - name: Package Skill
         run: |
           zip -r lumi-skill.zip . \
             -x ".git/*" ".git" \
@@ -25,8 +31,8 @@ jobs:
             -x "tests/*" "tests"
           mv lumi-skill.zip lumi-skill.skill
 
-      - name: Upload lumi-skill.skill to GitHub Release
+      - name: Upload Skill package to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release upload "${{ github.event.release.tag_name }}" lumi-skill.skill --clobber
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" lumi-skill.skill --clobber
