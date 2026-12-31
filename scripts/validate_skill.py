@@ -138,6 +138,73 @@ def check_architecture(root: Path) -> list[str]:
     return errors
 
 
+def check_wrapper_skills(root: Path) -> list[str]:
+    """Validate lightweight .agents/skills/lumi-* wrapper skills."""
+    errors: list[str] = []
+    skills_dir = root / ".agents" / "skills"
+    if not skills_dir.is_dir():
+        return errors
+
+    for entry in sorted(skills_dir.iterdir()):
+        if not entry.name.startswith("lumi-"):
+            continue
+        if not entry.is_dir():
+            continue
+        wrapper_md = entry / "SKILL.md"
+        if not wrapper_md.is_file():
+            errors.append(f"Missing SKILL.md in wrapper skill directory: {entry.relative_to(root)}")
+            continue
+        content = wrapper_md.read_text(encoding="utf-8")
+        try:
+            meta = parse_frontmatter(content)
+            for err in validate_frontmatter(meta):
+                errors.append(f"{wrapper_md.relative_to(root)}: {err}")
+            if meta.get("name") != entry.name:
+                errors.append(
+                    f"{wrapper_md.relative_to(root)}: frontmatter name '{meta.get('name')}' "
+                    f"does not match directory name '{entry.name}'."
+                )
+        except (ValueError, RuntimeError) as exc:
+            errors.append(f"{wrapper_md.relative_to(root)}: {exc}")
+
+        for match in LINK_RE.finditer(content):
+            rel_target = match.group(1)
+            resolved = (wrapper_md.parent / rel_target).resolve()
+            if not resolved.exists():
+                errors.append(
+                    f"Broken link in {wrapper_md.relative_to(root)}: {rel_target}"
+                )
+    return errors
+
+
+def check_claude_commands(root: Path) -> list[str]:
+    """Validate .claude/commands/lumi-*.md mappings match commands/*.md."""
+    errors: list[str] = []
+    claude_dir = root / ".claude" / "commands"
+    if not claude_dir.is_dir():
+        return errors
+
+    commands_dir = root / "commands"
+    if commands_dir.is_dir():
+        for cmd_file in sorted(commands_dir.glob("*.md")):
+            expected = claude_dir / f"lumi-{cmd_file.stem}.md"
+            if not expected.is_file():
+                errors.append(
+                    f"Missing Claude Code command mapping: {expected.relative_to(root)}"
+                )
+
+    for mapping in sorted(claude_dir.glob("*.md")):
+        content = mapping.read_text(encoding="utf-8")
+        for match in LINK_RE.finditer(content):
+            rel_target = match.group(1)
+            resolved = (mapping.parent / rel_target).resolve()
+            if not resolved.exists():
+                errors.append(
+                    f"Broken link in {mapping.relative_to(root)}: {rel_target}"
+                )
+    return errors
+
+
 def validate_repo(root: Path) -> list[str]:
     """Run all validation checks and return a list of error messages."""
     skill_md = root / "SKILL.md"
@@ -153,6 +220,8 @@ def validate_repo(root: Path) -> list[str]:
 
     errors.extend(check_architecture(root))
     errors.extend(check_links(root))
+    errors.extend(check_wrapper_skills(root))
+    errors.extend(check_claude_commands(root))
     return errors
 
 
