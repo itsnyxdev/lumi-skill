@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="sky">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumi M3 Expressive Widget — رشد زمانی O(n) در برابر O(log n)</title>
+  <style>
+    :root {
+      --font-rtl: 'Vazirmatn', 'Sahel', 'Noto Sans Arabic', Tahoma, sans-serif;
+      --font-mono: 'Vazir Code', 'JetBrains Mono', ui-monospace, monospace;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-m3: cubic-bezier(0.2, 0, 0, 1);
+
+      /* Default Light Sky M3 Expressive Roles */
+      --md-sys-color-surface: #F6FAFF;
+      --md-sys-color-surface-container-low: #FFFFFF;
+      --md-sys-color-surface-container: #EDF4FC;
+      --md-sys-color-surface-container-high: #E2EEF9;
+      --md-sys-color-on-surface: #0F172A;
+      --md-sys-color-on-surface-variant: #475569;
+      --md-sys-color-primary: #0284C7;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #CFEAFE;
+      --md-sys-color-on-primary-container: #063854;
+      --md-sys-color-secondary-container: #CCFBF1;
+      --md-sys-color-on-secondary-container: #0F4B43;
+      --md-sys-color-tertiary-container: #FEF3C7;
+      --md-sys-color-on-tertiary-container: #663800;
+      --md-sys-color-error-container: #FEE2E2;
+      --md-sys-color-on-error-container: #7F1D1D;
+      --md-sys-color-outline-variant: #CBD5E1;
+    }
+
+    :root[data-palette="matcha"] {
+      --md-sys-color-primary: #3F704D;
+      --md-sys-color-primary-container: #D8EDE0;
+      --md-sys-color-on-primary-container: #143520;
+    }
+    :root[data-palette="berry"] {
+      --md-sys-color-primary: #6D28D9;
+      --md-sys-color-primary-container: #EAE2FF;
+      --md-sys-color-on-primary-container: #2B0D63;
+    }
+    :root[data-palette="coral"] {
+      --md-sys-color-primary: #DC5B42;
+      --md-sys-color-primary-container: #FFE0D8;
+      --md-sys-color-on-primary-container: #5C1A0E;
+    }
+    :root[data-palette="latte"] {
+      --md-sys-color-primary: #8C5A3C;
+      --md-sys-color-primary-container: #F2E2D5;
+      --md-sys-color-on-primary-container: #3D2212;
+    }
+
+    :root[data-theme="dark"] {
+      --md-sys-color-surface: #0D1117;
+      --md-sys-color-surface-container-low: #151B23;
+      --md-sys-color-surface-container: #1C2430;
+      --md-sys-color-surface-container-high: #263141;
+      --md-sys-color-on-surface: #F1F5F9;
+      --md-sys-color-on-surface-variant: #94A3B8;
+      --md-sys-color-primary: #7DD3FC;
+      --md-sys-color-on-primary: #06283D;
+      --md-sys-color-primary-container: #0C4A6E;
+      --md-sys-color-on-primary-container: #E0F2FE;
+      --md-sys-color-secondary-container: #115E59;
+      --md-sys-color-on-secondary-container: #CCFBF1;
+      --md-sys-color-tertiary-container: #78350F;
+      --md-sys-color-on-tertiary-container: #FEF3C7;
+      --md-sys-color-error-container: #7F1D1D;
+      --md-sys-color-on-error-container: #FEE2E2;
+      --md-sys-color-outline-variant: #334155;
+    }
+
+    :root[data-theme="dark"][data-palette="matcha"] {
+      --md-sys-color-primary: #86EFAC;
+      --md-sys-color-on-primary: #0B2E17;
+      --md-sys-color-primary-container: #1E462C;
+      --md-sys-color-on-primary-container: #DCFCE7;
+    }
+    :root[data-theme="dark"][data-palette="berry"] {
+      --md-sys-color-primary: #C4B5FD;
+      --md-sys-color-on-primary: #270D5C;
+      --md-sys-color-primary-container: #4C1D95;
+      --md-sys-color-on-primary-container: #EDE9FE;
+    }
+    :root[data-theme="dark"][data-palette="coral"] {
+      --md-sys-color-primary: #FDBA74;
+      --md-sys-color-on-primary: #4A180D;
+      --md-sys-color-primary-container: #7C2D12;
+      --md-sys-color-on-primary-container: #FFEDD5;
+    }
+    :root[data-theme="dark"][data-palette="latte"] {
+      --md-sys-color-primary: #E7C8AE;
+      --md-sys-color-on-primary: #3A2213;
+      --md-sys-color-primary-container: #5C3A26;
+      --md-sys-color-on-primary-container: #F5E9DF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+      font-family: var(--font-rtl);
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.75;
+      transition: background 240ms var(--ease-m3), color 240ms var(--ease-m3);
+    }
+
+    .bidi-ltr {
+      unicode-bidi: isolate;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      padding: 0.08rem 0.45rem;
+      border-radius: 8px;
+      background: var(--md-sys-color-surface-container-high);
+    }
+
+    .widget-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .hero-card {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 28px;
+      padding: 1.4rem 1.5rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill-btn, .palette-dot {
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 280ms var(--spring), border-radius 260ms var(--spring), background 180ms var(--ease-m3);
+    }
+
+    .pill-btn {
+      padding: 0.42rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .pill-btn:hover { transform: translateY(-1px); }
+    .pill-btn:active { transform: scale(0.96); }
+
+    .palette-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      padding: 0;
+    }
+    .palette-dot[aria-pressed="true"] {
+      border-radius: 10px;
+      outline: 2.5px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+      transform: scale(1.06);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* M3 Expressive Connected Segmented Control with Shape Morphing */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 6px;
+      background: var(--md-sys-color-surface-container);
+      border-radius: 9999px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.65rem 0.75rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 320ms var(--spring);
+    }
+
+    .seg-btn[aria-selected="true"] {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border-radius: 14px;
+      transform: scale(1.02);
+    }
+
+    .panel {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 26px;
+      padding: 1.35rem 1.5rem;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .panel[hidden] { display: none; }
+
+    /* M3 Expressive Thick Slider */
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+    }
+
+    .value-bubble {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 0.25rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      transition: transform 280ms var(--spring);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--md-sys-color-surface-container-high);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: var(--md-sys-color-primary);
+      border: 3px solid var(--md-sys-color-surface-container-low);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 240ms var(--spring), border-radius 240ms var(--spring);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      border-radius: 10px;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: var(--md-sys-color-primary);
+      border: 3px solid var(--md-sys-color-surface-container-low);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .metric-card {
+      background: var(--md-sys-color-surface-container);
+      border-radius: 20px;
+      padding: 1rem 1.1rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .metric-card.highlight {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .metric-label { font-size: 0.84rem; opacity: 0.85; font-weight: 600; }
+    .metric-val { font-family: var(--font-mono); font-size: 1.55rem; font-weight: 800; }
+
+    .bar-track {
+      height: 16px;
+      border-radius: 9999px;
+      background: var(--md-sys-color-surface-container-high);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 360ms var(--spring);
+    }
+
+    .bar-linear { background: var(--md-sys-color-on-surface-variant); }
+    .bar-binary { background: var(--md-sys-color-primary); }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .choice-btn {
+      text-align: start;
+      padding: 0.8rem 1.1rem;
+      border-radius: 18px;
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 260ms var(--spring), border-color 180ms var(--ease-m3), background 180ms var(--ease-m3);
+    }
+
+    .choice-btn:hover { transform: translateX(-3px); border-color: var(--md-sys-color-primary); }
+
+    .feedback-box {
+      border-radius: 18px;
+      padding: 0.9rem 1.1rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .feedback-box.bad {
+      display: block;
+      background: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+    }
+
+    .stepper-card {
+      background: var(--md-sys-color-surface-container);
+      border-radius: 20px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .stepper-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .array-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      direction: ltr;
+      justify-content: center;
+      margin-block: 0.8rem;
+    }
+
+    .cell {
+      width: 46px;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      transition: all 300ms var(--spring);
+    }
+
+    .cell.active {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .cell.mid {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      transform: scale(1.1);
+      border-radius: 9999px;
+    }
+
+    .cell.found {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      outline: 2.5px solid var(--md-sys-color-on-secondary-container);
+      transform: scale(1.1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="widget-shell">
+    <section class="hero-card">
+      <div class="top-bar">
+        <span class="source-pill">MODEL_GENERATED · M3 Expressive</span>
+        <div class="toolbar">
+          <button class="palette-dot" data-pal="sky" aria-label="پالت sky" aria-pressed="true" style="background:#0284C7"></button>
+          <button class="palette-dot" data-pal="matcha" aria-label="پالت matcha" aria-pressed="false" style="background:#3F704D"></button>
+          <button class="palette-dot" data-pal="latte" aria-label="پالت latte" aria-pressed="false" style="background:#8C5A3C"></button>
+          <button class="palette-dot" data-pal="berry" aria-label="پالت berry" aria-pressed="false" style="background:#6D28D9"></button>
+          <button class="palette-dot" data-pal="coral" aria-label="پالت coral" aria-pressed="false" style="background:#DC5B42"></button>
+          <button class="pill-btn" id="themeToggle" type="button">حالت تاریک</button>
+        </div>
+      </div>
+      <h1>چرا جست‌وجوی دودویی (<span class="bidi-ltr"><code>O(log n)</code></span>) انقدر سریع‌تر است؟</h1>
+      <p class="subtitle">تعداد عناصر آرایه را تغییر دهید، گام‌های جست‌وجو را پیش‌بینی کنید و تفاوت رشد خطی و لگاریتمی را به‌صورت زنده ببینید.</p>
+
+      <div class="segmented" role="tablist" aria-label="حالت یادگیری">
+        <button class="seg-btn" role="tab" aria-selected="true" data-tab="explore" type="button">۱. کاوش</button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-tab="step" type="button">۲. گام‌به‌گام</button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-tab="check" type="button">۳. آزمونک</button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-explore" role="tabpanel">
+      <div>
+        <div class="slider-header">
+          <label for="nSlider">اندازه آرایه‌ی مرتب‌شده (<span class="bidi-ltr"><code>n</code></span>)</label>
+          <span class="value-bubble bidi-ltr" id="nBubble">1,024</span>
+        </div>
+        <input id="nSlider" type="range" min="1" max="16" value="10" step="1">
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">جست‌وجوی خطی (<span class="bidi-ltr"><code>O(n)</code></span>)</span>
+          <span class="metric-val bidi-ltr" id="linearVal">1,024</span>
+          <div class="bar-track"><div class="bar-fill bar-linear" id="linearBar" style="width:100%"></div></div>
+        </div>
+        <div class="metric-card highlight">
+          <span class="metric-label">جست‌وجوی دودویی (<span class="bidi-ltr"><code>O(log n)</code></span>)</span>
+          <span class="metric-val bidi-ltr" id="binaryVal">11</span>
+          <div class="bar-track"><div class="bar-fill bar-binary" id="binaryBar" style="width:6%"></div></div>
+        </div>
+      </div>
+
+      <p class="subtitle" id="ratioNote">با این اندازه داده، جست‌وجوی دودویی حدود <strong>۹۳ برابر</strong> کمتر بررسی انجام می‌دهد.</p>
+    </section>
+
+    <section class="panel" id="panel-step" role="tabpanel" hidden>
+      <div class="stepper-card">
+        <div class="subtitle">هدف جست‌وجو: <span class="bidi-ltr"><code>target = 23</code></span> در آرایه‌ی مرتب زیر</div>
+        <div class="array-strip" id="arrayStrip"></div>
+        <p id="stepCaption" style="margin:0.4rem 0 0;font-weight:700;"></p>
+      </div>
+      <div class="stepper-actions">
+        <button class="pill-btn" id="prevStep" type="button">گام قبل</button>
+        <span class="value-bubble bidi-ltr" id="stepCounter">1 / 3</span>
+        <button class="pill-btn" id="nextStep" type="button">گام بعد</button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-check" role="tabpanel" hidden>
+      <p style="margin:0;font-weight:700;">اگر اندازه یک آرایه‌ی مرتب را از <span class="bidi-ltr"><code>1,024</code></span> به <span class="bidi-ltr"><code>2,048</code></span> (دو برابر) برسانیم، حداکثر تعداد گام‌های جست‌وجوی دودویی چقدر بیشتر می‌شود؟</p>
+      <div class="quiz-options">
+        <button class="choice-btn" data-ok="false" type="button">الف) دو برابر می‌شود</button>
+        <button class="choice-btn" data-ok="true" type="button">ب) فقط ۱ گام اضافه می‌شود</button>
+        <button class="choice-btn" data-ok="false" type="button">ج) حدود ۱۰ گام اضافه می‌شود</button>
+      </div>
+      <div class="feedback-box" id="quizFeedback" role="status"></div>
+    </section>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const dark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", dark ? "light" : "dark");
+      themeToggle.textContent = dark ? "حالت تاریک" : "حالت روشن";
+    });
+
+    document.querySelectorAll(".palette-dot").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        root.setAttribute("data-palette", btn.dataset.pal);
+        document.querySelectorAll(".palette-dot").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+
+    const tabs = document.querySelectorAll(".seg-btn");
+    const panels = {
+      explore: document.getElementById("panel-explore"),
+      step: document.getElementById("panel-step"),
+      check: document.getElementById("panel-check"),
+    };
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== tab.dataset.tab; });
+      });
+    });
+
+    const nSlider = document.getElementById("nSlider");
+    const nBubble = document.getElementById("nBubble");
+    const linearVal = document.getElementById("linearVal");
+    const binaryVal = document.getElementById("binaryVal");
+    const binaryBar = document.getElementById("binaryBar");
+    const ratioNote = document.getElementById("ratioNote");
+    const updateExplorer = () => {
+      const exp = Number(nSlider.value);
+      const n = 2 ** exp;
+      const binSteps = exp + 1;
+      nBubble.textContent = n.toLocaleString("en-US");
+      linearVal.textContent = n.toLocaleString("en-US");
+      binaryVal.textContent = String(binSteps);
+      const pct = Math.max(4, Math.min(100, (binSteps / n) * 100));
+      binaryBar.style.width = `${pct.toFixed(1)}%`;
+      const ratio = Math.max(1, Math.round(n / binSteps)).toLocaleString("fa-IR");
+      ratioNote.innerHTML = `با این اندازه داده، جست‌وجوی دودویی حدود <strong>${ratio} برابر</strong> کمتر بررسی انجام می‌دهد.`;
+    };
+    nSlider.addEventListener("input", updateExplorer);
+    updateExplorer();
+
+    const arr = [2, 5, 8, 12, 16, 23, 38, 56, 72];
+    const steps = [
+      { lo: 0, hi: 8, mid: 4, found: false, text: "گام ۱: mid=4 مقدار 16 است که از 23 کوچک‌تر است؛ پس نیمه‌ی چپ حذف می‌شود." },
+      { lo: 5, hi: 8, mid: 6, found: false, text: "گام ۲: در بازه‌ی [5..8]، mid=6 مقدار 38 است که از 23 بزرگ‌تر است؛ نیمه‌ی راست حذف می‌شود." },
+      { lo: 5, hi: 5, mid: 5, found: true, text: "گام ۳: mid=5 دقیقاً برابر 23 است — هدف پیدا شد!" },
+    ];
+    let stepIdx = 0;
+    const arrayStrip = document.getElementById("arrayStrip");
+    const stepCaption = document.getElementById("stepCaption");
+    const stepCounter = document.getElementById("stepCounter");
+    const renderStep = () => {
+      const s = steps[stepIdx];
+      arrayStrip.innerHTML = arr.map((val, idx) => {
+        const cls = ["cell"];
+        if (idx >= s.lo && idx <= s.hi) cls.push("active");
+        if (idx === s.mid) cls.push(s.found ? "found" : "mid");
+        return `<span class="${cls.join(" ")}">${val}</span>`;
+      }).join("");
+      stepCaption.textContent = s.text;
+      stepCounter.textContent = `${stepIdx + 1} / ${steps.length}`;
+    };
+    document.getElementById("prevStep").addEventListener("click", () => {
+      stepIdx = (stepIdx - 1 + steps.length) % steps.length;
+      renderStep();
+    });
+    document.getElementById("nextStep").addEventListener("click", () => {
+      stepIdx = (stepIdx + 1) % steps.length;
+      renderStep();
+    });
+    renderStep();
+
+    const feedback = document.getElementById("quizFeedback");
+    document.querySelectorAll(".choice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ok = btn.dataset.ok === "true";
+        feedback.className = `feedback-box ${ok ? "ok" : "bad"}`;
+        feedback.textContent = ok
+          ? "آفرین! چون در هر گام بازه نصف می‌شود، دو برابر شدن n فقط ۱ گام جدید اضافه می‌کند (DERIVED از تعریف لگاریتم در مبنای ۲)."
+          : "دوباره بررسی کنید: در جست‌وجوی دودویی اولین مقایسه بازه‌ی 2048تایی را بلافاصله به 1024تایی تبدیل می‌کند!";
+      });
+    });
+  </script>
+</body>
+</html>
