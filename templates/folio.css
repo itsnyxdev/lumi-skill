@@ -1,0 +1,175 @@
+/* Template: folio — Official Academic Textbook | Signature: oxford */
+:root[data-template="folio"] {
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+}
+
+html[dir="ltr"][data-template="folio"] {
+  --font-body: var(--font-serif-ltr);
+  --leading-body: 1.72;
+}
+
+html[dir="rtl"][data-template="folio"] {
+  --leading-body: 1.9;
+}
+
+body {
+  font-size: 14.5px;
+}
+
+.doc-shell {
+  max-width: 820px;
+  padding: 2.5rem 2rem 4rem;
+  padding-inline-end: 5rem; /* Wide outer margin for handwritten notes */
+  background: var(--surface);
+  border-inline: 1px solid var(--border);
+  min-height: 100vh;
+}
+
+.doc-header {
+  border-block-start: 3px solid var(--primary);
+  border-block-end: 1px solid var(--border);
+  padding-block: 1.25rem 1rem;
+  margin-block-end: 2rem;
+}
+
+.doc-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.01em;
+}
+
+.doc-badge {
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--secondary);
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-body);
+  color: var(--primary);
+}
+
+h1 {
+  font-size: 1.55rem;
+  border-block-end: 2px double var(--border);
+  padding-block-end: 0.35rem;
+  margin-block: 1.8rem 0.8rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  border-block-end: 1px solid var(--border);
+  padding-block-end: 0.25rem;
+  margin-block: 1.65rem 0.6rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-block: 1.2rem 0.35rem;
+}
+
+.callout {
+  border-radius: var(--radius-sm);
+  border: 0;
+  border-block-start: 2px solid var(--primary);
+  border-block-end: 1px solid var(--border);
+  background: var(--primary-soft);
+  padding: 0.85rem 1rem;
+}
+
+.callout-tip {
+  border-block-start-color: var(--secondary);
+  background: var(--secondary-soft);
+}
+
+.callout-warning {
+  border-block-start-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.callout-example {
+  background: transparent;
+  border-block: 0;
+  border-inline-start: 2px solid var(--secondary);
+  padding-block: 0.4rem;
+}
+
+.callout-example::after {
+  content: "∎";
+  display: block;
+  text-align: end;
+  color: var(--primary);
+  font-size: 0.95em;
+  margin-block-start: 0.25rem;
+}
+
+.callout-formula {
+  background: var(--surface-tonal);
+  border-block: 1px solid var(--border);
+}
+
+/* LaTeX Booktabs tables: horizontal rules only */
+table {
+  font-family: var(--font-rtl);
+  border-block-start: 2px solid var(--text);
+  border-block-end: 2px solid var(--text);
+  background: transparent;
+}
+
+html[dir="ltr"] table {
+  font-family: var(--font-ltr);
+}
+
+th, td {
+  border: 0;
+  padding: 0.48rem 0.7rem;
+}
+
+th {
+  background: transparent;
+  border-block-end: 1px solid var(--text);
+  font-weight: 700;
+}
+
+tbody tr:not(:last-child) td {
+  border-block-end: 1px solid var(--border);
+}
+
+.source-tag {
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 0;
+  padding-inline: 0.1rem;
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .doc-shell {
+    padding-inline: 1.25rem;
+    border-inline: 0;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm 34mm 20mm 18mm;
+    @top-left { content: "Lumi Academic Folio"; font-size: 8.5pt; color: #6B7280; }
+    @bottom-center { content: counter(page); font-size: 9pt; color: #4B5563; }
+  }
+
+  .doc-shell {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: #FFFFFF;
+    min-height: auto;
+  }
+}

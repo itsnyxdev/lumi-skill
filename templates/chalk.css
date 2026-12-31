@@ -1,0 +1,159 @@
+/* Template: chalk — Economical B&W Zero-Fill Print | Signature: graphite (locked) */
+:root[data-template="chalk"] {
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-pill: 2px;
+}
+
+body {
+  background: #FFFFFF;
+  color: #111111;
+  font-size: 14px;
+}
+
+html[dir="rtl"][data-template="chalk"] {
+  --leading-body: 1.75;
+}
+
+html[dir="ltr"][data-template="chalk"] {
+  --leading-body: 1.55;
+}
+
+.doc-shell {
+  max-width: 760px;
+  padding: 2rem 1.5rem 3rem;
+  background: #FFFFFF;
+}
+
+.doc-header {
+  border-block-end: 2px solid #000000;
+  padding-block-end: 0.75rem;
+  margin-block-end: 1.4rem;
+}
+
+.doc-title {
+  color: #000000;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.doc-badge {
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+h1 {
+  color: #000000;
+  font-size: 1.45rem;
+  border-block-end: 2px solid #000000;
+  padding-block-end: 0.25rem;
+  margin-block: 1.4rem 0.65rem;
+}
+
+h2 {
+  color: #000000;
+  font-size: 1.2rem;
+  border-block-end: 1px solid #333333;
+  padding-block-end: 0.2rem;
+  margin-block: 1.3rem 0.55rem;
+}
+
+h3 {
+  color: #111111;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+code, pre {
+  background: #FFFFFF !important;
+  border: 1px solid #444444;
+  color: #111111;
+}
+
+pre code {
+  border: 0;
+}
+
+/* Stroke Semantics: differentiate educational blocks without ink fills */
+.callout {
+  background: #FFFFFF !important;
+  color: #111111;
+  padding: 0.75rem 0.95rem;
+}
+
+.callout-title {
+  color: #000000 !important;
+}
+
+.callout-note {
+  border: 1px solid #444444;
+  border-inline-start: 3px solid #000000;
+}
+
+.callout-formula {
+  border: 3px double #111111;
+}
+
+.callout-warning {
+  border: 1.5px dashed #111111;
+}
+
+.callout-warning .callout-title::before {
+  content: "▲ ";
+}
+
+.callout-tip {
+  border: 1.5px dotted #333333;
+}
+
+.callout-tip .callout-title::before {
+  content: "◆ ";
+}
+
+.callout-example {
+  border: 1px solid #555555;
+  border-inline-start: 2px solid #000000;
+}
+
+table {
+  background: #FFFFFF;
+}
+
+th, td {
+  border: 0;
+  border-block-end: 1px solid #666666;
+  background: #FFFFFF !important;
+  color: #111111;
+}
+
+th {
+  border-block-start: 1.5px solid #000000;
+  border-block-end: 2px solid #000000;
+  font-weight: 800;
+}
+
+mark {
+  background: #FFFFFF;
+  border-block-end: 2px solid #000000;
+  border-radius: 0;
+}
+
+.source-tag {
+  background: #FFFFFF;
+  border: 1px solid #555555;
+  color: #333333;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  .doc-shell {
+    max-width: none;
+    padding: 0;
+  }
+}

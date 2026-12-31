@@ -27,6 +27,8 @@ View, update, or reset Lumi's two-tier JSON configuration for the current worksp
 | `export_mode` | `ask` \| `internal` \| `agent_choice` | `ask` | Controls whether formatted exports ask, use `scripts/export_document.py`, or let the agent pick a richer renderer |
 | `default_export_format` | `md` \| `html` \| `pdf` \| `docx` | `md` | Default output format for study materials |
 | `generation_report` | `substantial` \| `always` \| `never` | `substantial` | When to generate `generation-report.md` |
+| `default_template` | `breeze` \| `folio` \| `spark` \| `chalk` \| `sketch` \| `margin` \| `ask` | `breeze` | Default visual template for HTML/PDF exports (see [templates/DESIGN.md](../templates/DESIGN.md)) |
+| `default_palette` | `signature` \| `sky` \| `matcha` \| `latte` \| `berry` \| `coral` \| `ask` | `signature` | Default color palette (`signature` uses each template's own palette; `chalk` is locked to `graphite`) |
 
 ## Execution Steps
 
