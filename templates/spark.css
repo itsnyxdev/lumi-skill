@@ -1,0 +1,171 @@
+/* Template: spark — High-Density 2-Column Exam Cheatsheet | Signature: amber */
+:root[data-template="spark"] {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+body {
+  font-size: 12px;
+  background: var(--bg);
+}
+
+html[dir="rtl"][data-template="spark"] {
+  --leading-body: 1.55;
+}
+
+html[dir="ltr"][data-template="spark"] {
+  --leading-body: 1.4;
+}
+
+.doc-shell {
+  max-width: 980px;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.doc-header {
+  column-span: all;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0.9rem;
+  margin-block-end: 0.9rem;
+  background: var(--secondary);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+}
+
+.doc-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.doc-meta {
+  color: #E4E4E7;
+  font-size: 0.85em;
+}
+
+.doc-badge {
+  background: var(--primary);
+  color: #FFFFFF;
+  padding: 0.1rem 0.5rem;
+}
+
+.doc-body {
+  column-count: 2;
+  column-gap: 14px;
+  column-rule: 1px solid var(--border);
+}
+
+h1 {
+  column-span: all;
+  font-size: 1.15rem;
+  margin-block: 0.6rem 0.45rem;
+  padding-block-end: 0.2rem;
+  border-block-end: 2px solid var(--primary);
+}
+
+h2 {
+  font-size: 0.98rem;
+  font-weight: 800;
+  background: var(--primary);
+  color: #FFFFFF;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-md);
+  margin-block: 0.85rem 0.45rem;
+}
+
+h3 {
+  font-size: 0.92rem;
+  color: var(--primary);
+  margin-block: 0.6rem 0.25rem;
+}
+
+p {
+  margin-block: 0.35rem;
+}
+
+ul, ol {
+  margin-block: 0.3rem;
+  padding-inline-start: 1.15rem;
+}
+
+li {
+  margin-block: 0.15rem;
+}
+
+pre, code {
+  font-size: 11px;
+}
+
+pre {
+  padding: 0.45rem 0.6rem;
+  margin-block: 0.45rem;
+}
+
+.callout {
+  margin-block: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-md);
+  border-inline-start-width: 3px;
+  break-inside: avoid;
+}
+
+.callout-title {
+  font-size: 0.88em;
+  margin-block-end: 0.15rem;
+}
+
+.callout-formula {
+  padding: 0.45rem 0.6rem;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--primary);
+}
+
+table {
+  font-size: 0.88em;
+  margin-block: 0.5rem;
+}
+
+th, td {
+  padding: 0.25rem 0.45rem;
+}
+
+th {
+  background: var(--secondary);
+  color: #FFFFFF;
+}
+
+.source-tag {
+  font-size: 0.78em;
+  padding: 0 0.3rem;
+}
+
+@media (max-width: 640px) {
+  .doc-body {
+    column-count: 1;
+    column-rule: 0;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  .doc-shell {
+    max-width: none;
+    padding: 0;
+  }
+
+  .doc-body {
+    column-count: 2;
+    column-gap: 12px;
+  }
+}

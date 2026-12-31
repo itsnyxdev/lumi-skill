@@ -18,6 +18,8 @@ DEFAULTS: dict[str, Any] = {
     "export_mode": "ask",
     "default_export_format": "md",
     "generation_report": "substantial",
+    "default_template": "breeze",
+    "default_palette": "signature",
 }
 
 ALLOWED_ENUMS: dict[str, tuple[str, ...]] = {
@@ -25,6 +27,8 @@ ALLOWED_ENUMS: dict[str, tuple[str, ...]] = {
     "export_mode": ("ask", "internal", "agent_choice"),
     "default_export_format": ("md", "html", "pdf", "docx"),
     "generation_report": ("substantial", "always", "never"),
+    "default_template": ("breeze", "folio", "spark", "chalk", "sketch", "margin", "ask"),
+    "default_palette": ("signature", "sky", "matcha", "latte", "berry", "coral", "ask"),
 }
 
 BOOL_TRUE = {"true", "yes", "1"}
