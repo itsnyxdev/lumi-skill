@@ -25,10 +25,9 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.10"
-          cache: false
 
       - name: Validate Agent Skill
         run: python3 scripts/validate_skill.py
