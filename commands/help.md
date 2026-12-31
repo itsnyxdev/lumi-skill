@@ -1,6 +1,6 @@
 # `/lumi-help` — Command Discovery
 
-All 18 core commands are implemented in `v1.1.1`.
+All 19 core commands are implemented in `v1.1.1`.
 
 ## Available Commands (v1.1.1)
 
@@ -24,3 +24,4 @@ All 18 core commands are implemented in `v1.1.1`.
 | `/lumi-review` | Conduct spaced-repetition review of due topics | `/lumi-review` |
 | `/lumi-audit` | Audit source coverage and claim grounding of study material | `/lumi-audit source.md summary.md` |
 | `/lumi-report` | Generate a structured `generation-report.md` from analysis/audit data | `/lumi-report analysis.json` |
+| `/lumi-config` | View or update global and project Lumi preferences | `/lumi-config set ocr_mode internal` |

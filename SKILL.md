@@ -6,7 +6,7 @@ description: >-
   when the user invokes /lumi-help, /lumi-analyze, /lumi-learn, /lumi-explain,
   /lumi-create, /lumi-summary, /lumi-translate, /lumi-notes, /lumi-cards,
   /lumi-quiz, /lumi-practice, /lumi-map, /lumi-plan, /lumi-exam,
-  /lumi-progress, /lumi-review, /lumi-audit, /lumi-report, or asks for
+  /lumi-progress, /lumi-review, /lumi-audit, /lumi-report, /lumi-config, or asks for
   tutoring, study materials, translation, flashcards, quizzes, study plans, or diagrams.
 license: MIT
 compatibility: >-
@@ -45,6 +45,7 @@ Route `/lumi-*` requests to the corresponding command guide (load only the file 
 | `/lumi-review` | Conduct spaced-repetition review sessions | [commands/review.md](./commands/review.md) |
 | `/lumi-audit` | Audit source coverage and claim grounding | [commands/audit.md](./commands/audit.md) |
 | `/lumi-report` | Generate a structured `generation-report.md` | [commands/report.md](./commands/report.md) |
+| `/lumi-config` | View or update global and project Lumi preferences | [commands/config.md](./commands/config.md) |
 
 ## Workflows & References (Load On Demand)
 
