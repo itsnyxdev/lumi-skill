@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-template="margin">
+<html lang="en" dir="ltr" data-template="margin" data-palette="linen">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How aerobic cells harvest 30 to 32 ATP from one glucose molecule | margin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inconsolata:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./template.css">
 </head>
 <body>
@@ -19,34 +19,33 @@
       <header class="doc-header">
         <div class="doc-header-top">
           <div class="doc-badge-group">
-            <span class="doc-badge">BIO 201</span>
+            <span class="doc-badge">BIO 201 · Active-Recall Sheet</span>
             <span class="doc-badge doc-badge-secondary">Lecture 09</span>
           </div>
-          <button type="button" class="dir-toggle" data-switch-lang="fa" aria-label="Switch document to Persian right-to-left layout">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"></path>
-            </svg>
-            <span>فارسی · RTL</span>
-          </button>
+          <div class="doc-controls-group no-print">
+            <button type="button" class="btn" data-toggle-blank aria-pressed="false">Blank cues (class mode)</button>
+            <button type="button" class="dir-toggle" data-switch-lang="fa" aria-label="Switch document to Persian right-to-left layout">فارسی · RTL</button>
+          </div>
         </div>
         <h1 class="doc-title">How aerobic cells harvest 30 to 32 ATP from one glucose molecule</h1>
-        <p class="doc-bluf"><span class="doc-bluf-label">Bottom line:</span> Oxidative phosphorylation produces roughly 87% of aerobic ATP (26 to 28 of 30 to 32 molecules per glucose) by converting redox energy into a proton gradient rather than phosphorylating ADP directly. Lose oxygen or leak that gradient, and ATP yield collapses.</p>
+        <p class="doc-bluf"><span class="doc-bluf-label">Bottom line:</span> Oxidative phosphorylation produces roughly 87% of aerobic ATP (26 to 28 of 30 to 32 molecules per glucose) by converting redox energy into a proton gradient rather than phosphorylating ADP directly.</p>
         <div class="doc-meta">
-          <span class="doc-meta-item"><span class="doc-meta-label">Course:</span> Cellular Energetics</span>
-          <span class="doc-meta-item"><span class="doc-meta-label">Date:</span> October 14, 2026</span>
-          <span class="doc-meta-item"><span class="doc-meta-label">Reading:</span> Campbell Biology, 12th ed., Ch. 9 (pp. 164–183)</span>
+          <span><span class="doc-meta-label">Course:</span> Cellular Energetics</span>
+          <span><span class="doc-meta-label">Date:</span> October 14, 2026</span>
+          <span><span class="doc-meta-label">Reading:</span> Campbell Biology, 12th ed., Ch. 9 (pp. 164–183)</span>
         </div>
       </header>
 
       <article class="doc-body">
-        <div class="cornell-col-headers" aria-hidden="true">
-          <div class="cornell-col-label cornell-col-label-cue">Cue and recall questions</div>
-          <div class="cornell-col-label cornell-col-label-notes">Lecture notes</div>
+        <div class="cornell-fold-bar">
+          <div class="cornell-col-label cornell-col-label-cue">Recall cues</div>
+          <div class="cornell-col-label cornell-col-label-notes">
+            <span>Lecture notes</span>
+            <span class="fold-guide">┆ Fold along dashed line to hide notes &amp; self-test</span>
+          </div>
         </div>
 
         <div class="cornell-grid">
-          <!-- Row 1: Glycolysis -->
           <section class="cornell-row" aria-labelledby="cue-glycolysis">
             <aside class="cornell-cue">
               <div class="cue-header">
@@ -58,30 +57,17 @@
                 <li>Why spend 2 ATP before generating any payoff?</li>
                 <li>Which enzyme paces the committed step?</li>
               </ul>
-              <div class="cue-keywords">
-                <span class="cue-term">Cytosol</span>
-                <span class="cue-term">PFK</span>
-                <span class="cue-term">Substrate-level</span>
-              </div>
             </aside>
             <div class="cornell-notes">
               <p>In the cytosol, glycolysis breaks one 6-carbon glucose molecule into two 3-carbon <strong>pyruvate</strong> molecules. The pathway predates Earth’s oxygenated atmosphere, so <mark>it runs identically with or without O<sub>2</sub></mark>. <span class="source-tag">Campbell 12e, §9.2, p. 169</span></p>
-              <p>The ten reactions split into two phases. During energy investment (steps 1 to 5), the cell spends <code>2 ATP</code> to phosphorylate glucose and fructose-6-phosphate. That phosphorylation traps the sugar inside the cell and destabilizes the ring so aldolase can cleave it into two triose phosphates. During payoff (steps 6 to 10), oxidizing glyceraldehyde-3-phosphate reduces <code>2 NAD⁺</code> to <code>2 NADH</code>, and substrate-level phosphorylation yields <code>4 ATP</code>. Net return per glucose is <code>2 pyruvate</code>, <code>2 ATP</code>, <code>2 NADH</code>, <code>2 H⁺</code>, and <code>2 H₂O</code>.</p>
+              <p>During energy investment (steps 1 to 5), the cell spends <code>2 ATP</code> to trap glucose and destabilize its ring. During payoff (steps 6 to 10), oxidizing glyceraldehyde-3-phosphate reduces <code>2 NAD⁺</code> to <code>2 NADH</code> and yields <code>4 ATP</code> via substrate-level phosphorylation. Net return: <code>2 pyruvate</code>, <code>2 ATP</code>, <code>2 NADH</code>.</p>
               <div class="callout callout-note">
-                <div class="callout-title">
-                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 6.5v11"></path>
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0"></path>
-                  </svg>
-                  <span>PFK paces glycolysis against ATP supply</span>
-                </div>
-                <p>Phosphofructokinase (PFK) catalyzes the committed third step (fructose-6-phosphate to fructose-1,6-bisphosphate). High ATP and citrate inhibit PFK allosterically; high AMP stimulates it. That feedback loop slows glucose breakdown whenever energy stores are already full. <span class="source-tag">Campbell 12e, §9.6, p. 183</span></p>
+                <div class="callout-title">Regulation · PFK paces glycolysis against ATP supply</div>
+                <p>Phosphofructokinase (PFK) catalyzes step 3. High ATP and citrate inhibit PFK allosterically; high AMP stimulates it so breakdown slows when energy stores are full. <span class="source-tag">§9.6, p. 183</span></p>
               </div>
             </div>
           </section>
 
-          <!-- Row 2: Pyruvate Oxidation & Citric Acid Cycle -->
           <section class="cornell-row" aria-labelledby="cue-citric">
             <aside class="cornell-cue">
               <div class="cue-header">
@@ -93,134 +79,85 @@
                 <li>Where do all six original carbons exit?</li>
                 <li>Why do reduced coenzymes outweigh direct ATP here?</li>
               </ul>
-              <div class="cue-keywords">
-                <span class="cue-term">Matrix</span>
-                <span class="cue-term">Acetyl-CoA</span>
-                <span class="cue-term">Citric acid cycle</span>
-              </div>
             </aside>
             <div class="cornell-notes">
-              <p>When O<sub>2</sub> is present, active transport moves pyruvate into the mitochondrial matrix. The pyruvate dehydrogenase complex strips one carbon from each pyruvate as <code>CO₂</code> (two per glucose), transfers electrons to <code>NAD⁺</code> to form <code>2 NADH</code>, and attaches the remaining 2-carbon acetyl group to coenzyme A. <span class="source-tag">Campbell 12e, §9.3, p. 172</span></p>
-              <p>Each <strong>acetyl-CoA</strong> condenses with 4-carbon oxaloacetate to form 6-carbon citrate, launching the eight-step citric acid cycle. Because one glucose yields two acetyl-CoA molecules, <mark>the cycle completes two full turns per glucose</mark>. Those turns release the last <code>4 CO₂</code> and produce only <code>2 ATP</code> directly (via GTP). Most of the captured bond energy moves into reduced coenzymes: <code>6 NADH</code> and <code>2 FADH₂</code>.</p>
+              <p>When O<sub>2</sub> is present, pyruvate enters the mitochondrial matrix. Pyruvate dehydrogenase strips one carbon per pyruvate as <code>CO₂</code> (2 per glucose), forms <code>2 NADH</code>, and binds the 2-carbon acetyl group to coenzyme A. <span class="source-tag">§9.3, p. 172</span></p>
+              <p>Each <strong>acetyl-CoA</strong> condenses with oxaloacetate to launch the citric acid cycle. With <mark>two full turns per glucose</mark>, the last <code>4 CO₂</code> exit while yielding only <code>2 ATP</code> directly—most bond energy moves into <code>6 NADH</code> and <code>2 FADH₂</code>.</p>
               <div class="callout callout-tip">
-                <div class="callout-title">
-                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9 18h6"></path>
-                    <path d="M10 21h4"></path>
-                    <path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.4 1.5 2.4h4.6c.2-1 .8-1.8 1.5-2.4A6 6 0 0 0 12 3z"></path>
-                  </svg>
-                  <span>Track carbons before memorizing step names</span>
-                </div>
-                <p>Follow the count across compartments: <code>6C</code> glucose becomes <code>2 × 3C</code> pyruvate in the cytosol, then <code>2 × 2C</code> acetyl-CoA plus <code>2 CO₂</code> at matrix entry, and finally <code>4 CO₂</code> inside the cycle. By the end of matrix oxidation, zero carbons remain from the starting sugar.</p>
+                <div class="callout-title">Recall heuristic · Track carbons before memorizing step names</div>
+                <p><code>6C</code> glucose &rarr; <code>2 × 3C</code> pyruvate &rarr; <code>2 × 2C</code> acetyl-CoA + <code>2 CO₂</code> &rarr; <code>4 CO₂</code> in the cycle. Zero starting carbons remain.</p>
               </div>
             </div>
           </section>
 
-          <!-- Row 3: Electron Transport Chain -->
           <section class="cornell-row" aria-labelledby="cue-etc">
             <aside class="cornell-cue">
               <div class="cue-header">
-                <h2 id="cue-etc">The electron transport chain pumps protons instead of making ATP</h2>
+                <h2 id="cue-etc">Electron transport pumps protons rather than making ATP</h2>
                 <span class="cue-index">03</span>
               </div>
               <ul class="cue-questions">
                 <li>Why does FADH<sub>2</sub> yield less ATP than NADH?</li>
-                <li>What happens to carriers at Complex IV without O<sub>2</sub>?</li>
-                <li>Why do cells still run fermentation in hypoxia?</li>
+                <li>What happens at Complex IV without O<sub>2</sub>?</li>
+                <li>Why do cells run fermentation in hypoxia?</li>
               </ul>
-              <div class="cue-keywords">
-                <span class="cue-term">Cristae</span>
-                <span class="cue-term">Complexes I to IV</span>
-                <span class="cue-term">Fermentation</span>
-              </div>
             </aside>
             <div class="cornell-notes">
-              <p>Embedded in the folded inner mitochondrial membrane (cristae), complexes I through IV, ubiquinone (<code>Q</code>), and cytochrome <em>c</em> pass electrons down a series of small exergonic steps. Rather than releasing heat in one burst, each redox drop powers proton pumping from the matrix into the intermembrane space. <span class="source-tag">Campbell 12e, §9.4, p. 176</span></p>
-              <p>Entry point sets the yield difference. <code>NADH</code> donates electrons to Complex I, driving proton pumping at I, III, and IV. <code>FADH₂</code> enters lower in free energy at Complex II, which pumps no protons, so fewer H⁺ ions cross the membrane per electron pair. At Complex IV, two electrons combine with <code>½ O₂</code> and <code>2 H⁺</code> to form <code>H₂O</code>. Take oxygen away, and every upstream carrier stalls in its reduced state.</p>
-              <blockquote>
-                <p>“The electron transport chain makes no ATP directly. It converts redox energy into an electrochemical proton gradient across the inner membrane.”</p>
-              </blockquote>
+              <p>In the folded inner membrane (cristae), complexes I–IV pass electrons down small exergonic steps to pump H⁺ from the matrix into the intermembrane space. <code>NADH</code> enters at Complex I (pumping at I, III, IV); <code>FADH₂</code> enters lower at Complex II (no pumping), yielding fewer protons per electron pair. <span class="source-tag">§9.4, p. 176</span></p>
               <div class="callout callout-warning">
-                <div class="callout-title">
-                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path>
-                    <path d="M12 9v4"></path>
-                    <path d="M12 17h.01"></path>
-                  </svg>
-                  <span>Fermentation recycles NAD⁺ rather than making ATP</span>
-                </div>
-                <p>Lactic acid fermentation in muscle and ethanol fermentation in yeast generate zero ATP during pyruvate reduction. Their function is <mark>regenerating oxidized NAD⁺ from NADH</mark> so glycolysis can continue yielding 2 ATP per glucose while the chain is blocked. <span class="source-tag">Campbell 12e, §9.5, p. 180</span></p>
+                <div class="callout-title">Common trap · Fermentation recycles NAD⁺ rather than making ATP</div>
+                <p>Pyruvate reduction generates zero ATP. Its role is <mark>regenerating oxidized NAD⁺ from NADH</mark> so glycolysis keeps producing 2 ATP per glucose when oxygen is absent. <span class="source-tag">§9.5, p. 180</span></p>
               </div>
             </div>
           </section>
 
-          <!-- Row 4: Chemiosmosis & ATP Synthase -->
           <section class="cornell-row" aria-labelledby="cue-chemiosmosis">
             <aside class="cornell-cue">
               <div class="cue-header">
-                <h2 id="cue-chemiosmosis">ATP synthase turns a proton gradient into ~26–28 ATP</h2>
+                <h2 id="cue-chemiosmosis">ATP synthase converts proton flow into 26–28 ATP</h2>
                 <span class="cue-index">04</span>
               </div>
               <ul class="cue-questions">
                 <li>Which two forces combine in the proton-motive force?</li>
-                <li>Why is aerobic yield reported as 30 to 32 instead of one fixed number?</li>
-                <li>How would a leaky inner membrane affect O<sub>2</sub> use?</li>
+                <li>Why is aerobic yield 30–32 instead of one fixed integer?</li>
+                <li>How does a leaky membrane affect O<sub>2</sub> use?</li>
               </ul>
-              <div class="cue-keywords">
-                <span class="cue-term">H⁺ gradient</span>
-                <span class="cue-term">ATP synthase</span>
-                <span class="cue-term">Shuttle cost</span>
-              </div>
             </aside>
             <div class="cornell-notes">
-              <p>Pumped protons create a steep <strong>proton-motive force</strong> across the impermeable inner membrane: both a chemical pH difference and an electrical voltage. Protons flow back into the matrix only through <strong>ATP synthase</strong>, turning its rotor stalk so catalytic subunits phosphorylate <code>ADP + Pᵢ → ATP</code>. <span class="source-tag">Campbell 12e, §9.4, p. 177</span></p>
+              <p>Pumped protons create a chemical pH difference and an electrical voltage across the inner membrane. Protons return solely through <strong>ATP synthase</strong>, driving <code>ADP + Pᵢ → ATP</code>. <span class="source-tag">§9.4, p. 177</span></p>
 
               <div class="callout callout-formula">
-                <div class="callout-title">
-                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 17h14M5 7h14M9 12h6"></path>
-                  </svg>
-                  <span>Net aerobic respiration equation</span>
-                </div>
+                <div class="callout-title">Net aerobic respiration equation</div>
                 <span class="formula-equation">C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energy (30–32 ATP)</span>
-                <p class="formula-caption">Standard free-energy change: <code>ΔG°′ = −686 kcal/mol</code> (<code>−2,870 kJ/mol</code>). Roughly 34% transfers to ATP; the remaining 66% exits as heat.</p>
+                <p class="formula-caption">Standard free-energy change: <code>ΔG°′ = −686 kcal/mol</code> (~34% captured in ATP; 66% exits as heat).</p>
               </div>
 
               <figure class="doc-figure">
-                <svg viewBox="0 0 560 156" role="img" aria-labelledby="margin-atp-title margin-atp-desc">
+                <svg viewBox="0 0 560 150" role="img" aria-labelledby="margin-atp-title margin-atp-desc">
                   <title id="margin-atp-title">ATP yield comparison across aerobic respiration stages</title>
-                  <desc id="margin-atp-desc">Horizontal bar chart showing 2 ATP from glycolysis, 2 ATP from the citric acid cycle, 26 to 28 ATP from oxidative phosphorylation, and 30 to 32 ATP total.</desc>
-                  <rect class="diag-canvas" x="0" y="0" width="560" height="156" stroke="none"></rect>
-                  <!-- Labels -->
-                  <text class="diag-label" x="12" y="34" font-size="12">Glycolysis (direct)</text>
-                  <text class="diag-label" x="12" y="68" font-size="12">Citric acid cycle (×2, direct)</text>
-                  <text class="diag-label" x="12" y="102" font-size="12">Oxidative phosphorylation</text>
-                  <text class="diag-label diag-label-primary" x="12" y="136" font-size="12" font-weight="700">Total aerobic yield</text>
-                  <!-- Bars (scale: 1 ATP = 10px, start x = 190) -->
-                  <rect x="190" y="21" width="20" height="18" rx="3" style="fill: var(--diag-secondary-stroke);"></rect>
-                  <text class="diag-mono" x="218" y="34" font-size="11.5">2 ATP (6%)</text>
-
-                  <rect x="190" y="55" width="20" height="18" rx="3" style="fill: var(--diag-accent-stroke);"></rect>
-                  <text class="diag-mono" x="218" y="68" font-size="11.5">2 ATP (6%)</text>
-
-                  <rect x="190" y="89" width="260" height="18" rx="3" style="fill: var(--diag-primary-stroke);"></rect>
-                  <rect x="450" y="89" width="20" height="18" rx="3" style="fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke);"></rect>
-                  <text class="diag-mono diag-label-primary" x="478" y="102" font-size="11.5">26–28</text>
-
-                  <line class="diag-edge" x1="190" y1="117" x2="510" y2="117" stroke-width="1" opacity="0.45"></line>
-                  <rect class="diag-node-primary" x="190" y="123" width="300" height="18" rx="3"></rect>
-                  <rect class="diag-group" x="490" y="123" width="20" height="18" rx="3"></rect>
-                  <text class="diag-mono diag-label-primary" x="518" y="136" font-size="11.5" font-weight="600">30–32</text>
+                  <desc id="margin-atp-desc">Horizontal bar chart showing 2 ATP from glycolysis, 2 ATP from citric acid cycle, 26 to 28 ATP from oxidative phosphorylation, and 30 to 32 ATP total.</desc>
+                  <text class="diag-label" x="6" y="30">Glycolysis (direct)</text>
+                  <text class="diag-label" x="6" y="64">Citric acid cycle (×2)</text>
+                  <text class="diag-label" x="6" y="98">Oxidative phosphorylation</text>
+                  <text class="diag-label diag-label-primary" x="6" y="132">Total aerobic yield</text>
+                  <rect x="190" y="18" width="20" height="16" style="fill: var(--diag-secondary-stroke);"/>
+                  <text class="diag-mono" x="218" y="30">2 ATP (6%)</text>
+                  <rect x="190" y="52" width="20" height="16" style="fill: var(--diag-accent-stroke);"/>
+                  <text class="diag-mono" x="218" y="64">2 ATP (6%)</text>
+                  <rect x="190" y="86" width="260" height="16" style="fill: var(--diag-primary-stroke);"/>
+                  <rect x="450" y="86" width="20" height="16" style="fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke);"/>
+                  <text class="diag-mono diag-label-primary" x="478" y="98">26–28</text>
+                  <line class="diag-edge" x1="190" y1="112" x2="510" y2="112" opacity="0.4"/>
+                  <rect class="diag-node-primary" x="190" y="120" width="300" height="16"/>
+                  <rect class="diag-group" x="490" y="120" width="20" height="16"/>
+                  <text class="diag-mono diag-label-primary" x="518" y="132">30–32</text>
                 </svg>
-                <figcaption>
-                  <span class="figure-label">Figure 1.</span> Oxidative phosphorylation supplies 87% of aerobic ATP yield (light band marks the 2-ATP cytosolic shuttle range).
-                  <span class="figure-source">Source: Campbell Biology, 12th ed., §9.4, Fig. 9.16, p. 178.</span>
-                </figcaption>
+                <figcaption><span class="figure-label">Figure 1.</span> Oxidative phosphorylation supplies 87% of aerobic ATP yield. <span class="figure-source">Campbell Biology, 12th ed., Fig. 9.16, p. 178.</span></figcaption>
               </figure>
 
               <div class="table-wrap" tabindex="0" role="region" aria-label="Per-glucose ATP balance table">
                 <table>
-                  <caption><span class="table-label">Table 1.</span> Per-glucose carbon, coenzyme, and ATP balance across aerobic respiration.</caption>
+                  <caption>Table 1. Per-glucose carbon, coenzyme, and ATP balance across aerobic respiration.</caption>
                   <thead>
                     <tr>
                       <th scope="col">Stage</th>
@@ -228,87 +165,36 @@
                       <th scope="col" class="num">CO<sub>2</sub></th>
                       <th scope="col" class="num">NADH</th>
                       <th scope="col" class="num">FADH<sub>2</sub></th>
-                      <th scope="col" class="num">ATP yield</th>
+                      <th scope="col" class="num">ATP</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td>Glycolysis</td>
-                      <td>Cytosol</td>
-                      <td class="num">0</td>
-                      <td class="num">+2</td>
-                      <td class="num">0</td>
-                      <td class="num">2</td>
-                    </tr>
-                    <tr>
-                      <td>Pyruvate oxidation</td>
-                      <td>Matrix</td>
-                      <td class="num">2</td>
-                      <td class="num">+2</td>
-                      <td class="num">0</td>
-                      <td class="num">0</td>
-                    </tr>
-                    <tr>
-                      <td>Citric acid cycle (×2)</td>
-                      <td>Matrix</td>
-                      <td class="num">4</td>
-                      <td class="num">+6</td>
-                      <td class="num">+2</td>
-                      <td class="num">2</td>
-                    </tr>
-                    <tr>
-                      <td>Oxidative phosphorylation</td>
-                      <td>Inner membrane</td>
-                      <td class="num">0</td>
-                      <td class="num">−10</td>
-                      <td class="num">−2</td>
-                      <td class="num">26–28*</td>
-                    </tr>
-                    <tr class="table-total">
-                      <td>Total aerobic yield</td>
-                      <td>Complete oxidation</td>
-                      <td class="num">6</td>
-                      <td class="num">0</td>
-                      <td class="num">0</td>
-                      <td class="num">30–32</td>
-                    </tr>
+                    <tr><td>Glycolysis</td><td>Cytosol</td><td class="num">0</td><td class="num">+2</td><td class="num">0</td><td class="num">2</td></tr>
+                    <tr><td>Pyruvate oxidation</td><td>Matrix</td><td class="num">2</td><td class="num">+2</td><td class="num">0</td><td class="num">0</td></tr>
+                    <tr><td>Citric acid cycle (×2)</td><td>Matrix</td><td class="num">4</td><td class="num">+6</td><td class="num">+2</td><td class="num">2</td></tr>
+                    <tr><td>Oxidative phosphorylation</td><td>Inner membrane</td><td class="num">0</td><td class="num">−10</td><td class="num">−2</td><td class="num">26–28*</td></tr>
+                    <tr class="table-total"><td>Total aerobic yield</td><td>Complete oxidation</td><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">30–32</td></tr>
                   </tbody>
                 </table>
               </div>
-              <span class="table-source">*Cytosolic <code>2 NADH</code> yield ~2.5 ATP each via the malate-aspartate shuttle (32 total) or ~1.5 ATP each via the glycerol-3-phosphate shuttle (30 total). Source: Campbell Biology, 12th ed., §9.4, p. 178.</span>
-
-              <h3>Recall check</h3>
-              <ul class="task-list">
-                <li class="task-item">
-                  <label><input type="checkbox" checked><span>Trace all six carbons from glucose to <code>6 CO₂</code> without notes.</span></label>
-                </li>
-                <li class="task-item">
-                  <label><input type="checkbox"><span>Explain why fermentation regenerates <code>NAD⁺</code> instead of making extra ATP.</span></label>
-                </li>
-                <li class="task-item">
-                  <label><input type="checkbox"><span>Draw proton flow through ATP synthase from intermembrane space to matrix.</span></label>
-                </li>
-              </ul>
-              <p><strong>Apply it:</strong> Brown-fat mitochondria express thermogenin (UCP1), which makes the inner membrane leaky to H⁺. Predict what happens to O<sub>2</sub> consumption and ATP synthesis.</p>
-              <div class="answer-box answer-box-sm" aria-label="Ruled writing space for uncoupler recall question"></div>
+              <span class="table-source">*Cytosolic <code>2 NADH</code> yield 32 ATP via malate-aspartate shuttle or 30 ATP via glycerol-3-phosphate shuttle. Campbell 12e, p. 178.</span>
             </div>
           </section>
         </div>
 
-        <!-- Zone 3: Synthesis Band (Implications & Next Action — no bullet recap) -->
         <section class="cornell-summary" aria-labelledby="summary-en">
           <div class="cornell-summary-header">
             <h2 class="cornell-summary-title" id="summary-en">What breaks when coupling fails, and what to test next</h2>
-            <span class="cornell-summary-meta">Implications · Lecture 09</span>
+            <span class="cornell-summary-meta">Synthesis · Lecture 09</span>
           </div>
-          <p>Because ATP synthesis depends on both electron flow and an intact membrane, the pathway fails in two distinct ways. Block oxygen at Complex IV, and electron flow, proton pumping, and ATP synthesis all stop together; cells fall back on fermentation at roughly one-fifteenth the ATP output. Uncouple the membrane with a proton leak (such as UCP1 in brown fat), and electron flow plus O<sub>2</sub> consumption actually accelerate while ATP drops, dumping bond energy directly as heat.</p>
-          <p><strong>Before Lecture 10:</strong> Sketch the full carbon and electron ledger from memory, then compare mitochondrial proton direction (matrix to intermembrane space) against chloroplast thylakoid pumping during light reactions.</p>
+          <p>Block oxygen at Complex IV, and electron flow, proton pumping, and ATP synthesis halt together; cells drop to fermentation at one-fifteenth the output. Uncouple the membrane with a proton leak (such as UCP1 in brown fat), and O<sub>2</sub> consumption accelerates while ATP drops, dumping energy directly as heat.</p>
+          <p><strong>Before Lecture 10:</strong> Fold this sheet along the dashed line and answer all 11 cue questions aloud without peeking.</p>
         </section>
       </article>
 
       <footer class="doc-footer">
-        <span>Lumi · margin template</span>
-        <span>Reference: Campbell Biology, 12th ed., Ch. 9 (pp. 164–183)</span>
+        <span>Lumi · <strong>margin</strong> active-recall sheet</span>
+        <span><a href="./style-guide.html">style-guide.html</a></span>
       </footer>
     </div>
 
@@ -317,30 +203,30 @@
       <header class="doc-header">
         <div class="doc-header-top">
           <div class="doc-badge-group">
-            <span class="doc-badge">زیست‌شناسی ۲۰۱</span>
+            <span class="doc-badge">زیست‌شناسی ۲۰۱ · برگهٔ خودآزمایی</span>
             <span class="doc-badge doc-badge-secondary">جلسه ۰۹</span>
           </div>
-          <button type="button" class="dir-toggle" data-switch-lang="en" aria-label="Switch document to English left-to-right layout">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"></path>
-            </svg>
-            <span>English · LTR</span>
-          </button>
+          <div class="doc-controls-group no-print">
+            <button type="button" class="btn" data-toggle-blank aria-pressed="false">کلیدواژه خام (سر کلاس)</button>
+            <button type="button" class="dir-toggle" data-switch-lang="en">English · LTR</button>
+          </div>
         </div>
         <h1 class="doc-title">چگونه سلول‌های هوازی از یک مولکول گلوکز ۳۰ تا ۳۲ مولکول <span class="bidi-ltr">ATP</span> برداشت می‌کنند؟</h1>
-        <p class="doc-bluf"><span class="doc-bluf-label">نتیجهٔ اصلی:</span> فسفوریلاسیون اکسیداتیو حدود ۸۷٪ از <span class="bidi-ltr">ATP</span> هوازی (۲۶ تا ۲۸ مولکول از مجموع ۳۰ تا ۳۲) را با تبدیل انرژی اکسایش به شیب پروتونی می‌سازد. قطع اکسیژن یا نشت پروتون در غشا، بازده انرژی سلول را به‌شدت سقوط می‌دهد.</p>
+        <p class="doc-bluf"><span class="doc-bluf-label">نتیجهٔ اصلی:</span> فسفوریلاسیون اکسیداتیو حدود ۸۷٪ از <span class="bidi-ltr">ATP</span> هوازی (۲۶ تا ۲۸ مولکول از مجموع ۳۰ تا ۳۲) را با تبدیل انرژی اکسایش به شیب پروتونی می‌سازد.</p>
         <div class="doc-meta">
-          <span class="doc-meta-item"><span class="doc-meta-label">درس:</span> زیست‌انرژی سلولی</span>
-          <span class="doc-meta-item"><span class="doc-meta-label">تاریخ:</span> ۲۲ مهر ۱۴۰۵</span>
-          <span class="doc-meta-item"><span class="doc-meta-label">منبع:</span> بیولوژی کمپبل، ویرایش ۱۲، فصل ۹ (ص. ۱۶۴ تا ۱۸۳)</span>
+          <span><span class="doc-meta-label">درس:</span> زیست‌انرژی سلولی</span>
+          <span><span class="doc-meta-label">تاریخ:</span> ۲۲ مهر ۱۴۰۵</span>
+          <span><span class="doc-meta-label">منبع:</span> بیولوژی کمپبل، ویرایش ۱۲، فصل ۹</span>
         </div>
       </header>
 
       <article class="doc-body">
-        <div class="cornell-col-headers" aria-hidden="true">
-          <div class="cornell-col-label cornell-col-label-cue">پرسش‌ها و کلیدواژه‌ها</div>
-          <div class="cornell-col-label cornell-col-label-notes">یادداشت‌های درس</div>
+        <div class="cornell-fold-bar">
+          <div class="cornell-col-label cornell-col-label-cue">پرسش‌های یادآوری</div>
+          <div class="cornell-col-label cornell-col-label-notes">
+            <span>یادداشت‌های درس</span>
+            <span class="fold-guide">┆ برای خودآزمایی از روی خط‌چین تا بزنید</span>
+          </div>
         </div>
 
         <div class="cornell-grid">
@@ -355,24 +241,12 @@
                 <li>چرا سلول پیش از برداشت، ۲ <span class="bidi-ltr">ATP</span> مصرف می‌کند؟</li>
                 <li>کدام آنزیم سرعت گام اصلی را کنترل می‌کند؟</li>
               </ul>
-              <div class="cue-keywords">
-                <span class="cue-term">سیتوزول</span>
-                <span class="cue-term bidi-ltr">PFK</span>
-                <span class="cue-term">سطح بستر</span>
-              </div>
             </aside>
             <div class="cornell-notes">
-              <p>گلیکولیز در سیتوزول یک مولکول گلوکز شش‌کربنه را به دو مولکول سه‌کربنهٔ <strong>پیرووات</strong> می‌شکند. چون این مسیر پیش از اکسیژنی‌شدن جو زمین تکامل یافته، <mark>در شرایط هوازی و بی‌هوازی یکسان پیش می‌رود</mark>. <span class="source-tag">Campbell 12e, §9.2, p. 169</span></p>
-              <p>در پنج گام نخست، سلول <code class="bidi-ltr">2 ATP</code> مصرف می‌کند تا قند درون سلول قفل و حلقهٔ آن ناپایدار شود. در پنج گام پایانی، اکسایش گلیسرآلدئید-۳-فسفات <code class="bidi-ltr">2 NAD⁺</code> را به <code class="bidi-ltr">2 NADH</code> کاهش می‌دهد و فسفوریلاسیون سطح بستر <code class="bidi-ltr">4 ATP</code> می‌سازد. بازده خالص به‌ازای هر گلوکز برابر است با <code class="bidi-ltr">2 pyruvate</code>، <code class="bidi-ltr">2 ATP</code> و <code class="bidi-ltr">2 NADH</code>.</p>
+              <p>گلیکولیز در سیتوزول یک مولکول گلوکز شش‌کربنه را به دو مولکول سه‌کربنهٔ <strong>پیرووات</strong> می‌شکند و <mark>در شرایط هوازی و بی‌هوازی یکسان پیش می‌رود</mark>. <span class="source-tag">Campbell 12e, §9.2</span></p>
               <div class="callout callout-note">
-                <div class="callout-title">
-                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M12 8v4m0 4h.01"></path>
-                  </svg>
-                  <span>فسفوفروکتوکیناز (<span class="bidi-ltr">PFK</span>) سرعت مسیر را با سطح <span class="bidi-ltr">ATP</span> هماهنگ می‌کند</span>
-                </div>
-                <p>افزایش <span class="bidi-ltr">ATP</span> و سیترات این آنزیم را به‌صورت آلوستریک مهار می‌کند و افزایش <span class="bidi-ltr">AMP</span> آن را فعال می‌سازد تا مصرف گلوکز از نیاز سلول جلو نزند. <span class="source-tag">Campbell 12e, §9.6, p. 183</span></p>
+                <div class="callout-title">تنظیم · آنزیم <span class="bidi-ltr">PFK</span> سرعت مسیر را کنترل می‌کند</div>
+                <p>افزایش <span class="bidi-ltr">ATP</span> و سیترات این آنزیم را مهار و افزایش <span class="bidi-ltr">AMP</span> آن را فعال می‌سازد. <span class="source-tag">§9.6</span></p>
               </div>
             </div>
           </section>
@@ -385,48 +259,30 @@
               </div>
               <ul class="cue-questions">
                 <li>به‌ازای هر گلوکز چند دور چرخهٔ کربس اجرا می‌شود؟</li>
-                <li>کربن‌های گلوکز در پایان این مرحله به چه تبدیل می‌شوند؟</li>
+                <li>کربن‌های گلوکز در پایان به چه تبدیل می‌شوند؟</li>
               </ul>
-              <div class="cue-keywords">
-                <span class="cue-term">ماتریکس</span>
-                <span class="cue-term">استیل-کوآ</span>
-                <span class="cue-term">چرخهٔ اسید سیتریک</span>
-              </div>
             </aside>
             <div class="cornell-notes">
-              <p>در حضور اکسیژن، پیرووات به ماتریکس میتوکندری منتقل می‌شود. کمپلکس پیرووات دهیدروژناز یک کربن را به‌شکل <code class="bidi-ltr">CO₂</code> جدا می‌کند (۲ مولکول به‌ازای هر گلوکز)، <code class="bidi-ltr">2 NADH</code> می‌سازد و گروه دوکربنهٔ استیل را به کوآنزیم A می‌پیوندد. <span class="source-tag">Campbell 12e, §9.3, p. 172</span></p>
-              <p>هر <strong>استیل-کوآ</strong> با اگزالواستات چهارکربنه ترکیب می‌شود و یک دور چرخهٔ کربس را آغاز می‌کند. با <mark>دو دور کامل چرخه به‌ازای هر گلوکز</mark>، چهار کربن پایانی به <code class="bidi-ltr">4 CO₂</code> تبدیل می‌شوند و محصول خالص <code class="bidi-ltr">2 ATP</code> مستقیم، <code class="bidi-ltr">6 NADH</code> و <code class="bidi-ltr">2 FADH₂</code> خواهد بود.</p>
+              <p>پیرووات در ماتریکس به استیل-کوآ تبدیل می‌شود و با <mark>دو دور کامل چرخهٔ کربس</mark> هر شش کربن به‌شکل <code class="bidi-ltr">6 CO₂</code> خارج شده و <code class="bidi-ltr">2 ATP</code>، <code class="bidi-ltr">6 NADH</code> و <code class="bidi-ltr">2 FADH₂</code> تولید می‌شود.</p>
             </div>
           </section>
 
           <section class="cornell-row" aria-labelledby="cue-etc-fa">
             <aside class="cornell-cue">
               <div class="cue-header">
-                <h2 id="cue-etc-fa">زنجیرهٔ انتقال الکترون به‌جای ساخت <span class="bidi-ltr">ATP</span>، پروتون پمپ می‌کند</h2>
+                <h2 id="cue-etc-fa">زنجیرهٔ انتقال الکترون پروتون پمپ می‌کند</h2>
                 <span class="cue-index">03</span>
               </div>
               <ul class="cue-questions">
                 <li>چرا بازده <span class="bidi-ltr">FADH₂</span> کمتر از <span class="bidi-ltr">NADH</span> است؟</li>
-                <li>نبود اکسیژن در کمپلکس IV چه اثری بر کل زنجیره دارد؟</li>
+                <li>تخمیر در نبود اکسیژن چه نقشی دارد؟</li>
               </ul>
-              <div class="cue-keywords">
-                <span class="cue-term">کریستا</span>
-                <span class="cue-term">کمپلکس‌های I تا IV</span>
-                <span class="cue-term">تخمیر</span>
-              </div>
             </aside>
             <div class="cornell-notes">
-              <p>در غشای درونی میتوکندری، <code class="bidi-ltr">NADH</code> الکترون‌ها را به کمپلکس I و <code class="bidi-ltr">FADH₂</code> با انرژی آزاد کمتر به کمپلکس II تحویل می‌دهد. چون کمپلکس II پروتون پمپ نمی‌کند، بازده <code class="bidi-ltr">FADH₂</code> کمتر است. اکسیژن به‌عنوان پذیرندهٔ نهایی در کمپلکس IV با پروتون‌ها آب می‌سازد. <span class="source-tag">Campbell 12e, §9.4, p. 176</span></p>
+              <p>الکترون‌های <code class="bidi-ltr">NADH</code> از کمپلکس I و <code class="bidi-ltr">FADH₂</code> از کمپلکس II وارد می‌شوند؛ کمپلکس II پروتون پمپ نمی‌کند.</p>
               <div class="callout callout-warning">
-                <div class="callout-title">
-                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path>
-                    <path d="M12 9v4"></path>
-                    <path d="M12 17h.01"></path>
-                  </svg>
-                  <span>تخمیر به‌جای ساخت <span class="bidi-ltr">ATP</span>، <span class="bidi-ltr">NAD⁺</span> را بازسازی می‌کند</span>
-                </div>
-                <p>در تخمیر لاکتیکی و الکلی، کاهش پیرووات هیچ <span class="bidi-ltr">ATP</span> جدیدی تولید نمی‌کند. هدف آن <mark>تبدیل <span class="bidi-ltr">NADH</span> به <span class="bidi-ltr">NAD⁺</span></mark> است تا گلیکولیز با همان ۲ مولکول <span class="bidi-ltr">ATP</span> متوقف نشود. <span class="source-tag">Campbell 12e, §9.5, p. 180</span></p>
+                <div class="callout-title">نکتهٔ کلیدی · تخمیر <span class="bidi-ltr">NAD⁺</span> را بازسازی می‌کند</div>
+                <p>هدف تخمیر ساخت <span class="bidi-ltr">ATP</span> اضافه نیست، بلکه <mark>بازسازی <span class="bidi-ltr">NAD⁺</span></mark> برای ادامهٔ گلیکولیز است. <span class="source-tag">§9.5</span></p>
               </div>
             </div>
           </section>
@@ -439,85 +295,29 @@
               </div>
               <ul class="cue-questions">
                 <li>نیروی محرکهٔ پروتونی از کدام دو عامل ساخته می‌شود؟</li>
-                <li>چرا بازده کل هوازی بازه‌ای میان ۳۰ تا ۳۲ دارد؟</li>
+                <li>چرا بازده کل هوازی ۳۰ تا ۳۲ است؟</li>
               </ul>
-              <div class="cue-keywords">
-                <span class="cue-term">شیب پروتونی</span>
-                <span class="cue-term bidi-ltr">ATP synthase</span>
-              </div>
             </aside>
             <div class="cornell-notes">
-              <p>پمپ‌شدن پروتون‌ها به فضای بین‌غشایی هم اختلاف pH و هم اختلاف ولتاژ می‌سازد. بازگشت پروتون‌ها فقط از درون <strong>ATP سنتاز</strong> مجاز است و چرخش این آنزیم انرژی واکنش <code class="bidi-ltr">ADP + Pᵢ → ATP</code> را تأمین می‌کند. <span class="source-tag">Campbell 12e, §9.4, p. 177</span></p>
-
-              <div class="callout callout-formula">
-                <div class="callout-title">
-                  <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 17h14M5 7h14M9 12h6"></path>
-                  </svg>
-                  <span>معادلهٔ کلی تنفس هوازی</span>
-                </div>
-                <span class="formula-equation">C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energy (30–32 ATP)</span>
-                <p class="formula-caption">تغییر انرژی آزاد استاندارد برابر <code class="bidi-ltr">ΔG°′ = −686 kcal/mol</code> است که حدود ۳۴٪ آن در <span class="bidi-ltr">ATP</span> ذخیره می‌شود.</p>
-              </div>
-
+              <p>بازگشت پروتون‌ها از درون <strong>ATP سنتاز</strong> انرژی ساخت <code class="bidi-ltr">ATP</code> را فراهم می‌کند. <span class="source-tag">§9.4</span></p>
               <div class="table-wrap" tabindex="0" role="region" aria-label="جدول موازنه انرژی سلولی">
                 <table>
-                  <caption><span class="table-label">جدول ۱.</span> موازنهٔ کربن، کوآنزیم‌ها و <span class="bidi-ltr" lang="en">ATP</span> به‌ازای هر مولکول گلوکز.</caption>
                   <thead>
                     <tr>
                       <th scope="col">مرحله</th>
                       <th scope="col">محل</th>
                       <th scope="col" class="num bidi-ltr">CO<sub>2</sub></th>
-                      <th scope="col" class="num bidi-ltr">NADH</th>
-                      <th scope="col" class="num bidi-ltr">FADH<sub>2</sub></th>
-                      <th scope="col" class="num">بازده <span class="bidi-ltr" lang="en">ATP</span></th>
+                      <th scope="col" class="num">بازده <span class="bidi-ltr">ATP</span></th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td>گلیکولیز</td>
-                      <td>سیتوزول</td>
-                      <td class="num">0</td>
-                      <td class="num">+2</td>
-                      <td class="num">0</td>
-                      <td class="num">2</td>
-                    </tr>
-                    <tr>
-                      <td>اکسایش پیرووات</td>
-                      <td>ماتریکس</td>
-                      <td class="num">2</td>
-                      <td class="num">+2</td>
-                      <td class="num">0</td>
-                      <td class="num">0</td>
-                    </tr>
-                    <tr>
-                      <td>چرخهٔ اسید سیتریک (×۲)</td>
-                      <td>ماتریکس</td>
-                      <td class="num">4</td>
-                      <td class="num">+6</td>
-                      <td class="num">+2</td>
-                      <td class="num">2</td>
-                    </tr>
-                    <tr>
-                      <td>فسفوریلاسیون اکسیداتیو</td>
-                      <td>غشای درونی</td>
-                      <td class="num">0</td>
-                      <td class="num">-10</td>
-                      <td class="num">-2</td>
-                      <td class="num">26–28*</td>
-                    </tr>
-                    <tr class="table-total">
-                      <td>مجموع بازده هوازی</td>
-                      <td>اکسایش کامل</td>
-                      <td class="num">6</td>
-                      <td class="num">0</td>
-                      <td class="num">0</td>
-                      <td class="num">30–32</td>
-                    </tr>
+                    <tr><td>گلیکولیز</td><td>سیتوزول</td><td class="num">0</td><td class="num">2</td></tr>
+                    <tr><td>چرخهٔ اسید سیتریک (×۲)</td><td>ماتریکس</td><td class="num">6</td><td class="num">2</td></tr>
+                    <tr><td>فسفوریلاسیون اکسیداتیو</td><td>غشای درونی</td><td class="num">0</td><td class="num">26–28*</td></tr>
+                    <tr class="table-total"><td>مجموع</td><td>اکسایش کامل</td><td class="num">6</td><td class="num">30–32</td></tr>
                   </tbody>
                 </table>
               </div>
-              <span class="table-source">*بسته به شاتل انتقال <code class="bidi-ltr">2 NADH</code> سیتوزولی، بازده نهایی ۳۰ یا ۳۲ خواهد بود. منبع: <span class="bidi-ltr">Campbell Biology, 12th ed., §9.4, p. 178</span>.</span>
             </div>
           </section>
         </div>
@@ -525,16 +325,15 @@
         <section class="cornell-summary" aria-labelledby="summary-fa">
           <div class="cornell-summary-header">
             <h2 class="cornell-summary-title" id="summary-fa">چه اتفاقی هنگام شکست جفت‌شدگی رخ می‌دهد؟</h2>
-            <span class="cornell-summary-meta">پیامدها · جلسه ۰۹</span>
+            <span class="cornell-summary-meta">جمع‌بندی · جلسه ۰۹</span>
           </div>
-          <p>تولید <span class="bidi-ltr">ATP</span> به دو شرط وابسته است: جریان الکترون و نفوذناپذیری غشای درونی. نبود اکسیژن هر دو را متوقف می‌کند و سلول با حدود یک‌پانزدهم بازده هوازی به تخمیر پناه می‌برد. نشت پروتون توسط پروتئین‌هایی مانند <span class="bidi-ltr">UCP1</span> در چربی قهوه‌ای، مصرف اکسیژن را بالا می‌برد اما <span class="bidi-ltr">ATP</span> را کاهش می‌دهد و انرژی را به گرما تبدیل می‌کند.</p>
-          <p><strong>پیش از جلسه ۱۰:</strong> موازنهٔ ۶ کربن و ۱۰ <span class="bidi-ltr">NADH</span> را از حافظه رسم کنید و جهت پمپ پروتون در میتوکندری را با تیلاکوئید کلروپلاست مقایسه کنید.</p>
+          <p>برگه را از روی خط‌چین تا بزنید و هر ۹ پرسش ستون کلیدواژه را بدون نگاه کردن به یادداشت‌ها پاسخ دهید.</p>
         </section>
       </article>
 
       <footer class="doc-footer">
         <span>لومی · قالب margin</span>
-        <span>منبع: بیولوژی کمپبل، ویرایش ۱۲، فصل ۹ (ص. ۱۶۴ تا ۱۸۳)</span>
+        <span>بیولوژی کمپبل، ویرایش ۱۲، فصل ۹</span>
       </footer>
     </div>
   </main>
@@ -542,32 +341,28 @@
   <script>
     (function () {
       var html = document.documentElement;
+      var shell = document.getElementById('main-content');
       var enView = document.getElementById('view-en');
       var faView = document.getElementById('view-fa');
-      var buttons = document.querySelectorAll('[data-switch-lang]');
-
-      buttons.forEach(function (btn) {
+      document.querySelectorAll('[data-switch-lang]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var target = btn.getAttribute('data-switch-lang');
-          if (target === 'fa') {
-            html.setAttribute('lang', 'fa');
-            html.setAttribute('dir', 'rtl');
-            enView.hidden = true;
-            faView.hidden = false;
-            var nextBtn = faView.querySelector('[data-switch-lang]');
-            if (nextBtn) nextBtn.focus();
-          } else {
-            html.setAttribute('lang', 'en');
-            html.setAttribute('dir', 'ltr');
-            faView.hidden = true;
-            enView.hidden = false;
-            var prevBtn = enView.querySelector('[data-switch-lang]');
-            if (prevBtn) prevBtn.focus();
-          }
+          var isFa = target === 'fa';
+          html.setAttribute('lang', isFa ? 'fa' : 'en');
+          html.setAttribute('dir', isFa ? 'rtl' : 'ltr');
+          enView.hidden = isFa;
+          faView.hidden = !isFa;
           var status = document.getElementById('dirStatus');
-          if (status) {
-            status.textContent = target === 'fa' ? 'Language switched to Persian right-to-left.' : 'Language switched to English left-to-right.';
-          }
+          if (status) status.textContent = isFa ? 'Switched to Persian RTL.' : 'Switched to English LTR.';
+        });
+      });
+      document.querySelectorAll('[data-toggle-blank]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var next = !shell.classList.contains('is-blank-cues');
+          shell.classList.toggle('is-blank-cues', next);
+          document.querySelectorAll('[data-toggle-blank]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(next));
+          });
         });
       });
     })();

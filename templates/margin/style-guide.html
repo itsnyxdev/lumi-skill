@@ -1,668 +1,166 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-template="margin">
+<html lang="en" dir="ltr" data-template="margin" data-palette="linen">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>margin: living visual style guide</title>
+  <title>margin — Active-recall Cornell style guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inconsolata:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./template.css">
   <style>
-    /* Scaffolding solely for style-guide specimen layout (live components use ./template.css) */
-    .sg-section {
-      margin-block-start: var(--space-10);
-      padding-block-start: var(--space-6);
-      border-block-start: 1px solid var(--border);
-    }
-    .sg-section-lead {
-      color: var(--text-muted);
-      margin-block-start: 0;
-      max-width: 66ch;
-    }
-    .sg-group-title {
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--pine-muted);
-      margin-block: var(--space-6) var(--space-3);
-    }
-    .sg-swatch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: var(--space-3);
-    }
-    .sg-swatch {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-    .sg-swatch-chip {
-      height: 54px;
-      border-block-end: 1px solid var(--border);
-    }
-    .sg-swatch-meta {
-      padding: var(--space-3);
-      font-size: 0.8125rem;
-      line-height: 1.4;
-    }
-    .sg-swatch-name {
-      font-weight: 700;
-      color: var(--text);
-      display: block;
-    }
-    .sg-swatch-token {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      display: block;
-      margin-block-start: 2px;
-      direction: ltr;
-      text-align: start;
-    }
-    .sg-swatch-role {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      display: block;
-      margin-block-start: var(--space-1);
-    }
-    .sg-type-row {
-      display: grid;
-      grid-template-columns: 185px 1fr;
-      gap: var(--space-4);
-      align-items: baseline;
-      padding-block: var(--space-4);
-      border-block-end: 1px solid var(--border);
-    }
-    .sg-type-spec {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      direction: ltr;
-      text-align: start;
-    }
-    .sg-scale-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-    .sg-scale-row {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: var(--space-3);
-      align-items: center;
-      font-size: 0.8125rem;
-    }
-    .sg-scale-bar {
-      height: 16px;
-      background: var(--primary);
-      border-radius: var(--radius-sm);
-    }
-    .sg-radius-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: var(--space-3);
-    }
-    .sg-radius-card {
-      padding: var(--space-4);
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      text-align: center;
-      font-size: 0.8125rem;
-    }
-    .sg-state-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-3);
-      align-items: center;
-      margin-block: var(--space-3);
-    }
-    .sg-state-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: var(--space-4);
-      margin-block: var(--space-4);
-    }
-    .sg-demo-focus {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-    .sg-demo-hover {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
-    .sg-demo-primary-hover {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
-    }
-    .sg-demo-active {
-      background: var(--mark-bg);
-      border-color: var(--primary-active);
-      color: var(--primary-active);
-    }
-    @media (max-width: 680px) {
-      .sg-type-row,
-      .sg-scale-row {
-        grid-template-columns: 1fr;
-        gap: var(--space-2);
-      }
-    }
+    .sg-select { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; min-height: 32px; padding: 0.2rem 0.5rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <span id="dirStatus" class="sr-only" aria-live="polite"></span>
   <main id="main-content" class="doc-shell" tabindex="-1">
     <header class="doc-header">
       <div class="doc-header-top">
         <div class="doc-badge-group">
-          <span class="doc-badge">margin</span>
-          <span class="doc-badge doc-badge-secondary">Style guide</span>
+          <span class="doc-badge">margin · Style guide</span>
+          <span class="doc-badge doc-badge-secondary">Source Sans 3 + White + Solid Pine</span>
         </div>
-        <button type="button" class="dir-toggle" id="sg-dir-toggle" aria-label="Toggle LTR and RTL direction preview">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17 3l4 4-4 4"></path>
-            <path d="M3 7h18"></path>
-            <path d="M7 21l-4-4 4-4"></path>
-            <path d="M21 17H3"></path>
-          </svg>
-          <span id="sg-dir-label">Preview RTL</span>
-        </button>
-        <span id="dirStatus" class="sr-only" aria-live="polite"></span>
+        <div class="doc-controls-group no-print">
+          <label class="sr-only" for="paletteSelect">Color palette</label>
+          <select id="paletteSelect" class="sg-select" aria-label="Switch color palette">
+            <option value="linen">Palette: linen (signature pine)</option>
+            <option value="sky">Palette: sky</option>
+            <option value="matcha">Palette: matcha</option>
+            <option value="latte">Palette: latte</option>
+            <option value="berry">Palette: berry</option>
+            <option value="coral">Palette: coral</option>
+          </select>
+          <button type="button" class="btn" id="blankToggle" aria-pressed="false">Blank cues mode</button>
+          <button type="button" class="dir-toggle" id="dirToggle" aria-pressed="false">RTL preview</button>
+        </div>
       </div>
-      <h1 class="doc-title">Lumi margin keeps Cornell notes crisp across LTR, RTL, and print</h1>
-      <p class="doc-bluf"><span class="doc-bluf-label">System rule:</span> One Deep-Pine Indexed Margin Spine divides the 28% cue margin from the 72% notes sheet; tonal planes and hairline rules replace drop shadows, box borders, and Title Case chrome.</p>
-      <div class="doc-meta">
-        <span class="doc-meta-item"><span class="doc-meta-label">Dials:</span> Formality 6 · Density 6 · Ornament 2</span>
-        <span class="doc-meta-item"><span class="doc-meta-label">Palette:</span> Archival warm linen</span>
-        <span class="doc-meta-item"><span class="doc-meta-label">Stylesheet:</span> <code>./template.css</code></span>
-      </div>
+      <h1 class="doc-title">Lumi margin: active-recall Cornell sheet</h1>
+      <p class="doc-bluf"><span class="doc-bluf-label">Design shift:</span> Replaces Fraunces on cream with Source Sans 3 on pure white paper, one solid deep-pine cue band, a dashed self-test fold line, blank-cue class mode, and multi-page row breaks.</p>
     </header>
 
-    <!-- 1. Color Tokens -->
-    <section class="sg-section" style="margin-block-start: 0; border-block-start: 0; padding-block-start: 0;">
-      <h2>1. Palette tokens meet WCAG 2.1 AA or AAA</h2>
-      <p class="sg-section-lead">Colored washes pair with hue-tinted muted inks (<code>--pine-muted</code>, <code>--sienna-muted</code>, <code>--accent-muted</code>) rather than cool neutral gray.</p>
-
-      <div class="sg-group-title">Surfaces and primary inks</div>
-      <div class="sg-swatch-grid">
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #F9F7F2;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Archival warm linen</span>
-            <span class="sg-swatch-token">--bg · #F9F7F2</span>
-            <span class="sg-swatch-role">Page canvas (prints #FFFFFF)</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #FFFFFF;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Herbarium sheet</span>
-            <span class="sg-swatch-token">--surface · #FFFFFF</span>
-            <span class="sg-swatch-role">Notes column, inputs, cards</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #F2EFE6;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Pressed linen</span>
-            <span class="sg-swatch-token">--surface-tonal · #F2EFE6</span>
-            <span class="sg-swatch-role">Cue column, formulas, code</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #1E2420;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Charcoal-olive ink</span>
-            <span class="sg-swatch-token">--text · #1E2420</span>
-            <span class="sg-swatch-role">14.77:1 on --bg (AAA)</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #525C55;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Moss-gray muted</span>
-            <span class="sg-swatch-token">--text-muted · #525C55</span>
-            <span class="sg-swatch-role">6.49:1 on --bg (AA)</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #D5CFC0;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Warm linen rule</span>
-            <span class="sg-swatch-token">--border · #D5CFC0</span>
-            <span class="sg-swatch-role">Row and table hairlines</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #8A8270;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Strong linen stroke</span>
-            <span class="sg-swatch-token">--border-strong · #8A8270</span>
-            <span class="sg-swatch-role">3.56:1 UI border on --bg</span>
-          </div>
+    <article class="doc-body">
+      <div class="cornell-fold-bar">
+        <div class="cornell-col-label cornell-col-label-cue">Solid pine cue band</div>
+        <div class="cornell-col-label cornell-col-label-notes">
+          <span>White notes sheet</span>
+          <span class="fold-guide">┆ Dashed fold line</span>
         </div>
       </div>
 
-      <div class="sg-group-title">Botanical accents and hue-tinted muted inks</div>
-      <div class="sg-swatch-grid">
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #1F4E3D;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Deep pine</span>
-            <span class="sg-swatch-token">--primary · #1F4E3D</span>
-            <span class="sg-swatch-role">8.24:1 on cue wash (AAA)</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #EAF2EE;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Soft pine wash</span>
-            <span class="sg-swatch-token">--primary-soft · #EAF2EE</span>
-            <span class="sg-swatch-role">Synthesis band, note callout</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #3A5A4D;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Pine muted ink</span>
-            <span class="sg-swatch-token">--pine-muted · #3A5A4D</span>
-            <span class="sg-swatch-role">6.64:1 on cue wash (AA)</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #9A4A2E;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Burnt sienna</span>
-            <span class="sg-swatch-token">--secondary · #9A4A2E</span>
-            <span class="sg-swatch-role">5.34:1 on --secondary-soft (AA)</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #F7ECE7;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Warm sienna wash</span>
-            <span class="sg-swatch-token">--secondary-soft · #F7ECE7</span>
-            <span class="sg-swatch-role">Warning callout</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #824513;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Botanical ochre</span>
-            <span class="sg-swatch-token">--accent · #824513</span>
-            <span class="sg-swatch-role">7.47:1 on #FFFFFF (AAA)</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #DCEAE2;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Pressed sage mark</span>
-            <span class="sg-swatch-token">--mark-bg · #DCEAE2</span>
-            <span class="sg-swatch-role">12.73:1 highlight (AAA)</span>
-          </div>
-        </div>
-        <div class="sg-swatch">
-          <div class="sg-swatch-chip" style="background: #8C2D2D;"></div>
-          <div class="sg-swatch-meta">
-            <span class="sg-swatch-name">Error rust</span>
-            <span class="sg-swatch-token">--error · #8C2D2D</span>
-            <span class="sg-swatch-role">7.16:1 on --error-soft (AAA)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Typography -->
-    <section class="sg-section">
-      <h2>2. Four-font pairing separates headings, prose, RTL, and data</h2>
-      <p class="sg-section-lead"><code>Fraunces</code> leads sentence-case titles and cue headings. <code>Source Sans 3</code> holds LTR prose to a 66ch measure at 1.5 leading. <code>Vazirmatn</code> serves RTL Persian at 1.78 leading. <code>JetBrains Mono</code> carries numeric data, equations, code, and hanging margin indexes.</p>
-
-      <div class="sg-type-row">
-        <div class="sg-type-spec">Display / .doc-title<br>Fraunces · 600<br>clamp(1.75–2.35rem)<br>lh 1.18 · -0.02em</div>
-        <div class="doc-title" style="margin: 0;">Oxidative phosphorylation drives yield</div>
-      </div>
-      <div class="sg-type-row">
-        <div class="sg-type-spec">Section / h2<br>Fraunces · 600<br>1.5rem · lh 1.18<br>track -0.015em</div>
-        <h2 style="margin: 0;">Matrix stages oxidize six carbons</h2>
-      </div>
-      <div class="sg-type-row">
-        <div class="sg-type-spec">Cue / .cornell-cue h2<br>Fraunces · 600<br>1.125rem · lh 1.28<br>--primary</div>
-        <div style="font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; color: var(--primary); line-height: 1.28;">Glycolysis splits glucose without oxygen</div>
-      </div>
-      <div class="sg-type-row">
-        <div class="sg-type-spec">Subheading / h3<br>Source Sans 3 · 700<br>1.0625rem · lh 1.18</div>
-        <h3 style="margin: 0;">Recall check</h3>
-      </div>
-      <div class="sg-type-row">
-        <div class="sg-type-spec">Body / p<br>Source Sans 3 · 400<br>15.5px · lh 1.5<br>measure 60–66ch</div>
-        <p style="margin: 0; max-width: 66ch;">Protons flow back through ATP synthase, turning its rotor stalk so catalytic subunits phosphorylate ADP and inorganic phosphate into ATP with tabular figures such as <code>30–32 ATP</code>.</p>
-      </div>
-      <div class="sg-type-row">
-        <div class="sg-type-spec">RTL body / Persian<br>Vazirmatn · 400/700<br>15.5px · lh 1.78<br>ZWNJ preserved</div>
-        <div dir="rtl" lang="fa" style="font-family: var(--font-rtl); line-height: 1.78;">
-          <strong>تنفس سلولی:</strong> زنجیرهٔ انتقال الکترون انرژی اکسایش <span class="bidi-ltr">NADH</span> را به شیب پروتونی تبدیل می‌کند.
-        </div>
-      </div>
-      <div class="sg-type-row">
-        <div class="sg-type-spec">Mono / formula &amp; .num<br>JetBrains Mono · 500<br>0.92rem · tabular-nums</div>
-        <span class="formula-equation" style="margin: 0; text-align: start;">C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O   (ΔG°′ = −686 kcal/mol)</span>
-      </div>
-    </section>
-
-    <!-- 3. Spacing, Radii & Elevation -->
-    <section class="sg-section">
-      <h2>3. Spacing uses a 4px rhythm with zero drop shadows</h2>
-      <p class="sg-section-lead">Depth comes from tonal plane shifts and hairline borders rather than blurred shadows.</p>
-
-      <div class="sg-group-title">Spacing scale</div>
-      <div class="sg-scale-list">
-        <div class="sg-scale-row"><code>--space-1 (4px)</code><div class="sg-scale-bar" style="width: 8px;"></div></div>
-        <div class="sg-scale-row"><code>--space-2 (8px)</code><div class="sg-scale-bar" style="width: 16px;"></div></div>
-        <div class="sg-scale-row"><code>--space-3 (12px)</code><div class="sg-scale-bar" style="width: 28px;"></div></div>
-        <div class="sg-scale-row"><code>--space-4 (16px)</code><div class="sg-scale-bar" style="width: 40px;"></div></div>
-        <div class="sg-scale-row"><code>--space-5 (20px)</code><div class="sg-scale-bar" style="width: 56px;"></div></div>
-        <div class="sg-scale-row"><code>--space-6 (24px)</code><div class="sg-scale-bar" style="width: 72px;"></div></div>
-        <div class="sg-scale-row"><code>--space-8 (32px)</code><div class="sg-scale-bar" style="width: 104px;"></div></div>
-        <div class="sg-scale-row"><code>--space-10 (40px)</code><div class="sg-scale-bar" style="width: 140px;"></div></div>
-        <div class="sg-scale-row"><code>--space-12 (48px)</code><div class="sg-scale-bar" style="width: 180px;"></div></div>
-      </div>
-
-      <div class="sg-group-title">Corner radius scale</div>
-      <div class="sg-radius-grid">
-        <div class="sg-radius-card" style="border-radius: var(--radius-sm);"><code>--radius-sm</code><br>4px · Code, terms</div>
-        <div class="sg-radius-card" style="border-radius: var(--radius-md);"><code>--radius-md</code><br>8px · Callouts, inputs</div>
-        <div class="sg-radius-card" style="border-radius: var(--radius-lg);"><code>--radius-lg</code><br>12px · Synthesis, empty</div>
-        <div class="sg-radius-card" style="border-radius: var(--radius-pill);"><code>--radius-pill</code><br>9999px · Badges, buttons</div>
-      </div>
-    </section>
-
-    <!-- 4. Signature Element & Core 3-Zone Cornell Anatomy -->
-    <section class="sg-section">
-      <h2>4. Deep-Pine Indexed Margin Spine anchors the 3-zone grid</h2>
-      <p class="sg-section-lead">Signature element: a continuous <code>2px solid #1F4E3D</code> logical rule dividing the 28% cue margin from the 72% notes sheet, punctuated by hanging monospace section numerals (<code>01</code>, <code>02</code>, …) pinned to each row. One sentence-case <code>.cornell-col-headers</code> bar labels both columns once.</p>
-
-      <div class="cornell-col-headers" aria-hidden="true">
-        <div class="cornell-col-label cornell-col-label-cue">Cue and recall questions</div>
-        <div class="cornell-col-label cornell-col-label-notes">Lecture notes</div>
-      </div>
       <div class="cornell-grid">
-        <div class="cornell-row">
+        <section class="cornell-row">
           <aside class="cornell-cue">
             <div class="cue-header">
-              <h2>Section cue states a takeaway</h2>
+              <h2>Plain cues scan faster without keyword pills</h2>
               <span class="cue-index">01</span>
             </div>
-            <p class="cue-prompt">Concise recall question phrased as an exam prompt.</p>
-            <div class="cue-keywords">
-              <span class="cue-term">Keyword</span>
-              <span class="cue-term">Anchor</span>
-            </div>
+            <ul class="cue-questions">
+              <li>Why use one solid pine band on white paper?</li>
+              <li>How does the fold line enable active recall?</li>
+            </ul>
           </aside>
           <div class="cornell-notes">
-            <p>Lecture prose sits on crisp white paper (<code>#FFFFFF</code>) separated from the pressed-linen cue margin (<code>#F2EFE6</code>) by the <code>2px solid #1F4E3D</code> spine. Inline <mark>key terms highlight</mark> softly without competing against body copy. <span class="source-tag">Campbell 12e, §9.2, p. 169</span></p>
+            <p>High-contrast white text on solid deep pine (<code>#1F4E3D</code>, 9.48:1 AAA) separates recall prompts cleanly from pure white notes. Toggle <strong>Blank cues mode</strong> above to preview the white ruled write-in cue column for live lectures.</p>
+            <div class="callout callout-note">
+              <div class="callout-title">Unboxed note · Zero icon clutter</div>
+              <p>Plain indented callouts keep the notes column calm and scannable without competing icons or pastel boxes.</p>
+            </div>
+            <div class="callout callout-warning">
+              <div class="callout-title">Common trap · Avoid break-inside: avoid on long rows</div>
+              <p>Allowing <code>.cornell-row</code> to break across pages eliminates half-blank A4 sheets during print.</p>
+            </div>
           </div>
-        </div>
+        </section>
+
+        <section class="cornell-row">
+          <aside class="cornell-cue">
+            <div class="cue-header">
+              <h2>Tables, diagrams &amp; Persian RTL specimen</h2>
+              <span class="cue-index">02</span>
+            </div>
+            <ul class="cue-questions">
+              <li>Which fonts serve LTR vs RTL?</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Margin design tokens">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Zone</th>
+                    <th scope="col">Surface</th>
+                    <th scope="col" class="num">Width</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Cue band (filled)</td><td><code>--primary</code> solid</td><td class="num">29%</td></tr>
+                  <tr><td>Cue band (blank mode)</td><td><code>#FFFFFF</code> lined</td><td class="num">29%</td></tr>
+                  <tr><td>Notes sheet</td><td><code>#FFFFFF</code> + fold seam</td><td class="num">71%</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="doc-figure">
+              <svg viewBox="0 0 520 100" role="img" aria-labelledby="margin-sg-title margin-sg-desc">
+                <title id="margin-sg-title">Margin active-recall workflow diagram</title>
+                <desc id="margin-sg-desc">Lecture notes flow across the fold line to cue questions and active recall verification.</desc>
+                <rect class="diag-node-primary" x="14" y="26" width="136" height="44"/>
+                <text class="diag-label diag-label-primary" x="82" y="52" text-anchor="middle">1. Capture Notes</text>
+                <rect class="diag-node" x="192" y="26" width="136" height="44"/>
+                <text class="diag-label" x="260" y="52" text-anchor="middle">2. Write Cues</text>
+                <rect class="diag-node-accent" x="370" y="26" width="136" height="44"/>
+                <text class="diag-label diag-label-accent" x="438" y="52" text-anchor="middle">3. Fold &amp; Test</text>
+                <line class="diag-edge-primary" x1="150" y1="48" x2="192" y2="48"/>
+                <line class="diag-edge-dashed" x1="328" y1="48" x2="370" y2="48"/>
+              </svg>
+              <figcaption><span class="figure-label">Figure SG-1.</span> Active-recall cycle synced to <code>[data-palette]</code>.</figcaption>
+            </figure>
+
+            <div class="callout callout-note" dir="rtl" lang="fa">
+              <div class="callout-title">نمونه تایپوگرافی فارسی (Amiri + Vazirmatn)</div>
+              <p>در الگوی «مارجین»، نوار یکدست سبز کاج روی کاغذ سفید با خط‌چینِ تا برای خودآزمایی و حالت «کلیدواژه خام» سر کلاس همراه شده است.</p>
+            </div>
+          </div>
+        </section>
       </div>
-      <section class="cornell-summary">
-        <div class="cornell-summary-header">
-          <h2 class="cornell-summary-title">Implications replace bullet recaps</h2>
-          <span class="cornell-summary-meta">Zone 3 · Separated band</span>
-        </div>
-        <p>Offset below the grid so the bottom band delivers failure modes, implications, and next study actions rather than repeating the notes above.</p>
-      </section>
-    </section>
-
-    <!-- 5. Semantic Callouts & Inline Elements -->
-    <section class="sg-section">
-      <h2>5. Callouts use full hairline borders and hue washes</h2>
-      <p class="sg-section-lead">Consistent 16px inline SVG icons and full 1px borders replace side-stripe bars on rounded boxes.</p>
-
-      <div class="callout callout-note">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4m0 4h.01"></path></svg>
-          <span>Note or definition (.callout-note)</span>
-        </div>
-        <p>Uses <code>--primary-soft</code> fill with <code>--primary-border</code> and deep pine heading ink.</p>
-      </div>
-
-      <div class="callout callout-tip">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.4 1.5 2.4h4.6c.2-1 .8-1.8 1.5-2.4A6 6 0 0 0 12 3z"></path></svg>
-          <span>Study heuristic (.callout-tip)</span>
-        </div>
-        <p>Uses <code>--surface-tonal</code> with <code>--border-strong</code> for practical reading checks.</p>
-      </div>
-
-      <div class="callout callout-warning">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
-          <span>Misconception or warning (.callout-warning)</span>
-        </div>
-        <p>Uses burnt sienna wash (<code>--secondary-soft</code>) to mark common exam traps.</p>
-      </div>
-
-      <div class="callout callout-example">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          <span>Worked example (.callout-example)</span>
-        </div>
-        <p>White frame with botanical ochre title (<code>--accent</code>, 7.47:1 contrast).</p>
-      </div>
-
-      <div class="callout callout-formula">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 7h14M9 12h6"></path></svg>
-          <span>Formula plate (.callout-formula)</span>
-        </div>
-        <span class="formula-equation">ΔG = ΔH − TΔS</span>
-        <p class="formula-caption">Isolated LTR monospace expression plate with caption aligned to reading start.</p>
-      </div>
-
-      <div class="callout callout-summary">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-          <span>Inline takeaway (.callout-summary)</span>
-        </div>
-        <p>Compact mid-document callout when a row warrants an immediate synthesis.</p>
-      </div>
-
-      <blockquote>
-        <p>Blockquotes sit between horizontal hairlines on archival linen without a heavy side accent bar.</p>
-      </blockquote>
-
-      <p>Inline specimens: <a href="#top">editorial text link</a>, <code>NADH</code>, <mark>highlighted phrase</mark>, <span class="source-tag">Campbell 12e, p. 172</span>, and isolated BiDi text (<span class="bidi-ltr">ATP → ADP + Pᵢ</span>).</p>
-
-      <pre><code># Sample stoichiometry helper (always LTR)
-total_atp = direct_glycolysis + direct_krebs + oxidative_phos  # 30-32</code></pre>
-    </section>
-
-    <!-- 6. Tables, Figures, Task Lists, Answer Boxes & Page Break -->
-    <section class="sg-section">
-      <h2>6. Tables use horizontal rules and monospace tabular numerals</h2>
-      <div class="table-wrap">
-        <table>
-          <caption><span class="table-label">Table 1.</span> Contrast ratios for core layout surfaces.</caption>
-          <thead>
-            <tr>
-              <th scope="col">Component</th>
-              <th scope="col">Surface hex</th>
-              <th scope="col" class="num">Contrast</th>
-              <th scope="col">Usage</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Cue column</td>
-              <td><code>#F2EFE6</code></td>
-              <td class="num">8.24:1</td>
-              <td>Pine heading and recall prompts</td>
-            </tr>
-            <tr>
-              <td>Notes sheet</td>
-              <td><code>#FFFFFF</code></td>
-              <td class="num">15.81:1</td>
-              <td>Charcoal-olive body ink</td>
-            </tr>
-            <tr class="table-total">
-              <td>Total row</td>
-              <td><code>#F2EFE6</code></td>
-              <td class="num">8.24:1</td>
-              <td>Summary row with tabular alignment</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <span class="table-source">Computed against WCAG 2.1 relative luminance for <code>#1F4E3D</code> and <code>#1E2420</code> inks.</span>
-
-      <figure class="doc-figure">
-        <svg viewBox="0 0 560 72" role="img" aria-labelledby="margin-sg-zone-title margin-sg-zone-desc">
-          <title id="margin-sg-zone-title">Cornell sheet zone width proportions</title>
-          <desc id="margin-sg-zone-desc">Zone width proportion diagram showing the 28% cue margin separated by the deep-pine spine from the 72% notes sheet.</desc>
-          <rect class="diag-node" x="0" y="16" width="154" height="36" rx="4"></rect>
-          <line class="diag-edge-primary" x1="156" y1="8" x2="156" y2="60" stroke-width="2.5"></line>
-          <rect class="diag-canvas" x="158" y="16" width="402" height="36" rx="4"></rect>
-          <text class="diag-mono diag-label-primary" x="14" y="38" font-size="11.5" font-weight="600">28% cue · 01</text>
-          <text class="diag-label" x="174" y="38" font-size="12">72% notes sheet (prose clamped to 66ch measure)</text>
-        </svg>
-        <figcaption>
-          <span class="figure-label">Figure 1.</span> The 28% / 72% split preserves a comfortable 66ch prose measure inside the notes sheet at 920px shell width.
-          <span class="figure-source">Source: Lumi margin layout spec (<code>./DESIGN.md</code>).</span>
-        </figcaption>
-      </figure>
-
-      <ul class="task-list">
-        <li class="task-item"><label><input type="checkbox"><span>Unchecked task item</span></label></li>
-        <li class="task-item"><label><input type="checkbox" checked><span>Checked task item (muted with strikethrough)</span></label></li>
-        <li class="task-item"><label><input type="checkbox" disabled><span>Disabled task item</span></label></li>
-      </ul>
-
-      <div class="sg-group-title">Ruled answer boxes</div>
-      <div class="answer-box answer-box-sm" aria-label="Small answer box specimen"></div>
-      <div class="answer-box" aria-label="Default answer box specimen"></div>
-      <div class="answer-box answer-box-lg" aria-label="Large answer box specimen"></div>
-
-      <div class="sg-group-title">Print page break (<code>.page-break</code>)</div>
-      <div class="page-break" aria-label="Page break preview"></div>
-    </section>
-
-    <!-- 7. Interactive & Edge States -->
-    <section class="sg-section">
-      <h2>7. Interactive controls cover hover, focus, disabled, and error states</h2>
-      <p class="sg-section-lead">Error states pair border and ink color with explicit problem and recovery text.</p>
-
-      <div class="sg-group-title">Button and toggle states</div>
-      <div class="sg-state-row">
-        <button type="button" class="btn">Default</button>
-        <button type="button" class="btn sg-demo-hover">Hover</button>
-        <button type="button" class="btn sg-demo-focus">Focus-visible</button>
-        <button type="button" class="btn sg-demo-active">Active</button>
-        <button type="button" class="btn" disabled>Disabled</button>
-      </div>
-      <div class="sg-state-row">
-        <button type="button" class="btn btn-primary">Primary</button>
-        <button type="button" class="btn btn-primary sg-demo-primary-hover">Primary hover</button>
-        <button type="button" class="btn btn-secondary">Secondary</button>
-        <button type="button" class="btn btn-primary" disabled>Primary disabled</button>
-      </div>
-
-      <div class="sg-group-title">Form input states</div>
-      <div class="sg-state-grid">
-        <div class="field">
-          <label class="field-label" for="sg-in-default">Recall note (default)</label>
-          <input id="sg-in-default" type="text" class="field-input" placeholder="Where does pyruvate enter?">
-        </div>
-        <div class="field">
-          <label class="field-label" for="sg-in-focus">Recall note (focus-visible)</label>
-          <input id="sg-in-focus" type="text" class="field-input sg-demo-focus" value="Mitochondrial matrix">
-        </div>
-        <div class="field field-error">
-          <label class="field-label" for="sg-in-error">Citation tag (error)</label>
-          <input id="sg-in-error" type="text" class="field-input" value="Campbell p.??" aria-invalid="true" aria-describedby="sg-in-error-msg">
-          <span class="field-error-text" id="sg-in-error-msg">Include a chapter or page number (such as §9.4, p. 178) to save this citation.</span>
-        </div>
-        <div class="field">
-          <label class="field-label" for="sg-in-disabled">Archived field (disabled)</label>
-          <input id="sg-in-disabled" type="text" class="field-input" value="Locked after exam review" disabled>
-        </div>
-      </div>
-
-      <div class="callout callout-error">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15 9l-6 6M9 9l6 6"></path></svg>
-          <span>Error callout (.callout-error)</span>
-        </div>
-        <p>Could not resolve missing source reference. Restore the original page citation or unlink the tag before exporting to PDF.</p>
-      </div>
-
-      <div class="sg-group-title">Empty state</div>
-      <div class="empty-state">
-        <h3 class="empty-state-title">No cue notes yet</h3>
-        <p>Add a cue heading and recall prompt to populate the 28% margin column alongside lecture notes.</p>
-        <button type="button" class="btn btn-primary">Add cue row</button>
-      </div>
-
-      <h2>7. Botanical diagram, shape and flowchart theme</h2>
-      <figure class="doc-figure">
-        <svg viewBox="0 0 640 164" role="img" aria-labelledby="margin-sg-diag-title margin-sg-diag-desc">
-          <title id="margin-sg-diag-title">Margin botanical Cornell flowchart specimen</title>
-          <desc id="margin-sg-diag-desc">Lecture cue terminal enters a grouped note-synthesis step, branches at a recall decision diamond into Pine verified mastery or Sienna review cue.</desc>
-          <defs>
-            <marker id="sg-margin-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-              <path class="diag-arrow" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
-            </marker>
-            <marker id="sg-margin-arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-              <path class="diag-arrow-primary" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
-            </marker>
-          </defs>
-          <rect class="diag-group" x="142" y="14" width="334" height="136"/>
-          <text class="diag-group-label" x="154" y="31">Cornell active-recall loop</text>
-          <rect class="diag-terminal" x="16" y="60" width="96" height="40"/>
-          <text class="diag-label diag-label-primary" x="64" y="84" text-anchor="middle">Cue prompt</text>
-          <rect class="diag-node" x="160" y="56" width="122" height="48"/>
-          <text class="diag-label" x="221" y="77" text-anchor="middle">Recall notes</text>
-          <text class="diag-sublabel" x="221" y="93" text-anchor="middle">hide 72% pane</text>
-          <polygon class="diag-decision" points="384,48 450,80 384,112 318,80"/>
-          <text class="diag-label diag-label-accent" x="384" y="84" text-anchor="middle">Mastered?</text>
-          <rect class="diag-node-primary" x="500" y="32" width="124" height="40"/>
-          <text class="diag-label diag-label-primary" x="562" y="56" text-anchor="middle">Summarize</text>
-          <rect class="diag-node-secondary" x="500" y="94" width="124" height="40"/>
-          <text class="diag-label diag-label-secondary" x="562" y="118" text-anchor="middle">Review cue</text>
-          <line class="diag-edge-primary" x1="112" y1="80" x2="158" y2="80" marker-end="url(#sg-margin-arr-p)"/>
-          <line class="diag-edge" x1="282" y1="80" x2="316" y2="80" marker-end="url(#sg-margin-arr)"/>
-          <path class="diag-edge-primary" d="M 450 80 L 476 80 L 476 52 L 498 52" marker-end="url(#sg-margin-arr-p)"/>
-          <path class="diag-edge-dashed" d="M 384 112 L 384 114 L 498 114" marker-end="url(#sg-margin-arr)"/>
-        </svg>
-        <figcaption><span class="figure-label">Figure SG-1.</span> Botanical pine, burnt sienna, and ochre diagram kit (<code>4px</code> radius, <code>1.5px</code> strokes).</figcaption>
-      </figure>
-
-      <h2>8. Persian Cornell typography specimen</h2>
-      <div class="callout callout-note" dir="rtl" lang="fa">
-        <div class="callout-title">نمونه تایپوگرافی یادداشت کرنل (Amiri + Vazirmatn)</div>
-        <p>در الگوی «مارجین»، عنوان‌های اصلی و سرتیتر ستون سرنخ با فونت ادبی <strong>امیری</strong> و متن یادداشت‌ها و جدول‌ها با <strong>وزیرمتن</strong> تنظیم می‌شوند. خط عمودی ۲ پیکسلی سبز کاج در جهت منطقی <code class="bidi-ltr" dir="ltr" lang="en">inline-end</code> به‌صورت خودکار برای راست‌به‌چپ قرینه می‌شود و نیم‌فاصله در واژه‌هایی مانند «جمع‌بندی» و «می‌شود» حفظ می‌گردد.</p>
-      </div>
-    </section>
+    </article>
 
     <footer class="doc-footer">
-      <span>Lumi design system · margin template</span>
-      <span>Standalone stylesheet · zero external dependencies</span>
+      <span>Lumi <strong>margin</strong> · Style guide</span>
+      <span><a href="./sample.html">Cellular respiration sample</a></span>
     </footer>
   </main>
 
   <script>
     (function () {
       var html = document.documentElement;
-      var btn = document.getElementById('sg-dir-toggle');
-      var label = document.getElementById('sg-dir-label');
-      btn.addEventListener('click', function () {
-        var nextRtl = html.getAttribute('dir') !== 'rtl';
-        html.setAttribute('dir', nextRtl ? 'rtl' : 'ltr');
-        label.textContent = nextRtl ? 'Preview LTR' : 'Preview RTL';
-        var status = document.getElementById('dirStatus');
-        if (status) {
-          status.textContent = nextRtl ? 'Layout switched to right-to-left.' : 'Layout switched to left-to-right.';
-        }
-      });
+      var shell = document.getElementById('main-content');
+      var dirBtn = document.getElementById('dirToggle');
+      var blankBtn = document.getElementById('blankToggle');
+      var pal = document.getElementById('paletteSelect');
+      if (dirBtn) {
+        dirBtn.addEventListener('click', function () {
+          var nextRtl = html.getAttribute('dir') !== 'rtl';
+          html.setAttribute('dir', nextRtl ? 'rtl' : 'ltr');
+          html.setAttribute('lang', nextRtl ? 'fa' : 'en');
+          dirBtn.setAttribute('aria-pressed', String(nextRtl));
+          dirBtn.textContent = nextRtl ? 'LTR view' : 'RTL preview';
+          var st = document.getElementById('dirStatus');
+          if (st) st.textContent = nextRtl ? 'Switched to RTL.' : 'Switched to LTR.';
+        });
+      }
+      if (blankBtn) {
+        blankBtn.addEventListener('click', function () {
+          var next = !shell.classList.contains('is-blank-cues');
+          shell.classList.toggle('is-blank-cues', next);
+          blankBtn.setAttribute('aria-pressed', String(next));
+        });
+      }
+      if (pal) {
+        pal.addEventListener('change', function () { html.setAttribute('data-palette', pal.value); });
+      }
     })();
   </script>
 </body>

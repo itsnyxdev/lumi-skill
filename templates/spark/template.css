@@ -1,50 +1,53 @@
 /* ==========================================================================
-   Lumi Template: spark (Vermilion Index Ledger — 2-Column Exam Cheatsheet)
+   Lumi Template: spark — Transit-Timetable Reference (2-Column Cheatsheet)
    Mode: Operate | Dials: FORMALITY 7 / DENSITY 9 / ORNAMENT 1
-   Standalone stylesheet (zero external dependencies, zero !important)
+   Identity: Barlow Condensed (headers & narrow tables) + Barlow body +
+             JetBrains Mono, page-edge vermilion index tabs, vermilion
+             reserved strictly for section numbers & critical limits,
+             >= 8pt print body tuned to fit 2 A4 sides.
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. Design Tokens
-   -------------------------------------------------------------------------- */
 :root {
-  /* Color Palette — Swiss Precision (Graphite / Vermilion / Slate) */
+  /* Color Palette — Swiss Transit Carbon + Signal Vermilion (Restrained) */
   --bg: #FFFFFF;
   --surface: #FFFFFF;
   --surface-tonal: #F4F4F5;
+  --surface-strong: #E4E4E7;
 
-  --primary: #C2410C;         /* Vermilion index accent (5.18:1 on #FFFFFF) */
-  --primary-strong: #9A3412;  /* Deep vermilion for text/hover (6.63:1 on #FFF1EC) */
-  --primary-soft: #FFF1EC;    /* Soft vermilion wash */
-  --primary-muted: #7C2D12;   /* Hue-tinted secondary text on #FFF1EC (8.50:1) */
+  /* Vermilion reserved STRICTLY for section numbers/edge tabs & critical limits */
+  --primary: #C2410C;         /* Signal vermilion (5.18:1 on #FFFFFF) */
+  --primary-strong: #9A3412;  /* Deepened vermilion text (7.31:1 on #FFFFFF) */
+  --primary-soft: #FFF1EC;    /* Diagram highlight / critical limit wash only */
+  --primary-muted: #7C2D12;
 
-  --secondary: #3F3F46;       /* Slate secondary (10.44:1 on #FFFFFF) */
-  --secondary-soft: #F4F4F5;  /* Neutral slate wash */
+  --secondary: #3F3F46;       /* Slate secondary (10.44:1) */
+  --secondary-soft: #F4F4F5;
 
-  --accent: #991B1B;          /* Critical pitfall / error ink (7.60:1 on #FEF2F2) */
-  --accent-soft: #FEF2F2;     /* Soft pitfall / error wash */
-  --accent-muted: #7F1D1D;    /* Hue-tinted secondary text on #FEF2F2 (9.16:1) */
+  --accent: #991B1B;          /* Critical trap / error ink (8.31:1) */
+  --accent-soft: #FEF2F2;
+  --accent-muted: #7F1D1D;
 
-  --pass: #115E59;            /* Verification / optimal scan ink (7.27:1 on #F0FDFA) */
-  --pass-soft: #F0FDFA;       /* Soft verification wash */
+  --pass: #115E59;            /* Optimal status ink (7.27:1 on #F0FDFA) */
+  --pass-soft: #F0FDFA;
 
-  --text: #18181B;            /* Graphite body ink (17.72:1 on #FFFFFF) */
-  --text-muted: #52525B;      /* Muted metadata ink (7.73:1 on #FFFFFF) */
+  --text: #18181B;            /* Carbon body ink (17.72:1) */
+  --text-muted: #52525B;      /* Metadata ink (7.73:1) */
 
-  --border: #D4D4D8;          /* Hairline structural divider (decorative) */
-  --border-strong: #71717A;   /* Interactive/control/callout stroke (4.83:1 on #FFFFFF) */
-  --ink-rule: #18181B;        /* Ledger top/header rule */
+  --border: #D4D4D8;          /* Hairline structural divider */
+  --border-strong: #71717A;   /* Control / callout stroke (4.83:1) */
+  --ink-rule: #18181B;        /* Heavy timetable rule */
 
-  /* Typography Stacks */
-  --font-display: 'Space Grotesk', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-ltr: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Typography — Barlow Condensed (headers & narrow tables) + Barlow + JetBrains Mono */
+  --font-condensed: 'Barlow Condensed', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-display: var(--font-condensed);
+  --font-ltr: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-rtl-display: 'IBM Plex Sans Arabic', 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
   --font-rtl-body: 'IBM Plex Sans Arabic', 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
   --font-rtl-ui: 'IBM Plex Sans Arabic', 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
   --font-rtl: var(--font-rtl-body);
   --font-mono: 'JetBrains Mono', 'Vazir Code', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Diagram, Shape & Flowchart Theme — Swiss Vermilion Schematic */
+  /* Diagram, Shape & Flowchart Theme — Swiss Transit Schematic */
   --diag-bg: #FFFFFF;
   --diag-node-fill: #F4F4F5;
   --diag-node-stroke: #71717A;
@@ -66,49 +69,128 @@
   --diag-radius: 0px;
   --diag-stroke-w: 1.25px;
   --diag-edge-w: 1.3px;
-  --diag-font: var(--font-ltr);
+  --diag-font: var(--font-condensed);
   --diag-font-mono: var(--font-mono);
 
   --font-body: var(--font-ltr);
-  --leading-body: 1.45;
-  --leading-tight: 1.25;
+  --font-table: var(--font-condensed);
+  --leading-body: 1.42;
+  --leading-tight: 1.18;
 
   /* Spacing Scale (4px Swiss micro-grid) */
-  --space-1: 0.25rem;   /*  4px */
-  --space-2: 0.5rem;    /*  8px */
-  --space-3: 0.75rem;   /* 12px */
-  --space-4: 1rem;      /* 16px */
-  --space-5: 1.25rem;   /* 20px */
-  --space-6: 1.5rem;    /* 24px */
-  --space-8: 2rem;      /* 32px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
 
-  /* Radii (crisp Swiss geometry) */
+  /* Radii — razor Swiss geometry */
   --radius-none: 0px;
   --radius-sm: 2px;
   --radius-md: 4px;
-  --radius-lg: 6px;
   --radius-pill: 9999px;
 
-  /* Elevation (flat hairline system — no drop shadows) */
-  --shadow-none: none;
-  --shadow-focus: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--primary);
-
-  /* Border Widths */
+  /* Strokes & Motion */
   --stroke-hairline: 1px;
   --stroke-rule: 1.5px;
   --stroke-ledger: 2px;
-
-  /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 140ms;
 }
 
-/* Direction-aware font and line-height switching */
+/* ==========================================================================
+   Shared Palette Overrides (Accent Strictly Reserved for Numbers & Limits)
+   ========================================================================== */
+
+:root[data-palette="sky"] {
+  --primary: #0369A1;
+  --primary-strong: #074F79;
+  --primary-soft: #E2F2FC;
+  --primary-muted: #074F79;
+  --accent: #B45309;
+  --accent-soft: #FEF3E2;
+  --accent-muted: #853D06;
+  --diag-primary-fill: #E2F2FC;
+  --diag-primary-stroke: #0369A1;
+  --diag-primary-text: #074F79;
+  --diag-accent-fill: #FEF3E2;
+  --diag-accent-stroke: #B45309;
+  --diag-accent-text: #853D06;
+}
+
+:root[data-palette="matcha"] {
+  --primary: #2E6041;
+  --primary-strong: #20472F;
+  --primary-soft: #E4F0E7;
+  --primary-muted: #20472F;
+  --accent: #B44414;
+  --accent-soft: #FDEEE6;
+  --accent-muted: #85310D;
+  --diag-primary-fill: #E4F0E7;
+  --diag-primary-stroke: #2E6041;
+  --diag-primary-text: #20472F;
+  --diag-accent-fill: #FDEEE6;
+  --diag-accent-stroke: #B44414;
+  --diag-accent-text: #85310D;
+}
+
+:root[data-palette="latte"] {
+  --primary: #7A4B2E;
+  --primary-strong: #5C3720;
+  --primary-soft: #F5EAE1;
+  --primary-muted: #5C3720;
+  --accent: #9A4A10;
+  --accent-soft: #FCF0E1;
+  --accent-muted: #73360A;
+  --diag-primary-fill: #F5EAE1;
+  --diag-primary-stroke: #7A4B2E;
+  --diag-primary-text: #5C3720;
+  --diag-accent-fill: #FCF0E1;
+  --diag-accent-stroke: #9A4A10;
+  --diag-accent-text: #73360A;
+}
+
+:root[data-palette="berry"] {
+  --primary: #7A2454;
+  --primary-strong: #5C193E;
+  --primary-soft: #F6E7F0;
+  --primary-muted: #5C193E;
+  --accent: #A3303B;
+  --accent-soft: #FBEBEC;
+  --accent-muted: #782029;
+  --diag-primary-fill: #F6E7F0;
+  --diag-primary-stroke: #7A2454;
+  --diag-primary-text: #5C193E;
+  --diag-accent-fill: #FBEBEC;
+  --diag-accent-stroke: #A3303B;
+  --diag-accent-text: #782029;
+}
+
+:root[data-palette="coral"] {
+  --primary: #B8402C;
+  --primary-strong: #8C2E1E;
+  --primary-soft: #FCEAE6;
+  --primary-muted: #8C2E1E;
+  --accent: #9E4D0E;
+  --accent-soft: #FCF0E2;
+  --accent-muted: #753808;
+  --diag-primary-fill: #FCEAE6;
+  --diag-primary-stroke: #B8402C;
+  --diag-primary-text: #8C2E1E;
+  --diag-accent-fill: #FCF0E2;
+  --diag-accent-stroke: #9E4D0E;
+  --diag-accent-text: #753808;
+}
+
+/* Direction-aware font switching */
 html[dir="rtl"] {
   --font-body: var(--font-rtl-body);
   --font-display: var(--font-rtl-display);
+  --font-table: var(--font-rtl-ui);
   --diag-font: var(--font-rtl-ui);
-  --leading-body: 1.62;
+  --leading-body: 1.58;
 }
 
 html[dir="rtl"] h1,
@@ -135,16 +217,16 @@ html[dir="rtl"] body,
 
 html[dir="ltr"] {
   --font-body: var(--font-ltr);
-  --diag-font: var(--font-ltr);
-  --leading-body: 1.45;
+  --font-display: var(--font-condensed);
+  --font-table: var(--font-condensed);
+  --diag-font: var(--font-condensed);
+  --leading-body: 1.42;
 }
 
 /* --------------------------------------------------------------------------
-   2. Reset, Base Typography & Themed Browser Surfaces
+   Base Typography & Surface Theming
    -------------------------------------------------------------------------- */
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -156,73 +238,59 @@ html {
 }
 
 ::selection {
-  background: var(--primary-soft);
-  color: var(--primary-strong);
+  background: var(--surface-strong);
+  color: var(--text);
 }
 
 body {
   margin: 0;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 0.875rem; /* 14px on screen for crisp high-DPI readability */
+  font-size: 0.875rem;
   line-height: var(--leading-body);
   caret-color: var(--primary);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
-/* Focus rings — consistent across all interactive elements */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
 }
 
-/* Links */
 a {
-  color: var(--primary-strong);
+  color: var(--text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: color var(--duration-fast) var(--ease-out),
-              background-color var(--duration-fast) var(--ease-out);
 }
 
 a:hover {
-  color: var(--text);
-  background: var(--primary-soft);
-}
-
-a:active {
-  color: var(--primary);
+  color: var(--primary-strong);
 }
 
 /* --------------------------------------------------------------------------
-   3. Layout Shell, BLUF Strip & Swiss 2-Column Sheet Grid
+   Shell, Timetable Header, Edge-Tab Index Rail & 2-Column Flow
    -------------------------------------------------------------------------- */
 .doc-shell {
   width: 100%;
   max-width: 1120px;
   margin-inline: auto;
-  padding-block: var(--space-5) var(--space-8);
+  padding-block: var(--space-4) var(--space-6);
   padding-inline: var(--space-5);
 }
 
-/* Slim Swiss structured header */
 .doc-header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
   gap: var(--space-2) var(--space-4);
-  padding-block: var(--space-3);
-  padding-inline: 0;
-  margin-block-end: var(--space-3);
-  background: var(--bg);
-  color: var(--text);
-  border-block-start: var(--stroke-ledger) solid var(--ink-rule);
+  padding-block: var(--space-2) var(--space-3);
+  margin-block-end: var(--space-2);
+  border-block-start: 3px solid var(--ink-rule);
   border-block-end: var(--stroke-hairline) solid var(--ink-rule);
 }
 
@@ -234,22 +302,17 @@ a:active {
 .doc-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   color: var(--text);
   text-wrap: balance;
 }
 
-html[dir="rtl"] .doc-title {
-  letter-spacing: 0;
-  line-height: 1.3;
-}
-
 .doc-subtitle {
-  margin-block: 0.25rem 0;
-  font-size: 0.875rem;
+  margin-block: 0.2rem 0;
+  font-size: 0.85rem;
   color: var(--text-muted);
   max-width: 72ch;
 }
@@ -259,15 +322,10 @@ html[dir="rtl"] .doc-title {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-3);
-  font-size: 0.78rem;
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
-}
-
-.doc-meta-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
 }
 
 .doc-meta-sep {
@@ -278,35 +336,91 @@ html[dir="rtl"] .doc-title {
 .doc-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.14rem 0.45rem;
-  border-radius: var(--radius-sm);
+  padding: 0.08rem 0.45rem;
+  border-radius: var(--radius-none);
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--ink-rule);
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.doc-control {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  min-width: 28px;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-none);
+  border: var(--stroke-hairline) solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  background: var(--primary-soft);
-  color: var(--primary-strong);
-  border: var(--stroke-hairline) solid var(--primary);
-  line-height: 1.3;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
 }
 
-html[dir="rtl"] .doc-badge {
-  letter-spacing: 0;
+.doc-control:hover {
+  border-color: var(--ink-rule);
+  background: var(--surface-tonal);
 }
 
-/* BLUF takeaway strip — highest-yield rule first (antislop-docs A.2) */
+.doc-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Top Topic Flick-Bar (Page-edge index directory) */
+.edge-index-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding-block: 0.35rem;
+  margin-block-end: var(--space-3);
+  border-block-end: var(--stroke-hairline) solid var(--border);
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+}
+
+.edge-index-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.08rem 0.4rem 0.08rem 0;
+  border: var(--stroke-hairline) solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.edge-index-pill-num {
+  display: inline-block;
+  padding: 0.06rem 0.3rem;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .sheet-bluf {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.2rem 0.65rem;
-  padding: 0.5rem 0.7rem;
-  margin-block-end: var(--space-5);
+  gap: 0.18rem 0.6rem;
+  padding: 0.42rem 0.65rem;
+  margin-block-end: var(--space-4);
   background: var(--surface-tonal);
   border-block: var(--stroke-hairline) solid var(--ink-rule);
-  border-radius: var(--radius-none);
-  font-size: 0.85rem;
-  line-height: 1.45;
+  font-size: 0.84rem;
+  line-height: 1.4;
   color: var(--text);
   break-inside: avoid;
   page-break-inside: avoid;
@@ -315,8 +429,8 @@ html[dir="rtl"] .doc-badge {
 .bluf-label {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.78rem;
-  color: var(--primary-strong);
+  font-size: 0.82rem;
+  color: var(--text);
   flex-shrink: 0;
 }
 
@@ -326,83 +440,30 @@ html[dir="rtl"] .doc-badge {
   max-width: none;
 }
 
-/* Subtle header action button (e.g., LTR/RTL switch) */
-.doc-control {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.26rem 0.6rem;
-  border-radius: var(--radius-sm);
-  border: var(--stroke-hairline) solid var(--border-strong);
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-out),
-              background-color var(--duration-fast) var(--ease-out),
-              color var(--duration-fast) var(--ease-out);
-}
-
-.doc-control:hover {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-  color: var(--primary-strong);
-}
-
-.doc-control:active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #FFFFFF;
-}
-
-.doc-control:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  background: var(--surface-tonal);
-  border-color: var(--border);
-  color: var(--text-muted);
-}
-
-/* Primary balanced 2-column reading flow */
+/* Primary 2-Column Timetable Flow */
 .doc-body {
   column-count: 2;
-  column-gap: 26px;
+  column-gap: 24px;
   column-rule: var(--stroke-hairline) solid var(--border);
   min-width: 0;
+  counter-reset: spark-sec;
 }
 
-/* Full-width spans inside multi-column body */
 .span-all {
   column-span: all;
-  margin-block-end: var(--space-4);
+  margin-block-end: var(--space-3);
 }
 
-/* Logical grouped sections so headings never orphan across columns */
 .sheet-section {
+  position: relative;
   break-inside: avoid;
   page-break-inside: avoid;
-  margin-block-end: var(--space-4);
-  min-width: 0;
-}
-
-/* Optional explicit 2-column grid for structured layouts */
-.doc-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4) var(--space-6);
-  align-items: start;
-}
-
-.doc-grid > * {
+  margin-block-end: var(--space-3);
   min-width: 0;
 }
 
 /* --------------------------------------------------------------------------
-   4. Headings & Signature Element (Vermilion Index Ledger)
+   Headings & Signature Element (Page-Edge Vermilion Index Tabs)
    -------------------------------------------------------------------------- */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
@@ -415,34 +476,27 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 {
   column-span: all;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-block: var(--space-4) var(--space-2);
+  margin-block: var(--space-3) var(--space-2);
   padding-block-end: var(--space-1);
-  border-block-end: var(--stroke-ledger) solid var(--primary);
+  border-block-end: var(--stroke-ledger) solid var(--ink-rule);
 }
 
-html[dir="rtl"] h1 {
-  letter-spacing: 0;
-}
-
-/* Signature Element: Vermilion Index Ledger */
+/* Signature Element: Solid Vermilion Edge Tab + Carbon Ledger Rule */
 h2 {
   display: flex;
-  align-items: baseline;
+  align-items: stretch;
   gap: 0.45rem;
-  font-size: 1.0625rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
   color: var(--text);
   background: transparent;
-  padding-block: 0.34rem 0.28rem;
-  padding-inline: 0;
-  margin-block: var(--space-4) var(--space-2);
-  border-block-start: var(--stroke-hairline) solid var(--ink-rule);
-  border-block-end: var(--stroke-rule) solid var(--primary);
-  border-radius: var(--radius-none);
+  padding: 0;
+  margin-block: var(--space-3) var(--space-2);
+  border-block-start: var(--stroke-rule) solid var(--ink-rule);
+  border-block-end: var(--stroke-hairline) solid var(--border-strong);
+  counter-increment: spark-sec;
 }
 
 .sheet-section > h2:first-child,
@@ -450,25 +504,47 @@ h2 {
   margin-block-start: 0;
 }
 
-html[dir="rtl"] h2 {
-  letter-spacing: 0;
-}
-
-/* Tabular vermilion section numeral: <span class="sec-num">01</span> */
-.sec-num {
-  font-family: var(--font-display);
-  font-size: 0.94em;
+/* Automatic counter fallback for plain Markdown exported via export_document.py */
+.doc-body h2:not(:has(.sec-num))::before {
+  content: counter(spark-sec, decimal-leading-zero);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.42rem;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-family: var(--font-condensed);
+  font-size: 0.92rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--primary);
-  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+h2 > span:not(.sec-num):not(.sec-meta) {
+  padding-block: 0.18rem;
+  align-self: center;
+}
+
+/* Page-edge solid vermilion section tab */
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.16rem 0.46rem;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
 h2 .sec-meta {
   margin-inline-start: auto;
+  align-self: center;
+  padding-inline-end: 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: var(--text-muted);
   unicode-bidi: isolate;
@@ -476,46 +552,35 @@ h2 .sec-meta {
 }
 
 h3 {
-  font-size: 0.875rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--secondary);
-  margin-block: var(--space-3) var(--space-1);
-  letter-spacing: 0.005em;
-}
-
-h4 {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text);
   margin-block: var(--space-2) var(--space-1);
 }
 
-/* --------------------------------------------------------------------------
-   5. Prose, Lists, Inline Semantics & BiDi Isolation
-   -------------------------------------------------------------------------- */
-p {
-  margin-block: 0.35rem;
-  max-width: 72ch;
+h4 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-block: var(--space-2) var(--space-1);
 }
 
-.sheet-section p,
-.doc-body p {
+p {
+  margin-block: 0.28rem;
   max-width: none;
 }
 
 ul, ol {
-  margin-block: 0.3rem;
-  padding-inline-start: 1.2rem;
+  margin-block: 0.25rem;
+  padding-inline-start: 1.15rem;
 }
 
 li {
-  margin-block: 0.18rem;
+  margin-block: 0.14rem;
 }
 
 li::marker {
-  color: var(--primary);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  color: var(--ink-rule);
+  font-weight: 700;
 }
 
 strong {
@@ -523,10 +588,16 @@ strong {
   color: var(--text);
 }
 
+.critical-limit {
+  color: var(--primary-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 hr {
   border: 0;
   border-block-start: var(--stroke-hairline) solid var(--border);
-  margin-block: var(--space-4);
+  margin-block: var(--space-3);
 }
 
 .bidi-ltr {
@@ -536,70 +607,44 @@ hr {
 }
 
 mark {
-  background: var(--primary-soft);
-  color: var(--primary-strong);
-  padding: 0.04em 0.24em;
-  border-radius: var(--radius-sm);
-  font-weight: 500;
+  background: var(--surface-strong);
+  color: var(--text);
+  padding: 0.02em 0.22em;
+  font-weight: 600;
 }
 
 .source-tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: var(--text-muted);
-  background: var(--bg);
-  border: var(--stroke-hairline) solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.04rem 0.34rem;
   margin-inline: 0.12rem;
   unicode-bidi: isolate;
   direction: ltr;
-  vertical-align: baseline;
   white-space: nowrap;
 }
 
 blockquote {
   margin-block: var(--space-2);
   margin-inline: 0;
-  padding-block: 0.35rem;
-  padding-inline: 0.75rem 0;
-  border-inline-start: var(--stroke-ledger) solid var(--secondary);
-  border-radius: var(--radius-none);
+  padding-block: 0.25rem;
+  padding-inline: 0.65rem 0;
+  border-inline-start: 2px solid var(--secondary);
   color: var(--secondary);
-  background: transparent;
   font-style: italic;
   break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-blockquote p:first-child {
-  margin-block-start: 0;
-}
-
-blockquote p:last-child {
-  margin-block-end: 0;
-}
-
-blockquote cite {
-  display: block;
-  margin-block-start: 0.25rem;
-  font-style: normal;
-  font-size: 0.78rem;
-  color: var(--text-muted);
 }
 
 /* --------------------------------------------------------------------------
-   6. Numbered Editorial Figures (SVG diagrams + assertive caption & source)
+   Figures, Code & Neutral Formula Blocks (Zero Vermilion Formula Fills!)
    -------------------------------------------------------------------------- */
 .sheet-fig {
   margin-block: var(--space-2);
   margin-inline: 0;
   padding-block: var(--space-2);
-  padding-inline: 0.5rem;
+  padding-inline: 0.4rem;
   border-block: var(--stroke-hairline) solid var(--border-strong);
-  border-radius: var(--radius-none);
   background: var(--surface);
   break-inside: avoid;
   page-break-inside: avoid;
@@ -614,18 +659,17 @@ blockquote cite {
 }
 
 .sheet-fig figcaption {
-  margin-block-start: var(--space-2);
-  padding-block-start: var(--space-1);
+  margin-block-start: 0.35rem;
+  padding-block-start: 0.25rem;
   border-block-start: var(--stroke-hairline) solid var(--border);
-  font-size: 0.76rem;
-  line-height: 1.38;
+  font-size: 0.75rem;
+  line-height: 1.35;
   color: var(--text);
 }
 
 .fig-num {
-  font-family: var(--font-display);
+  font-family: var(--font-condensed);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
   color: var(--primary-strong);
   margin-inline-end: 0.25rem;
 }
@@ -634,34 +678,28 @@ blockquote cite {
   display: inline-block;
   margin-inline-start: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
   unicode-bidi: isolate;
 }
 
-/* --------------------------------------------------------------------------
-   7. Code, SQL Snippets & Syntax Tokens
-   -------------------------------------------------------------------------- */
 code {
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-size: 0.84em;
   background: var(--surface-tonal);
   color: var(--text);
-  padding: 0.06em 0.26em;
-  border-radius: var(--radius-sm);
-  border: var(--stroke-hairline) solid var(--border);
+  padding: 0.04em 0.22em;
   unicode-bidi: isolate;
 }
 
 pre {
   font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 11.5px;
+  line-height: 1.44;
   background: var(--surface-tonal);
   color: var(--text);
-  padding: 0.55rem 0.7rem;
+  padding: 0.45rem 0.6rem;
   margin-block: var(--space-2);
-  border-radius: var(--radius-none);
   border: var(--stroke-hairline) solid var(--border);
   border-block-start: var(--stroke-rule) solid var(--ink-rule);
   overflow-x: auto;
@@ -675,7 +713,6 @@ pre {
 
 pre code {
   background: transparent;
-  border: 0;
   padding: 0;
   font-size: inherit;
   unicode-bidi: normal;
@@ -685,17 +722,16 @@ pre code {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.24rem 0.65rem;
+  padding: 0.2rem 0.6rem;
   margin-block-start: var(--space-2);
   background: var(--bg);
   border: var(--stroke-hairline) solid var(--border);
   border-block-end: 0;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-muted);
   direction: ltr;
-  text-align: left;
 }
 
 .code-label + pre {
@@ -703,20 +739,19 @@ pre code {
   border-block-start: var(--stroke-hairline) solid var(--border);
 }
 
-/* Accessible syntax token colors (verified >= 6.6:1 on #F4F4F5) */
-.tok-kw { color: var(--primary-strong); font-weight: 600; }
+.tok-kw { color: var(--text); font-weight: 700; }
 .tok-fn { color: var(--secondary); font-weight: 600; }
 .tok-cm { color: var(--text-muted); font-style: italic; }
-.tok-bad { color: var(--accent); font-weight: 600; }
+.tok-bad { color: var(--primary-strong); font-weight: 700; }
 .tok-good { color: var(--pass); font-weight: 600; }
 
 /* --------------------------------------------------------------------------
-   8. Swiss Callout Blocks (Uniform perimeter border + semantic tint & icon)
+   Swiss Callouts — Zero Icons, Neutral Frames, Vermilion ONLY for Critical Limits
    -------------------------------------------------------------------------- */
 .callout {
   margin-block: var(--space-2);
-  padding: 0.5rem 0.65rem;
-  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius-none);
   background: var(--surface);
   border: var(--stroke-hairline) solid var(--border-strong);
   break-inside: avoid;
@@ -727,71 +762,52 @@ pre code {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-family: var(--font-condensed);
+  font-size: 0.86rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  margin-block-end: 0.2rem;
+  margin-block-end: 0.18rem;
   color: var(--text);
 }
 
-html[dir="rtl"] .callout-title {
-  letter-spacing: 0;
+.callout-tag {
+  display: inline-block;
+  padding: 0.04rem 0.32rem;
+  background: var(--ink-rule);
+  color: #FFFFFF;
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
-.callout-icon {
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.callout p:first-of-type {
-  margin-block-start: 0;
-}
-
+.callout p:first-of-type { margin-block-start: 0; }
 .callout p:last-child,
 .callout ul:last-child,
-.callout ol:last-child {
-  margin-block-end: 0;
-}
+.callout ol:last-child { margin-block-end: 0; }
 
 .callout-note {
   background: var(--surface);
   border-color: var(--border-strong);
 }
 
-.callout-note .callout-title {
-  color: var(--primary-strong);
-}
-
 .callout-tip {
-  background: var(--secondary-soft);
+  background: var(--surface-tonal);
   border-color: var(--border-strong);
 }
 
-.callout-tip .callout-title {
-  color: var(--text);
-}
-
+/* Critical limits / pitfalls — ONLY callout allowed vermilion signal */
 .callout-warning {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--text);
+  background: var(--primary-soft);
+  border: var(--stroke-rule) solid var(--primary);
 }
 
 .callout-warning .callout-title {
-  color: var(--accent);
+  color: var(--primary-strong);
 }
 
-.callout-warning code {
-  background: #FFFFFF;
-  border-color: var(--border);
-  color: var(--accent-muted);
+.callout-warning .callout-tag {
+  background: var(--primary);
+  color: #FFFFFF;
 }
 
 .callout-example {
@@ -800,28 +816,25 @@ html[dir="rtl"] .callout-title {
   border-color: var(--border-strong);
 }
 
-.callout-example .callout-title {
-  color: var(--secondary);
-}
-
+/* Neutral Carbon Formula Block (vermilion removed from formula fills!) */
 .callout-formula {
-  background: var(--primary-soft);
-  border-color: var(--primary);
+  background: var(--surface-tonal);
+  border: var(--stroke-hairline) solid var(--ink-rule);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
 
 .callout-formula .callout-title {
-  font-family: var(--font-display);
-  color: var(--primary-strong);
+  font-family: var(--font-condensed);
+  color: var(--text);
 }
 
 .callout-formula .formula-expr {
   display: block;
-  padding-block: 0.2rem;
-  font-weight: 500;
+  padding-block: 0.14rem;
+  font-weight: 600;
   color: var(--text);
   direction: ltr;
   text-align: start;
@@ -830,22 +843,16 @@ html[dir="rtl"] .callout-title {
 
 .callout-formula .formula-note {
   display: block;
-  margin-block-start: 0.2rem;
+  margin-block-start: 0.16rem;
   font-family: var(--font-body);
-  font-size: 0.78rem;
-  color: var(--primary-muted);
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }
 
 .callout-summary {
   background: var(--surface-tonal);
-  border-radius: var(--radius-none);
   border-inline: 0;
-  border-block-start: var(--stroke-rule) solid var(--ink-rule);
-  border-block-end: var(--stroke-rule) solid var(--ink-rule);
-}
-
-.callout-summary .callout-title {
-  color: var(--text);
+  border-block: var(--stroke-rule) solid var(--ink-rule);
 }
 
 .formula-strip {
@@ -853,33 +860,33 @@ html[dir="rtl"] .callout-title {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.2rem 0.65rem;
-  padding: 0.36rem 0.6rem;
-  margin-block: var(--space-2);
-  background: var(--primary-soft);
-  border-block: var(--stroke-hairline) solid var(--primary);
+  gap: 0.2rem 0.55rem;
+  padding: 0.28rem 0.5rem;
+  margin-block: 0.25rem;
+  background: var(--surface-tonal);
+  border-block: var(--stroke-hairline) solid var(--border-strong);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   break-inside: avoid;
 }
 
 .formula-strip .formula-label {
-  font-family: var(--font-display);
+  font-family: var(--font-condensed);
   font-weight: 700;
-  font-size: 0.78rem;
-  color: var(--primary-strong);
+  font-size: 0.8rem;
+  color: var(--text);
 }
 
 /* --------------------------------------------------------------------------
-   9. Horizontal Pipeline Strip (Query Execution Order)
+   Horizontal Execution Strip (Neutral Carbon + Vermilion Numerals Only)
    -------------------------------------------------------------------------- */
 .exec-strip {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0;
-  border: var(--stroke-hairline) solid var(--border-strong);
+  border: var(--stroke-hairline) solid var(--ink-rule);
   background: var(--surface);
   break-inside: avoid;
   page-break-inside: avoid;
@@ -888,23 +895,21 @@ html[dir="rtl"] .callout-title {
 .exec-step {
   display: flex;
   flex-direction: column;
-  gap: 0.14rem;
-  padding: 0.42rem 0.48rem;
+  gap: 0.1rem;
+  padding: 0.34rem 0.42rem;
   border-inline-end: var(--stroke-hairline) solid var(--border);
   min-width: 0;
 }
 
-.exec-step:last-child {
-  border-inline-end: 0;
-}
+.exec-step:last-child { border-inline-end: 0; }
 
 .exec-step--hot {
-  background: var(--primary-soft);
+  background: var(--surface-tonal);
 }
 
 .exec-idx {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--primary-strong);
@@ -912,25 +917,21 @@ html[dir="rtl"] .callout-title {
 
 .exec-clause {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--text);
-  line-height: 1.25;
-  overflow-wrap: break-word;
+  line-height: 1.2;
 }
 
 .exec-desc {
-  font-size: 0.74rem;
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
   color: var(--text-muted);
-  line-height: 1.3;
-}
-
-.exec-step--hot .exec-desc {
-  color: var(--primary-muted);
+  line-height: 1.22;
 }
 
 /* --------------------------------------------------------------------------
-   10. Compact Swiss Ledger Tables (Horizontal rules only, sentence-case th)
+   Condensed-Sans Timetable Tables (Stops Operator Wrapping in Narrow Columns)
    -------------------------------------------------------------------------- */
 .table-wrap {
   width: 100%;
@@ -943,39 +944,32 @@ table {
   width: 100%;
   border-collapse: collapse;
   margin-block: var(--space-2);
-  font-size: 0.8125rem;
-  line-height: 1.38;
+  font-family: var(--font-table);
+  font-size: 0.84rem;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
 
-.table-wrap > table {
-  margin-block: 0;
-}
+.table-wrap > table { margin-block: 0; }
 
 thead th {
   background: var(--surface-tonal);
   color: var(--text);
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
+  font-family: var(--font-table);
+  font-size: 0.8rem;
+  font-weight: 700;
   text-align: start;
-  padding: 0.34rem 0.45rem;
+  padding: 0.28rem 0.38rem;
   border-block-start: var(--stroke-hairline) solid var(--border);
   border-block-end: var(--stroke-rule) solid var(--ink-rule);
   white-space: nowrap;
 }
 
 td {
-  padding: 0.32rem 0.45rem;
+  padding: 0.26rem 0.38rem;
   text-align: start;
   vertical-align: top;
   border-block-end: var(--stroke-hairline) solid var(--border);
-}
-
-tbody tr:hover td {
-  background: var(--surface-tonal);
 }
 
 tbody tr:last-child td {
@@ -983,8 +977,9 @@ tbody tr:last-child td {
 }
 
 td code {
-  font-size: 0.74rem;
-  padding: 0.04em 0.24em;
+  font-size: 0.72rem;
+  padding: 0.02em 0.18em;
+  white-space: nowrap;
 }
 
 .cell-num {
@@ -994,44 +989,48 @@ td code {
   white-space: nowrap;
 }
 
+/* Neutralized Status Chips (vermilion removed from routine chips!) */
 .status-chip {
   display: inline-block;
-  padding: 0.08rem 0.38rem;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  border: var(--stroke-hairline) solid currentColor;
-  line-height: 1.25;
+  padding: 0.04rem 0.3rem;
+  font-family: var(--font-condensed);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: var(--stroke-hairline) solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.2;
   white-space: nowrap;
 }
 
 .status-chip--pass {
   color: var(--pass);
+  border-color: var(--pass);
   background: var(--pass-soft);
 }
 
 .status-chip--warn {
-  color: var(--primary-strong);
-  background: var(--primary-soft);
+  color: var(--text);
+  border-color: var(--ink-rule);
+  background: var(--surface-tonal);
 }
 
 .status-chip--fail {
   color: var(--accent);
+  border-color: var(--accent);
   background: var(--accent-soft);
 }
 
 .status-chip--neutral {
   color: var(--secondary);
-  background: var(--surface-tonal);
   border-color: var(--border-strong);
+  background: var(--surface-tonal);
 }
 
-/* Key-value compact definition list */
 .kv-list {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.2rem 0.65rem;
+  gap: 0.15rem 0.55rem;
   margin-block: var(--space-2);
   padding: 0;
   border-block-start: var(--stroke-hairline) solid var(--border);
@@ -1041,25 +1040,20 @@ td code {
 .kv-list dt,
 .kv-list dd {
   margin: 0;
-  padding-block: 0.26rem;
+  padding-block: 0.22rem;
   border-block-end: var(--stroke-hairline) solid var(--border);
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
 }
 
 .kv-list dt {
   font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--primary-strong);
+  color: var(--text);
   white-space: nowrap;
 }
 
-.kv-list dd {
-  color: var(--text);
-  min-width: 0;
-}
-
 /* --------------------------------------------------------------------------
-   11. Task Lists (Interactive Checkboxes)
+   Task Lists, Answer Boxes & Footer
    -------------------------------------------------------------------------- */
 ul.task-list {
   list-style: none;
@@ -1067,108 +1061,57 @@ ul.task-list {
   margin-block: var(--space-2);
   border-block-start: var(--stroke-hairline) solid var(--border);
   break-inside: avoid;
-  page-break-inside: avoid;
 }
 
 li.task-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.45rem;
   margin: 0;
-  padding-block: 0.34rem;
+  padding-block: 0.26rem;
   border-block-end: var(--stroke-hairline) solid var(--border);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 li.task-item label {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.45rem;
   width: 100%;
   cursor: pointer;
 }
 
 li.task-item input[type="checkbox"] {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   margin-block-start: 0.2em;
-  margin-inline: 0;
-  accent-color: var(--primary);
+  accent-color: var(--ink-rule);
   flex-shrink: 0;
   cursor: pointer;
-  border: var(--stroke-rule) solid var(--border-strong);
-  border-radius: var(--radius-sm);
-}
-
-li.task-item input[type="checkbox"]:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
 }
 
 li.task-item input[type="checkbox"]:checked + span {
   color: var(--text-muted);
   text-decoration: line-through;
-  text-decoration-color: var(--border-strong);
 }
 
-li.task-item:has(input:disabled) {
-  color: var(--text-muted);
-}
-
-li.task-item:has(input:disabled) label {
-  cursor: not-allowed;
-}
-
-/* --------------------------------------------------------------------------
-   12. Answer Boxes, Utility States & Footer
-   -------------------------------------------------------------------------- */
 .answer-box {
   margin-block: var(--space-2);
-  padding: 0.35rem 0.55rem;
+  padding: 0.3rem 0.5rem;
   border: var(--stroke-rule) dashed var(--border-strong);
-  border-radius: var(--radius-sm);
   background-color: var(--surface);
   background-image: linear-gradient(to bottom, transparent 23px, var(--border) 23px);
   background-size: 100% 24px;
-  min-height: 96px;
+  min-height: 72px;
   break-inside: avoid;
-  page-break-inside: avoid;
 }
 
-.answer-box-sm {
-  min-height: 48px;
-}
-
-.answer-box-lg {
-  min-height: 168px;
-}
-
-.state-empty {
-  padding: var(--space-3);
-  border: var(--stroke-hairline) dashed var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface-tonal);
-  color: var(--text-muted);
-  font-size: 0.8125rem;
-  text-align: center;
-}
-
-.state-error {
-  padding: var(--space-2) var(--space-3);
-  border: var(--stroke-hairline) solid var(--accent);
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--accent-muted);
-  font-size: 0.8125rem;
-}
-
-.state-error strong {
-  color: var(--accent);
-}
+.answer-box-sm { min-height: 48px; }
+.answer-box-lg { min-height: 144px; }
 
 .page-break {
   column-span: all;
-  margin-block: var(--space-6);
+  margin-block: var(--space-4);
   border-block-start: var(--stroke-rule) dashed var(--border-strong);
 }
 
@@ -1178,98 +1121,38 @@ li.task-item:has(input:disabled) label {
   justify-content: space-between;
   align-items: center;
   gap: var(--space-2) var(--space-4);
-  margin-block-start: var(--space-5);
+  margin-block-start: var(--space-4);
   padding-block-start: var(--space-2);
   border-block-start: var(--stroke-hairline) solid var(--ink-rule);
-  font-size: 0.75rem;
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 /* --------------------------------------------------------------------------
-   13. Responsive Collapse (<= 680px -> 1 Column, zero overflow at 375px)
+   Responsive Collapse (<= 680px -> 1 Column)
    -------------------------------------------------------------------------- */
 @media (max-width: 820px) {
-  .exec-strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .exec-step {
-    border-block-end: var(--stroke-hairline) solid var(--border);
-  }
-
-  .exec-step:nth-child(4n) {
-    border-inline-end: 0;
-  }
+  .exec-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .exec-step { border-block-end: var(--stroke-hairline) solid var(--border); }
+  .exec-step:nth-child(4n) { border-inline-end: 0; }
 }
 
 @media (max-width: 680px) {
-  body {
-    font-size: 0.875rem;
-  }
-
-  .doc-shell {
-    padding-block: var(--space-3) var(--space-6);
-    padding-inline: var(--space-3);
-  }
-
-  .doc-header {
-    align-items: flex-start;
-    margin-block-end: var(--space-3);
-  }
-
-  .sheet-bluf {
-    margin-block-end: var(--space-4);
-  }
-
-  .doc-body {
-    column-count: 1;
-    column-rule: 0;
-  }
-
-  .doc-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-
-  .exec-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .exec-step:nth-child(4n) {
-    border-inline-end: var(--stroke-hairline) solid var(--border);
-  }
-
-  .exec-step:nth-child(2n) {
-    border-inline-end: 0;
-  }
-
-  .exec-step:last-child {
-    grid-column: 1 / -1;
-    border-block-end: 0;
-  }
-
-  .kv-list {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .kv-list dt {
-    border-block-end: 0;
-    padding-block-end: 0.05rem;
-  }
-
-  .kv-list dd {
-    padding-block-start: 0.05rem;
-  }
-
-  .doc-meta-sep {
-    display: none;
-  }
+  .doc-shell { padding-block: var(--space-3) var(--space-5); padding-inline: var(--space-3); }
+  .doc-body { column-count: 1; column-rule: 0; }
+  .exec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exec-step:nth-child(4n) { border-inline-end: var(--stroke-hairline) solid var(--border); }
+  .exec-step:nth-child(2n) { border-inline-end: 0; }
+  .exec-step:last-child { grid-column: 1 / -1; border-block-end: 0; }
+  .kv-list { grid-template-columns: 1fr; gap: 0; }
+  .kv-list dt { border-block-end: 0; padding-block-end: 0.05rem; }
+  .doc-body > table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
 
 /* --------------------------------------------------------------------------
-   14. Accessibility Utilities, Diagram Theme Kit & Reduced Motion
+   Accessibility Utilities, Diagram Kit & Preferences
    -------------------------------------------------------------------------- */
 .skip-link {
   position: absolute;
@@ -1277,16 +1160,16 @@ li.task-item:has(input:disabled) label {
   inset-inline-start: var(--space-3);
   z-index: 100;
   padding: var(--space-2) var(--space-3);
-  background: var(--primary-strong);
+  background: var(--ink-rule);
   color: #FFFFFF;
-  font-size: var(--text-sm);
+  font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .skip-link:focus-visible {
   inset-block-start: var(--space-2);
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -1302,11 +1185,6 @@ li.task-item:has(input:disabled) label {
   border: 0;
 }
 
-.doc-control {
-  min-height: 28px;
-  min-width: 28px;
-}
-
 .table-wrap[tabindex="0"]:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
@@ -1314,7 +1192,7 @@ li.task-item:has(input:disabled) label {
 
 .diag-canvas { fill: var(--diag-bg); stroke: var(--diag-group-stroke); stroke-width: 1; }
 .diag-group { fill: var(--diag-group-fill); stroke: var(--diag-group-stroke); stroke-width: 1; stroke-dasharray: 4 2; rx: var(--diag-radius); }
-.diag-group-label { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 9.5px; font-weight: 600; }
+.diag-group-label { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 10px; font-weight: 600; }
 .diag-node { fill: var(--diag-node-fill); stroke: var(--diag-node-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
 .diag-node-primary { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
 .diag-node-secondary { fill: var(--diag-secondary-fill); stroke: var(--diag-secondary-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
@@ -1332,24 +1210,16 @@ li.task-item:has(input:disabled) label {
 .diag-arrow-primary { fill: var(--diag-primary-stroke); }
 .diag-arrow-secondary { fill: var(--diag-secondary-stroke); }
 .diag-arrow-accent { fill: var(--diag-accent-stroke); }
-.diag-title { fill: var(--diag-text); font-family: var(--font-display); font-size: 12px; font-weight: 700; }
-.diag-label { fill: var(--diag-text); font-family: var(--diag-font); font-size: 10.5px; font-weight: 600; }
+.diag-title { fill: var(--diag-text); font-family: var(--font-display); font-size: 12.5px; font-weight: 700; }
+.diag-label { fill: var(--diag-text); font-family: var(--diag-font); font-size: 11px; font-weight: 600; }
 .diag-label-primary { fill: var(--diag-primary-text); }
 .diag-label-secondary { fill: var(--diag-secondary-text); }
 .diag-label-accent { fill: var(--diag-accent-text); }
-.diag-sublabel { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 9px; }
+.diag-sublabel { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 9.5px; }
 .diag-mono { fill: var(--diag-text); font-family: var(--diag-font-mono); font-size: 8.5px; direction: ltr; unicode-bidi: isolate; }
 
-.sheet-section > :first-child,
-.callout > :first-child { margin-block-start: 0; }
-.callout > :last-child,
-.sheet-section > :last-child { margin-block-end: 0; }
-ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1); padding-inline-start: var(--space-4); }
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     transition-duration: 0.01ms;
     animation-duration: 0.01ms;
   }
@@ -1361,8 +1231,6 @@ ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1); padding-inline-start:
     --text-muted: #27272A;
     --border: #71717A;
     --border-strong: #27272A;
-    --diag-edge: #09090B;
-    --diag-node-stroke: #27272A;
   }
 }
 
@@ -1375,28 +1243,28 @@ ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1); padding-inline-start:
 }
 
 /* --------------------------------------------------------------------------
-   15. Print Stylesheet — Dual-Engine A4 2-Column Exam Sheet
+   Print Stylesheet — Dual-Engine A4 2-Side Transit Reference (>= 8pt Body)
    -------------------------------------------------------------------------- */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 8mm 9mm 9mm;
     @top-left {
       content: "Lumi Spark";
-      font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
-      font-size: 7pt;
+      font-family: 'Barlow Condensed', 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 7.5pt;
       color: #52525B;
     }
     @top-right {
       content: string(doc-title);
-      font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
-      font-size: 7pt;
+      font-family: 'Barlow Condensed', 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 7.5pt;
       color: #52525B;
     }
     @bottom-center {
-      content: "Page " counter(page) " of " counter(pages);
+      content: "Side " counter(page) " / " counter(pages);
       font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 7pt;
+      font-size: 7.5pt;
       color: #52525B;
     }
   }
@@ -1407,10 +1275,10 @@ ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1); padding-inline-start:
   }
 
   body {
-    font-size: 9.5px;
-    line-height: 1.35;
+    font-size: 8.2pt; /* >= 8pt floor for print legibility */
+    line-height: 1.32;
     background: #FFFFFF;
-    color: #18181B;
+    color: var(--text);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -1428,8 +1296,8 @@ ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1); padding-inline-start:
   }
 
   .doc-header {
-    padding-block: 0.25rem;
-    margin-block-end: 0.35rem;
+    padding-block: 3pt 4pt;
+    margin-block-end: 4pt;
   }
 
   .doc-title {
@@ -1438,9 +1306,28 @@ ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1); padding-inline-start:
     bookmark-level: 1;
   }
 
+  .edge-index-bar {
+    margin-block-end: 5pt;
+    padding-block: 2pt;
+    font-size: 7.5pt;
+  }
+
+  .sheet-bluf {
+    font-size: 8pt;
+    padding: 3.5pt 5pt;
+    margin-block-end: 6pt;
+  }
+
   h1 { bookmark-level: 1; }
-  h2 { bookmark-level: 2; }
-  h3 { bookmark-level: 3; }
+  h2 {
+    bookmark-level: 2;
+    margin-block: 6pt 3pt;
+    font-size: 9.5pt;
+  }
+  h3 {
+    bookmark-level: 3;
+    font-size: 8.5pt;
+  }
 
   h1, h2, h3, h4 {
     break-after: avoid;
@@ -1455,62 +1342,30 @@ ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1); padding-inline-start:
   thead { display: table-header-group; }
   tfoot { display: table-footer-group; }
 
-  .sheet-bluf {
-    font-size: 7.8pt;
-    padding: 0.28rem 0.45rem;
-    margin-block-end: 0.45rem;
-  }
-
   .doc-body {
     column-count: 2;
-    column-gap: 12px;
-    column-rule: var(--stroke-hairline) solid var(--border);
+    column-gap: 11pt;
+    column-rule: 0.6pt solid var(--border);
   }
 
-  .table-wrap {
-    overflow: visible;
-  }
+  .table-wrap { overflow: visible; }
+  .doc-body > table { display: table; overflow: visible; }
 
-  tr,
-  .sheet-fig,
-  figure,
-  .callout,
-  .callout-formula,
-  pre,
-  blockquote,
-  ul.task-list,
-  .kv-list,
-  .exec-strip,
-  .answer-box {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  h2 {
-    margin-block: 0.5rem 0.22rem;
-    font-size: 8.5pt;
-  }
-
-  table,
-  thead th,
-  td,
-  .status-chip,
-  .kv-list dt,
-  .kv-list dd,
-  .exec-idx,
-  .exec-clause,
-  .exec-desc,
-  .source-tag,
-  .sheet-fig figcaption,
-  .fig-source {
-    font-size: 7.2pt;
+  table, thead th, td {
+    font-size: 7.8pt;
+    line-height: 1.24;
   }
 
   pre {
-    font-size: 7pt;
-    padding: 0.35rem 0.45rem;
+    font-size: 7.2pt;
+    padding: 4pt 5pt;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  tr, .sheet-fig, figure, .callout, .callout-formula, pre, blockquote, ul.task-list, .kv-list, .exec-strip, .answer-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .exec-strip {
@@ -1522,14 +1377,5 @@ ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1); padding-inline-start:
     border: 0;
     break-before: page;
     page-break-before: always;
-  }
-
-  a {
-    color: #18181B;
-    text-decoration: none;
-  }
-
-  tbody tr:hover td {
-    background: transparent;
   }
 }

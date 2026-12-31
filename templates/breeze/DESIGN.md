@@ -1,177 +1,118 @@
-# Doc & Design Specification: `breeze` — Digital Study Monograph
+# Doc & Design Specification: `breeze` — Modern Technical Brief
 
-Standalone specification for the enhanced Lumi `breeze` template (`./template.css`). Zero dependency on legacy `_base.css` or `palettes.css`. Folds `antislop-docs` DOC.md metadata into the 4-file contract.
+Standalone specification for Lumi `breeze` (`./template.css`). Zero dependency on shared legacy CSS files. Built as a crisp, digital-first technical brief anchored by a single framed thesis plate, large tabular key figures, one glacier blue accent, and unboxed indented editorial notes.
 
 ## 0. Dials
 
-`FORMALITY: 7 | DENSITY: 5 | ORNAMENT: 2`
+`FORMALITY: 6 | DENSITY: 6 | ORNAMENT: 2`
 
-- **Formality 7:** Scholarly technical clarity. Direct subject-verb-object prose without chatty filler or stiff bureaucratic padding.
-- **Density 5:** Balanced study monograph. Each section earns its space with one core claim, supported by concrete bounds, tables, or worked traces.
-- **Ornament 2:** Sober editorial restraint. Hierarchy comes from scale, weight, whitespace, and hairline rules rather than shadows, gradients, or decorative cards.
+- **Formality 6:** Crisp engineering clarity. Direct subject-verb-object prose with concrete numbers and zero filler.
+- **Density 6:** Tight, scannable brief rhythm that fits comfortably onto 3–4 A4 pages without page-1 gaps or card sprawl.
+- **Ornament 2:** One framed element (`.thesis-plate`) plus pure typographic hierarchy and hairlines. Zero rounded card grids, zero drop-shadow clutter, zero decorative callout icons.
 
 ## 1. Format, engine & visual direction
 
-- **Deliverable / Engine:** Standalone HTML/CSS monograph rendered on screen and printed to A4 portrait via `@media print`.
-- **Mode:** **Read** — calm technical study notes read in daylight or moderate room light, paired with clean printed review sheets.
-- **Palette character:** Cool alabaster paper canvas (`#F8FAFB`) anchored by deep fjord cerulean (`#0B5E7A`), muted sea-glass (`#147A6F`), and warm ochre (`#B45309`).
+- **Deliverable / Engine:** Standalone HTML/CSS technical brief for screen reading and tight A4 portrait printing (`@media print`).
+- **Mode:** **Read** — screen-native digital clarity that prints cleanly with zero ink-heavy dark boxes.
+- **Palette character (`glacier` — single-blue discipline):** Crisp white paper canvas (`#FFFFFF`), whisper glacier tint (`#F2F7FB`) reserved strictly for the framed `.thesis-plate` and light tonal code blocks, one structural blue (`#035E8C` / ink `#064769`), and a cool slate neutral ramp (`#0F1D2B`, `#334E68`, `#46586B`). Zero teal or ochre callouts to keep the identity unmistakable.
 
 ## 2. Structure (BLUF)
 
-Every `breeze` document opens with the core thesis and its quantitative bounds before proving or unpacking details:
-
-1. Flush editorial title (`.doc-title`) in sentence case, stating the central finding rather than a vague topic label.
-2. Single hairline-bounded metadata bar (`.doc-meta`) with course badge, reading citation, and direction toggle.
-3. **Signature Element (`.thesis-plate`)** containing the one-sentence BLUF thesis and three tabular monospace bounds.
-4. Supporting sections whose H2 titles inform (sentence case, no Title Case, no ALL CAPS).
-5. Closing band (`.callout-summary`) delivering **implications and next actions**, never a repackaged conclusion summary.
+1. Flush sans title (`.doc-title`) in sentence case stating the core technical conclusion.
+2. Compact hairline metadata bar (`.doc-meta`) with course tag, citation, and direction control.
+3. **Signature Element (`.thesis-plate`)** — the sole framed surface on the page, pairing the one-sentence BLUF claim with **three oversized tabular key figures** (`clamp(1.6rem, 3.2vw, 2.2rem)`).
+4. Tightly paced sections with informative sentence-case headings and unboxed indented callouts (short label + indented prose).
+5. Closing implications band (`.callout-summary`) delivering concrete next actions.
 
 ## 3. Signature element (mandatory, exactly one)
 
-**Fjord-ruled thesis plate with tabular bounds.** Every monograph opens with an unboxed `.thesis-plate` anchored by a `2px` `#0B5E7A` top rule and `1px` bottom rule that pairs the single-sentence core claim (`Newsreader`) with three quantitative bounds in tabular `JetBrains Mono`, and closes with a matching `.callout-summary` implication band using the same rule geometry.
+**The Framed Thesis Plate with Oversized Tabular Key Figures (`.thesis-plate`).** Every `breeze` brief opens with a single glacier-tinted, crisp-bordered plate (`border-block-start: 3px solid var(--primary)`) containing the one-sentence thesis above three large-scale tabular key metrics (`Fira Code` / `Plus Jakarta Sans`). Because all other callouts are set as unboxed indented text with short labels, the thesis plate stands alone as the page's visual anchor.
 
-- **Memorable:** Visually distinct unboxed ledger that delivers the document's invariant and bounds before the first H2.
-- **Owned:** Built specifically for technical study monographs where bounds, quorums, or complexity classes govern the prose that follows.
-- **Sustained in:** `template.css` (`.thesis-plate`, `.thesis-claim`, `.thesis-metrics`, `.callout-summary`), `sample.html` (opening thesis plate and closing implications band), and `style-guide.html` (opening spec plate and live component section).
+- **Sustained in:** `template.css` (`.thesis-plate`, `.thesis-claim`, `.thesis-metrics`, `.thesis-metric-value`), `sample.html` (opening Raft quorum/timing plate), and `style-guide.html` (opening spec plate and live specimen).
 
 ## 4. Voice & writing anti-slop
 
-- **BLUF first:** First sentence states the main claim. No windup ("In today's world", "This document aims to").
-- **Sentence-case informative headings:** "Strict majority overlap prevents two leaders in the same term", not "Quorum Safety & Timing Invariant".
-- **Prose over bullet soup:** Arguments and explanations run in paragraphs. Lists appear only for parallel, scannable items (3 to 7 items, identical grammatical shape).
-- **Sparse bold:** Bold marks a key term on first mention or a single decisive bound. Never bold entire clauses or every row label.
-- **No connector cliches:** Ban "Furthermore", "Moreover", "Additionally", "It is important to note", "Delve", "Leverage", "Robust", "Seamless", "Elevate".
-- **Concrete, cited data:** Organic, real figures and named primary readings (e.g., Ongaro & Ousterhout, 2014). No placeholder names or fabricated round numbers.
-- **Varied rhythm & restrained punctuation:** Mix short and medium sentences. Avoid em-dash crutches. Zero emojis, clipart, or decorative unicode.
+- **BLUF first:** Core claim and bounds appear immediately inside `.thesis-plate`.
+- **Informative sentence-case headings:** State the technical invariant; zero Title Case or ALL CAPS.
+- **Prose over bullet soup:** Paragraphs carry reasoning; lists appear only for parallel scannable items (3–7 items).
+- **Sparse bold, zero AI connectors:** No *Furthermore*, *Moreover*, *Additionally*, *Delve*, *Leverage*, *Robust*, *Seamless*, *Elevate*. Zero emojis or generic SaaS callout icons.
 
-## 5. Color tokens & verified WCAG contrast ratios
+## 5. Color tokens & verified WCAG 2.2 contrast
 
-### Core surface & ink tokens
+### Signature palette (`glacier` — single-blue + slate ramp)
 
 | Token | Hex | Role | Contrast reference |
 |---|---|---|---|
-| `--bg` | `#F8FAFB` | Cool alabaster canvas (`#FFFFFF` in print) | Base canvas |
-| `--surface` | `#FFFFFF` | Worked-example body, diagram frames, answer boxes | Raised surface |
-| `--surface-tonal` | `#EEF4F6` | Formula plates, table headers, source tags | Recessed plane |
-| `--surface-hover` | `#F3F7F9` | Table row hover wash | Pointer feedback |
-| `--text` | `#102027` | Primary prose and display ink | 15.95:1 on `--bg` (AAA) · 16.69:1 on `--surface` (AAA) |
-| `--text-muted` | `#4A606A` | Metadata, captions, pull quotes, hints | 6.32:1 on `--bg` (AA) · 6.62:1 on `--surface` (AA) |
-| `--border` | `#D3DFE4` | Row hairlines and quiet dividers | Structural divider |
-| `--border-strong` | `#B6C9D1` | Framing rules, pull-quote and plate edges | Framing divider |
-| `--border-control` | `#6A8590` | Interactive controls, checkboxes, dashed boxes | 3.91:1 on `--surface` (WCAG 1.4.11) |
+| `--bg` | `#FFFFFF` | Page canvas (screen & print) | Base canvas |
+| `--surface` | `#F4F8FB` | Sole framed `.thesis-plate` ground | Tinted plate |
+| `--surface-tonal` | `#EEF3F7` | Light tonal code blocks, formula strips, table headers | Recessed plane |
+| `--text` | `#0F1D2B` | Primary ink | **16.95:1** on `#FFFFFF` (AAA) |
+| `--text-muted` | `#46586B` | Metadata, captions, figure notes | **7.25:1** on `#FFFFFF` (AAA) |
+| `--primary` | `#035E8C` | Sole hue accent: thesis top rule, oversized figures, H2 ink, links | **6.97:1** on `#FFFFFF` (AA+) |
+| `--primary-ink` | `#064769` | Deepened glacier ink on tinted surfaces | **8.62:1** on `--primary-soft` (AAA) |
+| `--primary-soft` | `#E3F1F8` | Subtle highlight / badge / primary diagram fill | Surface tint |
+| `--secondary` | `#334E68` | Cool slate-navy for tip labels & secondary diagram strokes | **8.55:1** on `#FFFFFF` (AAA) |
+| `--accent` | `#0F1D2B` | Heavy ink-slate for critical pitfall emphasis (no ochre/teal) | **16.95:1** on `#FFFFFF` (AAA) |
+| `--border` | `#D1DCE5` | Hairline dividers and table rules | Decorative divider |
+| `--border-strong` | `#9FB3C3` | Plate perimeter and formula borders | Framing rule |
+| `--border-control` | `#64788C` | Interactive borders, checkboxes, dashed boxes | **4.52:1** on `#FFFFFF` (AA UI) |
 
-### Semantic accent tokens
+### Shared palettes (`data-palette="sky|matcha|latte|berry|coral"`)
 
-| Family | Token | Hex | Verified contrast |
-|---|---|---|---|
-| Primary (Fjord cerulean) | `--primary` | `#0B5E7A` | 6.93:1 on `--bg` · 7.25:1 on `--surface` |
-| | `--primary-ink` | `#08475C` | 8.75:1 on `--primary-soft` (AAA) |
-| | `--primary-soft` | `#E4F0F4` | Background for `.callout-note`, `.doc-badge`, `.trace-tag` |
-| | `--primary-border` | `#BDD5DE` | Full perimeter hairline for `.callout-note` |
-| | `--primary-muted` | `#2E5260` | 7.25:1 on `--primary-soft` |
-| Secondary (Sea-glass) | `--secondary` | `#147A6F` | 4.96:1 on `--bg` · 4.52:1 on `--secondary-soft` |
-| | `--secondary-ink` | `#0E5C54` | 6.82:1 on `--secondary-soft` (AA) |
-| | `--secondary-soft` | `#E4F2F0` | Background for `.callout-tip` |
-| | `--secondary-border` | `#B8DAD5` | Full perimeter hairline for `.callout-tip` |
-| | `--secondary-muted` | `#2A5752` | 7.07:1 on `--secondary-soft` |
-| Accent (Warm ochre) | `--accent` | `#B45309` | 4.80:1 on `--bg` · 4.60:1 on `--accent-soft` |
-| | `--accent-ink` | `#8A3E06` | 6.94:1 on `--accent-soft` (AA) |
-| | `--accent-soft` | `#FCF4E8` | Background for `.callout-warning` |
-| | `--accent-border` | `#E5C8A0` | Full perimeter hairline for `.callout-warning` |
-| | `--accent-muted` | `#6E4623` | 7.51:1 on `--accent-soft` |
-| Danger (Error) | `--danger` | `#9F1239` | Error title, invalid border, `.field-error` |
-| | `--danger-soft` | `#FDF2F4` | Background for `.callout-error` and `.answer-box-error` |
-| | `--danger-border` | `#E6BCC6` | Full perimeter hairline for `.callout-error` |
-| Highlight | `--mark-bg` | `#DCEEF3` | 13.97:1 with `--text` |
-
-### Code surface (`#102027` deep fjord ink)
-
-| Token | Hex | Role | Contrast on `#102027` |
-|---|---|---|---|
-| `--code-surface-inline` | `#E8F0F3` | Inline `<code>` chip (`--text` ink) | 15.03:1 ref |
-| `--code-bg` | `#102027` | Fenced `<pre>` surface (screen) | Base |
-| `--code-text` | `#E6EFF2` | Default code ink | 14.30:1 (AAA) |
-| `--tok-kw` | `#7BC4DD` | Keywords | 8.57:1 (AAA) |
-| `--tok-fn` | `#76D3C5` | Function names | 9.46:1 (AAA) |
-| `--tok-str` | `#A8DBC8` | Strings | 10.84:1 (AAA) |
-| `--tok-num` | `#F2C17D` | Numbers and constants | 10.10:1 (AAA) |
-| `--tok-cmt` | `#93AAB3` | Comments and header label | 6.87:1 (AA) |
-| `--tok-op` | `#B6CAD2` | Operators and punctuation | 9.83:1 (AAA) |
+`./template.css` defines `:root[data-palette="..."]` overrides for all five shared Lumi palettes (`sky`, `matcha`, `latte`, editorial mulberry `berry`, and `coral`), preserving Breeze's single-accent + neutral-slate discipline across surfaces, text, callout labels, and `--diag-*` diagram tokens.
 
 ## 6. Typography, spacing & layout
 
 | Role | LTR family | RTL family | Fallback |
 |---|---|---|---|
-| Display, headings, pull quotes | `Newsreader` (500, 600, 700, italic 400) | `Vazirmatn` (700, 800) | `Georgia, 'Times New Roman', serif` |
-| Body copy | `IBM Plex Sans` (400, 500, 600, 700) | `Vazirmatn` (400, 500, 600, 700) | `system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif` |
-| Code, formulas, numeric cells | `JetBrains Mono` (400, 500, 600) | `JetBrains Mono` (`bidi-ltr` isolated) | `ui-monospace, SFMono-Regular, Menlo, monospace` |
+| Display, headings, oversized metrics | `Plus Jakarta Sans` (600, 700, 800) | `Vazirmatn` (700, 800) | `system-ui, -apple-system, sans-serif` |
+| Body prose | `Public Sans` (400, 500, 600, 700) | `Vazirmatn` (400, 500, 600, 700) | `system-ui, -apple-system, sans-serif` |
+| Tables, metadata, UI | `Public Sans` / `Plus Jakarta Sans` | `IBM Plex Sans Arabic` | `system-ui, sans-serif` |
+| Code, formulas, numeric cells | `Fira Code` (400, 500, 600) | `Fira Code` (`bidi-ltr`) | `ui-monospace, Menlo, monospace` |
 
-- **Measure & leading:** `.doc-shell` caps at `760px` (`clamp(1.125rem, 4vw, 2.25rem)` inline padding). Prose paragraphs cap at `68ch` (`li` at `65ch`). Body leading is `1.5` LTR and `1.8` RTL (`Vazirmatn`).
-- **Heading hierarchy:** Always more space above than below (`margin-block: 2.5rem 0.75rem` on `h2`, `2rem 0.5rem` on `h3`), `text-wrap: balance`, `break-after: avoid`. No ALL CAPS headers.
-- **Tables & figures:** Horizontal rules only (`border-block-start: 1.5px solid #102027`, body row `1px solid #D3DFE4`, bottom `1.5px solid #6A8590`). Quantitative columns use `th.num, td.num` (right-aligned, `JetBrains Mono`, `tabular-nums`). Figures are numbered with assertive captions and explicit sources.
-- **Print & RTL:** CSS logical properties throughout, BiDi isolation on `.bidi-ltr`, `code`, `pre`, `.formula-expr`, `.trace-tag`, `.thesis-metric-value`, and `.source-tag`. `@media print` sets A4 portrait (`18mm 18mm 20mm`), hides `.doc-control`, and inverts dark `<pre>` blocks to `#F4F7F8` paper tint.
+- **Tight vertical rhythm:** `.doc-shell` caps at `740px`; prose caps at `68ch`; `h2` uses `margin-block: 1.75rem 0.5rem`; `p` uses `0 0.7rem`.
+- **Unboxed callouts:** `.callout-note`, `.callout-tip`, `.callout-warning`, and `.callout-example` render as indented blocks (`padding-inline-start: 1.15rem`, `border-inline-start: 2px solid`, transparent background, `0px` radius) with a concise typographic label—never `14px` rounded cards.
+- **Light tonal code blocks:** `<pre>` uses `--surface-tonal` (`#EEF3F7`) with `1px solid var(--border)` and light-mode syntax tokens so screen and print match seamlessly without heavy black ink blocks.
 
 ## 7. Anti-patterns (banned)
 
-- No intro that restates the task or opens with "In today's world".
-- No "Conclusion" section that merely repeats earlier paragraphs.
-- No bold-bombing, AI connector cliches, or vague filler without data.
-- No bullet soup or one-line chopped-paragraph bullets.
-- No Title Case or ALL CAPS in headings or component titles.
-- No Calibri, Times New Roman default, or generic Inter-only stack.
-- No box-bordered tables with vertical grid lines.
-- No uniform `4px` left-border stripes on rounded callout boxes.
-- No boxed white `.doc-header` cards, drop shadows, or decorative emojis/clipart.
-- No `!important` overrides in print or reduced-motion rules.
+- No serif headings (`Newsreader`, `Georgia`, `Times New Roman`) and no `Inter` or `Calibri`.
+- No `14px` rounded callout cards competing with `.thesis-plate`.
+- No teal or ochre secondary callout tints that dilute the single-blue identity.
+- No heavy dark/black code blocks on a light technical brief.
+- No generic Lucide/Feather info/bulb/warning-triangle icons inside callouts.
+- No `!important` overrides in CSS.
 
-## 8. Pre-flight checklist
+## 8. Diagram, shape & flowchart theme (`--diag-*` + Mermaid)
 
-- [x] BLUF thesis and quantitative bounds appear inside `.thesis-plate` before the first H2.
-- [x] Zero prompt-restating intros; closing `.callout-summary` delivers next actions, not repetition.
-- [x] All headings and component titles inform in sentence case (zero Title Case / ALL CAPS).
-- [x] Prose is the default; lists appear only where parallel and scannable (3 to 7 items).
-- [x] Bold is sparse and deliberate; zero connector cliches or em-dash crutches.
-- [x] Typography pairs `Newsreader` (serif display) + `IBM Plex Sans` (body) + `JetBrains Mono` (code/data) + `Vazirmatn` (RTL).
-- [x] Measure caps at `68ch` with `1.5` LTR / `1.8` RTL leading; headings sit closer to following text.
-- [x] Tables use horizontal rules only with right-aligned mono `tabular-nums` data columns.
-- [x] Figures are numbered with assertive captions and cited sources.
-- [x] Single Signature Element (fjord-ruled thesis plate with tabular bounds) is declared and sustained across all 4 files.
-- [x] Zero emojis, clipart, dead CSS tokens, or unclosed tags; responsive down to `375px`.
-
-## 9. Diagram, shape & flowchart theme (`--diag-*` + Mermaid)
-
-All flowcharts, state machines, and schematic shapes consume the fjord `--diag-*` token set and `.diag-*` SVG classes in `./template.css`:
-
-- **Geometry:** `8px` node radius (`--diag-radius`), `1.5px` node stroke (`--diag-stroke-w`), `1.6px` connector stroke (`--diag-edge-w`).
-- **Colors:** Default `#EEF4F6`/`#6A8590`, Primary `#E4F0F4`/`#0B5E7A` (ink `#08475C`), Secondary `#E4F2F0`/`#147A6F` (ink `#0E5C54`), Accent `#FCF4E8`/`#B45309` (ink `#8A3E06`), Group `#F8FAFB`/`#B6C9D1`, Edge `#4A606A`.
-- **Classes:** `.diag-canvas`, `.diag-group`, `.diag-group-label`, `.diag-node`, `.diag-node-primary`, `.diag-node-secondary`, `.diag-node-accent`, `.diag-terminal`, `.diag-decision`, `.diag-io`, `.diag-badge`, `.diag-edge`, `.diag-edge-primary`, `.diag-edge-secondary`, `.diag-edge-accent`, `.diag-edge-dashed`, `.diag-arrow`, `.diag-title`, `.diag-label`, `.diag-sublabel`, `.diag-mono`.
+Single-blue + cool slate schematic kit (`6px` radius, `1.5px` stroke) in `./template.css`:
 
 ```js
 mermaid.initialize({
   theme: 'base',
   themeVariables: {
-    fontFamily: "'IBM Plex Sans', 'IBM Plex Sans Arabic', 'Vazirmatn', sans-serif",
-    fontSize: '13px',
+    fontFamily: "'Public Sans', 'IBM Plex Sans Arabic', 'Vazirmatn', sans-serif",
+    fontSize: '12.5px',
     background: '#FFFFFF',
-    primaryColor: '#E4F0F4',
-    primaryBorderColor: '#0B5E7A',
-    primaryTextColor: '#08475C',
-    secondaryColor: '#E4F2F0',
-    secondaryBorderColor: '#147A6F',
-    secondaryTextColor: '#0E5C54',
-    tertiaryColor: '#FCF4E8',
-    tertiaryBorderColor: '#B45309',
-    tertiaryTextColor: '#8A3E06',
-    lineColor: '#4A606A',
-    clusterBkg: '#F8FAFB',
-    clusterBorder: '#B6C9D1',
-    textColor: '#102027'
+    primaryColor: '#E3F1F8',
+    primaryBorderColor: '#035E8C',
+    primaryTextColor: '#064769',
+    secondaryColor: '#EEF3F7',
+    secondaryBorderColor: '#334E68',
+    secondaryTextColor: '#1F354A',
+    tertiaryColor: '#E3E9F0',
+    tertiaryBorderColor: '#0F1D2B',
+    tertiaryTextColor: '#0F1D2B',
+    lineColor: '#46586B',
+    clusterBkg: '#F4F8FB',
+    clusterBorder: '#9FB3C3',
+    textColor: '#0F1D2B'
   }
 });
 ```
 
-## 10. Persian typography, dual-engine PDF & WCAG 2.2 AA
+## 9. Persian typography, dual-engine PDF & WCAG 2.2 AA
 
-- **Persian font pairing:** `Vazirmatn` (display 700–800, body 400–600) + `IBM Plex Sans Arabic` (UI, metadata, tables, diagram labels 400–600), RTL leading `1.82`, `letter-spacing: 0` across RTL headings/labels/`[lang="fa"]`, `hyphens: none`, ZWNJ-safe wrapping, `.bidi-ltr` isolation.
-- **PDF (Chromium/Playwright + WeasyPrint):** A4 portrait (`18mm 18mm 20mm`, Letter-safe), `@page` running headers + `@page :first` suppression, `orphans: 3; widows: 3`, `thead { display: table-header-group; }`, `tr` break protection (outer `table` flows smoothly across pages), `bookmark-level: 1|2|3`, light-paper code block inversion.
-- **WCAG 2.2 AA:** `.skip-link` -> `#main-content`, `.sr-only` + `#dirStatus` (`aria-live="polite"`), `32px` toggle targets, `<th scope="col">`, keyboard-scrollable `.table-wrap`, accessible SVGs (`role="img"`, `<title>`, `<desc>`), `prefers-reduced-motion`, `prefers-contrast: more`, and `forced-colors: active`.
+- **Persian font pairing:** `Vazirmatn` (display/body) + `IBM Plex Sans Arabic` (UI, metadata, tables, diagram labels), RTL leading `1.82`, `letter-spacing: 0`, `hyphens: none`, `.bidi-ltr` isolation.
+- **PDF (Chromium/Playwright + WeasyPrint):** A4 portrait (`14mm 16mm`), `9.5pt` body, `17pt` thesis key figures, `@page` running headers + `@page :first` suppression, `orphans: 3; widows: 3`, `thead { display: table-header-group; }`, `bookmark-level: 1|2|3`.
+- **WCAG 2.2 AA:** `.skip-link` -> `#main-content`, `.sr-only` + `#dirStatus`, `32px+` controls, `<th scope="col">`, accessible SVGs (`role="img"`, `<title>`, `<desc>`), `prefers-reduced-motion`, `prefers-contrast: more`, `forced-colors: active`.

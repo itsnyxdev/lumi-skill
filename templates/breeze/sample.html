@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-template="breeze">
+<html lang="en" dir="ltr" data-template="breeze" data-palette="glacier">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raft leader election guarantees one leader per term — Lumi breeze</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./template.css">
 </head>
 <body>
@@ -16,36 +16,32 @@
       <h1 class="doc-title">Raft leader election guarantees one leader per term</h1>
       <div class="doc-meta">
         <div class="doc-meta-items">
-          <span class="doc-badge">CS 242 · Study monograph</span>
+          <span class="doc-badge">CS 242 · Technical brief</span>
           <span class="doc-meta-sep" aria-hidden="true">·</span>
           <span>Replication and fault tolerance</span>
           <span class="doc-meta-sep" aria-hidden="true">·</span>
           <span>Ongaro &amp; Ousterhout (2014)</span>
         </div>
-        <button type="button" class="doc-control" id="dirToggle" aria-pressed="false" aria-label="Switch document layout direction to RTL">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2.5 5h11M10.5 2.5 13.5 5l-3 2.5"/>
-            <path d="M13.5 11h-11M5.5 8.5 2.5 11l3 2.5"/>
-          </svg>
+        <button type="button" class="doc-control no-print" id="dirToggle" aria-pressed="false" aria-label="Switch document layout direction to RTL">
           <span id="dirToggleLabel">Preview RTL</span>
         </button>
         <span id="dirStatus" class="sr-only" aria-live="polite"></span>
       </div>
 
       <section class="thesis-plate" aria-label="Core thesis and quantitative bounds">
-        <p class="thesis-claim">Raft elects at most one leader per numbered term by restricting every server to a single persisted vote and requiring a strict majority quorum, while randomized timeouts dissolve split votes without wall-clock synchronization.</p>
+        <p class="thesis-claim">Raft elects at most one leader per numbered term by restricting every server to a single persisted vote and requiring a strict majority quorum, while randomized timeouts dissolve split votes without synchronized clocks.</p>
         <dl class="thesis-metrics">
           <div class="thesis-metric">
             <dt class="thesis-metric-label">Minimum quorum</dt>
-            <dd class="thesis-metric-value">Q = floor(N / 2) + 1</dd>
+            <dd class="thesis-metric-value">&lfloor;N/2&rfloor; + 1</dd>
           </div>
           <div class="thesis-metric">
-            <dt class="thesis-metric-label">Typical election timeout</dt>
+            <dt class="thesis-metric-label">Election timeout window</dt>
             <dd class="thesis-metric-value">150–300 ms</dd>
           </div>
           <div class="thesis-metric">
-            <dt class="thesis-metric-label">Persisted votes per term</dt>
-            <dd class="thesis-metric-value">&le; 1 vote / server</dd>
+            <dt class="thesis-metric-label">Persisted votes / server</dt>
+            <dd class="thesis-metric-value">&le; 1 / term</dd>
           </div>
         </dl>
       </section>
@@ -53,21 +49,15 @@
 
     <article class="doc-body">
       <h2>Logical terms let servers detect stale leaders without synchronized clocks</h2>
-      <p>Raft splits consensus into leader election, log replication, and safety <span class="source-tag">Ongaro &amp; Ousterhout, §5</span>. Time moves forward in consecutive integers called <mark>terms</mark>. Each term starts with an election, and servers reject any message carrying a term smaller than their local <code>currentTerm</code> <span class="source-tag">§5.1</span>.</p>
+      <p>Raft splits consensus into leader election, log replication, and safety <span class="source-tag">Ongaro &amp; Ousterhout, §5</span>. Time advances in consecutive integers called <mark>terms</mark>. Each term opens with an election, and servers reject any RPC carrying a term smaller than their local <code>currentTerm</code> <span class="source-tag">§5.1</span>.</p>
 
       <div class="callout callout-note">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="10" cy="10" r="8"/>
-            <path d="M10 9v4.5M10 6.5h.01"/>
-          </svg>
-          <span>Three mutually exclusive server roles</span>
-        </div>
-        <p>Every server operates as a follower, a candidate, or a leader. Followers remain passive: they send no RPCs on their own, answer <code>RequestVote</code> and <code>AppendEntries</code> calls, and reset their election timer on valid leader contact. When a follower times out, it becomes a candidate, increments <code>currentTerm</code>, votes for itself, and broadcasts <code>RequestVote</code> in parallel. A candidate that collects a strict majority becomes the leader, handles all client writes, and emits periodic empty <code>AppendEntries</code> heartbeats to suppress competing elections <span class="source-tag">§5.1</span>.</p>
+        <div class="callout-title"><span class="callout-kicker">Definition</span><span>Three mutually exclusive server roles</span></div>
+        <p>Every server operates as a follower, a candidate, or a leader. Followers remain passive, answer <code>RequestVote</code> and <code>AppendEntries</code> calls, and reset their election timer on valid leader contact. When a follower times out, it increments <code>currentTerm</code>, votes for itself, and broadcasts <code>RequestVote</code>. A candidate that gathers a strict majority becomes leader and emits periodic empty <code>AppendEntries</code> heartbeats to suppress rival elections <span class="source-tag">§5.1</span>.</p>
       </div>
 
       <figure class="diagram-figure">
-        <svg viewBox="0 0 680 232" role="img" aria-labelledby="raft-state-title raft-state-desc">
+        <svg viewBox="0 0 680 212" role="img" aria-labelledby="raft-state-title raft-state-desc">
           <title id="raft-state-title">Raft server role transition diagram</title>
           <desc id="raft-state-desc">Followers time out to become Candidates; Candidates become Leaders upon receiving a majority of votes, restart a new term on split vote, or step back to Follower upon hearing from a valid leader or higher term. Leaders step down to Follower when discovering a higher term.</desc>
           <defs>
@@ -85,34 +75,34 @@
             </marker>
           </defs>
 
-          <path class="diag-edge-accent" d="M 308 80 C 308 32, 372 32, 372 75" marker-end="url(#arrow-accent)"/>
-          <text class="diag-label diag-label-accent" x="340" y="25" text-anchor="middle">split vote: new term</text>
+          <path class="diag-edge-accent" d="M 308 72 C 308 26, 372 26, 372 67" marker-end="url(#arrow-accent)"/>
+          <text class="diag-label diag-label-accent" x="340" y="20" text-anchor="middle">split vote: new term</text>
 
-          <line class="diag-edge-primary" x1="178" y1="109" x2="262" y2="109" marker-end="url(#arrow-primary)"/>
-          <text class="diag-label diag-label-primary" x="220" y="97" text-anchor="middle">timeout</text>
+          <line class="diag-edge-primary" x1="178" y1="99" x2="262" y2="99" marker-end="url(#arrow-primary)"/>
+          <text class="diag-label diag-label-primary" x="220" y="88" text-anchor="middle">timeout</text>
 
-          <line class="diag-edge-secondary" x1="413" y1="109" x2="497" y2="109" marker-end="url(#arrow-secondary)"/>
-          <text class="diag-label diag-label-secondary" x="455" y="97" text-anchor="middle">majority</text>
+          <line class="diag-edge-primary" x1="413" y1="99" x2="497" y2="99" marker-end="url(#arrow-primary)"/>
+          <text class="diag-label diag-label-primary" x="455" y="88" text-anchor="middle">majority</text>
 
-          <path class="diag-edge" d="M 304 138 Q 214 176 134 142" marker-end="url(#arrow-muted)"/>
-          <text class="diag-sublabel" x="219" y="172" text-anchor="middle">leader or higher term</text>
+          <path class="diag-edge" d="M 304 126 Q 214 162 134 130" marker-end="url(#arrow-muted)"/>
+          <text class="diag-sublabel" x="219" y="158" text-anchor="middle">leader or higher term</text>
 
-          <path class="diag-edge-dashed" d="M 575 138 Q 340 232 105 143" marker-end="url(#arrow-muted)"/>
-          <text class="diag-sublabel" x="340" y="210" text-anchor="middle">discovers higher term (term' &gt; currentTerm)</text>
+          <path class="diag-edge-dashed" d="M 575 126 Q 340 212 105 131" marker-end="url(#arrow-muted)"/>
+          <text class="diag-sublabel" x="340" y="194" text-anchor="middle">discovers higher term (term' &gt; currentTerm)</text>
 
-          <rect class="diag-node-primary" x="32" y="80" width="146" height="58"/>
-          <text class="diag-title" x="105" y="106" text-anchor="middle">Follower</text>
-          <text class="diag-sublabel" x="105" y="124" text-anchor="middle">passive responder</text>
+          <rect class="diag-node" x="32" y="72" width="146" height="54"/>
+          <text class="diag-title" x="105" y="96" text-anchor="middle">Follower</text>
+          <text class="diag-sublabel" x="105" y="114" text-anchor="middle">passive responder</text>
 
-          <rect class="diag-node-accent" x="267" y="80" width="146" height="58"/>
-          <text class="diag-title" x="340" y="106" text-anchor="middle">Candidate</text>
-          <text class="diag-sublabel" x="340" y="124" text-anchor="middle">requests votes</text>
+          <rect class="diag-node-secondary" x="267" y="72" width="146" height="54"/>
+          <text class="diag-title" x="340" y="96" text-anchor="middle">Candidate</text>
+          <text class="diag-sublabel" x="340" y="114" text-anchor="middle">requests votes</text>
 
-          <rect class="diag-node-secondary" x="502" y="80" width="146" height="58"/>
-          <text class="diag-title" x="575" y="106" text-anchor="middle">Leader</text>
-          <text class="diag-sublabel" x="575" y="124" text-anchor="middle">sends heartbeats</text>
+          <rect class="diag-node-primary" x="502" y="72" width="146" height="54"/>
+          <text class="diag-title diag-label-primary" x="575" y="96" text-anchor="middle">Leader</text>
+          <text class="diag-sublabel" x="575" y="114" text-anchor="middle">sends heartbeats</text>
         </svg>
-        <figcaption><span class="fig-label">Figure 1.</span> Leaders step down immediately whenever an RPC exposes a strictly higher term (dashed edge). Adapted from Ongaro &amp; Ousterhout (2014), Fig. 4.</figcaption>
+        <figcaption><span class="fig-label">Figure 1.</span> Leaders step down immediately whenever any RPC exposes a strictly higher term (dashed edge). Adapted from Ongaro &amp; Ousterhout (2014), Fig. 4.</figcaption>
       </figure>
 
       <h2>Every role change follows a timeout or a strictly newer term</h2>
@@ -131,7 +121,7 @@
           <tbody>
             <tr>
               <td>Follower</td>
-              <td>Election timeout elapses without valid heartbeat or vote grant</td>
+              <td>Election timeout elapses without heartbeat or vote grant</td>
               <td>Candidate</td>
               <td>Increment <code>currentTerm</code>, persist <code>votedFor = self</code>, broadcast <code>RequestVote</code></td>
             </tr>
@@ -145,7 +135,7 @@
               <td>Candidate</td>
               <td>Collects votes from strict majority <code>Q</code></td>
               <td>Leader</td>
-              <td>Initialize volatile leader state; emit immediate empty <code>AppendEntries</code></td>
+              <td>Initialize leader state; emit immediate empty <code>AppendEntries</code></td>
             </tr>
             <tr>
               <td>Candidate</td>
@@ -170,13 +160,13 @@
       </div>
 
       <h2>Strict majority overlap prevents two leaders in the same term</h2>
-      <p>Two rules enforce the <mark>Election Safety Property</mark> <span class="source-tag">§5.2</span>. First, each server persists at most one vote per term on stable storage. Second, victory requires a strict majority <code>Q</code>, so any two winning coalitions share at least one overlapping server that cannot vote twice.</p>
+      <p>Two rules enforce the <mark>Election Safety Property</mark> <span class="source-tag">§5.2</span>. Each server persists at most one vote per term on stable storage, and victory requires a strict majority <code>Q</code>, so any two winning coalitions share at least one overlapping server that cannot vote twice.</p>
 
       <div class="callout callout-formula">
         <div class="callout-title">Quorum and election timing constraints</div>
         <div class="formula-expr">Q = floor(N / 2) + 1 &nbsp;&nbsp;&rArr;&nbsp;&nbsp; |Q&#8321; &cap; Q&#8322;| &ge; 1</div>
         <div class="formula-expr">broadcastTime &nbsp;&laquo;&nbsp; electionTimeout &nbsp;&laquo;&nbsp; MTBF</div>
-        <p class="formula-note">Measured deployments reported in Ongaro &amp; Ousterhout (§5.6) operate with <code>broadcastTime</code> of 0.5–20 ms, <code>electionTimeout</code> of 150–300 ms, and MTBF measured in months.</p>
+        <p class="formula-note">Deployments reported in Ongaro &amp; Ousterhout (§5.6) run with <code>broadcastTime</code> of 0.5–20 ms, <code>electionTimeout</code> of 150–300 ms, and MTBF measured in months.</p>
       </div>
 
       <div class="table-wrap" tabindex="0" role="region" aria-label="Quorum fault tolerance configurations">
@@ -223,66 +213,30 @@
         </table>
       </div>
 
-      <blockquote>
-        <p>Randomizing election timeouts inside a fixed interval such as 150–300 ms resolves split votes rapidly without coordinating a ranking protocol or backoff tree.</p>
-        <cite>Paraphrased from Ongaro &amp; Ousterhout, USENIX ATC 2014, §5.2</cite>
-      </blockquote>
-
       <h2>Five-node trace: S3 replaces crashed leader S1 in Term 5</h2>
-      <p>Assume a five-node cluster (<code>N = 5</code>, <code>Q = 3</code>) running in Term 4 under leader <code>S1</code>, with every node log ending at index <code>12</code> (term <code>4</code>). The timeout values below illustrate one realistic election sequence.</p>
+      <p>Assume a five-node cluster (<code>N = 5</code>, <code>Q = 3</code>) in Term 4 under leader <code>S1</code>, with every log ending at index <code>12</code> (term <code>4</code>).</p>
 
       <div class="callout callout-example">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 5h12M4 10h8M4 15h10"/>
-          </svg>
-          <span>Worked trace: S1 crash and Term 5 handoff</span>
-        </div>
+        <div class="callout-title"><span class="callout-kicker">Trace</span><span>S1 crash and Term 5 handoff</span></div>
         <div class="callout-example-body">
           <ol class="trace-list">
-            <li>
-              <span class="trace-tag">t=4 · crash</span>
-              <span>Leader <code>S1</code> crashes silently. Surviving timers stand at <code>S3=172 ms</code>, <code>S2=218 ms</code>, <code>S4=241 ms</code>, and <code>S5=268 ms</code>.</span>
-            </li>
-            <li>
-              <span class="trace-tag">t=5 · start</span>
-              <span>At <code>172 ms</code>, <code>S3</code> increments <code>currentTerm</code> to 5, persists <code>votedFor = S3</code> (1 of 3 votes), and sends <code>RequestVote(term=5, candidateId=S3, lastLogIndex=12, lastLogTerm=4)</code>.</span>
-            </li>
-            <li>
-              <span class="trace-tag">t=5 · grant</span>
-              <span><code>S2</code> and <code>S4</code> see <code>5 &gt; 4</code>, advance to Term 5, confirm log completeness, persist <code>votedFor = S3</code>, reset timers, and reply <code>voteGranted=True</code>.</span>
-            </li>
-            <li>
-              <span class="trace-tag">t=5 · win</span>
-              <span><code>S3</code> reaches quorum (<code>S3, S2, S4</code>) before <code>S5</code> responds. It becomes leader and emits empty <code>AppendEntries(term=5, leaderId=S3)</code> heartbeats.</span>
-            </li>
-            <li>
-              <span class="trace-tag">t=5 · sync</span>
-              <span>When <code>S1</code> reboots claiming Term 4, any heartbeat from <code>S3</code> exposes <code>term=5 &gt; 4</code> and demotes <code>S1</code> back to follower.</span>
-            </li>
+            <li><span class="trace-tag">t=4 · crash</span><span>Leader <code>S1</code> crashes silently. Surviving timers stand at <code>S3=172 ms</code>, <code>S2=218 ms</code>, <code>S4=241 ms</code>, <code>S5=268 ms</code>.</span></li>
+            <li><span class="trace-tag">t=5 · start</span><span>At <code>172 ms</code>, <code>S3</code> advances <code>currentTerm</code> to 5, persists <code>votedFor = S3</code>, and sends <code>RequestVote(term=5, lastLogIndex=12, lastLogTerm=4)</code>.</span></li>
+            <li><span class="trace-tag">t=5 · grant</span><span><code>S2</code> and <code>S4</code> see <code>5 &gt; 4</code>, confirm log freshness, persist <code>votedFor = S3</code>, reset timers, and reply <code>voteGranted=True</code>.</span></li>
+            <li><span class="trace-tag">t=5 · win</span><span><code>S3</code> reaches quorum (<code>S3, S2, S4</code>) and emits empty <code>AppendEntries(term=5, leaderId=S3)</code> heartbeats.</span></li>
+            <li><span class="trace-tag">t=5 · sync</span><span>When <code>S1</code> reboots claiming Term 4, any heartbeat from <code>S3</code> exposes <code>term=5 &gt; 4</code> and demotes <code>S1</code> to follower.</span></li>
           </ol>
         </div>
       </div>
 
       <div class="callout callout-tip">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 2.5a5 5 0 0 0-3 9v2a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2a5 5 0 0 0-3-9zM8 17h4"/>
-          </svg>
-          <span>Size timeout windows at [T, 2T]</span>
-        </div>
+        <div class="callout-title"><span class="callout-kicker">Tuning</span><span>Size timeout windows at [T, 2T]</span></div>
         <p>Sample election timeouts uniformly from <code>[T, 2T]</code> with <code>T</code> well above the heartbeat interval. Pairing a 50 ms heartbeat with a 150–300 ms timeout absorbs ordinary network jitter without delaying recovery <span class="source-tag">§5.6</span>.</p>
       </div>
 
       <div class="callout callout-warning">
-        <div class="callout-title">
-          <svg class="callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 3 2.5 16.5h15L10 3z"/>
-            <path d="M10 8v4M10 14.3h.01"/>
-          </svg>
-          <span>Skipping durable writes breaks Election Safety</span>
-        </div>
-        <p>Identical timeouts cause repeated split votes. A more severe bug occurs when a node grants a vote before flushing <code>currentTerm</code> and <code>votedFor</code> to disk: after a crash and restart, it can cast a second vote in the same term and elect a rival leader.</p>
+        <div class="callout-title"><span class="callout-kicker">Hazard</span><span>Skipping durable writes breaks Election Safety</span></div>
+        <p>Identical timeouts cause repeated split votes. A more severe bug occurs when a node grants a vote before flushing <code>currentTerm</code> and <code>votedFor</code> to disk: after a restart, it can cast a second vote in the same term and elect a rival leader.</p>
       </div>
 
       <h2>Receiver logic checks term first, then log completeness</h2>
@@ -294,51 +248,34 @@
           <span>Python pseudocode</span>
         </div>
         <pre><code><span class="tok-kw">def</span> <span class="tok-fn">handle_request_vote</span>(self, term, candidate_id, last_log_idx, last_log_term):
-    <span class="tok-cmt"># Reject stale terms immediately</span>
     <span class="tok-kw">if</span> term <span class="tok-op">&lt;</span> self.current_term:
         <span class="tok-kw">return</span> {<span class="tok-str">"term"</span>: self.current_term, <span class="tok-str">"vote_granted"</span>: <span class="tok-num">False</span>}
 
-    <span class="tok-cmt"># Step down whenever a strictly newer term arrives</span>
     <span class="tok-kw">if</span> term <span class="tok-op">&gt;</span> self.current_term:
-        self.current_term <span class="tok-op">=</span> term
-        self.role <span class="tok-op">=</span> <span class="tok-num">FOLLOWER</span>
-        self.voted_for <span class="tok-op">=</span> <span class="tok-num">None</span>
+        self.current_term, self.role, self.voted_for <span class="tok-op">=</span> term, <span class="tok-num">FOLLOWER</span>, <span class="tok-num">None</span>
         self.<span class="tok-fn">persist_state</span>()
 
-    <span class="tok-cmt"># §5.4.1 Log completeness: compare term first, then index</span>
     my_term, my_idx <span class="tok-op">=</span> self.<span class="tok-fn">last_log_meta</span>()
-    log_ok <span class="tok-op">=</span> (last_log_term <span class="tok-op">&gt;</span> my_term) <span class="tok-kw">or</span> (
-        last_log_term <span class="tok-op">==</span> my_term <span class="tok-kw">and</span> last_log_idx <span class="tok-op">&gt;=</span> my_idx
-    )
-
-    <span class="tok-cmt"># Grant at most one vote per term</span>
-    can_vote <span class="tok-op">=</span> (self.voted_for <span class="tok-kw">is</span> <span class="tok-num">None</span>) <span class="tok-kw">or</span> (self.voted_for <span class="tok-op">==</span> candidate_id)
+    log_ok <span class="tok-op">=</span> (last_log_term <span class="tok-op">&gt;</span> my_term) <span class="tok-kw">or</span> (last_log_term <span class="tok-op">==</span> my_term <span class="tok-kw">and</span> last_log_idx <span class="tok-op">&gt;=</span> my_idx)
+    can_vote <span class="tok-op">=</span> self.voted_for <span class="tok-kw">in</span> (<span class="tok-num">None</span>, candidate_id)
     <span class="tok-kw">if</span> can_vote <span class="tok-kw">and</span> log_ok:
         self.voted_for <span class="tok-op">=</span> candidate_id
         self.<span class="tok-fn">persist_state</span>()
         self.<span class="tok-fn">reset_election_timer</span>()
         <span class="tok-kw">return</span> {<span class="tok-str">"term"</span>: self.current_term, <span class="tok-str">"vote_granted"</span>: <span class="tok-num">True</span>}
-
     <span class="tok-kw">return</span> {<span class="tok-str">"term"</span>: self.current_term, <span class="tok-str">"vote_granted"</span>: <span class="tok-num">False</span>}</code></pre>
       </div>
 
-      <h2>Persian summary: isolated LTR identifiers inside RTL prose</h2>
       <div class="callout callout-note" dir="rtl" lang="fa">
-        <div class="callout-title">چکیده دوزبانه و بررسی ایزوله‌سازی جهت متن</div>
+        <div class="callout-title">چکیدهٔ دوزبانه و ایزوله‌سازی جهت متن</div>
         <p>در الگوریتم Raft، هر سرور در یک دوره (<code dir="ltr" class="bidi-ltr">term</code>) تنها یک رأی می‌دهد و باید پیش از ارسال پاسخ <code dir="ltr" class="bidi-ltr">RequestVote</code>، مقدار <code dir="ltr" class="bidi-ltr">votedFor</code> را روی حافظهٔ ماندگار ذخیره کند تا <mark>ایمنی انتخاب</mark> نقض نشود <span class="source-tag">Ongaro &amp; Ousterhout, §5.2</span>.</p>
       </div>
 
       <h2>Check your understanding before moving to log replication</h2>
       <ul class="task-list">
-        <li class="task-item">
-          <label><input type="checkbox" checked><span>State all three Raft roles and name the trigger for every transition edge.</span></label>
-        </li>
-        <li class="task-item">
-          <label><input type="checkbox"><span>Explain why <code>lastLogTerm</code> takes priority over <code>lastLogIndex</code> inside <code>RequestVote</code>.</span></label>
-        </li>
-        <li class="task-item">
-          <label><input type="checkbox"><span>Verify why <code>currentTerm</code> and <code>votedFor</code> must be fsynced before replying with a vote grant.</span></label>
-        </li>
+        <li class="task-item"><label><input type="checkbox" checked><span>State all three Raft roles and name the trigger for every transition edge.</span></label></li>
+        <li class="task-item"><label><input type="checkbox"><span>Explain why <code>lastLogTerm</code> takes priority over <code>lastLogIndex</code> inside <code>RequestVote</code>.</span></label></li>
+        <li class="task-item"><label><input type="checkbox"><span>Verify why <code>currentTerm</code> and <code>votedFor</code> must be fsynced before replying with a vote grant.</span></label></li>
       </ul>
 
       <h3>Compare quorum tolerance at N = 4 and N = 5</h3>
@@ -348,16 +285,14 @@
       </div>
       <p class="field-hint">Hint: compare crash tolerance <code>f = N - Q</code> across rows 1 through 3 of the scaling table above.</p>
 
-      <div class="page-break" aria-hidden="true"></div>
-
       <div class="callout callout-summary">
         <div class="callout-title">Implications for log replication</div>
-        <p>Because election safety guarantees at most one leader per term and forces candidates to hold every committed entry, log replication only ever flows one way: from leader to followers. Next, implement the <code>AppendEntries</code> consistency check (<code>prevLogIndex</code> and <code>prevLogTerm</code>) and verify that a newly elected leader commits entries from prior terms only after committing an entry from its own term (§5.4.2).</p>
+        <p>Because election safety guarantees at most one leader per term and forces candidates to hold every committed entry, log replication only ever flows from leader to followers. Next, implement the <code>AppendEntries</code> consistency check (<code>prevLogIndex</code> and <code>prevLogTerm</code>) and verify that a newly elected leader commits prior-term entries only after committing an entry from its own term (§5.4.2).</p>
       </div>
     </article>
 
     <footer class="doc-footer">
-      <span>Lumi enhanced template · <strong>breeze</strong></span>
+      <span>Lumi template · <strong>breeze</strong> (modern technical brief)</span>
       <span><a href="./style-guide.html">Living style guide</a></span>
     </footer>
   </main>
@@ -370,6 +305,7 @@
       btn.addEventListener('click', function () {
         const isRtl = document.documentElement.dir === 'rtl';
         document.documentElement.dir = isRtl ? 'ltr' : 'rtl';
+        document.documentElement.lang = isRtl ? 'en' : 'fa';
         btn.setAttribute('aria-pressed', String(!isRtl));
         btn.setAttribute(
           'aria-label',

@@ -182,6 +182,86 @@ class TestPersianTypographyAndCSSDiscipline(unittest.TestCase):
                 self.assertIn("--space-1:", css)
                 self.assertIn("--space-4:", css)
 
+    def test_distinct_typography_and_no_banned_fonts(self) -> None:
+        expected_display = {
+            "breeze": "Plus Jakarta Sans",
+            "folio": "Source Serif 4",
+            "spark": "Barlow Condensed",
+            "chalk": "Work Sans",
+            "sketch": "Outfit",
+            "margin": "Source Sans 3",
+        }
+        self.assertEqual(len(set(expected_display.values())), len(TEMPLATES), "Display fonts must be unique")
+        banned_patterns = (
+            r"['\"]Inter['\"]",
+            r"family=Inter\b",
+            r"['\"]Calibri['\"]",
+            r"#6D28D9",
+        )
+        for tpl, font_name in expected_display.items():
+            css = strip_css_comments((TEMPLATES_DIR / tpl / "template.css").read_text(encoding="utf-8"))
+            with self.subTest(template=tpl):
+                self.assertIn(font_name, css, f"Expected display font '{font_name}' in {tpl}/template.css")
+                for pat in banned_patterns:
+                    self.assertNotRegex(css, pat, f"Banned token {pat} found in {tpl}/template.css")
+                for fn in ("sample.html", "style-guide.html"):
+                    html = (TEMPLATES_DIR / tpl / fn).read_text(encoding="utf-8")
+                    for pat in banned_patterns:
+                        self.assertNotRegex(html, pat, f"Banned token {pat} found in {tpl}/{fn}")
+        master_design = (TEMPLATES_DIR / "DESIGN.md").read_text(encoding="utf-8")
+        for pat in banned_patterns:
+            self.assertNotRegex(master_design, pat, f"Banned token {pat} found in templates/DESIGN.md")
+
+    def test_live_shared_palettes_and_exporter_css_parity(self) -> None:
+        shared_palettes = ("sky", "matcha", "latte", "berry", "coral")
+        required_exporter_selectors = (
+            ".source-tag",
+            ".callout-note",
+            ".callout-warning",
+            ".answer-box",
+            ".task-list",
+            ".page-break",
+        )
+        for tpl in TEMPLATES:
+            css = strip_css_comments((TEMPLATES_DIR / tpl / "template.css").read_text(encoding="utf-8"))
+            sg = (TEMPLATES_DIR / tpl / "style-guide.html").read_text(encoding="utf-8")
+            with self.subTest(template=tpl):
+                for sel in required_exporter_selectors:
+                    self.assertIn(sel, css, f"Missing exporter selector {sel} in {tpl}/template.css")
+                if tpl == "chalk":
+                    self.assertIn(':root[data-palette]', css, "chalk must explicitly lock [data-palette]")
+                else:
+                    for pal in shared_palettes:
+                        self.assertIn(
+                            f':root[data-palette="{pal}"]',
+                            css,
+                            f"Missing live shared palette override '{pal}' in {tpl}/template.css",
+                        )
+                    self.assertIn('id="paletteSelect"', sg, f"Missing live palette switcher in {tpl}/style-guide.html")
+
+        # Archetype-specific structural assertions
+        sketch_css = strip_css_comments((TEMPLATES_DIR / "sketch" / "template.css").read_text(encoding="utf-8"))
+        self.assertIn(".title-block", sketch_css)
+        self.assertIn(".answer-box-grid", sketch_css)
+        self.assertIn(".answer-box-blank", sketch_css)
+        self.assertRegex(sketch_css, r"\.exercise-block\s*\{[^}]*break-inside:\s*avoid")
+
+        margin_css = strip_css_comments((TEMPLATES_DIR / "margin" / "template.css").read_text(encoding="utf-8"))
+        self.assertIn(".is-blank-cues", margin_css)
+        cornell_row_blocks = re.findall(r"(?m)^\.cornell-row\s*\{([^}]*)\}", margin_css)
+        for block in cornell_row_blocks:
+            self.assertNotIn("break-inside: avoid", block, "margin .cornell-row must allow cross-page breaks")
+
+        breeze_css = strip_css_comments((TEMPLATES_DIR / "breeze" / "template.css").read_text(encoding="utf-8"))
+        self.assertIn(".thesis-plate", breeze_css)
+
+        folio_css = strip_css_comments((TEMPLATES_DIR / "folio" / "template.css").read_text(encoding="utf-8"))
+        self.assertIn(".chapter-num", folio_css)
+        self.assertEqual((extract_css_var(folio_css, "--bg") or "").upper(), "#FFFFFF")
+
+        spark_css = strip_css_comments((TEMPLATES_DIR / "spark" / "template.css").read_text(encoding="utf-8"))
+        self.assertIn(".sec-num", spark_css)
+
 
 class TestPDFAndWCAG22(unittest.TestCase):
     def test_dual_engine_pdf_rules(self) -> None:

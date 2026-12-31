@@ -6,7 +6,7 @@
   <title>Thermodynamics: energy balance and the Carnot ceiling | chalk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800;900&family=Work+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./template.css">
 </head>
 <body>
@@ -22,20 +22,21 @@
       </div>
       <div class="doc-meta">
         <span class="doc-badge" data-i18n="badge">Print edition</span>
+        <span class="doc-meta-sep" aria-hidden="true">|</span>
         <span data-i18n="course">PHYS 202 · Thermal physics</span>
         <span class="doc-meta-sep" aria-hidden="true">|</span>
         <span data-i18n="lectures">Lectures 11 to 12</span>
         <span class="doc-meta-sep" aria-hidden="true">|</span>
-        <span data-i18n="dirLabel">LTR · Zero-fill graphite</span>
+        <span data-i18n="dirLabel">Zero-fill photocopy sheet</span>
       </div>
     </header>
 
     <div class="stroke-key" role="note" aria-label="Stroke grammar key">
       <span class="stroke-key-label" data-i18n="sk-label">Stroke key:</span>
-      <span class="stroke-key-item"><span class="stroke-chip is-def" aria-hidden="true"></span><span data-i18n="sk-def">Definition</span></span>
-      <span class="stroke-key-item"><span class="stroke-chip is-law" aria-hidden="true"></span><span data-i18n="sk-law">Law</span></span>
-      <span class="stroke-key-item"><span class="stroke-chip is-pitfall" aria-hidden="true"></span><span data-i18n="sk-pitfall">Pitfall</span></span>
-      <span class="stroke-key-item"><span class="stroke-chip is-tip" aria-hidden="true"></span><span data-i18n="sk-tip">Heuristic</span></span>
+      <span class="stroke-key-item"><span class="stroke-chip is-def" aria-hidden="true"></span><span data-i18n="sk-def">Definition (5px solid)</span></span>
+      <span class="stroke-key-item"><span class="stroke-chip is-law" aria-hidden="true"></span><span data-i18n="sk-law">Law (6px double)</span></span>
+      <span class="stroke-key-item"><span class="stroke-chip is-pitfall" aria-hidden="true"></span><span data-i18n="sk-pitfall">Pitfall (dashed)</span></span>
+      <span class="stroke-key-item"><span class="stroke-chip is-tip" aria-hidden="true"></span><span data-i18n="sk-tip">Heuristic (dotted)</span></span>
       <span class="stroke-key-item"><span class="stroke-chip is-example" aria-hidden="true"></span><span data-i18n="sk-example">Worked case</span></span>
       <span class="stroke-key-item"><span class="stroke-chip is-action" aria-hidden="true"></span><span data-i18n="sk-action">Next action</span></span>
     </div>
@@ -80,7 +81,7 @@
           Standard ideal-gas problems hold one variable constant or eliminate heat flow entirely <span class="source-tag">[Halliday 11e, Ch. 18]</span>. Table 1 lists the resulting simplifications under the physics sign convention.
         </p>
 
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Ideal gas processes table">
           <table>
             <caption data-i18n="tbl-caption">Table 1. Quasi-static ideal-gas processes (physics convention, n moles).</caption>
             <thead>
@@ -93,34 +94,10 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td data-i18n="proc-iso-b">Isobaric</td>
-                <td><span class="bidi-ltr">ΔP = 0</span></td>
-                <td class="num"><span class="bidi-ltr">P(V<sub>f</sub> − V<sub>i</sub>)</span></td>
-                <td class="num"><span class="bidi-ltr">nC<sub>P</sub>ΔT</span></td>
-                <td class="num"><span class="bidi-ltr">nC<sub>V</sub>ΔT</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="proc-iso-c">Isochoric</td>
-                <td><span class="bidi-ltr">ΔV = 0</span></td>
-                <td class="num"><span class="bidi-ltr">0</span></td>
-                <td class="num"><span class="bidi-ltr">nC<sub>V</sub>ΔT</span></td>
-                <td class="num"><span class="bidi-ltr">Q</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="proc-iso-t">Isothermal</td>
-                <td><span class="bidi-ltr">ΔT = 0</span></td>
-                <td class="num"><span class="bidi-ltr">nRT ln(V<sub>f</sub>/V<sub>i</sub>)</span></td>
-                <td class="num"><span class="bidi-ltr">W</span></td>
-                <td class="num"><span class="bidi-ltr">0</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="proc-adia">Adiabatic</td>
-                <td><span class="bidi-ltr">Q = 0</span></td>
-                <td class="num"><span class="bidi-ltr">−ΔU</span></td>
-                <td class="num"><span class="bidi-ltr">0</span></td>
-                <td class="num"><span class="bidi-ltr">nC<sub>V</sub>ΔT</span></td>
-              </tr>
+              <tr><td data-i18n="proc-iso-b">Isobaric</td><td><span class="bidi-ltr">ΔP = 0</span></td><td class="num"><span class="bidi-ltr">P(V<sub>f</sub> − V<sub>i</sub>)</span></td><td class="num"><span class="bidi-ltr">nC<sub>P</sub>ΔT</span></td><td class="num"><span class="bidi-ltr">nC<sub>V</sub>ΔT</span></td></tr>
+              <tr><td data-i18n="proc-iso-c">Isochoric</td><td><span class="bidi-ltr">ΔV = 0</span></td><td class="num"><span class="bidi-ltr">0</span></td><td class="num"><span class="bidi-ltr">nC<sub>V</sub>ΔT</span></td><td class="num"><span class="bidi-ltr">Q</span></td></tr>
+              <tr><td data-i18n="proc-iso-t">Isothermal</td><td><span class="bidi-ltr">ΔT = 0</span></td><td class="num"><span class="bidi-ltr">nRT ln(V<sub>f</sub>/V<sub>i</sub>)</span></td><td class="num"><span class="bidi-ltr">W</span></td><td class="num"><span class="bidi-ltr">0</span></td></tr>
+              <tr><td data-i18n="proc-adia">Adiabatic</td><td><span class="bidi-ltr">Q = 0</span></td><td class="num"><span class="bidi-ltr">−ΔU</span></td><td class="num"><span class="bidi-ltr">0</span></td><td class="num"><span class="bidi-ltr">nC<sub>V</sub>ΔT</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -128,7 +105,7 @@
         <div class="callout callout-tip">
           <div class="callout-title" data-i18n="tip-title">Exam heuristic: spot the zero first</div>
           <p data-i18n="tip-body">
-            Read the prompt for three phrases before substituting numbers: <em>rigid tank</em> (<span class="bidi-ltr">W = 0</span>), <em>constant-temperature ideal gas</em> (<span class="bidi-ltr">ΔU = 0</span>), or <em>well-insulated and rapid</em> (<span class="bidi-ltr">Q = 0</span>). On a <span class="bidi-ltr">P–V</span> curve, signed work equals the area beneath the path: positive moving right, negative moving left.
+            Read the prompt for three phrases before substituting numbers: <em>rigid tank</em> (<span class="bidi-ltr">W = 0</span>), <em>constant-temperature ideal gas</em> (<span class="bidi-ltr">ΔU = 0</span>), or <em>well-insulated and rapid</em> (<span class="bidi-ltr">Q = 0</span>). On a <span class="bidi-ltr">P–V</span> curve, signed work equals the area beneath the path.
           </p>
         </div>
       </section>
@@ -141,7 +118,7 @@
         </blockquote>
 
         <p data-i18n="p-carnot">
-          Waste heat <code>Q_C</code> must exit to a cold reservoir in every cycle. A reversible Carnot engine operating between absolute temperatures <span class="bidi-ltr">T<sub>H</sub></span> and <span class="bidi-ltr">T<sub>C</sub></span> sets the upper bound <span class="source-tag">[Schroeder 2000, §4.1]</span>. Real turbines fall short because of friction and finite temperature gradients.
+          Waste heat <code>Q_C</code> must exit to a cold reservoir in every cycle. A reversible Carnot engine operating between absolute temperatures <span class="bidi-ltr">T<sub>H</sub></span> and <span class="bidi-ltr">T<sub>C</sub></span> sets the upper bound <span class="source-tag">[Schroeder 2000, §4.1]</span>.
         </p>
 
         <div class="callout callout-formula">
@@ -152,18 +129,8 @@
           </p>
         </div>
 
-        <pre dir="ltr" class="bidi-ltr"><code>import math
-
-R = 8.314  # J / (mol * K)
-
-def isothermal_work(n, t_kelvin, v_initial, v_final):
-    return n * R * t_kelvin * math.log(v_final / v_initial)
-
-def carnot_efficiency(t_cold_c, t_hot_c):
-    return 1.0 - ((t_cold_c + 273.15) / (t_hot_c + 273.15))
-
-print(f"W = {isothermal_work(1.0, 300.0, 2.0, 6.0):.2f} J")   # 2740.16 J
-print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")           # 0.6249 (62.5%)</code></pre>
+        <!-- Unboxed code block with monospace line numbers so frames remain strictly semantic -->
+        <pre dir="ltr" class="bidi-ltr"><code class="code-lines"><span class="code-line">import math</span><span class="code-line">R = 8.314  # J / (mol * K)</span><span class="code-line"></span><span class="code-line">def isothermal_work(n, t_kelvin, v_initial, v_final):</span><span class="code-line">    return n * R * t_kelvin * math.log(v_final / v_initial)</span><span class="code-line"></span><span class="code-line">def carnot_efficiency(t_cold_c, t_hot_c):</span><span class="code-line">    return 1.0 - ((t_cold_c + 273.15) / (t_hot_c + 273.15))</span><span class="code-line"></span><span class="code-line">print(f"W = {isothermal_work(1.0, 300.0, 2.0, 6.0):.2f} J")  # 2740.16 J</span><span class="code-line">print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")          # 0.6249</span></code></pre>
       </section>
 
       <section>
@@ -188,34 +155,28 @@ print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")           # 0.6249 (62.5%)<
             <desc id="fig1-desc">Hyperbolic isotherm decreasing from 1247 kPa at 2.00 L to 416 kPa at 6.00 L with diagonal monochrome hatching marking the 2.74 kJ work area.</desc>
             <defs>
               <pattern id="chalk-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#666666" stroke-width="1"/>
+                <line x1="0" y1="0" x2="0" y2="8" style="stroke: var(--diag-group-stroke);" stroke-width="1"/>
               </pattern>
             </defs>
-            <!-- Axes -->
             <line class="diag-edge" x1="68" y1="22" x2="68" y2="180"/>
             <line class="diag-edge" x1="68" y1="180" x2="462" y2="180"/>
-            <!-- Hatched work area under isotherm: V = 2 to 6 L (x = 132 to 388) -->
             <path d="M 132 180 L 132 42 Q 210 108 388 134 L 388 180 Z" fill="url(#chalk-hatch)" stroke="none"/>
-            <!-- Dashed boundary guides -->
             <line class="diag-edge-dashed" x1="68" y1="42" x2="132" y2="42"/>
             <line class="diag-edge-dashed" x1="132" y1="42" x2="132" y2="180"/>
             <line class="diag-edge-dashed" x1="68" y1="134" x2="388" y2="134"/>
             <line class="diag-edge-dashed" x1="388" y1="134" x2="388" y2="180"/>
-            <!-- Isotherm curve -->
             <path class="diag-edge-primary" d="M 110 26 Q 120 34 132 42 Q 210 108 388 134 Q 422 140 448 143"/>
-            <!-- Endpoints -->
-            <circle cx="132" cy="42" r="3.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
-            <circle cx="388" cy="134" r="3.5" fill="#000000" stroke="#000000" stroke-width="1.8"/>
-            <!-- Labels -->
-            <text x="60" y="16" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#000000" text-anchor="end">P (kPa)</text>
-            <text x="60" y="46" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1A1A1A" text-anchor="end">1247</text>
-            <text x="60" y="138" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1A1A1A" text-anchor="end">416</text>
-            <text x="132" y="198" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1A1A1A" text-anchor="middle">2.00</text>
-            <text x="388" y="198" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1A1A1A" text-anchor="middle">6.00</text>
-            <text x="260" y="216" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#000000" text-anchor="middle">Volume V (L)</text>
-            <text x="142" y="39" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#000000">Initial state (i)</text>
-            <text x="386" y="123" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#000000" text-anchor="end">Final state (f)</text>
-            <text x="235" y="161" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#000000" text-anchor="middle">W = +2.74 kJ</text>
+            <circle cx="132" cy="42" r="3.8" style="fill: var(--diag-bg); stroke: var(--diag-primary-stroke);" stroke-width="2"/>
+            <circle cx="388" cy="134" r="3.8" style="fill: var(--diag-primary-stroke); stroke: var(--diag-primary-stroke);" stroke-width="2"/>
+            <text class="diag-label diag-label-primary" x="60" y="16" text-anchor="end">P (kPa)</text>
+            <text class="diag-mono" x="60" y="46" text-anchor="end">1247</text>
+            <text class="diag-mono" x="60" y="138" text-anchor="end">416</text>
+            <text class="diag-mono" x="132" y="198" text-anchor="middle">2.00</text>
+            <text class="diag-mono" x="388" y="198" text-anchor="middle">6.00</text>
+            <text class="diag-label diag-label-primary" x="260" y="216" text-anchor="middle">Volume V (L)</text>
+            <text class="diag-label" x="142" y="39">Initial state (i)</text>
+            <text class="diag-label" x="386" y="123" text-anchor="end">Final state (f)</text>
+            <text class="diag-mono diag-label-primary" x="235" y="161" text-anchor="middle">W = +2.74 kJ</text>
           </svg>
           <figcaption data-i18n="fig1-cap">
             <strong>Figure 1.</strong> Isothermal expansion triples volume from <span class="bidi-ltr">2.00 L</span> to <span class="bidi-ltr">6.00 L</span> and delivers <span class="bidi-ltr">2.74 kJ</span> of work (hatched area) as pressure drops to one-third.
@@ -223,67 +184,12 @@ print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")           # 0.6249 (62.5%)<
           </figcaption>
         </figure>
 
-        <h3 data-i18n="h-bidi">Bilingual key terms</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="bth-en">English term</th>
-                <th scope="col" data-i18n="bth-fa">Persian equivalent</th>
-                <th scope="col" class="num" data-i18n="bth-sym">Symbol</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Internal energy</td>
-                <td dir="rtl" lang="fa">انرژی درونی (تابع حالت)</td>
-                <td class="num"><span class="bidi-ltr">U</span></td>
-              </tr>
-              <tr>
-                <td>Isothermal process</td>
-                <td dir="rtl" lang="fa">فرایند هم‌دما</td>
-                <td class="num"><span class="bidi-ltr">ΔT = 0</span></td>
-              </tr>
-              <tr>
-                <td>Adiabatic process</td>
-                <td dir="rtl" lang="fa">فرایند بی‌دررو</td>
-                <td class="num"><span class="bidi-ltr">Q = 0</span></td>
-              </tr>
-              <tr>
-                <td>Carnot efficiency</td>
-                <td dir="rtl" lang="fa">بازده کارنو</td>
-                <td class="num"><span class="bidi-ltr">η = 1 − T<sub>C</sub>/T<sub>H</sub></span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
         <h3 data-i18n="h-checklist">Verify four checkpoints before Lecture 13</h3>
         <ul class="task-list">
-          <li class="task-item">
-            <label>
-              <input type="checkbox" checked>
-              <span data-i18n="t1">Confirmed physics sign convention (<span class="bidi-ltr">ΔU = Q − W</span>) versus chemistry (<span class="bidi-ltr">ΔU = q + w</span>)</span>
-            </label>
-          </li>
-          <li class="task-item">
-            <label>
-              <input type="checkbox">
-              <span data-i18n="t2">Converted Celsius temperatures to kelvin by adding <span class="bidi-ltr">273.15</span> before dividing</span>
-            </label>
-          </li>
-          <li class="task-item">
-            <label>
-              <input type="checkbox">
-              <span data-i18n="t3">Re-derived isothermal work integral <span class="bidi-ltr">W = ∫ P dV</span> without notes</span>
-            </label>
-          </li>
-          <li class="task-item">
-            <label>
-              <input type="checkbox" disabled>
-              <span data-i18n="t4">Completed lab worksheet (opens after Lecture 13)</span>
-            </label>
-          </li>
+          <li class="task-item"><label><input type="checkbox" checked><span data-i18n="t1">Confirmed physics sign convention (<span class="bidi-ltr">ΔU = Q − W</span>) versus chemistry (<span class="bidi-ltr">ΔU = q + w</span>)</span></label></li>
+          <li class="task-item"><label><input type="checkbox"><span data-i18n="t2">Converted Celsius temperatures to kelvin by adding <span class="bidi-ltr">273.15</span> before dividing</span></label></li>
+          <li class="task-item"><label><input type="checkbox"><span data-i18n="t3">Re-derived isothermal work integral <span class="bidi-ltr">W = ∫ P dV</span> without notes</span></label></li>
+          <li class="task-item"><label><input type="checkbox" disabled><span data-i18n="t4">Completed lab worksheet (opens after Lecture 13)</span></label></li>
         </ul>
 
         <h3 data-i18n="h-ex1">Check the Carnot limit for a steam boiler</h3>
@@ -293,21 +199,19 @@ print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")           # 0.6249 (62.5%)<
         <div class="answer-box answer-box-sm" aria-label="Ruled space for Carnot efficiency calculation"></div>
       </section>
 
-      <div class="page-break" aria-hidden="true"></div>
-
       <section>
         <div class="callout callout-summary">
           <div class="callout-title" data-i18n="sum-title">Next action before Lecture 13</div>
           <p data-i18n="sum-body">
-            Confirm your boiler answer against <span class="bidi-ltr">T<sub>H</sub> = 800.15 K</span>, <span class="bidi-ltr">T<sub>C</sub> = 300.15 K</span>, and <span class="bidi-ltr">η<sub>max</sub> = 62.5%</span> (rounded from <span class="bidi-ltr">0.6249</span>). Complete Problem Set 4 items 1 to 6, and bring this printed sheet to Wednesday's recitation to derive entropy change <span class="bidi-ltr">ΔS = ∫ δQ<sub>rev</sub>/T</span>.
+            Confirm your boiler answer against <span class="bidi-ltr">T<sub>H</sub> = 800.15 K</span>, <span class="bidi-ltr">T<sub>C</sub> = 300.15 K</span>, and <span class="bidi-ltr">η<sub>max</sub> = 62.5%</span> (rounded from <span class="bidi-ltr">0.6249</span>). Complete Problem Set 4 items 1 to 6 before Wednesday's recitation.
           </p>
         </div>
       </section>
     </article>
 
     <footer class="doc-footer">
-      <span>Lumi document system · <code>chalk</code> (zero-fill graphite)</span>
-      <span>Tokens and stroke grammar: <a href="./style-guide.html">style-guide.html</a></span>
+      <span>Lumi document system · <code>chalk</code> (bold zero-fill photocopy sheet)</span>
+      <span><a href="./style-guide.html">style-guide.html</a></span>
     </footer>
   </main>
 
@@ -320,15 +224,15 @@ print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")           # 0.6249 (62.5%)<
         badge: 'نسخه چاپی',
         course: 'فیزیک ۲۰۲ · فیزیک گرمایی',
         lectures: 'جلسات ۱۱ و ۱۲',
-        dirLabel: 'RTL · گرافیت بدون پرکردن',
+        dirLabel: 'برگه فتوکپی بدون پرکردن',
         'sk-label': 'راهنمای خط:',
-        'sk-def': 'تعریف',
-        'sk-law': 'قانون',
-        'sk-pitfall': 'دام علامت',
-        'sk-tip': 'راهکار',
+        'sk-def': 'تعریف (۵px توپر)',
+        'sk-law': 'قانون (دوتایی)',
+        'sk-pitfall': 'دام علامت (خط‌چین)',
+        'sk-tip': 'راهکار (نقطه‌چین)',
         'sk-example': 'مثال حل‌شده',
         'sk-action': 'گام بعدی',
-        bluf: 'انرژی در هر فرایند گرمایی پایسته می‌ماند، اما هیچ موتور چرخه‌ای تمام گرمای جذب‌شده را به کار تبدیل نمی‌کند: قانون اول تراز انرژی (<span class="bidi-ltr">ΔU = Q − W</span>) را تعیین می‌کند و قانون دوم بازده را به سقف <span class="bidi-ltr">η = 1 − T<sub>C</sub>/T<sub>H</sub></span> بر حسب کلوین محدود می‌سازد. بررسی قرارداد علامت و یافتن متغیر صفر، مسئله‌های متداول امتحان را بدون حفظ فرمول اضافه حل می‌کند.',
+        bluf: 'انرژی در هر فرایند گرمایی پایسته می‌ماند، اما هیچ موتور چرخه‌ای تمام گرمای جذب‌شده را به کار تبدیل نمی‌کند: قانون اول تراز انرژی (<span class="bidi-ltr">ΔU = Q − W</span>) را تعیین می‌کند و قانون دوم بازده را به سقف <span class="bidi-ltr">η = 1 − T<sub>C</sub>/T<sub>H</sub></span> بر حسب کلوین محدود می‌سازد.',
         'h-first-law': 'انرژی درونی به حالت وابسته است، نه مسیر',
         'p-first-law': 'گرما و کار به مسیری وابسته‌اند که گاز میان دما و حجم طی می‌کند، اما انرژی درونی <code>U</code> یک <mark>تابع حالت</mark> است که فقط با حالت تعادلی مشخص می‌شود <span class="source-tag">[Schroeder 2000, §1.4]</span>.',
         'note-title': 'تعریف: تراز انرژی درونی',
@@ -336,7 +240,7 @@ print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")           # 0.6249 (62.5%)<
         'f1-title': 'قانون اول (قرارداد فیزیک)',
         'f1-note': '<code>Q &gt; 0</code>: گرما وارد سامانه می‌شود · <code>W &gt; 0</code>: کار توسط سامانه انجام می‌شود (انبساط، <span class="bidi-ltr">dW = P dV</span>)',
         'warn-title': 'دام قرارداد علامت: فیزیک در برابر شیمی',
-        'warn-body': 'در فیزیک، <code>W</code> کار انجام‌شده <strong>توسط</strong> سامانه است (<span class="bidi-ltr">ΔU = Q − W</span>). در شیمی، <code>w</code> کار انجام‌شده <strong>روی</strong> سامانه است (<span class="bidi-ltr">ΔU = q + w</span>). هنگام انبساط (<span class="bidi-ltr">ΔV &gt; 0</span>)، فیزیک <span class="bidi-ltr">W &gt; 0</span> و شیمی <span class="bidi-ltr">w &lt; 0</span> می‌دهد؛ مقدار <code>ΔU</code> یکسان است.',
+        'warn-body': 'در فیزیک، <code>W</code> کار انجام‌شده <strong>توسط</strong> سامانه است (<span class="bidi-ltr">ΔU = Q − W</span>). در شیمی، <code>w</code> کار انجام‌شده <strong>روی</strong> سامانه است (<span class="bidi-ltr">ΔU = q + w</span>).',
         'h-processes': 'چهار قید صفرکننده قانون اول را ساده می‌کنند',
         'p-processes': 'در مسئله‌های گاز ایده‌آل، یک متغیر ثابت نگه داشته می‌شود یا تبادل گرما صفر است <span class="source-tag">[Halliday 11e, Ch. 18]</span>.',
         'tbl-caption': 'جدول ۱. فرایندهای شبه‌استاتیک گاز ایده‌آل (قرارداد فیزیک، n مول).',
@@ -355,34 +259,26 @@ print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")           # 0.6249 (62.5%)<
         'quote-kp': '<p>ساخت موتور گرمایی چرخه‌ای که گرما را تنها از یک منبع بگیرد و تمام آن را به کار مکانیکی تبدیل کند، ناممکن است.</p><cite>بیان کلوین–پلانک، قانون دوم ترمودینامیک</cite>',
         'p-carnot': 'بیشترین بازده قابل دستیابی تنها در چرخه برگشت‌پذیر کارنو میان دماهای مطلق <span class="bidi-ltr">T<sub>H</sub></span> و <span class="bidi-ltr">T<sub>C</sub></span> برقرار است <span class="source-tag">[Schroeder 2000, §4.1]</span>.',
         'f2-title': 'بیشترین بازده گرمایی (کارنو)',
-        'f2-note': 'هر دو دمای <span class="bidi-ltr">T<sub>C</sub></span> و <span class="bidi-ltr">T<sub>H</sub></span> باید بر حسب <strong>کلوین</strong> باشند (<span class="bidi-ltr">T[K] = T[°C] + 273.15</span>).',
+        'f2-note': 'هر دو دمای <span class="bidi-ltr">T<sub>C</sub></span> و <span class="bidi-ltr">T<sub>H</sub></span> باید بر حسب <strong>کلوین</strong> باشند.',
         'h-worked': 'سه برابر شدن حجم در ۳۰۰ کلوین ۲٫۷۴ کیلوژول کار می‌دهد',
         'ex-title': 'مثال حل‌شده: انبساط هم‌دمای برگشت‌پذیر',
         'ex-setup': 'مقدار <code>ΔU</code>، <code>W</code> و <code>Q</code> را برای <span class="bidi-ltr">n = 1.00 mol</span> گاز ایده‌آل در دمای <span class="bidi-ltr">T = 300.0 K</span> از <span class="bidi-ltr">V<sub>i</sub> = 2.00 L</span> تا <span class="bidi-ltr">V<sub>f</sub> = 6.00 L</span> بیابید.',
-        'ex-steps': '<li>مقدار <span class="bidi-ltr">ΔU = 0 J</span> است چون دما ثابت است (<span class="bidi-ltr">ΔT = 0</span>).</li><li>بنویسید <span class="bidi-ltr">W = nRT ln(V<sub>f</sub>/V<sub>i</sub>) = (1.00)(8.314)(300.0) ln(6.00/2.00)</span>.</li><li>محاسبه کنید: <span class="bidi-ltr">2494.2 × 1.0986 = +2740.16 J (+2.74 kJ)</span>.</li><li>از <span class="bidi-ltr">0 = Q − W</span> گرمای جذب‌شده <span class="bidi-ltr">Q = +2.74 kJ</span> است.</li>',
-        'fig1-cap': '<strong>شکل ۱.</strong> انبساط هم‌دما حجم را از <span class="bidi-ltr">2.00 L</span> به <span class="bidi-ltr">6.00 L</span> می‌رساند و <span class="bidi-ltr">2.74 kJ</span> کار (ناحیه هاشورخورده) تولید می‌کند.',
-        'fig1-src': 'منبع: قانون گاز ایده‌آل، n = 1.00 mol، T = 300.0 K، R = 8.314 J/(mol·K) [Schroeder 2000, §1.4].',
-        'h-bidi': 'واژه‌نامه دوزبانه',
-        'bth-en': 'اصطلاح انگلیسی',
-        'bth-fa': 'معادل فارسی',
-        'bth-sym': 'نماد',
+        'ex-steps': '<li>مقدار <span class="bidi-ltr">ΔU = 0 J</span> است چون دما ثابت است.</li><li>بنویسید <span class="bidi-ltr">W = nRT ln(V<sub>f</sub>/V<sub>i</sub>)</span>.</li><li>محاسبه کنید: <span class="bidi-ltr">+2740.16 J (+2.74 kJ)</span>.</li><li>از <span class="bidi-ltr">0 = Q − W</span> گرمای جذب‌شده <span class="bidi-ltr">Q = +2.74 kJ</span> است.</li>',
+        'fig1-cap': '<strong>شکل ۱.</strong> انبساط هم‌دما حجم را از <span class="bidi-ltr">2.00 L</span> به <span class="bidi-ltr">6.00 L</span> می‌رساند و <span class="bidi-ltr">2.74 kJ</span> کار تولید می‌کند.',
+        'fig1-src': 'منبع: قانون گاز ایده‌آل [Schroeder 2000, §1.4].',
         'h-checklist': 'بررسی چهار مورد پیش از جلسه ۱۳',
-        t1: 'قرارداد علامت فیزیک (<span class="bidi-ltr">ΔU = Q − W</span>) را با شیمی (<span class="bidi-ltr">ΔU = q + w</span>) مقایسه کردم',
-        t2: 'تبدیل دماهای سلسیوس به کلوین با افزودن <span class="bidi-ltr">273.15</span> را بررسی کردم',
+        t1: 'قرارداد علامت فیزیک (<span class="bidi-ltr">ΔU = Q − W</span>) را با شیمی مقایسه کردم',
+        t2: 'تبدیل سلسیوس به کلوین با افزودن <span class="bidi-ltr">273.15</span> را بررسی کردم',
         t3: 'انتگرال کار هم‌دما <span class="bidi-ltr">W = ∫ P dV</span> را بدون نگاه کردن اثبات کردم',
         t4: 'برگه آزمایشگاه (پس از جلسه ۱۳ فعال می‌شود)',
         'h-ex1': 'بررسی سقف کارنو برای یک دیگ بخار',
-        'p-ex1': 'یک موتور گرمایی برگشت‌پذیر میان دیگ بخار <span class="bidi-ltr">527 °C</span> و چگالنده <span class="bidi-ltr">27 °C</span> کار می‌کند. بیشترین بازده نظری <span class="bidi-ltr">η<sub>max</sub></span> را بر حسب درصد بیابید.',
+        'p-ex1': 'یک موتور گرمایی برگشت‌پذیر میان دیگ بخار <span class="bidi-ltr">527 °C</span> و چگالنده <span class="bidi-ltr">27 °C</span> کار می‌کند. بیشترین بازده نظری <span class="bidi-ltr">η<sub>max</sub></span> را بیابید.',
         'sum-title': 'گام بعدی پیش از جلسه ۱۳',
-        'sum-body': 'پاسخ خود را با <span class="bidi-ltr">T<sub>H</sub> = 800.15 K</span>، <span class="bidi-ltr">T<sub>C</sub> = 300.15 K</span> و <span class="bidi-ltr">η<sub>max</sub> = 62.5%</span> (<span class="bidi-ltr">0.6249</span>) بررسی کنید. تمرین‌های ۱ تا ۶ سری ۴ را حل کنید و این برگه چاپی را برای استخراج <span class="bidi-ltr">ΔS = ∫ δQ<sub>rev</sub>/T</span> به جلسه رفع اشکال بیاورید.'
+        'sum-body': 'پاسخ خود را با <span class="bidi-ltr">η<sub>max</sub> = 62.5%</span> بررسی کنید و تمرین‌های ۱ تا ۶ سری ۴ را حل کنید.'
       };
-
       const en = {};
       const nodes = document.querySelectorAll('[data-i18n]');
-      nodes.forEach((el) => {
-        en[el.getAttribute('data-i18n')] = el.innerHTML;
-      });
-
+      nodes.forEach((el) => { en[el.getAttribute('data-i18n')] = el.innerHTML; });
       let isRtl = false;
       btn.addEventListener('click', function () {
         isRtl = !isRtl;
@@ -391,13 +287,7 @@ print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")           # 0.6249 (62.5%)<
         btn.setAttribute('aria-pressed', String(isRtl));
         btn.textContent = isRtl ? 'EN / LTR' : 'FA / RTL';
         const status = document.getElementById('dirStatus');
-        if (status) {
-          status.textContent = isRtl ? 'Reading direction switched to Persian RTL.' : 'Reading direction switched to English LTR.';
-        }
-        btn.setAttribute(
-          'aria-label',
-          isRtl ? 'Switch reading direction to English LTR' : 'Switch reading direction to Persian RTL'
-        );
+        if (status) status.textContent = isRtl ? 'Reading direction switched to Persian RTL.' : 'Reading direction switched to English LTR.';
         const dict = isRtl ? fa : en;
         nodes.forEach((el) => {
           const key = el.getAttribute('data-i18n');

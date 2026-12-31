@@ -1,37 +1,38 @@
 /* ==========================================================================
-   Lumi Template: folio (Enhanced)
-   Mode: Read — University Press Academic Textbook
-   Palette: Warm Ivory Rag Paper, Deep Oxblood, Antique Brass, Charcoal Ink
-   Standalone stylesheet — zero external template dependencies.
+   Lumi Template: folio — Contemporary University Press
+   Mode: Read — Sole Fully-Serif Academic Textbook Theme
+   Identity: Pure white paper (#FFFFFF), warm oxblood press ink (#7C2D36),
+             oversized outer-margin chapter numeral, 8.5pt ruled marginalia,
+             unshaded rules-and-indents theorems/remarks, Booktabs tables.
    ========================================================================== */
 
 :root {
-  /* Color Tokens — Rag Paper & Press Ink */
-  --bg: #FCFBF8;
+  /* Color Tokens — Pure White Book Paper & Oxblood Press Ink */
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-tonal: #F4F0E8;
+  --surface-tonal: #F6F5F3;
 
-  --primary: #7C2D36;        /* Deep oxblood / burgundy (8.88:1 on --bg) */
-  --primary-hover: #5E2028;  /* Pressed oxblood (11.85:1 on --bg) */
-  --primary-soft: #F6ECEB;   /* Whisper parchment-rose tint */
+  --primary: #7C2D36;        /* Deep oxblood (9.19:1 on #FFFFFF) */
+  --primary-hover: #5E2028;  /* Pressed oxblood (12.26:1) */
+  --primary-soft: #F6ECEB;   /* Text selection & diagram primary node only */
 
-  --secondary: #8A6232;      /* Antique brass (5.24:1 on --bg; 4.74:1 on soft) */
-  --secondary-ink: #6E4C23;  /* Deepened brass ink for small labels (6.74:1 on soft) */
-  --secondary-soft: #F5EFE4; /* Warm antique-linen tint */
+  --secondary: #8A6232;      /* Antique brass (5.42:1 on #FFFFFF) */
+  --secondary-ink: #6E4C23;  /* Deepened brass for remark & proof titles (7.72:1) */
+  --secondary-soft: #F5EFE4; /* Diagram secondary node & subtle mark */
 
-  --accent: #8C3218;         /* Venetian rust for cautions & errata (7.85:1 on --bg) */
-  --accent-soft: #F9ECE7;    /* Soft rust wash */
+  --accent: #8C3218;         /* Venetian rust for cautions & errata (8.12:1) */
+  --accent-soft: #F9ECE7;    /* Diagram accent node & error strip */
 
-  --success: #2D5A3D;        /* Library green for verified states (7.68:1 on --bg) */
-  --success-soft: #ECF3EE;   /* Soft sage wash */
+  --success: #2D5A3D;
+  --success-soft: #ECF3EE;
 
-  --text: #1C1917;           /* Charcoal press ink (16.90:1 on --bg) */
-  --text-muted: #57504A;     /* Warm umber secondary text (7.65:1 on --bg) */
+  --text: #1C1917;           /* Charcoal press ink (17.49:1 on #FFFFFF) */
+  --text-muted: #57504A;     /* Warm umber secondary text (7.92:1 on #FFFFFF) */
   --rule-ink: #2C2622;       /* Heavy booktabs & capstone rule ink */
-  --border: #DDD6C9;         /* Subtle rag hairline (decorative rules) */
-  --border-strong: #8A8073;  /* UI control & structural stroke (3.75:1 on --bg) */
+  --border: #DFDBD4;         /* Quiet hairline divider */
+  --border-strong: #7E766C;  /* Interactive & structural rule (4.43:1 on #FFFFFF) */
 
-  /* Font Stacks — deliberate editorial pairing, zero Inter/Times defaults */
+  /* Font Stacks — Sole Fully-Serif LTR Textbook Pairing */
   --font-serif-ltr: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
   --font-sans-ltr: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-rtl-display: 'Amiri', 'Noto Naskh Arabic', 'Vazirmatn', Georgia, serif;
@@ -42,8 +43,8 @@
 
   /* Diagram, Shape & Flowchart Theme — University Press Plate */
   --diag-bg: #FFFFFF;
-  --diag-node-fill: #F4F0E8;
-  --diag-node-stroke: #8A8073;
+  --diag-node-fill: #F6F5F3;
+  --diag-node-stroke: #7E766C;
   --diag-primary-fill: #F6ECEB;
   --diag-primary-stroke: #7C2D36;
   --diag-primary-text: #5E2028;
@@ -53,8 +54,8 @@
   --diag-accent-fill: #F9ECE7;
   --diag-accent-stroke: #8C3218;
   --diag-accent-text: #6B2410;
-  --diag-group-fill: #FCFBF8;
-  --diag-group-stroke: #DDD6C9;
+  --diag-group-fill: #FFFFFF;
+  --diag-group-stroke: #DFDBD4;
   --diag-edge: #2C2622;
   --diag-edge-muted: #57504A;
   --diag-text: #1C1917;
@@ -65,30 +66,31 @@
   --diag-font: var(--font-sans-ltr);
   --diag-font-mono: var(--font-mono);
 
-  /* Active Role Stacks (overridden for RTL below) */
+  /* Active Role Stacks */
   --font-body: var(--font-serif-ltr);
   --font-heading: var(--font-serif-ltr);
   --font-ui: var(--font-sans-ltr);
 
   /* Type Scale & Rhythm */
   --text-xs: 0.78rem;
-  --text-sm: 0.86rem;
-  --text-base: 1rem;         /* 16px root body for sustained reading */
+  --text-note: 0.85rem;      /* Enlarged readable marginalia (prints at 8.5pt) */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.32rem;
   --text-2xl: 1.65rem;
   --text-3xl: clamp(1.9rem, 3.2vw, 2.45rem);
 
-  --leading-tight: 1.22;
-  --leading-heading: 1.28;
-  --leading-body: 1.48;
-  --leading-note: 1.44;
+  --leading-tight: 1.2;
+  --leading-heading: 1.26;
+  --leading-body: 1.5;
+  --leading-note: 1.48;
 
   /* Layout & Marginalia Geometry */
   --measure: 66ch;
-  --margin-col: 216px;
+  --margin-col: 224px;
   --margin-gap: 44px;
-  --shell-max: 1020px;
+  --shell-max: 1030px;
 
   /* Spacing Scale */
   --space-1: 0.25rem;
@@ -101,7 +103,7 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
 
-  /* Radii — restrained press geometry */
+  /* Radii — crisp press geometry */
   --radius-none: 0px;
   --radius-sm: 2px;
   --radius-md: 4px;
@@ -113,6 +115,165 @@
   --dur-base: 220ms;
 }
 
+/* ==========================================================================
+   Shared Palette Overrides (White Paper Maintained; Press Ink Re-Tokenized)
+   ========================================================================== */
+
+:root[data-palette="sky"] {
+  --surface-tonal: #F3F6FA;
+  --primary: #0369A1;
+  --primary-hover: #074F79;
+  --primary-soft: #E2F2FC;
+  --secondary: #0E7490;
+  --secondary-ink: #11586E;
+  --secondary-soft: #E3F6FA;
+  --accent: #B45309;
+  --accent-soft: #FEF3E2;
+  --text: #0F1B2A;
+  --text-muted: #46586C;
+  --rule-ink: #1B2A3C;
+  --border: #D5E0EC;
+  --border-strong: #667A8E;
+  --diag-node-fill: #F3F6FA;
+  --diag-node-stroke: #667A8E;
+  --diag-primary-fill: #E2F2FC;
+  --diag-primary-stroke: #0369A1;
+  --diag-primary-text: #074F79;
+  --diag-secondary-fill: #E3F6FA;
+  --diag-secondary-stroke: #0E7490;
+  --diag-secondary-text: #11586E;
+  --diag-accent-fill: #FEF3E2;
+  --diag-accent-stroke: #B45309;
+  --diag-accent-text: #853D06;
+  --diag-edge: #1B2A3C;
+  --diag-text: #0F1B2A;
+  --diag-text-muted: #46586C;
+}
+
+:root[data-palette="matcha"] {
+  --surface-tonal: #F3F7F4;
+  --primary: #2E6041;
+  --primary-hover: #20472F;
+  --primary-soft: #E4F0E7;
+  --secondary: #3D6B62;
+  --secondary-ink: #2B4F48;
+  --secondary-soft: #E5F1EE;
+  --accent: #B44414;
+  --accent-soft: #FDEEE6;
+  --text: #17221B;
+  --text-muted: #4A5A4E;
+  --rule-ink: #203026;
+  --border: #D4E0D6;
+  --border-strong: #6E7F72;
+  --diag-node-fill: #F3F7F4;
+  --diag-node-stroke: #6E7F72;
+  --diag-primary-fill: #E4F0E7;
+  --diag-primary-stroke: #2E6041;
+  --diag-primary-text: #20472F;
+  --diag-secondary-fill: #E5F1EE;
+  --diag-secondary-stroke: #3D6B62;
+  --diag-secondary-text: #2B4F48;
+  --diag-accent-fill: #FDEEE6;
+  --diag-accent-stroke: #B44414;
+  --diag-accent-text: #85310D;
+  --diag-edge: #203026;
+  --diag-text: #17221B;
+  --diag-text-muted: #4A5A4E;
+}
+
+:root[data-palette="latte"] {
+  --surface-tonal: #F6F2EB;
+  --primary: #7A4B2E;
+  --primary-hover: #5C3720;
+  --primary-soft: #F5EAE1;
+  --secondary: #556847;
+  --secondary-ink: #3D4C32;
+  --secondary-soft: #EBF0E6;
+  --accent: #9A4A10;
+  --accent-soft: #FCF0E1;
+  --text: #261E18;
+  --text-muted: #5E5045;
+  --rule-ink: #362B23;
+  --border: #E0D7C9;
+  --border-strong: #827466;
+  --diag-node-fill: #F6F2EB;
+  --diag-node-stroke: #827466;
+  --diag-primary-fill: #F5EAE1;
+  --diag-primary-stroke: #7A4B2E;
+  --diag-primary-text: #5C3720;
+  --diag-secondary-fill: #EBF0E6;
+  --diag-secondary-stroke: #556847;
+  --diag-secondary-text: #3D4C32;
+  --diag-accent-fill: #FCF0E1;
+  --diag-accent-stroke: #9A4A10;
+  --diag-accent-text: #73360A;
+  --diag-edge: #362B23;
+  --diag-text: #261E18;
+  --diag-text-muted: #5E5045;
+}
+
+:root[data-palette="berry"] {
+  --surface-tonal: #F7F2F5;
+  --primary: #7A2454;
+  --primary-hover: #5C193E;
+  --primary-soft: #F6E7F0;
+  --secondary: #0F6B66;
+  --secondary-ink: #0A4F4B;
+  --secondary-soft: #E4F3F1;
+  --accent: #A3303B;
+  --accent-soft: #FBEBEC;
+  --text: #221920;
+  --text-muted: #5A4B56;
+  --rule-ink: #32252F;
+  --border: #E1D5DD;
+  --border-strong: #806F7B;
+  --diag-node-fill: #F7F2F5;
+  --diag-node-stroke: #806F7B;
+  --diag-primary-fill: #F6E7F0;
+  --diag-primary-stroke: #7A2454;
+  --diag-primary-text: #5C193E;
+  --diag-secondary-fill: #E4F3F1;
+  --diag-secondary-stroke: #0F6B66;
+  --diag-secondary-text: #0A4F4B;
+  --diag-accent-fill: #FBEBEC;
+  --diag-accent-stroke: #A3303B;
+  --diag-accent-text: #782029;
+  --diag-edge: #32252F;
+  --diag-text: #221920;
+  --diag-text-muted: #5A4B56;
+}
+
+:root[data-palette="coral"] {
+  --surface-tonal: #F9F2F0;
+  --primary: #B8402C;
+  --primary-hover: #8C2E1E;
+  --primary-soft: #FCEAE6;
+  --secondary: #0F6E67;
+  --secondary-ink: #0B514C;
+  --secondary-soft: #E4F4F2;
+  --accent: #9E4D0E;
+  --accent-soft: #FCF0E2;
+  --text: #241917;
+  --text-muted: #5D4B47;
+  --rule-ink: #352522;
+  --border: #E5D6D2;
+  --border-strong: #836E6A;
+  --diag-node-fill: #F9F2F0;
+  --diag-node-stroke: #836E6A;
+  --diag-primary-fill: #FCEAE6;
+  --diag-primary-stroke: #B8402C;
+  --diag-primary-text: #8C2E1E;
+  --diag-secondary-fill: #E4F4F2;
+  --diag-secondary-stroke: #0F6E67;
+  --diag-secondary-text: #0B514C;
+  --diag-accent-fill: #FCF0E2;
+  --diag-accent-stroke: #9E4D0E;
+  --diag-accent-text: #753808;
+  --diag-edge: #352522;
+  --diag-text: #241917;
+  --diag-text-muted: #5D4B47;
+}
+
 /* RTL Role Overrides */
 html[dir="rtl"] {
   --font-body: var(--font-rtl-body);
@@ -120,7 +281,7 @@ html[dir="rtl"] {
   --font-ui: var(--font-rtl-ui);
   --diag-font: var(--font-rtl-ui);
   --leading-body: 1.92;
-  --leading-note: 1.65;
+  --leading-note: 1.68;
 }
 
 html[dir="rtl"] h1,
@@ -167,7 +328,7 @@ html {
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -190,22 +351,71 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Document Shell & Marginalia Layout
+   Document Shell, Header & Outer-Margin Chapter Numeral
    -------------------------------------------------------------------------- */
 .doc-shell {
   width: 100%;
   max-width: var(--shell-max);
   margin-inline: auto;
-  padding: var(--space-12) var(--space-10) 5rem;
+  padding: var(--space-12) var(--space-10) 4.5rem;
 }
 
-/* Chapter Header — spans full sheet measure (prose + margin gutter) */
 .doc-header {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--margin-col);
+  column-gap: var(--margin-gap);
+  align-items: end;
   border-block-start: 3px solid var(--primary);
   border-block-end: 1px solid var(--border-strong);
   padding-block: var(--space-6) var(--space-5);
   margin-block-end: var(--space-10);
+}
+
+.doc-header-main {
+  min-width: 0;
+  grid-column: 1;
+}
+
+/* Fallback when exporter emits direct children inside .doc-header without .doc-header-main */
+.doc-header:not(:has(.chapter-num)) {
+  display: block;
+}
+
+/* Large Outer-Margin Chapter Numeral (Focal Point on Opening Page) */
+.chapter-num {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block-start: 0.15rem;
+  border-block-end: 1.5px solid var(--primary);
+  padding-block-end: var(--space-2);
+}
+
+.chapter-num-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-block-end: 0.15rem;
+}
+
+.chapter-num-value {
+  font-family: var(--font-heading);
+  font-size: clamp(3.25rem, 6vw, 4.75rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+html[dir="rtl"] .chapter-num-value {
+  letter-spacing: 0;
+  line-height: 1.05;
 }
 
 .doc-title {
@@ -256,27 +466,35 @@ html[dir="rtl"] .doc-subtitle {
   user-select: none;
 }
 
-/* Quiet unbordered typographic badge (replaces clunky uppercase box) */
 .doc-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.12rem 0.5rem;
-  border-radius: var(--radius-sm);
-  background: var(--primary-soft);
+  padding: 0.08rem 0.45rem;
+  border-radius: var(--radius-none);
+  border: 1px solid var(--primary);
+  background: transparent;
   color: var(--primary);
   font-family: var(--font-ui);
   font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1.4;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
-/* Subtle interactive control (e.g., LTR/RTL toggle inside .doc-meta) */
+.doc-controls-group {
+  margin-inline-start: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .doc-toggle {
   margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-height: 32px;
+  min-width: 32px;
   padding: 0.25rem 0.65rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -291,6 +509,10 @@ html[dir="rtl"] .doc-subtitle {
     background-color var(--dur-fast) var(--ease-press),
     border-color var(--dur-fast) var(--ease-press),
     color var(--dur-fast) var(--ease-press);
+}
+
+.doc-controls-group .doc-toggle {
+  margin-inline-start: 0;
 }
 
 .doc-toggle:hover {
@@ -317,28 +539,24 @@ html[dir="rtl"] .doc-subtitle {
   min-width: 0;
 }
 
-/* Prevent floated margin notes from escaping below the article */
 .doc-body::after {
   content: "";
   display: table;
   clear: both;
 }
 
-/* Signature Element: The Ruled Oxblood Marginalia Gutter.
-   Floats logically into the inline-end gutter; adjacent notes auto-stack
-   via `clear: inline-end` (zero overlap). A short 28px oxblood press-mark
-   anchors the top rule to the matching inline superscript numeral. */
+/* Signature Element: Ruled Oxblood Marginalia Gutter (enlarged for real reading) */
 .margin-note {
   float: inline-end;
   clear: inline-end;
   position: relative;
   width: var(--margin-col);
   margin-inline-end: calc(-1 * (var(--margin-col) + var(--margin-gap)));
-  margin-block: 0.15rem var(--space-4);
+  margin-block: 0.15rem var(--space-5);
   padding-block-start: var(--space-2);
   border-block-start: 1px solid var(--border);
   font-family: var(--font-ui);
-  font-size: var(--text-xs);
+  font-size: var(--text-note);
   line-height: var(--leading-note);
   color: var(--text-muted);
   font-style: normal;
@@ -360,15 +578,15 @@ html[dir="rtl"] .doc-subtitle {
 
 .margin-note-label {
   display: block;
-  margin-block-end: 0.2rem;
+  margin-block-end: 0.22rem;
   font-weight: 600;
-  color: var(--secondary-ink);
-  font-size: var(--text-xs);
+  color: var(--text);
+  font-size: var(--text-note);
 }
 
 .note-ref {
   font-family: var(--font-ui);
-  font-size: 0.7em;
+  font-size: 0.72em;
   font-weight: 600;
   color: var(--primary);
   vertical-align: super;
@@ -382,19 +600,14 @@ html[dir="rtl"] .doc-subtitle {
   min-width: 1.15em;
   font-weight: 600;
   color: var(--primary);
-  margin-inline-end: 0.2em;
+  margin-inline-end: 0.25em;
   font-variant-numeric: tabular-nums;
 }
 
 /* --------------------------------------------------------------------------
    Typography — Headings, Prose, Links, Lists
    -------------------------------------------------------------------------- */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   line-height: var(--leading-heading);
   color: var(--primary);
@@ -407,7 +620,7 @@ h6 {
 .doc-body h1 {
   font-size: var(--text-2xl);
   letter-spacing: -0.015em;
-  margin-block: 2.6rem var(--space-4);
+  margin-block: 2.5rem var(--space-4);
   padding-block-end: var(--space-2);
   border-block-end: 1px solid var(--border-strong);
 }
@@ -423,13 +636,13 @@ h6 {
 .doc-body h3 {
   font-size: var(--text-lg);
   color: var(--text);
-  margin-block: 1.65rem var(--space-2);
+  margin-block: 1.6rem var(--space-2);
 }
 
 .doc-body h4 {
   font-size: var(--text-base);
   color: var(--text);
-  margin-block: 1.3rem var(--space-1);
+  margin-block: 1.25rem var(--space-1);
 }
 
 .doc-body > :first-child {
@@ -449,8 +662,8 @@ p {
 }
 
 .doc-lead {
-  font-size: 1.06rem;
-  line-height: 1.5;
+  font-size: 1.08rem;
+  line-height: 1.54;
   color: var(--text);
   margin-block: 0 var(--space-6);
   max-width: var(--measure);
@@ -472,22 +685,15 @@ a:hover {
   text-decoration-color: var(--primary-hover);
 }
 
-a:active {
-  color: var(--text);
-}
-
-strong,
-b {
+strong, b {
   font-weight: 650;
 }
 
-em,
-i {
+em, i {
   font-style: italic;
 }
 
-ul,
-ol {
+ul, ol {
   margin-block: 0.65rem 1.05rem;
   padding-inline-start: 1.45rem;
   max-width: var(--measure);
@@ -498,7 +704,7 @@ li {
 }
 
 li::marker {
-  color: var(--secondary-ink);
+  color: var(--primary);
 }
 
 hr {
@@ -518,23 +724,22 @@ hr {
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.875em;
+  font-size: 0.87em;
   background: var(--surface-tonal);
   color: var(--text);
-  padding: 0.1em 0.34em;
+  padding: 0.08em 0.3em;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
   font-variant-numeric: tabular-nums;
 }
 
 pre {
   font-family: var(--font-mono);
   font-size: 0.84rem;
-  line-height: 1.62;
+  line-height: 1.6;
   background: var(--surface-tonal);
   color: var(--text);
   padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-none);
   border-block-start: 1px solid var(--border-strong);
   border-block-end: 1px solid var(--border-strong);
   margin-block: var(--space-5);
@@ -546,12 +751,10 @@ pre {
 
 pre code {
   background: transparent;
-  border: 0;
   padding: 0;
   font-size: inherit;
 }
 
-/* Inline Source Citations — scholarly plain bracket notation */
 .source-tag {
   display: inline;
   font-family: var(--font-ui);
@@ -563,12 +766,11 @@ pre code {
   white-space: nowrap;
 }
 
-/* Text Highlight */
 mark {
-  background: var(--secondary-soft);
+  background: transparent;
   color: var(--text);
-  padding: 0.04em 0.24em;
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border-block-end: 1.5px solid var(--primary);
 }
 
 /* --------------------------------------------------------------------------
@@ -577,9 +779,8 @@ mark {
 blockquote {
   margin-block: var(--space-6);
   margin-inline: 0;
-  padding: var(--space-3) var(--space-5);
-  border-block-start: 1px solid var(--border);
-  border-block-end: 1px solid var(--border);
+  padding: var(--space-2) var(--space-5);
+  border-inline-start: 1.5px solid var(--border-strong);
   background: transparent;
   color: var(--text-muted);
   font-style: italic;
@@ -606,29 +807,27 @@ blockquote cite {
 }
 
 /* --------------------------------------------------------------------------
-   Ruled Theorem, Formula, Proof & Callout Blocks
-   (Top-and-bottom press rules — zero SaaS rounded side-bar cards)
+   Unshaded Textbook Theorems, Remarks, Cautions & Proofs
+   Rules, indents, and scholarly numbering ONLY — zero pink or beige fills.
    -------------------------------------------------------------------------- */
 .callout {
   margin-block: var(--space-6);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) 0;
   border-radius: var(--radius-none);
-  border-inline: 0;
-  border-block-start: 2px solid var(--primary);
-  border-block-end: 1px solid var(--border);
-  background: var(--primary-soft);
+  border: 0;
+  background: transparent;
   color: var(--text);
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
 .callout-title {
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
   color: var(--primary);
   margin-block-end: var(--space-2);
-  letter-spacing: 0.005em;
+  letter-spacing: -0.005em;
 }
 
 .callout p:last-child,
@@ -637,29 +836,48 @@ blockquote cite {
   margin-block-end: 0;
 }
 
-/* Definition / Theorem */
+/* Theorem / Formal Definition — Crisp top oxblood rule + bottom hairline, unshaded */
 .callout-note {
-  border-block-start-color: var(--primary);
-  background: var(--primary-soft);
+  padding-block: var(--space-4);
+  padding-inline: var(--space-5) 0;
+  border-block-start: 2px solid var(--primary);
+  border-block-end: 1px solid var(--border-strong);
+  background: transparent;
 }
 
-/* Remark / Tip */
+.callout-note p {
+  font-style: normal;
+}
+
+/* Remark / Tip — Indented press note with antique brass rule, zero beige fill */
 .callout-tip {
-  border-block-start-color: var(--secondary);
-  background: var(--secondary-soft);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-5) 0;
+  border-inline-start: 2px solid var(--secondary);
+  background: transparent;
 }
 
 .callout-tip .callout-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--secondary-ink);
 }
 
-/* Caution / Pitfall */
+/* Caution / Pitfall — Double-indented Venetian rust press rule, zero pink fill */
 .callout-warning {
-  border-block-start-color: var(--accent);
-  background: var(--accent-soft);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5) 0;
+  border-inline-start: 2.5px solid var(--accent);
+  border-block-start: 1px solid var(--border);
+  border-block-end: 1px solid var(--border);
+  background: transparent;
 }
 
 .callout-warning .callout-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--accent);
 }
 
@@ -717,16 +935,21 @@ blockquote cite {
   font-style: italic;
 }
 
-/* Formal Proof / Worked Example — open paper ending with Q.E.D. (∎) */
+/* Formal Proof / Worked Example — open white paper ending with Q.E.D. (∎) */
 .callout-example {
   background: transparent;
   padding: var(--space-4) 0;
-  border-block-start: 1.5px solid var(--secondary);
+  border-block-start: 1.5px solid var(--rule-ink);
   border-block-end: 1px solid var(--border);
 }
 
 .callout-example .callout-title {
-  color: var(--secondary-ink);
+  color: var(--text);
+  font-style: italic;
+}
+
+html[dir="rtl"] .callout-example .callout-title {
+  font-style: normal;
 }
 
 .callout-example:not(:has(.qed))::after {
@@ -744,7 +967,6 @@ blockquote cite {
   margin-inline-start: 0.5rem;
   color: var(--primary);
   font-style: normal;
-  font-weight: 400;
 }
 
 .qed-end {
@@ -756,7 +978,7 @@ blockquote cite {
   margin-block-start: var(--space-2);
 }
 
-/* Chapter Summary Capstone */
+/* Chapter Next-Step Capstone */
 .callout-summary {
   background: var(--surface-tonal);
   border-block-start: 2px solid var(--rule-ink);
@@ -805,10 +1027,9 @@ caption {
   font-weight: 500;
 }
 
-th,
-td {
+th, td {
   border: 0;
-  padding: 0.62rem 0.72rem;
+  padding: 0.58rem 0.7rem;
   text-align: start;
   vertical-align: top;
 }
@@ -829,8 +1050,7 @@ tbody tr:hover td {
   background: var(--surface-tonal);
 }
 
-th.num,
-td.num {
+th.num, td.num {
   text-align: end;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -847,7 +1067,7 @@ td.num {
 .doc-figure {
   margin-block: var(--space-6);
   margin-inline: 0;
-  padding: var(--space-4);
+  padding: var(--space-4) 0;
   background: var(--surface);
   border-block-start: 1px solid var(--border-strong);
   border-block-end: 1px solid var(--border-strong);
@@ -877,7 +1097,7 @@ td.num {
 }
 
 /* --------------------------------------------------------------------------
-   Task Lists (Self-Study Verification Checkboxes)
+   Task Lists, Answer Boxes & States
    -------------------------------------------------------------------------- */
 ul.task-list {
   list-style: none;
@@ -889,7 +1109,7 @@ li.task-item {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  margin-block: 0.48rem;
+  margin-block: 0.45rem;
   font-family: var(--font-ui);
   font-size: 0.92rem;
   line-height: 1.5;
@@ -915,14 +1135,12 @@ li.task-item input[type="checkbox"] {
   background: var(--surface);
   cursor: pointer;
   position: relative;
-  transition:
-    background-color var(--dur-fast) var(--ease-press),
-    border-color var(--dur-fast) var(--ease-press);
+  transition: background-color var(--dur-fast) var(--ease-press),
+              border-color var(--dur-fast) var(--ease-press);
 }
 
 li.task-item input[type="checkbox"]:hover:not(:disabled) {
   border-color: var(--primary);
-  background: var(--primary-soft);
 }
 
 li.task-item input[type="checkbox"]:checked {
@@ -937,7 +1155,7 @@ li.task-item input[type="checkbox"]:checked::after {
   top: 1px;
   width: 5px;
   height: 9px;
-  border: solid var(--surface);
+  border: solid #FFFFFF;
   border-width: 0 1.8px 1.8px 0;
   transform: rotate(45deg);
 }
@@ -952,13 +1170,10 @@ li.task-item input[type="checkbox"]:checked:disabled {
   border-color: var(--text-muted);
 }
 
-/* --------------------------------------------------------------------------
-   Answer Boxes (Ruled Writing Space for Exercises)
-   -------------------------------------------------------------------------- */
 .answer-box {
   margin-block: var(--space-3) var(--space-6);
   border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-none);
   background-color: var(--surface);
   background-image: linear-gradient(
     to bottom,
@@ -971,21 +1186,12 @@ li.task-item input[type="checkbox"]:checked:disabled {
   page-break-inside: avoid;
 }
 
-.answer-box-sm {
-  min-height: 56px;
-}
+.answer-box-sm { min-height: 56px; }
+.answer-box-lg { min-height: 196px; }
 
-.answer-box-lg {
-  min-height: 196px;
-}
-
-/* --------------------------------------------------------------------------
-   Empty & Errata / Error States
-   -------------------------------------------------------------------------- */
 .state-empty {
   padding: var(--space-5);
   border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text-muted);
   font-family: var(--font-ui);
@@ -997,16 +1203,13 @@ li.task-item input[type="checkbox"]:checked:disabled {
   padding: var(--space-3) var(--space-4);
   border-block-start: 2px solid var(--accent);
   border-block-end: 1px solid var(--border);
-  background: var(--accent-soft);
+  background: transparent;
   color: var(--accent);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   font-weight: 500;
 }
 
-/* --------------------------------------------------------------------------
-   Explicit Page Break
-   -------------------------------------------------------------------------- */
 .page-break {
   margin-block: var(--space-8);
   border: 0;
@@ -1018,17 +1221,38 @@ li.task-item input[type="checkbox"]:checked:disabled {
    -------------------------------------------------------------------------- */
 @media (max-width: 1040px) {
   :root {
-    --margin-col: 184px;
+    --margin-col: 192px;
     --margin-gap: 28px;
   }
-
   .doc-shell {
     padding-inline: var(--space-6);
   }
 }
 
-/* Collapse marginalia cleanly inline below 860px */
 @media (max-width: 860px) {
+  .doc-header {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .chapter-num {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-2);
+    border-block-end: 0;
+    padding-block: 0;
+  }
+
+  .chapter-num-value {
+    font-size: 2rem;
+  }
+
+  .doc-header-main {
+    grid-row: 2;
+  }
+
   .doc-body {
     padding-inline-end: 0;
   }
@@ -1051,78 +1275,37 @@ li.task-item input[type="checkbox"]:checked:disabled {
     inset-inline-start: var(--space-4);
   }
 
-  p,
-  ul,
-  ol,
-  blockquote,
-  .doc-subtitle {
+  p, ul, ol, blockquote, .doc-subtitle {
     max-width: none;
   }
 }
 
 @media (max-width: 680px) {
-  body {
-    font-size: 15.5px;
-  }
-
-  .doc-shell {
-    padding: var(--space-6) var(--space-4) var(--space-10);
-  }
-
-  .doc-header {
-    padding-block: var(--space-4);
-    margin-block-end: var(--space-6);
-  }
-
-  .doc-meta {
-    gap: var(--space-2) var(--space-3);
-  }
-
-  .doc-toggle {
-    margin-inline-start: 0;
-  }
-
-  .callout {
-    padding: var(--space-3) var(--space-4);
-  }
-
-  .callout-example {
-    padding: var(--space-3) 0;
-  }
-
-  .callout-summary {
-    padding: var(--space-4);
-  }
-
+  body { font-size: 15.5px; }
+  .doc-shell { padding: var(--space-6) var(--space-4) var(--space-10); }
+  .doc-header { padding-block: var(--space-4); margin-block-end: var(--space-6); }
+  .doc-toggle, .doc-controls-group { margin-inline-start: 0; }
+  .callout-note, .callout-tip, .callout-warning { padding-inline-start: var(--space-4); }
+  .callout-summary { padding: var(--space-4); }
   .formula-row {
     font-size: 0.94rem;
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-1);
   }
-
-  .formula-row .eq-num {
-    text-align: end;
+  .formula-row .eq-num { text-align: end; }
+  pre { padding: var(--space-3) var(--space-4); font-size: 0.8rem; }
+  .source-tag { white-space: normal; }
+  .doc-body > table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
-
-  pre {
-    padding: var(--space-3) var(--space-4);
-    font-size: 0.8rem;
-  }
-
-  .source-tag {
-    white-space: normal;
-  }
-
-  th,
-  td {
-    padding: 0.5rem 0.55rem;
-    font-size: 0.82rem;
-  }
+  th, td { padding: 0.48rem 0.55rem; font-size: 0.82rem; }
 }
 
 /* --------------------------------------------------------------------------
-   Accessibility Utilities, Diagram Theme Kit & Spacing Polish
+   Accessibility Utilities & Diagram Theme Kit
    -------------------------------------------------------------------------- */
 .skip-link {
   position: absolute;
@@ -1157,195 +1340,48 @@ li.task-item input[type="checkbox"]:checked:disabled {
   border: 0;
 }
 
-.doc-toggle {
-  min-height: 32px;
-  min-width: 32px;
-}
-
 .table-scroll[tabindex="0"]:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
-.diag-canvas {
-  fill: var(--diag-bg);
-  stroke: var(--diag-group-stroke);
-  stroke-width: 1;
-}
-
-.diag-group {
-  fill: var(--diag-group-fill);
-  stroke: var(--diag-group-stroke);
-  stroke-width: 1;
-  stroke-dasharray: 4 3;
-  rx: var(--diag-radius);
-}
-
-.diag-group-label {
-  fill: var(--diag-text-muted);
-  font-family: var(--diag-font);
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.diag-node {
-  fill: var(--diag-node-fill);
-  stroke: var(--diag-node-stroke);
-  stroke-width: var(--diag-stroke-w);
-  rx: var(--diag-radius);
-}
-
-.diag-node-primary {
-  fill: var(--diag-primary-fill);
-  stroke: var(--diag-primary-stroke);
-  stroke-width: var(--diag-stroke-w);
-  rx: var(--diag-radius);
-}
-
-.diag-node-secondary {
-  fill: var(--diag-secondary-fill);
-  stroke: var(--diag-secondary-stroke);
-  stroke-width: var(--diag-stroke-w);
-  rx: var(--diag-radius);
-}
-
-.diag-node-accent {
-  fill: var(--diag-accent-fill);
-  stroke: var(--diag-accent-stroke);
-  stroke-width: var(--diag-stroke-w);
-  rx: var(--diag-radius);
-}
-
-.diag-terminal {
-  fill: var(--diag-primary-fill);
-  stroke: var(--diag-primary-stroke);
-  stroke-width: var(--diag-stroke-w);
-  rx: 999px;
-  ry: 999px;
-}
-
-.diag-decision {
-  fill: var(--diag-secondary-fill);
-  stroke: var(--diag-secondary-stroke);
-  stroke-width: var(--diag-stroke-w);
-  stroke-linejoin: round;
-}
-
-.diag-io {
-  fill: var(--diag-node-fill);
-  stroke: var(--diag-primary-stroke);
-  stroke-width: var(--diag-stroke-w);
-  stroke-linejoin: round;
-}
-
-.diag-badge {
-  fill: var(--diag-primary-fill);
-  stroke: var(--diag-primary-stroke);
-  stroke-width: 1;
-  rx: 2px;
-}
-
-.diag-edge {
-  fill: none;
-  stroke: var(--diag-edge);
-  stroke-width: var(--diag-edge-w);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.diag-edge-primary {
-  fill: none;
-  stroke: var(--diag-primary-stroke);
-  stroke-width: 1.85px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.diag-edge-secondary {
-  fill: none;
-  stroke: var(--diag-secondary-stroke);
-  stroke-width: 1.6px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.diag-edge-accent {
-  fill: none;
-  stroke: var(--diag-accent-stroke);
-  stroke-width: 1.25px;
-  stroke-linecap: round;
-}
-
-.diag-edge-dashed {
-  fill: none;
-  stroke: var(--diag-edge-muted);
-  stroke-width: 1.3px;
-  stroke-dasharray: 5 3;
-}
-
+.diag-canvas { fill: var(--diag-bg); stroke: var(--diag-group-stroke); stroke-width: 1; }
+.diag-group { fill: var(--diag-group-fill); stroke: var(--diag-group-stroke); stroke-width: 1; stroke-dasharray: 4 3; rx: var(--diag-radius); }
+.diag-group-label { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 10px; font-weight: 600; }
+.diag-node { fill: var(--diag-node-fill); stroke: var(--diag-node-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-node-primary { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-node-secondary { fill: var(--diag-secondary-fill); stroke: var(--diag-secondary-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-node-accent { fill: var(--diag-accent-fill); stroke: var(--diag-accent-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-terminal { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); rx: 999px; ry: 999px; }
+.diag-decision { fill: var(--diag-secondary-fill); stroke: var(--diag-secondary-stroke); stroke-width: var(--diag-stroke-w); stroke-linejoin: round; }
+.diag-io { fill: var(--diag-node-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); stroke-linejoin: round; }
+.diag-badge { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: 1; rx: 2px; }
+.diag-edge { fill: none; stroke: var(--diag-edge); stroke-width: var(--diag-edge-w); stroke-linecap: round; stroke-linejoin: round; }
+.diag-edge-primary { fill: none; stroke: var(--diag-primary-stroke); stroke-width: 1.85px; stroke-linecap: round; stroke-linejoin: round; }
+.diag-edge-secondary { fill: none; stroke: var(--diag-secondary-stroke); stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; }
+.diag-edge-accent { fill: none; stroke: var(--diag-accent-stroke); stroke-width: 1.25px; stroke-linecap: round; }
+.diag-edge-dashed { fill: none; stroke: var(--diag-edge-muted); stroke-width: 1.3px; stroke-dasharray: 5 3; }
 .diag-arrow { fill: var(--diag-edge); }
 .diag-arrow-primary { fill: var(--diag-primary-stroke); }
 .diag-arrow-secondary { fill: var(--diag-secondary-stroke); }
 .diag-arrow-accent { fill: var(--diag-accent-stroke); }
-
-.diag-title {
-  fill: var(--diag-text);
-  font-family: var(--font-heading);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-
-.diag-label {
-  fill: var(--diag-text);
-  font-family: var(--diag-font);
-  font-size: 11px;
-  font-weight: 600;
-}
-
+.diag-title { fill: var(--diag-text); font-family: var(--font-heading); font-size: 13.5px; font-weight: 600; }
+.diag-label { fill: var(--diag-text); font-family: var(--diag-font); font-size: 10.5px; font-weight: 600; }
 .diag-label-primary { fill: var(--diag-primary-text); }
 .diag-label-secondary { fill: var(--diag-secondary-text); }
 .diag-label-accent { fill: var(--diag-accent-text); }
-
-.diag-sublabel {
-  fill: var(--diag-text-muted);
-  font-family: var(--diag-font);
-  font-size: 10px;
-}
-
-.diag-mono {
-  fill: var(--diag-text-muted);
-  font-family: var(--diag-font-mono);
-  font-size: 10px;
-  direction: ltr;
-  unicode-bidi: isolate;
-}
+.diag-sublabel { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 10px; }
+.diag-mono { fill: var(--diag-text-muted); font-family: var(--diag-font-mono); font-size: 10px; direction: ltr; unicode-bidi: isolate; }
 
 .doc-body > :first-child,
-.callout > :first-child {
-  margin-block-start: 0;
-}
-
+.callout > :first-child { margin-block-start: 0; }
 .callout > :last-child,
-.doc-body > :last-child {
-  margin-block-end: 0;
-}
-
-ul ul,
-ol ol,
-ul ol,
-ol ul {
-  margin-block: var(--space-1) var(--space-2);
-  padding-inline-start: var(--space-5);
-}
+.doc-body > :last-child { margin-block-end: 0; }
+ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1) var(--space-2); padding-inline-start: var(--space-5); }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     transition-duration: 0.01ms;
     animation-duration: 0.01ms;
   }
@@ -1360,85 +1396,42 @@ ol ul {
     --diag-edge: #0C0A09;
     --diag-node-stroke: #4A423B;
   }
-
-  .callout,
-  .doc-figure {
-    border-color: var(--border-strong);
-  }
 }
 
 @media (forced-colors: active) {
-  .callout,
-  .doc-badge,
-  .source-tag,
-  .doc-toggle,
-  .answer-box,
-  .doc-figure,
-  .margin-note {
+  .callout, .doc-badge, .source-tag, .doc-toggle, .answer-box, .doc-figure, .margin-note {
     border: 1px solid CanvasText;
   }
-
-  .diag-node,
-  .diag-node-primary,
-  .diag-node-secondary,
-  .diag-node-accent,
-  .diag-terminal,
-  .diag-decision,
-  .diag-io,
-  .diag-group {
-    fill: Canvas;
-    stroke: CanvasText;
-  }
-
-  .diag-edge,
-  .diag-edge-primary,
-  .diag-edge-secondary,
-  .diag-edge-accent,
-  .diag-edge-dashed {
-    stroke: CanvasText;
-  }
-
-  .diag-arrow,
-  .diag-arrow-primary,
-  .diag-arrow-secondary,
-  .diag-arrow-accent,
-  .diag-title,
-  .diag-label,
-  .diag-sublabel,
-  .diag-mono,
-  .diag-group-label {
-    fill: CanvasText;
-  }
-
-  a {
-    color: LinkText;
-  }
+  .diag-node, .diag-node-primary, .diag-node-secondary, .diag-node-accent, .diag-terminal, .diag-decision, .diag-io, .diag-group { fill: Canvas; stroke: CanvasText; }
+  .diag-edge, .diag-edge-primary, .diag-edge-secondary, .diag-edge-accent, .diag-edge-dashed { stroke: CanvasText; }
+  .diag-arrow, .diag-arrow-primary, .diag-arrow-secondary, .diag-arrow-accent, .diag-title, .diag-label, .diag-sublabel, .diag-mono, .diag-group-label { fill: CanvasText; }
+  a { color: LinkText; }
 }
 
 /* --------------------------------------------------------------------------
-   Print Stylesheet — Dual-Engine University Press A4 Monograph
+   Print Stylesheet — Dual-Engine Contemporary University Press A4
    -------------------------------------------------------------------------- */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 20mm 16mm 22mm 18mm;
+    margin: 19mm 15mm 21mm 17mm;
 
     @top-left {
-      content: "Academic Folio";
+      content: "Lumi Folio";
       font-family: 'IBM Plex Sans', 'Vazirmatn', sans-serif;
       font-size: 8pt;
       color: #57504A;
-      border-bottom: 0.5pt solid #DDD6C9;
+      border-bottom: 0.5pt solid #DFDBD4;
       padding-bottom: 3pt;
       margin-bottom: 6pt;
     }
 
     @top-right {
-      content: "Lumi Press";
+      content: string(doc-title);
       font-family: 'IBM Plex Sans', 'Vazirmatn', sans-serif;
       font-size: 8pt;
       color: #57504A;
-      border-bottom: 0.5pt solid #DDD6C9;
+      border-bottom: 0.5pt solid #DFDBD4;
       padding-bottom: 3pt;
       margin-bottom: 6pt;
     }
@@ -1457,16 +1450,16 @@ ol ul {
   }
 
   :root {
-    --margin-col: 46mm;
+    --margin-col: 48mm;
     --margin-gap: 7mm;
   }
 
   html,
   body {
     background: #FFFFFF;
-    color: #1C1917;
+    color: var(--text);
     font-size: 9.5pt;
-    line-height: 1.55;
+    line-height: 1.54;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -1478,10 +1471,17 @@ ol ul {
   }
 
   .doc-header {
-    margin-block-end: 8mm;
+    grid-template-columns: minmax(0, 1fr) var(--margin-col);
+    column-gap: var(--margin-gap);
+    margin-block-end: 7mm;
+  }
+
+  .chapter-num-value {
+    font-size: 36pt;
   }
 
   .doc-title {
+    string-set: doc-title content();
     bookmark-level: 1;
   }
 
@@ -1523,13 +1523,20 @@ ol ul {
     padding-inline-end: calc(var(--margin-col) + var(--margin-gap));
   }
 
+  .doc-body > table {
+    display: table;
+    overflow: visible;
+  }
+
   .skip-link,
   .sr-only,
   .doc-toggle,
+  .doc-controls-group,
   .no-print {
     display: none;
   }
 
+  /* Enlarged 8.5pt printed marginalia so substantive content stays legible */
   .margin-note {
     float: inline-end;
     clear: inline-end;
@@ -1538,15 +1545,19 @@ ol ul {
     background: transparent;
     border-block-end: 0;
     padding: 1.5mm 0 0;
-    font-size: 7.5pt;
-    line-height: 1.42;
+    font-size: 8.5pt;
+    line-height: 1.45;
+  }
+
+  .margin-note-label {
+    font-size: 8.5pt;
   }
 
   .margin-note::before {
     inset-inline-start: 0;
     width: 10mm;
-    height: 1pt;
-    background: #7C2D36;
+    height: 1.2pt;
+    background: var(--primary);
   }
 
   .page-break {
@@ -1557,7 +1568,7 @@ ol ul {
   }
 
   a {
-    color: #1C1917;
+    color: var(--text);
     text-decoration: none;
   }
 
