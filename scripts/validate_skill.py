@@ -11,16 +11,14 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]+\]\((\.[^)#\s]+)(?:#[^)]*)?\)")
 ROOT_DOCS = ("SKILL.md", "README.md", "README.fa.md", "README.ar.md", "CONTRIBUTING.md")
 SCAN_DIRS = ("commands", "workflows", "references", "templates")
+TEMPLATE_NAMES = ("breeze", "folio", "spark", "chalk", "sketch", "margin")
 REQUIRED_TEMPLATE_FILES = (
     "DESIGN.md",
-    "_base.css",
-    "palettes.css",
-    "breeze.css",
-    "folio.css",
-    "spark.css",
-    "chalk.css",
-    "sketch.css",
-    "margin.css",
+    *(
+        f"{tpl}/{name}"
+        for tpl in TEMPLATE_NAMES
+        for name in ("DESIGN.md", "template.css", "sample.html", "style-guide.html")
+    ),
 )
 
 

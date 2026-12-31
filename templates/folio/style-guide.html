@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio — editorial style guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./template.css">
+  <style>
+    /* Minimal specimen layout scaffolding only — components render from ./template.css */
+    .sg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 0.9rem;
+      margin-block: 1rem 1.5rem;
+    }
+
+    .sg-swatch {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .sg-chip {
+      height: 52px;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .sg-meta {
+      padding: 0.5rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .sg-token {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .sg-val {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sg-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .sg-type-row {
+      display: grid;
+      grid-template-columns: 164px minmax(0, 1fr);
+      gap: 0.5rem 1.25rem;
+      align-items: baseline;
+      padding-block: 0.7rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .sg-type-spec {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .sg-bar-row {
+      display: grid;
+      grid-template-columns: 98px 64px minmax(0, 1fr);
+      gap: 0.75rem;
+      align-items: center;
+      padding-block: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .sg-bar {
+      height: 10px;
+      background: var(--primary);
+      border-radius: 1px;
+    }
+
+    .sg-radius-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-block: 1rem 1.5rem;
+    }
+
+    .sg-radius-box {
+      width: 124px;
+      height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .sg-states-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-block: 0.75rem 1.25rem;
+    }
+
+    .sg-states-row .doc-toggle {
+      margin-inline-start: 0;
+    }
+
+    .sg-preview-hover {
+      background: var(--surface-tonal);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sg-preview-focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .sg-preview-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .sg-rtl-sample {
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: start;
+      font-family: var(--font-rtl);
+      line-height: 1.9;
+      padding: 0.85rem 1.1rem;
+      background: var(--surface);
+      border-block: 1px solid var(--border-strong);
+      margin-block: 0.75rem 1.25rem;
+    }
+
+    @media (max-width: 680px) {
+      .sg-type-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+
+      .sg-bar-row {
+        grid-template-columns: 82px 54px minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="doc-shell" tabindex="-1">
+    <header class="doc-header">
+      <h1 class="doc-title">Folio editorial style guide</h1>
+      <p class="doc-subtitle">Token specification, typography pairing, ruled oxblood marginalia gutter, and print rules for academic monographs</p>
+      <div class="doc-meta">
+        <span class="doc-badge">Standalone CSS</span>
+        <span>template.css</span>
+        <span class="doc-meta-sep" aria-hidden="true">·</span>
+        <span>Formality 8 · Density 6 · Ornament 2</span>
+        <button type="button" class="doc-toggle" id="dir-toggle" aria-pressed="false" aria-label="Toggle text direction between LTR and RTL">
+          Direction: <span id="dir-label">LTR</span>
+        </button>
+        <span id="dirStatus" class="sr-only" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <article class="doc-body">
+      <p class="doc-lead">
+        Folio sets long-form academic textbooks directly on warm ivory rag paper with horizontal press
+        rules, a <code class="bidi-ltr" dir="ltr">66ch</code> reading measure, and one signature
+        device: the ruled oxblood marginalia gutter. Every text pair clears WCAG AA+, numeric table
+        cells align right in monospace, and the layout prints cleanly to A4.
+      </p>
+
+      <h2>Oxblood, brass, and rag paper clear WCAG AA+ on every text pair</h2>
+      <p>
+        Every swatch below lists its exact hex value and computed WCAG 2.1 contrast ratio against its
+        intended surface. Decorative hairlines (<code class="bidi-ltr" dir="ltr">--border</code>) are
+        never used for interactive control outlines; controls use
+        <code class="bidi-ltr" dir="ltr">--border-strong</code> (3.75:1 on
+        <code class="bidi-ltr" dir="ltr">--bg</code>).
+      </p>
+
+      <div class="sg-grid">
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--bg);"></div>
+          <div class="sg-meta"><span class="sg-token">--bg</span><span class="sg-val">#FCFBF8</span><span class="sg-note">Rag paper canvas</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--surface);"></div>
+          <div class="sg-meta"><span class="sg-token">--surface</span><span class="sg-val">#FFFFFF</span><span class="sg-note">Formula &amp; figure surface</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--surface-tonal);"></div>
+          <div class="sg-meta"><span class="sg-token">--surface-tonal</span><span class="sg-val">#F4F0E8</span><span class="sg-note">Code, summary, row hover</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--text);"></div>
+          <div class="sg-meta"><span class="sg-token">--text</span><span class="sg-val">#1C1917</span><span class="sg-note">16.90:1 on --bg (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--text-muted);"></div>
+          <div class="sg-meta"><span class="sg-token">--text-muted</span><span class="sg-val">#57504A</span><span class="sg-note">7.65:1 on --bg (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--primary);"></div>
+          <div class="sg-meta"><span class="sg-token">--primary</span><span class="sg-val">#7C2D36</span><span class="sg-note">8.88:1 on --bg (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--primary-hover);"></div>
+          <div class="sg-meta"><span class="sg-token">--primary-hover</span><span class="sg-val">#5E2028</span><span class="sg-note">11.85:1 on --bg (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--primary-soft);"></div>
+          <div class="sg-meta"><span class="sg-token">--primary-soft</span><span class="sg-val">#F6ECEB</span><span class="sg-note">Text: 15.09:1 (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--secondary);"></div>
+          <div class="sg-meta"><span class="sg-token">--secondary</span><span class="sg-val">#8A6232</span><span class="sg-note">5.24:1 on --bg (AA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--secondary-ink);"></div>
+          <div class="sg-meta"><span class="sg-token">--secondary-ink</span><span class="sg-val">#6E4C23</span><span class="sg-note">6.74:1 on soft (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--secondary-soft);"></div>
+          <div class="sg-meta"><span class="sg-token">--secondary-soft</span><span class="sg-val">#F5EFE4</span><span class="sg-note">Text: 15.28:1 (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--accent);"></div>
+          <div class="sg-meta"><span class="sg-token">--accent</span><span class="sg-val">#8C3218</span><span class="sg-note">7.85:1 on --bg (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--accent-soft);"></div>
+          <div class="sg-meta"><span class="sg-token">--accent-soft</span><span class="sg-val">#F9ECE7</span><span class="sg-note">Text: 15.14:1 (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--success);"></div>
+          <div class="sg-meta"><span class="sg-token">--success</span><span class="sg-val">#2D5A3D</span><span class="sg-note">7.68:1 on --bg (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--rule-ink);"></div>
+          <div class="sg-meta"><span class="sg-token">--rule-ink</span><span class="sg-val">#2C2622</span><span class="sg-note">14.37:1 booktabs rule</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--border-strong);"></div>
+          <div class="sg-meta"><span class="sg-token">--border-strong</span><span class="sg-val">#8A8073</span><span class="sg-note">3.75:1 UI stroke (AA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--border);"></div>
+          <div class="sg-meta"><span class="sg-token">--border</span><span class="sg-val">#DDD6C9</span><span class="sg-note">Decorative hairline only</span></div>
+        </div>
+      </div>
+
+      <h2>Source Serif 4, IBM Plex, and Vazirmatn separate prose from data</h2>
+      <p>
+        Prose and display headings use Source Serif 4 (LTR), while tables, captions, metadata, and
+        marginalia use IBM Plex Sans. Code and numeric table cells switch to IBM Plex Mono for
+        scannable alignment. Persian RTL switches to Vazirmatn with relaxed <code>1.78</code>
+        line-height and no negative tracking or forced italics.
+      </p>
+
+      <div class="sg-type-row">
+        <div class="sg-type-spec">--text-3xl<br>clamp(1.9, 3.2vw, 2.45rem)<br>wt 650 · lh 1.22</div>
+        <div style="font-family: var(--font-heading); font-size: var(--text-3xl); font-weight: 650; line-height: 1.22; letter-spacing: -0.02em; color: var(--primary);">Chapter title serif</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-spec">--text-2xl (h1)<br>1.65rem / 26.4px<br>wt 600 · lh 1.28</div>
+        <div style="font-family: var(--font-heading); font-size: var(--text-2xl); font-weight: 600; line-height: 1.28; letter-spacing: -0.015em; color: var(--primary);">Section heading level one</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-spec">--text-xl (h2)<br>1.32rem / 21.1px<br>wt 600 · lh 1.28</div>
+        <div style="font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 600; line-height: 1.28; letter-spacing: -0.01em; color: var(--primary);">2.2 Piecewise smoothness forces jump midpoints</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-spec">--text-lg (h3)<br>1.125rem / 18px<br>wt 600 · lh 1.28</div>
+        <div style="font-family: var(--font-heading); font-size: var(--text-lg); font-weight: 600; color: var(--text);">Subsection heading level three</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-spec">--text-base (p)<br>1rem / 16px<br>wt 400 · lh 1.48</div>
+        <div>Sustained academic reading prose set to a 66-character measure with crisp print leading, <mark>subtle brass highlight</mark>, <a href="#typography-link">oxblood underlined link</a>, and <span class="source-tag">[Source: Stein &amp; Shakarchi, Ch. 2]</span>.</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-spec">--text-sm (table/ui)<br>0.86rem / 13.8px<br>IBM Plex Sans</div>
+        <div style="font-family: var(--font-ui); font-size: var(--text-sm); font-variant-numeric: tabular-nums;">Tabular numerals: 0.00% · 1.17898 · 8.95% · 2026-12-31</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-spec">--text-xs (note/meta)<br>0.78rem / 12.5px<br>IBM Plex Sans</div>
+        <div style="font-family: var(--font-ui); font-size: var(--text-xs); color: var(--text-muted);">Marginalia caption, running header, table caption, and equation numbering.</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-spec">--font-mono<br>0.84rem / 13.4px<br>IBM Plex Mono</div>
+        <div><code>S_N(x) = (4/pi) * sum(sin((2k-1)x)/(2k-1))</code></div>
+      </div>
+
+      <div class="sg-rtl-sample" lang="fa">
+        نمونه فارسی با قلم <strong>وزیرمتن (Vazirmatn)</strong>: همگرایی نقطه‌ای سری فوریه برای توابع متناوب هموار قطعه‌ای، با جداسازی دوجهته فرمول
+        <span class="bidi-ltr" dir="ltr"><code>S<sub>N</sub>f(x) → ½[f(x<sup>+</sup>) + f(x<sup>−</sup>)]</code></span>
+        و حاشیه‌نویسی منطقی در سمت انتهایی سطر <span class="source-tag">[Source: Stein &amp; Shakarchi, Ch. 2]</span>.
+      </div>
+
+      <h2>Flat press rules and a 4px rhythm replace drop shadows</h2>
+      <div>
+        <div class="sg-bar-row"><span>--space-1</span><span>4px</span><div class="sg-bar" style="width: 4px;"></div></div>
+        <div class="sg-bar-row"><span>--space-2</span><span>8px</span><div class="sg-bar" style="width: 8px;"></div></div>
+        <div class="sg-bar-row"><span>--space-3</span><span>12px</span><div class="sg-bar" style="width: 12px;"></div></div>
+        <div class="sg-bar-row"><span>--space-4</span><span>16px</span><div class="sg-bar" style="width: 16px;"></div></div>
+        <div class="sg-bar-row"><span>--space-6</span><span>24px</span><div class="sg-bar" style="width: 24px;"></div></div>
+        <div class="sg-bar-row"><span>--space-8</span><span>32px</span><div class="sg-bar" style="width: 32px;"></div></div>
+        <div class="sg-bar-row"><span>--space-10</span><span>40px</span><div class="sg-bar" style="width: 40px;"></div></div>
+        <div class="sg-bar-row"><span>--space-12</span><span>48px</span><div class="sg-bar" style="width: 48px;"></div></div>
+      </div>
+
+      <div class="sg-radius-row">
+        <div class="sg-radius-box" style="border-radius: var(--radius-none);">--radius-none<br>0px (rules)</div>
+        <div class="sg-radius-box" style="border-radius: var(--radius-sm);">--radius-sm<br>2px (controls)</div>
+        <div class="sg-radius-box" style="border-radius: var(--radius-md);">--radius-md<br>4px (reserve)</div>
+      </div>
+
+      <h2>Signature element: the ruled oxblood marginalia gutter</h2>
+      <p>
+        On viewports wider than <code class="bidi-ltr" dir="ltr">860px</code>, each
+        <code class="bidi-ltr" dir="ltr">.margin-note</code> floats into the reserved inline-end
+        gutter beneath a <code class="bidi-ltr" dir="ltr">28px</code> oxblood press-mark anchored to
+        its superscript numeral.<sup class="note-ref">1</sup><span class="margin-note" role="note">
+          <span class="margin-note-label"><span class="note-num">1</span>First margin note</span>
+          Anchored to the preceding reference numeral. On desktop it occupies the 216px outer gutter; on mobile (&le; 860px) it collapses inline with the same oxblood mark.
+        </span>
+        A second note placed immediately nearby clears below the first rather than overlapping.<sup class="note-ref">2</sup><span class="margin-note" role="note">
+          <span class="margin-note-label"><span class="note-num">2</span>Stacking check</span>
+          Because CSS enforces <code>clear: inline-end</code> across notes in the same reading column, adjacent notes cannot collide, even in consecutive short sentences.
+        </span>
+      </p>
+
+      <h2>Top-and-bottom press rules mark theorems, remarks, proofs, and cautions</h2>
+      <div class="callout callout-note">
+        <div class="callout-title">Theorem / definition (<code>.callout-note</code>)</div>
+        <p>Top oxblood rule (<code>2px</code>), whisper parchment-rose wash, bottom hairline. Used for theorems, lemmas, and formal definitions.</p>
+      </div>
+      <div class="callout callout-tip">
+        <div class="callout-title">Remark / tip (<code>.callout-tip</code>)</div>
+        <p>Top antique brass rule (<code>2px</code>), linen wash, darkened brass label for AAA legibility.</p>
+      </div>
+      <div class="callout callout-warning">
+        <div class="callout-title">Caution / pitfall (<code>.callout-warning</code>)</div>
+        <p>Top Venetian rust rule (<code>2px</code>), warm rust wash. Highlights convergence traps or edge-case hypotheses.</p>
+      </div>
+      <div class="callout callout-formula">
+        <div class="callout-title">Equation strip (<code>.callout-formula</code>)</div>
+        <div class="formula-row">
+          <span class="formula-expr"><i>a<sub>n</sub></i> = (1/&pi;) &int;<sub>&minus;&pi;</sub><sup>&pi;</sup> <i>f</i>(<i>x</i>) cos(<i>nx</i>) <i>dx</i></span>
+          <span class="eq-num">(2.2)</span>
+        </div>
+      </div>
+      <div class="callout callout-example">
+        <div class="callout-title">Proof / worked example (<code>.callout-example</code>)</div>
+        <p>Set on transparent rag paper with an antique brass top rule and bottom hairline. Ends automatically with the Q.E.D. tombstone mark at inline-end.</p>
+      </div>
+      <div class="callout callout-summary">
+        <div class="callout-title">Next-step capstone (<code>.callout-summary</code>)</div>
+        <p>Framed by symmetric <code>2px</code> ink rules on <code>--surface-tonal</code> to close a chapter with follow-up reading or action, never a repetitive recap.</p>
+      </div>
+
+      <h2>Booktabs tables keep horizontal rules and right-aligned mono data</h2>
+      <blockquote>
+        <p>“Clear horizontal rules and disciplined measure outlast every decorative frame.”</p>
+        <cite>Editorial note, Folio specification</cite>
+      </blockquote>
+
+      <pre class="bidi-ltr" dir="ltr"><code>def fourier_coeff_sin(f, n, steps=4000):
+    # Numerical trapezoidal integration over [-pi, pi]
+    return sum(f(x) * math.sin(n * x) for x in grid) * dx / math.pi</code></pre>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Specimen Table 1. Regularity versus square-wave peak error (horizontal rules only, tabular mono numerals). Source: Stein &amp; Shakarchi (2003), Ch. 2.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Profile</th>
+              <th scope="col">Regularity</th>
+              <th scope="col" class="num">Peak value</th>
+              <th scope="col" class="num">Overshoot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Triangle wave</td>
+              <td>Continuous (<span class="bidi-ltr" dir="ltr">C<sup>0</sup></span>)</td>
+              <td class="num">1.0000</td>
+              <td class="num">0.00%</td>
+            </tr>
+            <tr>
+              <td>Square wave</td>
+              <td>Jump discontinuity</td>
+              <td class="num">1.1790</td>
+              <td class="num">8.95%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Interactive controls keep a 3.75:1 border and visible focus ring</h2>
+      <p>Button states for <code class="bidi-ltr" dir="ltr">.doc-toggle</code>:</p>
+      <div class="sg-states-row">
+        <button type="button" class="doc-toggle">Default</button>
+        <button type="button" class="doc-toggle sg-preview-hover">Hover</button>
+        <button type="button" class="doc-toggle sg-preview-focus">Focus-visible</button>
+        <button type="button" class="doc-toggle sg-preview-active" aria-pressed="true">Active / Pressed</button>
+        <button type="button" class="doc-toggle" disabled>Disabled</button>
+      </div>
+
+      <p>Link states: <a href="#link-default">Default link</a> · <a href="#link-focus" class="sg-preview-focus">Focused link</a></p>
+
+      <h3>Task checkboxes cover checked, unchecked, and disabled states</h3>
+      <ul class="task-list">
+        <li class="task-item"><label><input type="checkbox"><span>Unchecked (interactive)</span></label></li>
+        <li class="task-item"><label><input type="checkbox" checked><span>Checked (interactive)</span></label></li>
+        <li class="task-item"><label><input type="checkbox" disabled><span>Unchecked (disabled)</span></label></li>
+        <li class="task-item"><label><input type="checkbox" checked disabled><span>Checked (disabled)</span></label></li>
+      </ul>
+
+      <h3>Empty and error notices use distinct rule treatments</h3>
+      <div class="state-empty" style="margin-block-end: 0.9rem;">No marginal errata recorded for this edition.</div>
+      <div class="state-error" role="alert">Equation reference (2.9) could not be resolved in Chapter 2.</div>
+
+      <h3>Ruled writing pads provide three vertical scales</h3>
+      <p style="font-family: var(--font-ui); font-size: var(--text-xs); color: var(--text-muted); margin-block-end: 0.25rem;"><code>.answer-box.answer-box-sm</code> (56px)</p>
+      <div class="answer-box answer-box-sm" aria-label="Small answer space"></div>
+      <p style="font-family: var(--font-ui); font-size: var(--text-xs); color: var(--text-muted); margin-block-end: 0.25rem;"><code>.answer-box</code> (112px default)</p>
+      <div class="answer-box" aria-label="Medium answer space"></div>
+      <p style="font-family: var(--font-ui); font-size: var(--text-xs); color: var(--text-muted); margin-block-end: 0.25rem;"><code>.answer-box.answer-box-lg</code> (196px)</p>
+      <div class="answer-box answer-box-lg" aria-label="Large answer space"></div>
+
+      <div class="page-break" aria-hidden="true"></div>
+      <p style="font-family: var(--font-ui); font-size: var(--text-xs); color: var(--text-muted); margin-block-start: 0.5rem;">
+        Content following <code>.page-break</code> begins on a new A4 sheet in print preview with running headers and page numbers.
+      </p>
+
+      <h2>Diagram, shape and flowchart theme</h2>
+      <p style="font-family: var(--font-ui); font-size: var(--text-sm);">University press schematic plates use crisp <code>2px</code> corners, oxblood primary strokes, antique brass decision diamonds, and hairline charcoal edges via <code>--diag-*</code> tokens in <code>./template.css</code>.</p>
+      <figure class="doc-figure">
+        <svg viewBox="0 0 640 182" role="img" aria-labelledby="folio-sg-diag-title folio-sg-diag-desc">
+          <title id="folio-sg-diag-title">Folio university press flowchart specimen</title>
+          <desc id="folio-sg-diag-desc">Hypothesis input flows through a proof derivation block inside an archival group frame to a convergence decision diamond, splitting into uniform convergence or Gibbs overshoot note.</desc>
+          <defs>
+            <marker id="sg-folio-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path class="diag-arrow" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
+            </marker>
+            <marker id="sg-folio-arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path class="diag-arrow-primary" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
+            </marker>
+          </defs>
+          <rect class="diag-group" x="148" y="16" width="328" height="148"/>
+          <text class="diag-group-label" x="160" y="34">Theorem verification plate</text>
+
+          <rect class="diag-terminal" x="16" y="68" width="102" height="44"/>
+          <text class="diag-label diag-label-primary" x="67" y="94" text-anchor="middle">Hypothesis</text>
+
+          <rect class="diag-node" x="168" y="64" width="122" height="52"/>
+          <text class="diag-label" x="229" y="86" text-anchor="middle">Fourier sum</text>
+          <text class="diag-mono" x="229" y="103" text-anchor="middle">S_N(x)</text>
+
+          <polygon class="diag-decision" points="388,54 452,90 388,126 324,90"/>
+          <text class="diag-label diag-label-secondary" x="388" y="94" text-anchor="middle">Smooth?</text>
+
+          <rect class="diag-node-primary" x="502" y="38" width="122" height="44"/>
+          <text class="diag-label diag-label-primary" x="563" y="64" text-anchor="middle">Uniform limit</text>
+
+          <rect class="diag-node-accent" x="502" y="106" width="122" height="44"/>
+          <text class="diag-label diag-label-accent" x="563" y="132" text-anchor="middle">Gibbs 8.95%</text>
+
+          <line class="diag-edge-primary" x1="118" y1="90" x2="166" y2="90" marker-end="url(#sg-folio-arr-p)"/>
+          <line class="diag-edge" x1="290" y1="90" x2="322" y2="90" marker-end="url(#sg-folio-arr)"/>
+          <path class="diag-edge-primary" d="M 452 90 L 478 90 L 478 60 L 500 60" marker-end="url(#sg-folio-arr-p)"/>
+          <path class="diag-edge-dashed" d="M 388 126 L 388 128 L 500 128" marker-end="url(#sg-folio-arr)"/>
+        </svg>
+        <figcaption><strong>Figure SG-2.1.</strong> Oxblood and antique brass press diagram kit (<code>2px</code> radius, <code>1.25px</code> stroke). Source: Lumi Folio design specification.</figcaption>
+      </figure>
+
+      <h2>Persian editorial typography specimen</h2>
+      <div class="callout callout-note" dir="rtl" lang="fa">
+        <div class="callout-title">نمونه تایپوگرافی کتاب‌درسی (Amiri + Noto Naskh Arabic + Vazirmatn)</div>
+        <p>در الگوی «فولیو»، عنوان‌های اصلی با فونت ادبی <strong>امیری</strong>، متن بلند کتاب‌درسی با فونت نسخ خوانای <strong>Noto Naskh Arabic</strong> و یادداشت‌های حاشیه و جدول‌ها با <strong>وزیرمتن</strong> حروف‌چینی می‌شوند. رعایت نیم‌فاصله در واژه‌هایی مانند «می‌یابد»، «همگرایی‌ها» و «شبیه‌سازی» و نیز ایزوله‌سازی فرمول‌هایی چون <span class="bidi-ltr" dir="ltr" lang="en">S_N(x) → f(x)</span> خوانایی متن دوزبانه را حفظ می‌کند.</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('dir-toggle');
+      var label = document.getElementById('dir-label');
+      if (!btn || !label) return;
+      btn.addEventListener('click', function () {
+        var html = document.documentElement;
+        var nextIsRtl = html.getAttribute('dir') !== 'rtl';
+        html.setAttribute('dir', nextIsRtl ? 'rtl' : 'ltr');
+        btn.setAttribute('aria-pressed', nextIsRtl ? 'true' : 'false');
+        label.textContent = nextIsRtl ? 'RTL' : 'LTR';
+        var status = document.getElementById('dirStatus');
+        if (status) {
+          status.textContent = nextIsRtl ? 'Layout switched to right-to-left.' : 'Layout switched to left-to-right.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

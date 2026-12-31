@@ -1,0 +1,1567 @@
+/* ==========================================================================
+   Lumi Template: folio (Enhanced)
+   Mode: Read — University Press Academic Textbook
+   Palette: Warm Ivory Rag Paper, Deep Oxblood, Antique Brass, Charcoal Ink
+   Standalone stylesheet — zero external template dependencies.
+   ========================================================================== */
+
+:root {
+  /* Color Tokens — Rag Paper & Press Ink */
+  --bg: #FCFBF8;
+  --surface: #FFFFFF;
+  --surface-tonal: #F4F0E8;
+
+  --primary: #7C2D36;        /* Deep oxblood / burgundy (8.88:1 on --bg) */
+  --primary-hover: #5E2028;  /* Pressed oxblood (11.85:1 on --bg) */
+  --primary-soft: #F6ECEB;   /* Whisper parchment-rose tint */
+
+  --secondary: #8A6232;      /* Antique brass (5.24:1 on --bg; 4.74:1 on soft) */
+  --secondary-ink: #6E4C23;  /* Deepened brass ink for small labels (6.74:1 on soft) */
+  --secondary-soft: #F5EFE4; /* Warm antique-linen tint */
+
+  --accent: #8C3218;         /* Venetian rust for cautions & errata (7.85:1 on --bg) */
+  --accent-soft: #F9ECE7;    /* Soft rust wash */
+
+  --success: #2D5A3D;        /* Library green for verified states (7.68:1 on --bg) */
+  --success-soft: #ECF3EE;   /* Soft sage wash */
+
+  --text: #1C1917;           /* Charcoal press ink (16.90:1 on --bg) */
+  --text-muted: #57504A;     /* Warm umber secondary text (7.65:1 on --bg) */
+  --rule-ink: #2C2622;       /* Heavy booktabs & capstone rule ink */
+  --border: #DDD6C9;         /* Subtle rag hairline (decorative rules) */
+  --border-strong: #8A8073;  /* UI control & structural stroke (3.75:1 on --bg) */
+
+  /* Font Stacks — deliberate editorial pairing, zero Inter/Times defaults */
+  --font-serif-ltr: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --font-sans-ltr: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-rtl-display: 'Amiri', 'Noto Naskh Arabic', 'Vazirmatn', Georgia, serif;
+  --font-rtl-body: 'Noto Naskh Arabic', 'Vazirmatn', 'Amiri', Tahoma, serif;
+  --font-rtl-ui: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-rtl: var(--font-rtl-body);
+  --font-mono: 'IBM Plex Mono', 'Vazir Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Diagram, Shape & Flowchart Theme — University Press Plate */
+  --diag-bg: #FFFFFF;
+  --diag-node-fill: #F4F0E8;
+  --diag-node-stroke: #8A8073;
+  --diag-primary-fill: #F6ECEB;
+  --diag-primary-stroke: #7C2D36;
+  --diag-primary-text: #5E2028;
+  --diag-secondary-fill: #F5EFE4;
+  --diag-secondary-stroke: #8A6232;
+  --diag-secondary-text: #6E4C23;
+  --diag-accent-fill: #F9ECE7;
+  --diag-accent-stroke: #8C3218;
+  --diag-accent-text: #6B2410;
+  --diag-group-fill: #FCFBF8;
+  --diag-group-stroke: #DDD6C9;
+  --diag-edge: #2C2622;
+  --diag-edge-muted: #57504A;
+  --diag-text: #1C1917;
+  --diag-text-muted: #57504A;
+  --diag-radius: 2px;
+  --diag-stroke-w: 1.25px;
+  --diag-edge-w: 1.4px;
+  --diag-font: var(--font-sans-ltr);
+  --diag-font-mono: var(--font-mono);
+
+  /* Active Role Stacks (overridden for RTL below) */
+  --font-body: var(--font-serif-ltr);
+  --font-heading: var(--font-serif-ltr);
+  --font-ui: var(--font-sans-ltr);
+
+  /* Type Scale & Rhythm */
+  --text-xs: 0.78rem;
+  --text-sm: 0.86rem;
+  --text-base: 1rem;         /* 16px root body for sustained reading */
+  --text-lg: 1.125rem;
+  --text-xl: 1.32rem;
+  --text-2xl: 1.65rem;
+  --text-3xl: clamp(1.9rem, 3.2vw, 2.45rem);
+
+  --leading-tight: 1.22;
+  --leading-heading: 1.28;
+  --leading-body: 1.48;
+  --leading-note: 1.44;
+
+  /* Layout & Marginalia Geometry */
+  --measure: 66ch;
+  --margin-col: 216px;
+  --margin-gap: 44px;
+  --shell-max: 1020px;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii — restrained press geometry */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+}
+
+/* RTL Role Overrides */
+html[dir="rtl"] {
+  --font-body: var(--font-rtl-body);
+  --font-heading: var(--font-rtl-display);
+  --font-ui: var(--font-rtl-ui);
+  --diag-font: var(--font-rtl-ui);
+  --leading-body: 1.92;
+  --leading-note: 1.65;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .doc-title,
+html[dir="rtl"] .doc-subtitle,
+html[dir="rtl"] .doc-badge,
+html[dir="rtl"] .callout-title,
+html[dir="rtl"] .diag-title,
+html[dir="rtl"] .diag-label,
+html[dir="rtl"] .diag-sublabel,
+html[dir="rtl"] .diag-group-label,
+[lang="fa"] {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] body,
+[lang="fa"] {
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Base Reset & Browser Surface Theming
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--text);
+  caret-color: var(--primary);
+  scrollbar-color: var(--border-strong) var(--surface-tonal);
+  scrollbar-width: thin;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  font-optical-sizing: auto;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Document Shell & Marginalia Layout
+   -------------------------------------------------------------------------- */
+.doc-shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding: var(--space-12) var(--space-10) 5rem;
+}
+
+/* Chapter Header — spans full sheet measure (prose + margin gutter) */
+.doc-header {
+  display: block;
+  border-block-start: 3px solid var(--primary);
+  border-block-end: 1px solid var(--border-strong);
+  padding-block: var(--space-6) var(--space-5);
+  margin-block-end: var(--space-10);
+}
+
+.doc-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 650;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  color: var(--primary);
+  text-wrap: balance;
+}
+
+html[dir="rtl"] .doc-title {
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+
+.doc-subtitle {
+  margin: var(--space-2) 0 0;
+  max-width: var(--measure);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+html[dir="rtl"] .doc-subtitle {
+  font-style: normal;
+}
+
+.doc-meta {
+  margin-block-start: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-meta-sep {
+  color: var(--border-strong);
+  user-select: none;
+}
+
+/* Quiet unbordered typographic badge (replaces clunky uppercase box) */
+.doc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+/* Subtle interactive control (e.g., LTR/RTL toggle inside .doc-meta) */
+.doc-toggle {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-press),
+    border-color var(--dur-fast) var(--ease-press),
+    color var(--dur-fast) var(--ease-press);
+}
+
+.doc-toggle:hover {
+  background: var(--surface-tonal);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.doc-toggle:active,
+.doc-toggle[aria-pressed="true"] {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-hover);
+}
+
+.doc-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Reading Column + Reserved Outer Marginalia Gutter */
+.doc-body {
+  padding-inline-end: calc(var(--margin-col) + var(--margin-gap));
+  min-width: 0;
+}
+
+/* Prevent floated margin notes from escaping below the article */
+.doc-body::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Signature Element: The Ruled Oxblood Marginalia Gutter.
+   Floats logically into the inline-end gutter; adjacent notes auto-stack
+   via `clear: inline-end` (zero overlap). A short 28px oxblood press-mark
+   anchors the top rule to the matching inline superscript numeral. */
+.margin-note {
+  float: inline-end;
+  clear: inline-end;
+  position: relative;
+  width: var(--margin-col);
+  margin-inline-end: calc(-1 * (var(--margin-col) + var(--margin-gap)));
+  margin-block: 0.15rem var(--space-4);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: var(--leading-note);
+  color: var(--text-muted);
+  font-style: normal;
+  font-weight: 400;
+  text-align: start;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+
+.margin-note::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--primary);
+}
+
+.margin-note-label {
+  display: block;
+  margin-block-end: 0.2rem;
+  font-weight: 600;
+  color: var(--secondary-ink);
+  font-size: var(--text-xs);
+}
+
+.note-ref {
+  font-family: var(--font-ui);
+  font-size: 0.7em;
+  font-weight: 600;
+  color: var(--primary);
+  vertical-align: super;
+  line-height: 0;
+  margin-inline-start: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.note-num {
+  display: inline-block;
+  min-width: 1.15em;
+  font-weight: 600;
+  color: var(--primary);
+  margin-inline-end: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Typography — Headings, Prose, Links, Lists
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  line-height: var(--leading-heading);
+  color: var(--primary);
+  font-weight: 600;
+  text-wrap: balance;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.doc-body h1 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.015em;
+  margin-block: 2.6rem var(--space-4);
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--border-strong);
+}
+
+.doc-body h2 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+  margin-block: 2.25rem var(--space-3);
+  padding-block-end: 0.3rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.doc-body h3 {
+  font-size: var(--text-lg);
+  color: var(--text);
+  margin-block: 1.65rem var(--space-2);
+}
+
+.doc-body h4 {
+  font-size: var(--text-base);
+  color: var(--text);
+  margin-block: 1.3rem var(--space-1);
+}
+
+.doc-body > :first-child {
+  margin-block-start: 0;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3 {
+  letter-spacing: 0;
+}
+
+p {
+  margin-block: 0 0.85rem;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.doc-lead {
+  font-size: 1.06rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin-block: 0 var(--space-6);
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--dur-fast) var(--ease-press),
+    text-decoration-color var(--dur-fast) var(--ease-press);
+}
+
+a:hover {
+  color: var(--primary-hover);
+  text-decoration-color: var(--primary-hover);
+}
+
+a:active {
+  color: var(--text);
+}
+
+strong,
+b {
+  font-weight: 650;
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+ul,
+ol {
+  margin-block: 0.65rem 1.05rem;
+  padding-inline-start: 1.45rem;
+  max-width: var(--measure);
+}
+
+li {
+  margin-block: 0.32rem;
+}
+
+li::marker {
+  color: var(--secondary-ink);
+}
+
+hr {
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  margin-block: var(--space-8);
+}
+
+/* --------------------------------------------------------------------------
+   BiDi Isolation, Inline Code & Preformatted Code Blocks
+   -------------------------------------------------------------------------- */
+.bidi-ltr {
+  unicode-bidi: isolate;
+  direction: ltr;
+  text-align: left;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--surface-tonal);
+  color: var(--text);
+  padding: 0.1em 0.34em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.62;
+  background: var(--surface-tonal);
+  color: var(--text);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sm);
+  border-block-start: 1px solid var(--border-strong);
+  border-block-end: 1px solid var(--border-strong);
+  margin-block: var(--space-5);
+  overflow-x: auto;
+  max-width: 100%;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Inline Source Citations — scholarly plain bracket notation */
+.source-tag {
+  display: inline;
+  font-family: var(--font-ui);
+  font-size: max(0.76rem, 0.82em);
+  font-weight: 400;
+  color: var(--text-muted);
+  unicode-bidi: isolate;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+/* Text Highlight */
+mark {
+  background: var(--secondary-soft);
+  color: var(--text);
+  padding: 0.04em 0.24em;
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Blockquotes — Classical Indented Monograph Extract
+   -------------------------------------------------------------------------- */
+blockquote {
+  margin-block: var(--space-6);
+  margin-inline: 0;
+  padding: var(--space-3) var(--space-5);
+  border-block-start: 1px solid var(--border);
+  border-block-end: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-style: italic;
+  max-width: var(--measure);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+html[dir="rtl"] blockquote {
+  font-style: normal;
+}
+
+blockquote p:last-child {
+  margin-block-end: 0;
+}
+
+blockquote cite {
+  display: block;
+  margin-block-start: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Ruled Theorem, Formula, Proof & Callout Blocks
+   (Top-and-bottom press rules — zero SaaS rounded side-bar cards)
+   -------------------------------------------------------------------------- */
+.callout {
+  margin-block: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-none);
+  border-inline: 0;
+  border-block-start: 2px solid var(--primary);
+  border-block-end: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--text);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--primary);
+  margin-block-end: var(--space-2);
+  letter-spacing: 0.005em;
+}
+
+.callout p:last-child,
+.callout ul:last-child,
+.callout ol:last-child {
+  margin-block-end: 0;
+}
+
+/* Definition / Theorem */
+.callout-note {
+  border-block-start-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* Remark / Tip */
+.callout-tip {
+  border-block-start-color: var(--secondary);
+  background: var(--secondary-soft);
+}
+
+.callout-tip .callout-title {
+  color: var(--secondary-ink);
+}
+
+/* Caution / Pitfall */
+.callout-warning {
+  border-block-start-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.callout-warning .callout-title {
+  color: var(--accent);
+}
+
+/* Display Formula Strip */
+.callout-formula {
+  background: var(--surface);
+  border-block-start: 1px solid var(--border-strong);
+  border-block-end: 1px solid var(--border-strong);
+  padding: var(--space-4) var(--space-5);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.callout-formula .callout-title {
+  font-family: var(--font-ui);
+  text-align: start;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  margin-block-end: var(--space-3);
+}
+
+.formula-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-block: 0.4rem;
+  font-family: var(--font-serif-ltr);
+  font-size: 1.05rem;
+  color: var(--text);
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+.formula-row .formula-expr {
+  flex: 1;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.formula-row .eq-num {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.math-var {
+  font-family: var(--font-serif-ltr);
+  font-style: italic;
+}
+
+/* Formal Proof / Worked Example — open paper ending with Q.E.D. (∎) */
+.callout-example {
+  background: transparent;
+  padding: var(--space-4) 0;
+  border-block-start: 1.5px solid var(--secondary);
+  border-block-end: 1px solid var(--border);
+}
+
+.callout-example .callout-title {
+  color: var(--secondary-ink);
+}
+
+.callout-example:not(:has(.qed))::after {
+  content: "\220E";
+  display: block;
+  text-align: end;
+  color: var(--primary);
+  font-size: 0.95rem;
+  line-height: 1;
+  margin-block-start: var(--space-2);
+}
+
+.qed {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  color: var(--primary);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.qed-end {
+  display: block;
+  text-align: end;
+  color: var(--primary);
+  font-size: 0.95rem;
+  line-height: 1;
+  margin-block-start: var(--space-2);
+}
+
+/* Chapter Summary Capstone */
+.callout-summary {
+  background: var(--surface-tonal);
+  border-block-start: 2px solid var(--rule-ink);
+  border-block-end: 2px solid var(--rule-ink);
+  padding: var(--space-5) var(--space-6);
+}
+
+.callout-summary .callout-title {
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   LaTeX Booktabs Tables (Horizontal Rules Only, Tabular Numerals)
+   -------------------------------------------------------------------------- */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-block: var(--space-6);
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: var(--space-6);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  background: transparent;
+  border-block-start: 2px solid var(--rule-ink);
+  border-block-end: 2px solid var(--rule-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll table {
+  margin-block: 0;
+}
+
+caption {
+  caption-side: top;
+  text-align: start;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  padding-block-end: var(--space-2);
+  font-weight: 500;
+}
+
+th,
+td {
+  border: 0;
+  padding: 0.62rem 0.72rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border-block-end: 1px solid var(--rule-ink);
+  white-space: nowrap;
+}
+
+tbody tr:not(:last-child) td {
+  border-block-end: 1px solid var(--border);
+}
+
+tbody tr:hover td {
+  background: var(--surface-tonal);
+}
+
+th.num,
+td.num {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+td.num {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* --------------------------------------------------------------------------
+   Academic Figures & Mathematical Diagrams
+   -------------------------------------------------------------------------- */
+.doc-figure {
+  margin-block: var(--space-6);
+  margin-inline: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border-block-start: 1px solid var(--border-strong);
+  border-block-end: 1px solid var(--border-strong);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.doc-figure figcaption {
+  margin-block-start: var(--space-3);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.doc-figure figcaption strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Task Lists (Self-Study Verification Checkboxes)
+   -------------------------------------------------------------------------- */
+ul.task-list {
+  list-style: none;
+  padding-inline-start: 0;
+  margin-block: var(--space-4) var(--space-6);
+}
+
+li.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-block: 0.48rem;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+li.task-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+li.task-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-block-start: 0.2em;
+  margin-inline: 0;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color var(--dur-fast) var(--ease-press),
+    border-color var(--dur-fast) var(--ease-press);
+}
+
+li.task-item input[type="checkbox"]:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+li.task-item input[type="checkbox"]:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+li.task-item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--surface);
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(45deg);
+}
+
+li.task-item input[type="checkbox"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+li.task-item input[type="checkbox"]:checked:disabled {
+  background: var(--text-muted);
+  border-color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Answer Boxes (Ruled Writing Space for Exercises)
+   -------------------------------------------------------------------------- */
+.answer-box {
+  margin-block: var(--space-3) var(--space-6);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 27px,
+    var(--border) 27px
+  );
+  background-size: 100% 28px;
+  min-height: 112px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.answer-box-sm {
+  min-height: 56px;
+}
+
+.answer-box-lg {
+  min-height: 196px;
+}
+
+/* --------------------------------------------------------------------------
+   Empty & Errata / Error States
+   -------------------------------------------------------------------------- */
+.state-empty {
+  padding: var(--space-5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.state-error {
+  padding: var(--space-3) var(--space-4);
+  border-block-start: 2px solid var(--accent);
+  border-block-end: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Explicit Page Break
+   -------------------------------------------------------------------------- */
+.page-break {
+  margin-block: var(--space-8);
+  border: 0;
+  border-block-start: 1px dashed var(--border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+  :root {
+    --margin-col: 184px;
+    --margin-gap: 28px;
+  }
+
+  .doc-shell {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* Collapse marginalia cleanly inline below 860px */
+@media (max-width: 860px) {
+  .doc-body {
+    padding-inline-end: 0;
+  }
+
+  .margin-note {
+    float: none;
+    clear: none;
+    display: block;
+    width: auto;
+    margin-inline: 0;
+    margin-block: var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface-tonal);
+    border-block-start: 1px solid var(--border);
+    border-block-end: 1px solid var(--border);
+    border-inline: 0;
+  }
+
+  .margin-note::before {
+    inset-inline-start: var(--space-4);
+  }
+
+  p,
+  ul,
+  ol,
+  blockquote,
+  .doc-subtitle {
+    max-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  body {
+    font-size: 15.5px;
+  }
+
+  .doc-shell {
+    padding: var(--space-6) var(--space-4) var(--space-10);
+  }
+
+  .doc-header {
+    padding-block: var(--space-4);
+    margin-block-end: var(--space-6);
+  }
+
+  .doc-meta {
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .doc-toggle {
+    margin-inline-start: 0;
+  }
+
+  .callout {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .callout-example {
+    padding: var(--space-3) 0;
+  }
+
+  .callout-summary {
+    padding: var(--space-4);
+  }
+
+  .formula-row {
+    font-size: 0.94rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+
+  .formula-row .eq-num {
+    text-align: end;
+  }
+
+  pre {
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.8rem;
+  }
+
+  .source-tag {
+    white-space: normal;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.55rem;
+    font-size: 0.82rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility Utilities, Diagram Theme Kit & Spacing Polish
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--primary);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus-visible {
+  inset-block-start: var(--space-3);
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.doc-toggle {
+  min-height: 32px;
+  min-width: 32px;
+}
+
+.table-scroll[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.diag-canvas {
+  fill: var(--diag-bg);
+  stroke: var(--diag-group-stroke);
+  stroke-width: 1;
+}
+
+.diag-group {
+  fill: var(--diag-group-fill);
+  stroke: var(--diag-group-stroke);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  rx: var(--diag-radius);
+}
+
+.diag-group-label {
+  fill: var(--diag-text-muted);
+  font-family: var(--diag-font);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.diag-node {
+  fill: var(--diag-node-fill);
+  stroke: var(--diag-node-stroke);
+  stroke-width: var(--diag-stroke-w);
+  rx: var(--diag-radius);
+}
+
+.diag-node-primary {
+  fill: var(--diag-primary-fill);
+  stroke: var(--diag-primary-stroke);
+  stroke-width: var(--diag-stroke-w);
+  rx: var(--diag-radius);
+}
+
+.diag-node-secondary {
+  fill: var(--diag-secondary-fill);
+  stroke: var(--diag-secondary-stroke);
+  stroke-width: var(--diag-stroke-w);
+  rx: var(--diag-radius);
+}
+
+.diag-node-accent {
+  fill: var(--diag-accent-fill);
+  stroke: var(--diag-accent-stroke);
+  stroke-width: var(--diag-stroke-w);
+  rx: var(--diag-radius);
+}
+
+.diag-terminal {
+  fill: var(--diag-primary-fill);
+  stroke: var(--diag-primary-stroke);
+  stroke-width: var(--diag-stroke-w);
+  rx: 999px;
+  ry: 999px;
+}
+
+.diag-decision {
+  fill: var(--diag-secondary-fill);
+  stroke: var(--diag-secondary-stroke);
+  stroke-width: var(--diag-stroke-w);
+  stroke-linejoin: round;
+}
+
+.diag-io {
+  fill: var(--diag-node-fill);
+  stroke: var(--diag-primary-stroke);
+  stroke-width: var(--diag-stroke-w);
+  stroke-linejoin: round;
+}
+
+.diag-badge {
+  fill: var(--diag-primary-fill);
+  stroke: var(--diag-primary-stroke);
+  stroke-width: 1;
+  rx: 2px;
+}
+
+.diag-edge {
+  fill: none;
+  stroke: var(--diag-edge);
+  stroke-width: var(--diag-edge-w);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diag-edge-primary {
+  fill: none;
+  stroke: var(--diag-primary-stroke);
+  stroke-width: 1.85px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diag-edge-secondary {
+  fill: none;
+  stroke: var(--diag-secondary-stroke);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diag-edge-accent {
+  fill: none;
+  stroke: var(--diag-accent-stroke);
+  stroke-width: 1.25px;
+  stroke-linecap: round;
+}
+
+.diag-edge-dashed {
+  fill: none;
+  stroke: var(--diag-edge-muted);
+  stroke-width: 1.3px;
+  stroke-dasharray: 5 3;
+}
+
+.diag-arrow { fill: var(--diag-edge); }
+.diag-arrow-primary { fill: var(--diag-primary-stroke); }
+.diag-arrow-secondary { fill: var(--diag-secondary-stroke); }
+.diag-arrow-accent { fill: var(--diag-accent-stroke); }
+
+.diag-title {
+  fill: var(--diag-text);
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.diag-label {
+  fill: var(--diag-text);
+  font-family: var(--diag-font);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.diag-label-primary { fill: var(--diag-primary-text); }
+.diag-label-secondary { fill: var(--diag-secondary-text); }
+.diag-label-accent { fill: var(--diag-accent-text); }
+
+.diag-sublabel {
+  fill: var(--diag-text-muted);
+  font-family: var(--diag-font);
+  font-size: 10px;
+}
+
+.diag-mono {
+  fill: var(--diag-text-muted);
+  font-family: var(--diag-font-mono);
+  font-size: 10px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.doc-body > :first-child,
+.callout > :first-child {
+  margin-block-start: 0;
+}
+
+.callout > :last-child,
+.doc-body > :last-child {
+  margin-block-end: 0;
+}
+
+ul ul,
+ol ol,
+ul ol,
+ol ul {
+  margin-block: var(--space-1) var(--space-2);
+  padding-inline-start: var(--space-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text: #0C0A09;
+    --text-muted: #3A3430;
+    --border: #8A8073;
+    --border-strong: #4A423B;
+    --diag-edge: #0C0A09;
+    --diag-node-stroke: #4A423B;
+  }
+
+  .callout,
+  .doc-figure {
+    border-color: var(--border-strong);
+  }
+}
+
+@media (forced-colors: active) {
+  .callout,
+  .doc-badge,
+  .source-tag,
+  .doc-toggle,
+  .answer-box,
+  .doc-figure,
+  .margin-note {
+    border: 1px solid CanvasText;
+  }
+
+  .diag-node,
+  .diag-node-primary,
+  .diag-node-secondary,
+  .diag-node-accent,
+  .diag-terminal,
+  .diag-decision,
+  .diag-io,
+  .diag-group {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .diag-edge,
+  .diag-edge-primary,
+  .diag-edge-secondary,
+  .diag-edge-accent,
+  .diag-edge-dashed {
+    stroke: CanvasText;
+  }
+
+  .diag-arrow,
+  .diag-arrow-primary,
+  .diag-arrow-secondary,
+  .diag-arrow-accent,
+  .diag-title,
+  .diag-label,
+  .diag-sublabel,
+  .diag-mono,
+  .diag-group-label {
+    fill: CanvasText;
+  }
+
+  a {
+    color: LinkText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print Stylesheet — Dual-Engine University Press A4 Monograph
+   -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm 16mm 22mm 18mm;
+
+    @top-left {
+      content: "Academic Folio";
+      font-family: 'IBM Plex Sans', 'Vazirmatn', sans-serif;
+      font-size: 8pt;
+      color: #57504A;
+      border-bottom: 0.5pt solid #DDD6C9;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+
+    @top-right {
+      content: "Lumi Press";
+      font-family: 'IBM Plex Sans', 'Vazirmatn', sans-serif;
+      font-size: 8pt;
+      color: #57504A;
+      border-bottom: 0.5pt solid #DDD6C9;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'IBM Plex Sans', 'Vazirmatn', sans-serif;
+      font-size: 8pt;
+      color: #57504A;
+    }
+  }
+
+  @page :first {
+    @top-left { content: none; border-bottom: 0; }
+    @top-right { content: none; border-bottom: 0; }
+  }
+
+  :root {
+    --margin-col: 46mm;
+    --margin-gap: 7mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF;
+    color: #1C1917;
+    font-size: 9.5pt;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .doc-shell {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .doc-header {
+    margin-block-end: 8mm;
+  }
+
+  .doc-title {
+    bookmark-level: 1;
+  }
+
+  h1 { bookmark-level: 1; }
+  h2 { bookmark-level: 2; }
+  h3 { bookmark-level: 3; }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p, li, blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+
+  thead { display: table-header-group; }
+  tfoot { display: table-footer-group; }
+
+  tr,
+  .callout,
+  .callout-formula,
+  .doc-figure,
+  figure,
+  pre,
+  blockquote,
+  .answer-box,
+  .margin-note {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .table-scroll {
+    overflow: visible;
+  }
+
+  .doc-body {
+    padding-inline-end: calc(var(--margin-col) + var(--margin-gap));
+  }
+
+  .skip-link,
+  .sr-only,
+  .doc-toggle,
+  .no-print {
+    display: none;
+  }
+
+  .margin-note {
+    float: inline-end;
+    clear: inline-end;
+    width: var(--margin-col);
+    margin-inline-end: calc(-1 * (var(--margin-col) + var(--margin-gap)));
+    background: transparent;
+    border-block-end: 0;
+    padding: 1.5mm 0 0;
+    font-size: 7.5pt;
+    line-height: 1.42;
+  }
+
+  .margin-note::before {
+    inset-inline-start: 0;
+    width: 10mm;
+    height: 1pt;
+    background: #7C2D36;
+  }
+
+  .page-break {
+    margin: 0;
+    border: 0;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  a {
+    color: #1C1917;
+    text-decoration: none;
+  }
+
+  tbody tr:hover td {
+    background: transparent;
+  }
+}

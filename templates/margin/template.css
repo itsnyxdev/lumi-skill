@@ -1,0 +1,1616 @@
+/* ==========================================================================
+   Lumi Template: margin — Botanical Scholar's 3-Zone Cornell Notes
+   Standalone stylesheet (zero external CSS dependencies)
+   Signature Palette: Archival Warm Linen / Deep Pine / Burnt Sienna
+   Supports: LTR (English) & RTL (Persian/Arabic) via CSS Logical Properties
+   ========================================================================== */
+
+:root {
+  /* --- Font Stacks --- */
+  --font-display-ltr: 'Fraunces', Georgia, serif;
+  --font-ltr: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-rtl-display: 'Amiri', 'Vazirmatn', Georgia, serif;
+  --font-rtl-body: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-rtl-ui: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-rtl: var(--font-rtl-body);
+  --font-mono: 'JetBrains Mono', 'Vazir Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Diagram, Shape & Flowchart Theme — Botanical Scholar Plate */
+  --diag-bg: #FFFFFF;
+  --diag-node-fill: #F2EFE6;
+  --diag-node-stroke: #8A8270;
+  --diag-primary-fill: #EAF2EE;
+  --diag-primary-stroke: #1F4E3D;
+  --diag-primary-text: #163A2D;
+  --diag-secondary-fill: #F7ECE7;
+  --diag-secondary-stroke: #9A4A2E;
+  --diag-secondary-text: #6E4030;
+  --diag-accent-fill: #FBF1E4;
+  --diag-accent-stroke: #824513;
+  --diag-accent-text: #6B421D;
+  --diag-group-fill: #F9F7F2;
+  --diag-group-stroke: #D5CFC0;
+  --diag-edge: #525C55;
+  --diag-edge-muted: #8A8270;
+  --diag-text: #1E2420;
+  --diag-text-muted: #525C55;
+  --diag-radius: 4px;
+  --diag-stroke-w: 1.5px;
+  --diag-edge-w: 1.5px;
+  --diag-font: var(--font-ltr);
+  --diag-font-mono: var(--font-mono);
+
+  /* Active directional font aliases (updated by html[dir]) */
+  --font-display: var(--font-display-ltr);
+  --font-body: var(--font-ltr);
+  --leading-body: 1.5;
+  --leading-heading: 1.2;
+
+  /* --- Core 12 Lumi Semantic Color Tokens (Enhanced Linen) --- */
+  --bg: #F9F7F2;              /* Archival warm linen canvas */
+  --surface: #FFFFFF;         /* Herbarium notes sheet */
+  --surface-tonal: #F2EFE6;   /* Pressed linen / cue wash */
+  --primary: #1F4E3D;         /* Deep botanical pine */
+  --primary-soft: #EAF2EE;    /* Soft pine tint */
+  --secondary: #9A4A2E;       /* Burnt sienna */
+  --secondary-soft: #F7ECE7;  /* Warm sienna tint */
+  --accent: #824513;          /* Botanical ochre / umber */
+  --accent-soft: #FBF1E4;     /* Soft parchment ochre tint */
+  --text: #1E2420;            /* Charcoal-olive primary ink */
+  --text-muted: #525C55;      /* Muted herbarium moss-gray */
+  --border: #D5CFC0;          /* Subtle warm linen hairline */
+
+  /* --- Extended Palette, Hue-Tinted Muted Inks & State Tokens --- */
+  --primary-hover: #163A2D;
+  --primary-active: #102B21;
+  --primary-border: #B7CBC1;
+  --pine-muted: #3A5A4D;      /* Secondary ink on --primary-soft (6.70:1 AA) */
+
+  --secondary-active: #F0DCD3;
+  --secondary-border: #DCBFB4;
+  --sienna-muted: #6E4030;    /* Secondary ink on --secondary-soft (7.42:1 AAA) */
+
+  --accent-border: #DFC6A6;
+  --accent-muted: #6B421D;    /* Secondary ink on --accent-soft (7.76:1 AAA) */
+
+  --error: #8C2D2D;
+  --error-soft: #F9EBEB;
+  --error-border: #C44545;    /* 4.90:1 against #FFFFFF */
+  --error-muted: #6E2F2F;     /* 8.58:1 against --error-soft */
+
+  --border-strong: #8A8270;   /* UI control stroke (3.56:1 on --bg, 3.81:1 on #FFFFFF) */
+  --mark-bg: #DCEAE2;         /* Pressed-sage highlight (12.73:1 ink contrast) */
+  --code-bg: #EFECE3;         /* Subtle warm inline code wash */
+  --disabled-fg: #5B635D;     /* 5.25:1 against --disabled-bg */
+  --disabled-bg: #EFECE5;
+
+  /* --- Spacing Scale (4px rhythm) --- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+
+  /* --- Radii --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* --- Motion --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+
+  /* --- Layout --- */
+  --shell-max: 920px;
+  --cue-width: 28%;
+  --notes-width: 72%;
+}
+
+/* Explicit template attribute mirror for host apps */
+:root[data-template="margin"] {
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* --- Directional Typography Switching --- */
+html[dir="ltr"] {
+  --font-display: var(--font-display-ltr);
+  --font-body: var(--font-ltr);
+  --diag-font: var(--font-ltr);
+  --leading-body: 1.5;
+  --leading-heading: 1.18;
+}
+
+html[dir="rtl"] {
+  --font-display: var(--font-rtl-display);
+  --font-body: var(--font-rtl-body);
+  --diag-font: var(--font-rtl-ui);
+  --leading-body: 1.82;
+  --leading-heading: 1.42;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .doc-title,
+html[dir="rtl"] .cornell-cue h2,
+html[dir="rtl"] .cornell-summary-title,
+html[dir="rtl"] .doc-badge,
+html[dir="rtl"] .callout-title,
+html[dir="rtl"] .diag-title,
+html[dir="rtl"] .diag-label,
+html[dir="rtl"] .diag-sublabel,
+html[dir="rtl"] .diag-group-label,
+[lang="fa"] {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] body,
+[lang="fa"] {
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--border-strong) var(--surface-tonal);
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.96875rem; /* 15.5px — optimal scholarly reading size */
+  line-height: var(--leading-body);
+  caret-color: var(--primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* --- Browser Surface Theming --- */
+::selection {
+  background: var(--mark-bg);
+  color: var(--text);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-tonal);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--surface-tonal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+
+/* --- Document Shell --- */
+.doc-shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-6) var(--space-12);
+}
+
+/* ==========================================================================
+   Zone 1: Calm Top Lecture-Metadata Header (Open Canvas)
+   ========================================================================== */
+.doc-header {
+  padding-block: 0 var(--space-6);
+  margin-block-end: var(--space-8);
+  border-block-end: 1.5px solid var(--primary);
+}
+
+.doc-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+}
+
+.doc-badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.doc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  font-variant-numeric: tabular-nums;
+}
+
+[dir="rtl"] .doc-badge,
+[dir="rtl"] .doc-title,
+[dir="rtl"] h1,
+[dir="rtl"] h2 {
+  letter-spacing: 0;
+}
+
+.doc-badge-secondary {
+  background: var(--secondary-soft);
+  color: var(--secondary);
+  border-color: var(--secondary-border);
+}
+
+.doc-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  color: var(--primary);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+html[dir="rtl"] .doc-title {
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.doc-bluf,
+.doc-subtitle {
+  margin: 0 0 var(--space-4);
+  font-size: 1.03125rem;
+  line-height: var(--leading-body);
+  color: var(--text);
+  max-width: 66ch;
+}
+
+.doc-subtitle {
+  color: var(--text-muted);
+}
+
+.doc-bluf-label {
+  font-weight: 700;
+  color: var(--primary);
+  margin-inline-end: var(--space-1);
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-6);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.doc-meta-label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* --- Subtle Interactive Controls (Direction Toggle & Buttons) --- */
+.btn,
+.dir-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--border-strong);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.btn:hover:not(:disabled),
+.dir-toggle:hover:not(:disabled) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.btn:active:not(:disabled),
+.dir-toggle:active:not(:disabled) {
+  background: var(--mark-bg);
+  border-color: var(--primary-active);
+  color: var(--primary-active);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--surface);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--surface);
+}
+
+.btn-primary:active:not(:disabled) {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--secondary-soft);
+}
+
+.btn-secondary:active:not(:disabled) {
+  background: var(--secondary-active);
+}
+
+.btn:disabled,
+.dir-toggle:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-fg);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Zone 2: Editorial Cornell Grid (Single Header Bar + 28% / 72% Rows)
+   ========================================================================== */
+.doc-body {
+  display: block;
+}
+
+.cornell-col-headers {
+  display: grid;
+  grid-template-columns: var(--cue-width) var(--notes-width);
+  align-items: end;
+  border-block-end: 1.5px solid var(--border-strong);
+  margin-block-end: 0;
+}
+
+.cornell-col-label {
+  padding-block: var(--space-2) var(--space-3);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--primary);
+}
+
+[dir="rtl"] .cornell-col-label {
+  letter-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.cornell-col-label-cue {
+  padding-inline: var(--space-5);
+  border-inline-end: 2px solid var(--primary);
+}
+
+.cornell-col-label-notes {
+  padding-inline: var(--space-8);
+}
+
+.cornell-grid {
+  display: block;
+}
+
+.cornell-row {
+  display: grid;
+  grid-template-columns: var(--cue-width) var(--notes-width);
+  border-block-end: 1px solid var(--border);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cornell-cue {
+  min-width: 0;
+  padding: var(--space-6) var(--space-5);
+  background: var(--surface-tonal);
+  border-inline-end: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+/* Signature Element: Hanging tabular-mono section index pinned along the pine spine */
+.cue-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+}
+
+.cue-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--pine-muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.cornell-cue h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+  text-wrap: balance;
+}
+
+[dir="rtl"] .cornell-cue h2 {
+  letter-spacing: 0;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.cue-prompt {
+  margin: var(--space-3) 0 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pine-muted);
+}
+
+.cue-questions {
+  margin: var(--space-3) 0 0;
+  padding-inline-start: 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.52;
+  color: var(--pine-muted);
+}
+
+.cue-questions li {
+  margin-block: var(--space-2);
+}
+
+.cue-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-block-start: var(--space-3);
+}
+
+.cue-term {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.cornell-notes {
+  min-width: 0;
+  padding: var(--space-6) var(--space-8);
+  background: var(--surface);
+}
+
+.cornell-notes > p,
+.cornell-notes > ul,
+.cornell-notes > ol,
+.cornell-notes > blockquote {
+  max-width: 66ch;
+}
+
+.cornell-notes > :first-child {
+  margin-block-start: 0;
+}
+
+.cornell-notes > :last-child {
+  margin-block-end: 0;
+}
+
+/* ==========================================================================
+   Zone 3: Synthesis Summary Band
+   ========================================================================== */
+.cornell-summary {
+  margin-block-start: var(--space-8);
+  padding: var(--space-6) var(--space-8);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cornell-summary-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-block-end: var(--space-3);
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--primary-border);
+}
+
+.cornell-summary-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--primary);
+}
+
+[dir="rtl"] .cornell-summary-title {
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.cornell-summary-meta {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--pine-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cornell-summary p {
+  max-width: 72ch;
+  margin-block: var(--space-2);
+}
+
+.cornell-summary p:last-child {
+  margin-block-end: 0;
+}
+
+.summary-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-4);
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--primary-border);
+}
+
+.summary-point-label {
+  display: block;
+  font-size: 0.78125rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-block-end: var(--space-1);
+}
+
+.summary-point-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--pine-muted);
+}
+
+/* ==========================================================================
+   Typography & Prose Elements
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-3);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: var(--space-8) 0 var(--space-3);
+  color: var(--primary);
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin: var(--space-5) 0 var(--space-2);
+  color: var(--text);
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2 {
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+p {
+  margin-block: var(--space-3);
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--primary-border);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  color: var(--primary-hover);
+  text-decoration-color: var(--primary);
+}
+
+a:active {
+  color: var(--primary-active);
+}
+
+ul, ol {
+  padding-inline-start: 1.35rem;
+  margin-block: var(--space-3);
+}
+
+li {
+  margin-block: var(--space-1);
+  overflow-wrap: break-word;
+}
+
+li::marker {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* BiDi isolation for LTR formulas, identifiers, and citations in RTL text */
+.bidi-ltr {
+  unicode-bidi: isolate;
+  direction: ltr;
+  text-align: left;
+  display: inline;
+}
+
+pre.bidi-ltr,
+.callout-formula.bidi-ltr {
+  display: block;
+}
+
+/* Highlight */
+mark {
+  background: var(--mark-bg);
+  color: var(--text);
+  padding: 0.06em 0.3em;
+  border-radius: var(--radius-sm);
+}
+
+/* Inline Source Citation */
+.source-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-muted);
+  background: var(--surface-tonal);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.05rem 0.5rem;
+  margin-inline: 0.15rem;
+  unicode-bidi: isolate;
+  direction: ltr;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+/* Inline & Block Code */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--code-bg);
+  color: var(--text);
+  padding: 0.1em 0.36em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  unicode-bidi: isolate;
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.58;
+  background: var(--surface-tonal);
+  color: var(--text);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  margin-block: var(--space-4);
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Blockquote (subtle typographic indentation — no heavy side-stripe box) */
+blockquote {
+  margin-block: var(--space-4);
+  margin-inline: 0;
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg);
+  border-block: 1px solid var(--border);
+  font-style: italic;
+  color: var(--text-muted);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+html[dir="rtl"] blockquote {
+  font-style: normal;
+}
+
+blockquote p:first-child {
+  margin-block-start: 0;
+}
+
+blockquote p:last-child {
+  margin-block-end: 0;
+}
+
+/* ==========================================================================
+   Semantic Callouts (Full Border + Soft Hue Wash + Icon/Label Header)
+   ========================================================================== */
+.callout {
+  margin-block: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.9375rem;
+  line-height: var(--leading-body);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  margin-block-end: var(--space-2);
+  color: var(--primary);
+}
+
+.callout-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.callout p {
+  margin-block: var(--space-2);
+}
+
+.callout > :last-child {
+  margin-block-end: 0;
+}
+
+.callout-note {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.callout-note .callout-title {
+  color: var(--primary);
+}
+
+.callout-note .callout-muted {
+  color: var(--pine-muted);
+}
+
+.callout-tip {
+  background: var(--surface-tonal);
+  border-color: var(--border-strong);
+}
+
+.callout-tip .callout-title {
+  color: var(--primary);
+}
+
+.callout-warning {
+  background: var(--secondary-soft);
+  border-color: var(--secondary-border);
+}
+
+.callout-warning .callout-title {
+  color: var(--secondary);
+}
+
+.callout-warning .callout-muted {
+  color: var(--sienna-muted);
+}
+
+.callout-example {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.callout-example .callout-title {
+  color: var(--accent);
+}
+
+.callout-formula {
+  background: var(--surface-tonal);
+  border: 1.5px solid var(--primary-border);
+  text-align: center;
+}
+
+.callout-formula .callout-title {
+  justify-content: flex-start;
+  font-family: var(--font-body);
+  color: var(--primary);
+}
+
+.formula-equation {
+  display: block;
+  margin-block: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-x: auto;
+}
+
+.formula-caption {
+  margin-block-start: var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  text-align: start;
+}
+
+.callout-summary {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.callout-summary .callout-title {
+  color: var(--primary);
+}
+
+.callout-error {
+  background: var(--error-soft);
+  border-color: var(--error-border);
+}
+
+.callout-error .callout-title {
+  color: var(--error);
+}
+
+/* ==========================================================================
+   Figures (Numbered, Assertive Caption & Source)
+   ========================================================================== */
+.doc-figure {
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.doc-figure figcaption {
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--border);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 66ch;
+}
+
+.figure-label {
+  font-weight: 700;
+  color: var(--primary);
+  margin-inline-end: var(--space-1);
+}
+
+.figure-source,
+.table-source {
+  display: block;
+  margin-block-start: var(--space-1);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.table-source {
+  margin-block-start: var(--space-2);
+  margin-block-end: var(--space-4);
+}
+
+/* ==========================================================================
+   Tables (Scholarly Booktabs: Horizontal Rules Only, Mono Tabular Numerals)
+   ========================================================================== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-block: var(--space-4) 0;
+  border-radius: var(--radius-sm);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: var(--space-4);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+table caption {
+  caption-side: top;
+  text-align: start;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  padding-block-end: var(--space-2);
+}
+
+.table-label {
+  font-weight: 700;
+  color: var(--primary);
+  margin-inline-end: var(--space-1);
+}
+
+.table-wrap table {
+  margin-block: 0;
+}
+
+thead th {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  text-align: start;
+  padding: var(--space-3) var(--space-3);
+  border-block-start: 1.5px solid var(--primary);
+  border-block-end: 1.5px solid var(--primary);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 0.6rem var(--space-3);
+  text-align: start;
+  border-block-end: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text);
+}
+
+tbody tr:hover td {
+  background: var(--bg);
+}
+
+tbody tr.table-total td,
+tfoot td {
+  font-weight: 700;
+  background: var(--surface-tonal);
+  color: var(--primary);
+  border-block-start: 1.5px solid var(--border-strong);
+  border-block-end: 1.5px solid var(--primary);
+}
+
+/* Numeric right-align helper respecting direction */
+.num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+td.num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+/* ==========================================================================
+   Task Lists (Accessible Checkboxes)
+   ========================================================================== */
+ul.task-list {
+  list-style: none;
+  padding-inline-start: 0;
+  margin-block: var(--space-3);
+}
+
+li.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+  font-size: 0.9375rem;
+}
+
+li.task-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+li.task-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0.25em 0 0;
+  accent-color: var(--primary);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+li.task-item input[type="checkbox"]:checked + span {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--border-strong);
+}
+
+li.task-item input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+li.task-item input[type="checkbox"]:disabled + span {
+  color: var(--disabled-fg);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Form Inputs & Recall Fields (Interactive & Error States)
+   ========================================================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-block: var(--space-3);
+}
+
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.field-input:hover:not(:disabled),
+.field-textarea:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.field-input:disabled,
+.field-textarea:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-fg);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+
+.field-error .field-input,
+.field-error .field-textarea {
+  border-color: var(--error-border);
+  background: var(--error-soft);
+}
+
+.field-error-text {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+/* ==========================================================================
+   Answer Boxes (Ruled Writing Canvas for Handwritten Recall)
+   ========================================================================== */
+.answer-box {
+  margin-block: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--border) 27px,
+    var(--border) 28px
+  );
+  min-height: 112px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.answer-box-sm {
+  min-height: 56px;
+}
+
+.answer-box-lg {
+  min-height: 196px;
+}
+
+/* Empty State */
+.empty-state {
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  background: var(--surface-tonal);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+}
+
+.empty-state-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.empty-state p {
+  max-width: 48ch;
+  margin-inline: auto;
+  margin-block: 0 var(--space-4);
+  font-size: 0.9375rem;
+}
+
+/* Dividers & Explicit Page Break */
+hr {
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  margin-block: var(--space-6);
+}
+
+.page-break {
+  margin-block: var(--space-8);
+  border-block-start: 1.5px dashed var(--border-strong);
+  position: relative;
+}
+
+/* Footnote / Document Footer */
+.doc-footer {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Responsive Collapse (Mobile & Narrow Split View <= 680px)
+   ========================================================================== */
+@media (max-width: 680px) {
+  .doc-shell {
+    padding: var(--space-6) var(--space-4) var(--space-10);
+  }
+
+  .doc-header {
+    padding-block-end: var(--space-5);
+    margin-block-end: var(--space-6);
+  }
+
+  .cornell-col-headers {
+    display: none;
+  }
+
+  .cornell-row {
+    grid-template-columns: 1fr;
+    margin-block-end: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .cornell-cue {
+    padding: var(--space-4) var(--space-5);
+    border-inline-end: 0;
+    border-block-end: 2px solid var(--primary);
+    border-start-start-radius: var(--radius-md);
+    border-start-end-radius: var(--radius-md);
+  }
+
+  .cornell-notes {
+    padding: var(--space-5);
+    border-end-start-radius: var(--radius-md);
+    border-end-end-radius: var(--radius-md);
+  }
+
+  .cornell-summary {
+    margin-block-start: var(--space-6);
+    padding: var(--space-5);
+  }
+
+  .callout {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .doc-meta {
+    gap: var(--space-1) var(--space-4);
+  }
+}
+
+/* Tight Mobile Safety (375px) */
+@media (max-width: 420px) {
+  .doc-shell {
+    padding: var(--space-5) var(--space-3) var(--space-8);
+  }
+
+  .cornell-cue,
+  .cornell-notes,
+  .cornell-summary {
+    padding: var(--space-4);
+  }
+
+  .formula-equation {
+    font-size: 0.8rem;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  thead th,
+  tbody td {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ==========================================================================
+   Accessibility Utilities, Botanical Diagram Kit & User Preferences
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus-visible {
+  inset-block-start: var(--space-3);
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dir-toggle {
+  min-height: 32px;
+  min-width: 32px;
+}
+
+.table-wrap[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.diag-canvas { fill: var(--diag-bg); stroke: var(--diag-group-stroke); stroke-width: 1; }
+.diag-group { fill: var(--diag-group-fill); stroke: var(--diag-group-stroke); stroke-width: 1.2; stroke-dasharray: 5 3; rx: var(--diag-radius); }
+.diag-group-label { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 10px; font-weight: 600; }
+.diag-node { fill: var(--diag-node-fill); stroke: var(--diag-node-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-node-primary { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-node-secondary { fill: var(--diag-secondary-fill); stroke: var(--diag-secondary-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-node-accent { fill: var(--diag-accent-fill); stroke: var(--diag-accent-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-terminal { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); rx: 999px; ry: 999px; }
+.diag-decision { fill: var(--diag-accent-fill); stroke: var(--diag-accent-stroke); stroke-width: var(--diag-stroke-w); stroke-linejoin: round; }
+.diag-io { fill: var(--diag-node-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); stroke-linejoin: round; }
+.diag-badge { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: 1; rx: 999px; }
+.diag-edge { fill: none; stroke: var(--diag-edge); stroke-width: var(--diag-edge-w); stroke-linecap: round; stroke-linejoin: round; }
+.diag-edge-primary { fill: none; stroke: var(--diag-primary-stroke); stroke-width: 1.7px; stroke-linecap: round; }
+.diag-edge-secondary { fill: none; stroke: var(--diag-secondary-stroke); stroke-width: 1.6px; stroke-linecap: round; }
+.diag-edge-accent { fill: none; stroke: var(--diag-accent-stroke); stroke-width: 1.5px; stroke-linecap: round; }
+.diag-edge-dashed { fill: none; stroke: var(--diag-edge-muted); stroke-width: 1.4px; stroke-dasharray: 4 3; }
+.diag-arrow { fill: var(--diag-edge); }
+.diag-arrow-primary { fill: var(--diag-primary-stroke); }
+.diag-arrow-secondary { fill: var(--diag-secondary-stroke); }
+.diag-arrow-accent { fill: var(--diag-accent-stroke); }
+.diag-title { fill: var(--diag-text); font-family: var(--font-display); font-size: 13.5px; font-weight: 600; }
+.diag-label { fill: var(--diag-text); font-family: var(--diag-font); font-size: 11px; font-weight: 600; }
+.diag-label-primary { fill: var(--diag-primary-text); }
+.diag-label-secondary { fill: var(--diag-secondary-text); }
+.diag-label-accent { fill: var(--diag-accent-text); }
+.diag-sublabel { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 10px; }
+.diag-mono { fill: var(--diag-text); font-family: var(--diag-font-mono); font-size: 10px; direction: ltr; unicode-bidi: isolate; }
+
+.cornell-notes > :first-child,
+.callout > :first-child { margin-block-start: 0; }
+.callout > :last-child,
+.cornell-notes > :last-child { margin-block-end: 0; }
+ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1) var(--space-2); padding-inline-start: var(--space-5); }
+
+@media (prefers-contrast: more) {
+  :root {
+    --text: #0F1411;
+    --text-muted: #2E3631;
+    --border: #8A8270;
+    --border-strong: #4A453B;
+    --diag-edge: #0F1411;
+    --diag-node-stroke: #4A453B;
+  }
+}
+
+@media (forced-colors: active) {
+  .callout, .doc-badge, .source-tag, .dir-toggle, .cornell-row, .cornell-summary, .diagram-figure { border: 1px solid CanvasText; }
+  .diag-node, .diag-node-primary, .diag-node-secondary, .diag-node-accent, .diag-terminal, .diag-decision, .diag-io, .diag-group { fill: Canvas; stroke: CanvasText; }
+  .diag-edge, .diag-edge-primary, .diag-edge-secondary, .diag-edge-accent, .diag-edge-dashed { stroke: CanvasText; }
+  .diag-arrow, .diag-arrow-primary, .diag-arrow-secondary, .diag-arrow-accent, .diag-title, .diag-label, .diag-sublabel, .diag-mono, .diag-group-label { fill: CanvasText; }
+  a { color: LinkText; }
+}
+
+/* ==========================================================================
+   Print Stylesheet — Dual-Engine A4 Portrait Cornell Notes
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+    @top-left {
+      content: "Lumi Margin";
+      font-family: 'Source Sans 3', 'Vazirmatn', sans-serif;
+      font-size: 7.5pt;
+      color: #525C55;
+      border-bottom: 0.5pt solid #D5CFC0;
+      padding-bottom: 2pt;
+    }
+    @top-right {
+      content: string(doc-title);
+      font-family: 'Source Sans 3', 'Vazirmatn', sans-serif;
+      font-size: 7.5pt;
+      color: #525C55;
+      border-bottom: 0.5pt solid #D5CFC0;
+      padding-bottom: 2pt;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7.5pt;
+      color: #525C55;
+    }
+  }
+
+  @page :first {
+    @top-left { content: none; border-bottom: 0; }
+    @top-right { content: none; border-bottom: 0; }
+  }
+
+  html,
+  body {
+    background: #FFFFFF;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .doc-shell {
+    max-width: none;
+    padding: 0;
+  }
+
+  .skip-link,
+  .sr-only,
+  .dir-toggle,
+  .no-print {
+    display: none;
+  }
+
+  .doc-title {
+    string-set: doc-title content();
+    bookmark-level: 1;
+  }
+
+  h1 { bookmark-level: 1; }
+  h2 { bookmark-level: 2; }
+  h3 { bookmark-level: 3; }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p, li, blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+
+  thead { display: table-header-group; }
+  tfoot { display: table-footer-group; }
+
+  tr,
+  figure,
+  .callout,
+  .callout-formula,
+  pre,
+  blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cornell-col-headers {
+    display: grid;
+    grid-template-columns: var(--cue-width) var(--notes-width);
+  }
+
+  .cornell-row {
+    grid-template-columns: var(--cue-width) var(--notes-width);
+    margin-block-end: 0;
+    border: 0;
+    border-block-end: 1px solid var(--border);
+    border-radius: 0;
+  }
+
+  .cornell-cue {
+    border-inline-end: 2px solid var(--primary);
+    border-block-end: 0;
+    border-radius: 0;
+  }
+
+  .cornell-notes {
+    background: #FFFFFF;
+    border-radius: 0;
+  }
+
+  .cornell-summary {
+    margin-block-start: var(--space-6);
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  .page-break {
+    margin: 0;
+    border: 0;
+    break-before: page;
+    page-break-before: always;
+  }
+}

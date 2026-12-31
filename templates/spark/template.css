@@ -1,0 +1,1535 @@
+/* ==========================================================================
+   Lumi Template: spark (Vermilion Index Ledger — 2-Column Exam Cheatsheet)
+   Mode: Operate | Dials: FORMALITY 7 / DENSITY 9 / ORNAMENT 1
+   Standalone stylesheet (zero external dependencies, zero !important)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette — Swiss Precision (Graphite / Vermilion / Slate) */
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-tonal: #F4F4F5;
+
+  --primary: #C2410C;         /* Vermilion index accent (5.18:1 on #FFFFFF) */
+  --primary-strong: #9A3412;  /* Deep vermilion for text/hover (6.63:1 on #FFF1EC) */
+  --primary-soft: #FFF1EC;    /* Soft vermilion wash */
+  --primary-muted: #7C2D12;   /* Hue-tinted secondary text on #FFF1EC (8.50:1) */
+
+  --secondary: #3F3F46;       /* Slate secondary (10.44:1 on #FFFFFF) */
+  --secondary-soft: #F4F4F5;  /* Neutral slate wash */
+
+  --accent: #991B1B;          /* Critical pitfall / error ink (7.60:1 on #FEF2F2) */
+  --accent-soft: #FEF2F2;     /* Soft pitfall / error wash */
+  --accent-muted: #7F1D1D;    /* Hue-tinted secondary text on #FEF2F2 (9.16:1) */
+
+  --pass: #115E59;            /* Verification / optimal scan ink (7.27:1 on #F0FDFA) */
+  --pass-soft: #F0FDFA;       /* Soft verification wash */
+
+  --text: #18181B;            /* Graphite body ink (17.72:1 on #FFFFFF) */
+  --text-muted: #52525B;      /* Muted metadata ink (7.73:1 on #FFFFFF) */
+
+  --border: #D4D4D8;          /* Hairline structural divider (decorative) */
+  --border-strong: #71717A;   /* Interactive/control/callout stroke (4.83:1 on #FFFFFF) */
+  --ink-rule: #18181B;        /* Ledger top/header rule */
+
+  /* Typography Stacks */
+  --font-display: 'Space Grotesk', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ltr: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-rtl-display: 'IBM Plex Sans Arabic', 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-rtl-body: 'IBM Plex Sans Arabic', 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-rtl-ui: 'IBM Plex Sans Arabic', 'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-rtl: var(--font-rtl-body);
+  --font-mono: 'JetBrains Mono', 'Vazir Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Diagram, Shape & Flowchart Theme — Swiss Vermilion Schematic */
+  --diag-bg: #FFFFFF;
+  --diag-node-fill: #F4F4F5;
+  --diag-node-stroke: #71717A;
+  --diag-primary-fill: #FFF1EC;
+  --diag-primary-stroke: #C2410C;
+  --diag-primary-text: #7C2D12;
+  --diag-secondary-fill: #F4F4F5;
+  --diag-secondary-stroke: #3F3F46;
+  --diag-secondary-text: #18181B;
+  --diag-accent-fill: #FEF2F2;
+  --diag-accent-stroke: #991B1B;
+  --diag-accent-text: #7F1D1D;
+  --diag-group-fill: #FAFAFA;
+  --diag-group-stroke: #D4D4D8;
+  --diag-edge: #3F3F46;
+  --diag-edge-muted: #71717A;
+  --diag-text: #18181B;
+  --diag-text-muted: #52525B;
+  --diag-radius: 0px;
+  --diag-stroke-w: 1.25px;
+  --diag-edge-w: 1.3px;
+  --diag-font: var(--font-ltr);
+  --diag-font-mono: var(--font-mono);
+
+  --font-body: var(--font-ltr);
+  --leading-body: 1.45;
+  --leading-tight: 1.25;
+
+  /* Spacing Scale (4px Swiss micro-grid) */
+  --space-1: 0.25rem;   /*  4px */
+  --space-2: 0.5rem;    /*  8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+
+  /* Radii (crisp Swiss geometry) */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-pill: 9999px;
+
+  /* Elevation (flat hairline system — no drop shadows) */
+  --shadow-none: none;
+  --shadow-focus: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--primary);
+
+  /* Border Widths */
+  --stroke-hairline: 1px;
+  --stroke-rule: 1.5px;
+  --stroke-ledger: 2px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 140ms;
+}
+
+/* Direction-aware font and line-height switching */
+html[dir="rtl"] {
+  --font-body: var(--font-rtl-body);
+  --font-display: var(--font-rtl-display);
+  --diag-font: var(--font-rtl-ui);
+  --leading-body: 1.62;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .doc-title,
+html[dir="rtl"] .sec-num,
+html[dir="rtl"] .doc-badge,
+html[dir="rtl"] .callout-title,
+html[dir="rtl"] .diag-title,
+html[dir="rtl"] .diag-label,
+html[dir="rtl"] .diag-sublabel,
+html[dir="rtl"] .diag-group-label,
+[lang="fa"] {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] body,
+[lang="fa"] {
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+
+html[dir="ltr"] {
+  --font-body: var(--font-ltr);
+  --diag-font: var(--font-ltr);
+  --leading-body: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset, Base Typography & Themed Browser Surfaces
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--border-strong) var(--surface-tonal);
+  scrollbar-width: thin;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.875rem; /* 14px on screen for crisp high-DPI readability */
+  line-height: var(--leading-body);
+  caret-color: var(--primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Focus rings — consistent across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Links */
+a {
+  color: var(--primary-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  color: var(--text);
+  background: var(--primary-soft);
+}
+
+a:active {
+  color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Layout Shell, BLUF Strip & Swiss 2-Column Sheet Grid
+   -------------------------------------------------------------------------- */
+.doc-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-block: var(--space-5) var(--space-8);
+  padding-inline: var(--space-5);
+}
+
+/* Slim Swiss structured header */
+.doc-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+  padding-inline: 0;
+  margin-block-end: var(--space-3);
+  background: var(--bg);
+  color: var(--text);
+  border-block-start: var(--stroke-ledger) solid var(--ink-rule);
+  border-block-end: var(--stroke-hairline) solid var(--ink-rule);
+}
+
+.doc-header-main {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.doc-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+html[dir="rtl"] .doc-title {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.doc-subtitle {
+  margin-block: 0.25rem 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  max-width: 72ch;
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.doc-meta-sep {
+  color: var(--border-strong);
+  user-select: none;
+}
+
+.doc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  border: var(--stroke-hairline) solid var(--primary);
+  line-height: 1.3;
+}
+
+html[dir="rtl"] .doc-badge {
+  letter-spacing: 0;
+}
+
+/* BLUF takeaway strip — highest-yield rule first (antislop-docs A.2) */
+.sheet-bluf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.65rem;
+  padding: 0.5rem 0.7rem;
+  margin-block-end: var(--space-5);
+  background: var(--surface-tonal);
+  border-block: var(--stroke-hairline) solid var(--ink-rule);
+  border-radius: var(--radius-none);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.bluf-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--primary-strong);
+  flex-shrink: 0;
+}
+
+.sheet-bluf p {
+  margin: 0;
+  flex: 1 1 260px;
+  max-width: none;
+}
+
+/* Subtle header action button (e.g., LTR/RTL switch) */
+.doc-control {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: var(--stroke-hairline) solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.doc-control:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.doc-control:active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.doc-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--surface-tonal);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* Primary balanced 2-column reading flow */
+.doc-body {
+  column-count: 2;
+  column-gap: 26px;
+  column-rule: var(--stroke-hairline) solid var(--border);
+  min-width: 0;
+}
+
+/* Full-width spans inside multi-column body */
+.span-all {
+  column-span: all;
+  margin-block-end: var(--space-4);
+}
+
+/* Logical grouped sections so headings never orphan across columns */
+.sheet-section {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-block-end: var(--space-4);
+  min-width: 0;
+}
+
+/* Optional explicit 2-column grid for structured layouts */
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+  align-items: start;
+}
+
+.doc-grid > * {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Headings & Signature Element (Vermilion Index Ledger)
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--text);
+  line-height: var(--leading-tight);
+  break-after: avoid;
+  page-break-after: avoid;
+  text-wrap: balance;
+}
+
+h1 {
+  column-span: all;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-block: var(--space-4) var(--space-2);
+  padding-block-end: var(--space-1);
+  border-block-end: var(--stroke-ledger) solid var(--primary);
+}
+
+html[dir="rtl"] h1 {
+  letter-spacing: 0;
+}
+
+/* Signature Element: Vermilion Index Ledger */
+h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  background: transparent;
+  padding-block: 0.34rem 0.28rem;
+  padding-inline: 0;
+  margin-block: var(--space-4) var(--space-2);
+  border-block-start: var(--stroke-hairline) solid var(--ink-rule);
+  border-block-end: var(--stroke-rule) solid var(--primary);
+  border-radius: var(--radius-none);
+}
+
+.sheet-section > h2:first-child,
+.span-all > h2:first-child {
+  margin-block-start: 0;
+}
+
+html[dir="rtl"] h2 {
+  letter-spacing: 0;
+}
+
+/* Tabular vermilion section numeral: <span class="sec-num">01</span> */
+.sec-num {
+  font-family: var(--font-display);
+  font-size: 0.94em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+h2 .sec-meta {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+h3 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-block: var(--space-3) var(--space-1);
+  letter-spacing: 0.005em;
+}
+
+h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-block: var(--space-2) var(--space-1);
+}
+
+/* --------------------------------------------------------------------------
+   5. Prose, Lists, Inline Semantics & BiDi Isolation
+   -------------------------------------------------------------------------- */
+p {
+  margin-block: 0.35rem;
+  max-width: 72ch;
+}
+
+.sheet-section p,
+.doc-body p {
+  max-width: none;
+}
+
+ul, ol {
+  margin-block: 0.3rem;
+  padding-inline-start: 1.2rem;
+}
+
+li {
+  margin-block: 0.18rem;
+}
+
+li::marker {
+  color: var(--primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+hr {
+  border: 0;
+  border-block-start: var(--stroke-hairline) solid var(--border);
+  margin-block: var(--space-4);
+}
+
+.bidi-ltr {
+  unicode-bidi: isolate;
+  direction: ltr;
+  text-align: left;
+}
+
+mark {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  padding: 0.04em 0.24em;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.source-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: var(--stroke-hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.04rem 0.34rem;
+  margin-inline: 0.12rem;
+  unicode-bidi: isolate;
+  direction: ltr;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+blockquote {
+  margin-block: var(--space-2);
+  margin-inline: 0;
+  padding-block: 0.35rem;
+  padding-inline: 0.75rem 0;
+  border-inline-start: var(--stroke-ledger) solid var(--secondary);
+  border-radius: var(--radius-none);
+  color: var(--secondary);
+  background: transparent;
+  font-style: italic;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+blockquote p:first-child {
+  margin-block-start: 0;
+}
+
+blockquote p:last-child {
+  margin-block-end: 0;
+}
+
+blockquote cite {
+  display: block;
+  margin-block-start: 0.25rem;
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   6. Numbered Editorial Figures (SVG diagrams + assertive caption & source)
+   -------------------------------------------------------------------------- */
+.sheet-fig {
+  margin-block: var(--space-2);
+  margin-inline: 0;
+  padding-block: var(--space-2);
+  padding-inline: 0.5rem;
+  border-block: var(--stroke-hairline) solid var(--border-strong);
+  border-radius: var(--radius-none);
+  background: var(--surface);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.sheet-fig svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.sheet-fig figcaption {
+  margin-block-start: var(--space-2);
+  padding-block-start: var(--space-1);
+  border-block-start: var(--stroke-hairline) solid var(--border);
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: var(--text);
+}
+
+.fig-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-strong);
+  margin-inline-end: 0.25rem;
+}
+
+.fig-source {
+  display: inline-block;
+  margin-inline-start: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  unicode-bidi: isolate;
+}
+
+/* --------------------------------------------------------------------------
+   7. Code, SQL Snippets & Syntax Tokens
+   -------------------------------------------------------------------------- */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-tonal);
+  color: var(--text);
+  padding: 0.06em 0.26em;
+  border-radius: var(--radius-sm);
+  border: var(--stroke-hairline) solid var(--border);
+  unicode-bidi: isolate;
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--surface-tonal);
+  color: var(--text);
+  padding: 0.55rem 0.7rem;
+  margin-block: var(--space-2);
+  border-radius: var(--radius-none);
+  border: var(--stroke-hairline) solid var(--border);
+  border-block-start: var(--stroke-rule) solid var(--ink-rule);
+  overflow-x: auto;
+  max-width: 100%;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  direction: ltr;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  unicode-bidi: normal;
+}
+
+.code-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.24rem 0.65rem;
+  margin-block-start: var(--space-2);
+  background: var(--bg);
+  border: var(--stroke-hairline) solid var(--border);
+  border-block-end: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  direction: ltr;
+  text-align: left;
+}
+
+.code-label + pre {
+  margin-block-start: 0;
+  border-block-start: var(--stroke-hairline) solid var(--border);
+}
+
+/* Accessible syntax token colors (verified >= 6.6:1 on #F4F4F5) */
+.tok-kw { color: var(--primary-strong); font-weight: 600; }
+.tok-fn { color: var(--secondary); font-weight: 600; }
+.tok-cm { color: var(--text-muted); font-style: italic; }
+.tok-bad { color: var(--accent); font-weight: 600; }
+.tok-good { color: var(--pass); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   8. Swiss Callout Blocks (Uniform perimeter border + semantic tint & icon)
+   -------------------------------------------------------------------------- */
+.callout {
+  margin-block: var(--space-2);
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: var(--stroke-hairline) solid var(--border-strong);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-block-end: 0.2rem;
+  color: var(--text);
+}
+
+html[dir="rtl"] .callout-title {
+  letter-spacing: 0;
+}
+
+.callout-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.callout p:first-of-type {
+  margin-block-start: 0;
+}
+
+.callout p:last-child,
+.callout ul:last-child,
+.callout ol:last-child {
+  margin-block-end: 0;
+}
+
+.callout-note {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.callout-note .callout-title {
+  color: var(--primary-strong);
+}
+
+.callout-tip {
+  background: var(--secondary-soft);
+  border-color: var(--border-strong);
+}
+
+.callout-tip .callout-title {
+  color: var(--text);
+}
+
+.callout-warning {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.callout-warning .callout-title {
+  color: var(--accent);
+}
+
+.callout-warning code {
+  background: #FFFFFF;
+  border-color: var(--border);
+  color: var(--accent-muted);
+}
+
+.callout-example {
+  background: var(--surface);
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.callout-example .callout-title {
+  color: var(--secondary);
+}
+
+.callout-formula {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.callout-formula .callout-title {
+  font-family: var(--font-display);
+  color: var(--primary-strong);
+}
+
+.callout-formula .formula-expr {
+  display: block;
+  padding-block: 0.2rem;
+  font-weight: 500;
+  color: var(--text);
+  direction: ltr;
+  text-align: start;
+  overflow-x: auto;
+}
+
+.callout-formula .formula-note {
+  display: block;
+  margin-block-start: 0.2rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--primary-muted);
+}
+
+.callout-summary {
+  background: var(--surface-tonal);
+  border-radius: var(--radius-none);
+  border-inline: 0;
+  border-block-start: var(--stroke-rule) solid var(--ink-rule);
+  border-block-end: var(--stroke-rule) solid var(--ink-rule);
+}
+
+.callout-summary .callout-title {
+  color: var(--text);
+}
+
+.formula-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2rem 0.65rem;
+  padding: 0.36rem 0.6rem;
+  margin-block: var(--space-2);
+  background: var(--primary-soft);
+  border-block: var(--stroke-hairline) solid var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  break-inside: avoid;
+}
+
+.formula-strip .formula-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--primary-strong);
+}
+
+/* --------------------------------------------------------------------------
+   9. Horizontal Pipeline Strip (Query Execution Order)
+   -------------------------------------------------------------------------- */
+.exec-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  border: var(--stroke-hairline) solid var(--border-strong);
+  background: var(--surface);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.exec-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  padding: 0.42rem 0.48rem;
+  border-inline-end: var(--stroke-hairline) solid var(--border);
+  min-width: 0;
+}
+
+.exec-step:last-child {
+  border-inline-end: 0;
+}
+
+.exec-step--hot {
+  background: var(--primary-soft);
+}
+
+.exec-idx {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-strong);
+}
+
+.exec-clause {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.exec-desc {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.exec-step--hot .exec-desc {
+  color: var(--primary-muted);
+}
+
+/* --------------------------------------------------------------------------
+   10. Compact Swiss Ledger Tables (Horizontal rules only, sentence-case th)
+   -------------------------------------------------------------------------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-block: var(--space-2);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: var(--space-2);
+  font-size: 0.8125rem;
+  line-height: 1.38;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrap > table {
+  margin-block: 0;
+}
+
+thead th {
+  background: var(--surface-tonal);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: start;
+  padding: 0.34rem 0.45rem;
+  border-block-start: var(--stroke-hairline) solid var(--border);
+  border-block-end: var(--stroke-rule) solid var(--ink-rule);
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.32rem 0.45rem;
+  text-align: start;
+  vertical-align: top;
+  border-block-end: var(--stroke-hairline) solid var(--border);
+}
+
+tbody tr:hover td {
+  background: var(--surface-tonal);
+}
+
+tbody tr:last-child td {
+  border-block-end: var(--stroke-hairline) solid var(--border-strong);
+}
+
+td code {
+  font-size: 0.74rem;
+  padding: 0.04em 0.24em;
+}
+
+.cell-num {
+  text-align: end;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status-chip {
+  display: inline-block;
+  padding: 0.08rem 0.38rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: var(--stroke-hairline) solid currentColor;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.status-chip--pass {
+  color: var(--pass);
+  background: var(--pass-soft);
+}
+
+.status-chip--warn {
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+}
+
+.status-chip--fail {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.status-chip--neutral {
+  color: var(--secondary);
+  background: var(--surface-tonal);
+  border-color: var(--border-strong);
+}
+
+/* Key-value compact definition list */
+.kv-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.65rem;
+  margin-block: var(--space-2);
+  padding: 0;
+  border-block-start: var(--stroke-hairline) solid var(--border);
+  break-inside: avoid;
+}
+
+.kv-list dt,
+.kv-list dd {
+  margin: 0;
+  padding-block: 0.26rem;
+  border-block-end: var(--stroke-hairline) solid var(--border);
+  font-size: 0.8125rem;
+}
+
+.kv-list dt {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--primary-strong);
+  white-space: nowrap;
+}
+
+.kv-list dd {
+  color: var(--text);
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   11. Task Lists (Interactive Checkboxes)
+   -------------------------------------------------------------------------- */
+ul.task-list {
+  list-style: none;
+  padding-inline-start: 0;
+  margin-block: var(--space-2);
+  border-block-start: var(--stroke-hairline) solid var(--border);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+li.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding-block: 0.34rem;
+  border-block-end: var(--stroke-hairline) solid var(--border);
+  font-size: 0.84rem;
+}
+
+li.task-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+li.task-item input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin-block-start: 0.2em;
+  margin-inline: 0;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+  border: var(--stroke-rule) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+li.task-item input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+li.task-item input[type="checkbox"]:checked + span {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--border-strong);
+}
+
+li.task-item:has(input:disabled) {
+  color: var(--text-muted);
+}
+
+li.task-item:has(input:disabled) label {
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   12. Answer Boxes, Utility States & Footer
+   -------------------------------------------------------------------------- */
+.answer-box {
+  margin-block: var(--space-2);
+  padding: 0.35rem 0.55rem;
+  border: var(--stroke-rule) dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  background-image: linear-gradient(to bottom, transparent 23px, var(--border) 23px);
+  background-size: 100% 24px;
+  min-height: 96px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.answer-box-sm {
+  min-height: 48px;
+}
+
+.answer-box-lg {
+  min-height: 168px;
+}
+
+.state-empty {
+  padding: var(--space-3);
+  border: var(--stroke-hairline) dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tonal);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.state-error {
+  padding: var(--space-2) var(--space-3);
+  border: var(--stroke-hairline) solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-muted);
+  font-size: 0.8125rem;
+}
+
+.state-error strong {
+  color: var(--accent);
+}
+
+.page-break {
+  column-span: all;
+  margin-block: var(--space-6);
+  border-block-start: var(--stroke-rule) dashed var(--border-strong);
+}
+
+.doc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-2);
+  border-block-start: var(--stroke-hairline) solid var(--ink-rule);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive Collapse (<= 680px -> 1 Column, zero overflow at 375px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 820px) {
+  .exec-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .exec-step {
+    border-block-end: var(--stroke-hairline) solid var(--border);
+  }
+
+  .exec-step:nth-child(4n) {
+    border-inline-end: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  body {
+    font-size: 0.875rem;
+  }
+
+  .doc-shell {
+    padding-block: var(--space-3) var(--space-6);
+    padding-inline: var(--space-3);
+  }
+
+  .doc-header {
+    align-items: flex-start;
+    margin-block-end: var(--space-3);
+  }
+
+  .sheet-bluf {
+    margin-block-end: var(--space-4);
+  }
+
+  .doc-body {
+    column-count: 1;
+    column-rule: 0;
+  }
+
+  .doc-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .exec-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exec-step:nth-child(4n) {
+    border-inline-end: var(--stroke-hairline) solid var(--border);
+  }
+
+  .exec-step:nth-child(2n) {
+    border-inline-end: 0;
+  }
+
+  .exec-step:last-child {
+    grid-column: 1 / -1;
+    border-block-end: 0;
+  }
+
+  .kv-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .kv-list dt {
+    border-block-end: 0;
+    padding-block-end: 0.05rem;
+  }
+
+  .kv-list dd {
+    padding-block-start: 0.05rem;
+  }
+
+  .doc-meta-sep {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Accessibility Utilities, Diagram Theme Kit & Reduced Motion
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: var(--space-3);
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  background: var(--primary-strong);
+  color: #FFFFFF;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  inset-block-start: var(--space-2);
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.doc-control {
+  min-height: 28px;
+  min-width: 28px;
+}
+
+.table-wrap[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.diag-canvas { fill: var(--diag-bg); stroke: var(--diag-group-stroke); stroke-width: 1; }
+.diag-group { fill: var(--diag-group-fill); stroke: var(--diag-group-stroke); stroke-width: 1; stroke-dasharray: 4 2; rx: var(--diag-radius); }
+.diag-group-label { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 9.5px; font-weight: 600; }
+.diag-node { fill: var(--diag-node-fill); stroke: var(--diag-node-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-node-primary { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-node-secondary { fill: var(--diag-secondary-fill); stroke: var(--diag-secondary-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-node-accent { fill: var(--diag-accent-fill); stroke: var(--diag-accent-stroke); stroke-width: var(--diag-stroke-w); rx: var(--diag-radius); }
+.diag-terminal { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); rx: 0px; }
+.diag-decision { fill: var(--diag-secondary-fill); stroke: var(--diag-secondary-stroke); stroke-width: var(--diag-stroke-w); stroke-linejoin: miter; }
+.diag-io { fill: var(--diag-node-fill); stroke: var(--diag-primary-stroke); stroke-width: var(--diag-stroke-w); stroke-linejoin: miter; }
+.diag-badge { fill: var(--diag-primary-fill); stroke: var(--diag-primary-stroke); stroke-width: 1; rx: 0px; }
+.diag-edge { fill: none; stroke: var(--diag-edge); stroke-width: var(--diag-edge-w); stroke-linecap: square; stroke-linejoin: miter; }
+.diag-edge-primary { fill: none; stroke: var(--diag-primary-stroke); stroke-width: 1.6px; stroke-linecap: square; }
+.diag-edge-secondary { fill: none; stroke: var(--diag-secondary-stroke); stroke-width: 1.4px; stroke-linecap: square; }
+.diag-edge-accent { fill: none; stroke: var(--diag-accent-stroke); stroke-width: 1.4px; stroke-linecap: square; }
+.diag-edge-dashed { fill: none; stroke: var(--diag-edge-muted); stroke-width: 1.25px; stroke-dasharray: 3 2; }
+.diag-arrow { fill: var(--diag-edge); }
+.diag-arrow-primary { fill: var(--diag-primary-stroke); }
+.diag-arrow-secondary { fill: var(--diag-secondary-stroke); }
+.diag-arrow-accent { fill: var(--diag-accent-stroke); }
+.diag-title { fill: var(--diag-text); font-family: var(--font-display); font-size: 12px; font-weight: 700; }
+.diag-label { fill: var(--diag-text); font-family: var(--diag-font); font-size: 10.5px; font-weight: 600; }
+.diag-label-primary { fill: var(--diag-primary-text); }
+.diag-label-secondary { fill: var(--diag-secondary-text); }
+.diag-label-accent { fill: var(--diag-accent-text); }
+.diag-sublabel { fill: var(--diag-text-muted); font-family: var(--diag-font); font-size: 9px; }
+.diag-mono { fill: var(--diag-text); font-family: var(--diag-font-mono); font-size: 8.5px; direction: ltr; unicode-bidi: isolate; }
+
+.sheet-section > :first-child,
+.callout > :first-child { margin-block-start: 0; }
+.callout > :last-child,
+.sheet-section > :last-child { margin-block-end: 0; }
+ul ul, ol ol, ul ol, ol ul { margin-block: var(--space-1); padding-inline-start: var(--space-4); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text: #09090B;
+    --text-muted: #27272A;
+    --border: #71717A;
+    --border-strong: #27272A;
+    --diag-edge: #09090B;
+    --diag-node-stroke: #27272A;
+  }
+}
+
+@media (forced-colors: active) {
+  .callout, .doc-badge, .source-tag, .doc-control, .sheet-bluf, .sheet-fig { border: 1px solid CanvasText; }
+  .diag-node, .diag-node-primary, .diag-node-secondary, .diag-node-accent, .diag-terminal, .diag-decision, .diag-io, .diag-group { fill: Canvas; stroke: CanvasText; }
+  .diag-edge, .diag-edge-primary, .diag-edge-secondary, .diag-edge-accent, .diag-edge-dashed { stroke: CanvasText; }
+  .diag-arrow, .diag-arrow-primary, .diag-arrow-secondary, .diag-arrow-accent, .diag-title, .diag-label, .diag-sublabel, .diag-mono, .diag-group-label { fill: CanvasText; }
+  a { color: LinkText; }
+}
+
+/* --------------------------------------------------------------------------
+   15. Print Stylesheet — Dual-Engine A4 2-Column Exam Sheet
+   -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+    @top-left {
+      content: "Lumi Spark";
+      font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 7pt;
+      color: #52525B;
+    }
+    @top-right {
+      content: string(doc-title);
+      font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 7pt;
+      color: #52525B;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7pt;
+      color: #52525B;
+    }
+  }
+
+  @page :first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }
+
+  body {
+    font-size: 9.5px;
+    line-height: 1.35;
+    background: #FFFFFF;
+    color: #18181B;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .skip-link,
+  .sr-only,
+  .no-print {
+    display: none;
+  }
+
+  .doc-shell {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .doc-header {
+    padding-block: 0.25rem;
+    margin-block-end: 0.35rem;
+  }
+
+  .doc-title {
+    font-size: 14pt;
+    string-set: doc-title content();
+    bookmark-level: 1;
+  }
+
+  h1 { bookmark-level: 1; }
+  h2 { bookmark-level: 2; }
+  h3 { bookmark-level: 3; }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p, li, blockquote {
+    orphans: 2;
+    widows: 2;
+  }
+
+  thead { display: table-header-group; }
+  tfoot { display: table-footer-group; }
+
+  .sheet-bluf {
+    font-size: 7.8pt;
+    padding: 0.28rem 0.45rem;
+    margin-block-end: 0.45rem;
+  }
+
+  .doc-body {
+    column-count: 2;
+    column-gap: 12px;
+    column-rule: var(--stroke-hairline) solid var(--border);
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  tr,
+  .sheet-fig,
+  figure,
+  .callout,
+  .callout-formula,
+  pre,
+  blockquote,
+  ul.task-list,
+  .kv-list,
+  .exec-strip,
+  .answer-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h2 {
+    margin-block: 0.5rem 0.22rem;
+    font-size: 8.5pt;
+  }
+
+  table,
+  thead th,
+  td,
+  .status-chip,
+  .kv-list dt,
+  .kv-list dd,
+  .exec-idx,
+  .exec-clause,
+  .exec-desc,
+  .source-tag,
+  .sheet-fig figcaption,
+  .fig-source {
+    font-size: 7.2pt;
+  }
+
+  pre {
+    font-size: 7pt;
+    padding: 0.35rem 0.45rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .exec-strip {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .page-break {
+    margin: 0;
+    border: 0;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  a {
+    color: #18181B;
+    text-decoration: none;
+  }
+
+  tbody tr:hover td {
+    background: transparent;
+  }
+}

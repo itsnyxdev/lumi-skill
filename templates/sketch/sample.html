@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-template="sketch">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assigning R/S stereocenters and spotting meso isomers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..500&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./template.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="doc-toolbar no-print" aria-label="Workbook controls">
+    <div class="toolbar-brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+      </svg>
+      <span>CHEM 241 &middot; WB-04</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="dir-toggle" aria-pressed="false" title="Switch document reading direction between LTR and RTL">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 3l4 4-4 4"/>
+          <path d="M3 7h18"/>
+          <path d="M7 21l-4-4 4-4"/>
+          <path d="M21 17H3"/>
+        </svg>
+        <span id="dir-label">Direction: LTR</span>
+      </button>
+      <span id="dirStatus" class="sr-only" aria-live="polite"></span>
+      <button type="button" class="btn btn-primary" id="print-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9V2h12v7"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        <span>Print / PDF</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main-content" class="doc-shell" tabindex="-1">
+    <header class="doc-header">
+      <div class="doc-meta">
+        <span class="doc-type">Practice workbook</span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span>Module 04: Chirality</span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span>20 pts &middot; ~25 min</span>
+      </div>
+      <h1 class="doc-title">Assigning R/S stereocenters and spotting meso isomers</h1>
+      <p class="doc-bluf">Locate priority group 4 before reading rotation direction. Three graded problems test Cahn-Ingold-Prelog tie-breaking, wedge-hydrogen inversion, and internal mirror planes in 2,3-dichlorobutane.</p>
+
+      <div class="workbook-meta-strip" role="group" aria-label="Student workbook details">
+        <div class="meta-field">
+          <label class="meta-label" for="student-name" data-en="Student name" data-fa="نام دانشجو">Student name</label>
+          <input class="meta-input" id="student-name" type="text" placeholder="Write your full name" autocomplete="name">
+        </div>
+        <div class="meta-field">
+          <label class="meta-label" for="work-date" data-en="Date" data-fa="تاریخ">Date</label>
+          <input class="meta-input" id="work-date" type="text" placeholder="YYYY-MM-DD" inputmode="numeric">
+        </div>
+        <div class="meta-field">
+          <label class="meta-label" for="work-score" data-en="Score" data-fa="نمره">Score</label>
+          <div class="score-pair">
+            <input class="meta-input" id="work-score" type="number" min="0" max="20" placeholder="—" aria-label="Earned points">
+            <span class="score-sep" aria-hidden="true">/</span>
+            <span class="score-max">20 pts</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <article class="doc-body">
+      <h2><span class="section-index">§01</span><span>Group 4 sets the sign; CIP rules order the rest</span></h2>
+      <p>The <mark>Cahn-Ingold-Prelog (CIP) sequence rules</mark> rank the four substituents attached to an <code dir="ltr" class="bidi-ltr">sp³</code> chiral carbon from 1 (highest) to 4 (lowest) <span class="source-cite">[Wade &amp; Simek, Ch. 5, p. 192]</span>. You only read the circular trace after confirming which way group 4 points.</p>
+
+      <div class="callout callout-note">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5"/>
+            <path d="M12 8h.01"/>
+          </svg>
+          <span>Three steps assign every CIP priority</span>
+        </div>
+        <ol>
+          <li>Compare atomic numbers (<code dir="ltr" class="bidi-ltr">Z</code>) of the atoms bonded directly to the stereocenter (<code dir="ltr" class="bidi-ltr">Br &gt; Cl &gt; O &gt; N &gt; C &gt; H</code>).</li>
+          <li>Break ties outward by listing each atom's remaining three neighbors in descending <code dir="ltr" class="bidi-ltr">Z</code> order and stopping at the first point of difference.</li>
+          <li>Expand multiple bonds using phantom atoms: treat <code dir="ltr" class="bidi-ltr">C=O</code> as <code dir="ltr" class="bidi-ltr">(O, O, ...)</code> and <code dir="ltr" class="bidi-ltr">C≡N</code> as <code dir="ltr" class="bidi-ltr">(N, N, N)</code>.</li>
+        </ol>
+      </div>
+
+      <div class="callout callout-formula">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19h16"/>
+            <path d="M7 15l5-10 5 10"/>
+            <path d="M8.8 11.5h6.4"/>
+          </svg>
+          <span>Orienting rule (group 4 receding on a dash)</span>
+        </div>
+        <div class="formula-expr">1 &rarr; 2 &rarr; 3 clockwise = (R) &nbsp;|&nbsp; counter-clockwise = (S)</div>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="CIP priority ranking table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Substituent</th>
+              <th scope="col">Attached atom</th>
+              <th scope="col" class="num">Atomic no. (Z)</th>
+              <th scope="col">CIP tie-break list</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code dir="ltr" class="bidi-ltr">-Br</code></td>
+              <td>Bromine</td>
+              <td class="num">35</td>
+              <td>Decided at first atom</td>
+            </tr>
+            <tr>
+              <td><code dir="ltr" class="bidi-ltr">-Cl</code></td>
+              <td>Chlorine</td>
+              <td class="num">17</td>
+              <td>Decided at first atom</td>
+            </tr>
+            <tr>
+              <td><code dir="ltr" class="bidi-ltr">-COOH</code></td>
+              <td>Carbon</td>
+              <td class="num">6</td>
+              <td><code dir="ltr" class="bidi-ltr">(O, O, O)</code></td>
+            </tr>
+            <tr>
+              <td><code dir="ltr" class="bidi-ltr">-CH₂CH₃</code></td>
+              <td>Carbon</td>
+              <td class="num">6</td>
+              <td><code dir="ltr" class="bidi-ltr">(C, H, H)</code></td>
+            </tr>
+            <tr>
+              <td><code dir="ltr" class="bidi-ltr">-CH₃</code></td>
+              <td>Carbon</td>
+              <td class="num">6</td>
+              <td><code dir="ltr" class="bidi-ltr">(H, H, H)</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">Table 1. Common substituents ordered by CIP priority. Source: IUPAC Blue Book (2013), P-92.1.3.</p>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+          </svg>
+          <span>A wedged group 4 flips the apparent label</span>
+        </div>
+        <p>When priority 4 (often <code dir="ltr" class="bidi-ltr">-H</code>) sits on a solid wedge pointing toward you, tracing <code dir="ltr" class="bidi-ltr">1 &rarr; 2 &rarr; 3</code> yields the opposite descriptor. Read the circle and invert: apparent (R) becomes <strong>(S)</strong>, and apparent (S) becomes <strong>(R)</strong>.</p>
+      </div>
+
+      <h3>
+        <span class="ex-title">Confirm three checks before starting</span>
+      </h3>
+      <ul class="task-list">
+        <li class="task-item">
+          <label>
+            <input type="checkbox" checked>
+            <span>Verify each marked carbon carries four distinct substituents.</span>
+          </label>
+        </li>
+        <li class="task-item">
+          <label>
+            <input type="checkbox">
+            <span>Recall descending heteroatom priority (<code dir="ltr" class="bidi-ltr">I &gt; Br &gt; Cl &gt; S &gt; F &gt; O &gt; N &gt; C &gt; H</code>).</span>
+          </label>
+        </li>
+        <li class="task-item">
+          <label>
+            <input type="checkbox">
+            <span>Check the single-swap rule: exchanging any two groups inverts <code dir="ltr" class="bidi-ltr">(R)</code> and <code dir="ltr" class="bidi-ltr">(S)</code>.</span>
+          </label>
+        </li>
+      </ul>
+
+      <h2><span class="section-index">§02</span><span>Three exercises step from single to dual stereocenters</span></h2>
+
+      <section class="exercise-block" aria-labelledby="ex-1">
+        <h3 id="ex-1">
+          <span class="ex-num">01</span>
+          <span class="ex-title">2-bromobutane with receding hydrogen</span>
+          <span class="ex-meta">
+            <span class="ex-pts">4 pts</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="diff-meta diff-easy"><span class="diff-dot" aria-hidden="true"></span>Easy</span>
+          </span>
+        </h3>
+        <p>Inspect stereocenter C2 of <code dir="ltr" class="bidi-ltr">CH₃-CH(Br)-CH₂CH₃</code> in Figure 1. Rank all four groups by CIP priority, note the trace direction (<code dir="ltr" class="bidi-ltr">1 &rarr; 2 &rarr; 3</code>), and state the absolute configuration.</p>
+
+        <figure class="mol-figure">
+          <svg width="260" height="175" viewBox="0 0 260 175" role="img" aria-labelledby="sketch-m1-title sketch-m1-desc">
+            <title id="sketch-m1-title">2-bromobutane C2 stereocenter</title>
+            <desc id="sketch-m1-desc">Tetrahedral structure of 2-bromobutane with Br up in-plane, CH2CH3 down-right in-plane, CH3 on a wedge down-left, and H on a dash far left.</desc>
+            <line class="diag-edge" x1="130" y1="88" x2="130" y2="38" style="stroke: var(--diag-text);" stroke-width="2"/>
+            <line class="diag-edge" x1="130" y1="88" x2="182" y2="118" style="stroke: var(--diag-text);" stroke-width="2"/>
+            <polygon points="130,88 86,133 99,142" style="fill: var(--diag-text);"/>
+            <g stroke="#475569" stroke-width="1.8" stroke-linecap="round">
+              <line x1="119" y1="90" x2="118" y2="93"/>
+              <line x1="108" y1="92" x2="106" y2="97"/>
+              <line x1="96" y1="94" x2="93" y2="102"/>
+              <line x1="84" y1="96" x2="80" y2="106"/>
+              <line x1="72" y1="97" x2="67" y2="110"/>
+            </g>
+            <circle cx="130" cy="88" r="3" fill="#1E40AF"/>
+            <text x="130" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="#B91C1C">Br</text>
+            <text x="188" y="123" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#172033">CH₂CH₃</text>
+            <text x="86" y="159" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#172033">CH₃</text>
+            <text x="58" y="108" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#475569">H</text>
+            <text x="142" y="83" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#1E40AF">C2*</text>
+          </svg>
+          <figcaption><span class="fig-num">Figure 1.</span> In 2-bromobutane, the receding dash on <code dir="ltr" class="bidi-ltr">-H</code> lets you read the <code dir="ltr" class="bidi-ltr">1 &rarr; 2 &rarr; 3</code> circle directly.<span class="fig-source">Source: Adapted from Wade &amp; Simek, Organic Chemistry, 9th ed., Ch. 5, p. 193.</span></figcaption>
+        </figure>
+
+        <div class="answer-label">
+          <label for="ans-1">Your answer: CIP ranking and R/S label</label>
+          <span class="answer-lines-meta">2 lines</span>
+        </div>
+        <div class="answer-box answer-box-sm">
+          <textarea id="ans-1" placeholder="1: ...  2: ...  3: ...  4: ...   Configuration: ( )"></textarea>
+        </div>
+      </section>
+
+      <section class="exercise-block" aria-labelledby="ex-2">
+        <h3 id="ex-2">
+          <span class="ex-num">02</span>
+          <span class="ex-title">L-alanine with a forward-wedged hydrogen</span>
+          <span class="ex-meta">
+            <span class="ex-pts">6 pts</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="diff-meta diff-medium"><span class="diff-dot" aria-hidden="true"></span>Medium</span>
+          </span>
+        </h3>
+        <p>Assign the absolute configuration at the <code dir="ltr" class="bidi-ltr">α</code>-carbon of L-alanine (2-aminopropanoic acid). Explain how comparing <code dir="ltr" class="bidi-ltr">-COOH</code> against <code dir="ltr" class="bidi-ltr">-CH₃</code> breaks the carbon tie, and show how the wedge on <code dir="ltr" class="bidi-ltr">-H</code> alters the final label.</p>
+
+        <figure class="mol-figure">
+          <svg width="260" height="175" viewBox="0 0 260 175" role="img" aria-labelledby="sketch-m2-title sketch-m2-desc">
+            <title id="sketch-m2-title">L-alanine chiral center</title>
+            <desc id="sketch-m2-desc">Tetrahedral structure of L-alanine with NH2 up in-plane, COOH down-right in-plane, CH3 on a dash down-left, and H on a solid wedge pointing left.</desc>
+            <line class="diag-edge" x1="130" y1="88" x2="130" y2="38" style="stroke: var(--diag-text);" stroke-width="2"/>
+            <line class="diag-edge" x1="130" y1="88" x2="182" y2="118" style="stroke: var(--diag-text);" stroke-width="2"/>
+            <g stroke="#475569" stroke-width="1.8" stroke-linecap="round">
+              <line x1="123" y1="97" x2="125" y2="99"/>
+              <line x1="115" y1="106" x2="120" y2="109"/>
+              <line x1="108" y1="114" x2="114" y2="119"/>
+              <line x1="100" y1="123" x2="109" y2="129"/>
+              <line x1="92" y1="132" x2="103" y2="139"/>
+            </g>
+            <polygon points="130,88 64,96 67,111" fill="#172033"/>
+            <circle cx="130" cy="88" r="3" fill="#1E40AF"/>
+            <text x="130" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="#1E40AF">NH₂</text>
+            <text x="188" y="123" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#172033">COOH</text>
+            <text x="89" y="159" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#475569">CH₃</text>
+            <text x="54" y="108" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#172033">H</text>
+            <text x="142" y="83" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#1E40AF">Cα*</text>
+          </svg>
+          <figcaption><span class="fig-num">Figure 2.</span> Natural L-alanine places <code dir="ltr" class="bidi-ltr">-H</code> on a forward wedge, requiring inversion after tracing priorities.<span class="fig-source">Source: Adapted from Nelson &amp; Cox, Lehninger Principles of Biochemistry, 8th ed., Ch. 3.</span></figcaption>
+        </figure>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+              <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/>
+            </svg>
+            <span>Hint: breaking the carbon tie</span>
+          </div>
+          <p>The carboxyl carbon of <code dir="ltr" class="bidi-ltr">-COOH</code> carries one double bond to oxygen and one single bond to <code dir="ltr" class="bidi-ltr">-OH</code>, expanding to the phantom-atom list <code dir="ltr" class="bidi-ltr">(O, O, O)</code>.</p>
+        </div>
+
+        <div class="answer-label">
+          <label for="ans-2">Your answer: justification and absolute configuration</label>
+          <span class="answer-lines-meta">4 lines</span>
+        </div>
+        <div class="answer-box answer-box-md">
+          <textarea id="ans-2" placeholder="Show tie-break lists, apparent rotation, inversion step, and final (R)/(S) label..."></textarea>
+        </div>
+      </section>
+
+      <section class="exercise-block" aria-labelledby="ex-3">
+        <h3 id="ex-3">
+          <span class="ex-num">03</span>
+          <span class="ex-title">2,3-dichlorobutane: meso isomer vs. chiral diastereomer</span>
+          <span class="ex-meta">
+            <span class="ex-pts">10 pts</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="diff-meta diff-hard"><span class="diff-dot" aria-hidden="true"></span>Hard</span>
+          </span>
+        </h3>
+        <p>Assign (R) or (S) to both stereocenters (C2 and C3) in Figures 3a and 3b. Answer three parts: (a) which structure is an achiral <em>meso</em> compound, (b) the stereochemical relationship between A and B, and (c) the full IUPAC name of B's enantiomer.</p>
+
+        <div class="mol-grid">
+          <figure class="mol-figure">
+            <svg width="260" height="160" viewBox="0 0 280 165" role="img" aria-labelledby="sketch-m3a-title sketch-m3a-desc">
+              <title id="sketch-m3a-title">2,3-dichlorobutane structure A</title>
+              <desc id="sketch-m3a-desc">Structure A of 2,3-dichlorobutane with both Cl atoms on forward wedges and both H atoms on receding dashes.</desc>
+              <line class="diag-edge" x1="56" y1="40" x2="98" y2="72" style="stroke: var(--diag-text);" stroke-width="2"/>
+              <line x1="98" y1="72" x2="182" y2="72" stroke="#172033" stroke-width="2" stroke-linecap="round"/>
+              <line x1="182" y1="72" x2="224" y2="40" stroke="#172033" stroke-width="2" stroke-linecap="round"/>
+              <polygon points="98,72 64,116 76,124" fill="#172033"/>
+              <g stroke="#475569" stroke-width="1.8" stroke-linecap="round">
+                <line x1="99" y1="83" x2="103" y2="82"/>
+                <line x1="101" y1="93" x2="107" y2="91"/>
+                <line x1="104" y1="103" x2="112" y2="101"/>
+                <line x1="106" y1="113" x2="116" y2="110"/>
+                <line x1="108" y1="122" x2="120" y2="119"/>
+              </g>
+              <polygon points="182,72 204,124 216,116" fill="#172033"/>
+              <g stroke="#475569" stroke-width="1.8" stroke-linecap="round">
+                <line x1="177" y1="82" x2="181" y2="83"/>
+                <line x1="173" y1="91" x2="179" y2="93"/>
+                <line x1="168" y1="101" x2="176" y2="103"/>
+                <line x1="164" y1="110" x2="174" y2="113"/>
+                <line x1="160" y1="119" x2="172" y2="122"/>
+              </g>
+              <circle cx="98" cy="72" r="3" fill="#1E40AF"/>
+              <circle cx="182" cy="72" r="3" fill="#1E40AF"/>
+              <text x="48" y="37" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#172033">CH₃</text>
+              <text x="232" y="37" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" fill="#172033">CH₃</text>
+              <text x="64" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#047857">Cl</text>
+              <text x="116" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">H</text>
+              <text x="164" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">H</text>
+              <text x="216" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#047857">Cl</text>
+              <text x="98" y="60" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#1E40AF">C2</text>
+              <text x="182" y="60" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#1E40AF">C3</text>
+            </svg>
+            <figcaption><span class="fig-num">Figure 3a.</span> Structure A places both <code dir="ltr" class="bidi-ltr">-Cl</code> substituents on forward wedges.<span class="fig-source">Source: Problem adapted from Wade &amp; Simek, Ch. 5, p. 206.</span></figcaption>
+          </figure>
+
+          <figure class="mol-figure">
+            <svg width="260" height="160" viewBox="0 0 280 165" role="img" aria-labelledby="sketch-m3b-title sketch-m3b-desc">
+              <title id="sketch-m3b-title">2,3-dichlorobutane structure B</title>
+              <desc id="sketch-m3b-desc">Structure B of 2,3-dichlorobutane with C2 Cl on a wedge and H on a dash, and C3 H on a wedge and Cl on a dash.</desc>
+              <line class="diag-edge" x1="56" y1="40" x2="98" y2="72" style="stroke: var(--diag-text);" stroke-width="2"/>
+              <line x1="98" y1="72" x2="182" y2="72" stroke="#172033" stroke-width="2" stroke-linecap="round"/>
+              <line x1="182" y1="72" x2="224" y2="40" stroke="#172033" stroke-width="2" stroke-linecap="round"/>
+              <polygon points="98,72 64,116 76,124" fill="#172033"/>
+              <g stroke="#475569" stroke-width="1.8" stroke-linecap="round">
+                <line x1="99" y1="83" x2="103" y2="82"/>
+                <line x1="101" y1="93" x2="107" y2="91"/>
+                <line x1="104" y1="103" x2="112" y2="101"/>
+                <line x1="106" y1="113" x2="116" y2="110"/>
+                <line x1="108" y1="122" x2="120" y2="119"/>
+              </g>
+              <polygon points="182,72 204,124 216,116" fill="#172033"/>
+              <g stroke="#475569" stroke-width="1.8" stroke-linecap="round">
+                <line x1="177" y1="82" x2="181" y2="83"/>
+                <line x1="173" y1="91" x2="179" y2="93"/>
+                <line x1="168" y1="101" x2="176" y2="103"/>
+                <line x1="164" y1="110" x2="174" y2="113"/>
+                <line x1="160" y1="119" x2="172" y2="122"/>
+              </g>
+              <circle cx="98" cy="72" r="3" fill="#1E40AF"/>
+              <circle cx="182" cy="72" r="3" fill="#1E40AF"/>
+              <text x="48" y="37" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#172033">CH₃</text>
+              <text x="232" y="37" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" fill="#172033">CH₃</text>
+              <text x="64" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#047857">Cl</text>
+              <text x="116" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">H</text>
+              <text x="164" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#047857">Cl</text>
+              <text x="216" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">H</text>
+              <text x="98" y="60" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#1E40AF">C2</text>
+              <text x="182" y="60" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#1E40AF">C3</text>
+            </svg>
+            <figcaption><span class="fig-num">Figure 3b.</span> Structure B flips C3 so one <code dir="ltr" class="bidi-ltr">-H</code> projects toward the viewer.<span class="fig-source">Source: Problem adapted from Wade &amp; Simek, Ch. 5, p. 206.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="answer-label">
+          <label for="ans-3">Your answer: C2/C3 labels, (a) meso check, (b) relationship, (c) enantiomer IUPAC name</label>
+          <span class="answer-lines-meta">7 lines</span>
+        </div>
+        <div class="answer-box answer-box-lg">
+          <textarea id="ans-3" placeholder="Structure A: C2 = ( ), C3 = ( )&#10;Structure B: C2 = ( ), C3 = ( )&#10;(a) Meso compound and symmetry plane:&#10;(b) Relationship between A and B:&#10;(c) IUPAC name of B's enantiomer:"></textarea>
+        </div>
+      </section>
+
+      <div class="page-break">
+        <span class="page-break-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="3"/>
+            <path d="M8.12 8.12 12 12"/>
+            <path d="M20 4 8.12 15.88"/>
+            <circle cx="6" cy="18" r="3"/>
+            <path d="M14.8 14.8 20 20"/>
+          </svg>
+          <span>Answer key starts on next page</span>
+        </span>
+      </div>
+
+      <h2><span class="section-index">§03</span><span>Answer key: verified configurations and grading notes</span></h2>
+      <p>Two stereocenters normally allow up to <code dir="ltr" class="bidi-ltr">2² = 4</code> stereoisomers. Internal mirror symmetry removes one mirror-image pair, leaving three distinct isomers for 2,3-dichlorobutane.</p>
+
+      <div class="answer-key-item">
+        <div class="answer-key-head">
+          <span class="answer-key-index">01 &middot; 4 pts</span>
+          <span class="answer-key-verdict">(<em>R</em>)-2-bromobutane</span>
+        </div>
+        <p>CIP ranking: <code dir="ltr" class="bidi-ltr">1: -Br (Z=35) &gt; 2: -CH₂CH₃ (C,H,H) &gt; 3: -CH₃ (H,H,H) &gt; 4: -H (Z=1)</code>. With <code dir="ltr" class="bidi-ltr">-H</code> receding on a dash, tracing 1 (top) to 2 (down-right) to 3 (down-left) runs clockwise, giving <strong>(<em>R</em>)</strong>.</p>
+      </div>
+
+      <div class="answer-key-item">
+        <div class="answer-key-head">
+          <span class="answer-key-index">02 &middot; 6 pts</span>
+          <span class="answer-key-verdict">(<em>S</em>)-alanine (L-alanine)</span>
+        </div>
+        <p>CIP ranking: <code dir="ltr" class="bidi-ltr">1: -NH₂ (Z=7) &gt; 2: -COOH (O,O,O) &gt; 3: -CH₃ (H,H,H) &gt; 4: -H (Z=1)</code>. The circle reads clockwise on the page, but <code dir="ltr" class="bidi-ltr">-H</code> projects forward on a solid wedge. Inverting the apparent label yields <strong>(<em>S</em>)</strong>.</p>
+      </div>
+
+      <div class="answer-key-item">
+        <div class="answer-key-head">
+          <span class="answer-key-index">03 &middot; 10 pts</span>
+          <span class="answer-key-verdict">A: (2<em>S</em>,3<em>R</em>) meso &nbsp;|&nbsp; B: (2<em>S</em>,3<em>S</em>) chiral</span>
+        </div>
+        <p>At both centers, <code dir="ltr" class="bidi-ltr">1: -Cl &gt; 2: -CH(Cl)CH₃ &gt; 3: -CH₃ &gt; 4: -H</code>. In Figure 3a, C2 runs counter-clockwise with <code dir="ltr" class="bidi-ltr">-H</code> dashed (2<em>S</em>), and C3 runs clockwise with <code dir="ltr" class="bidi-ltr">-H</code> dashed (3<em>R</em>). In Figure 3b, C2 stays (2<em>S</em>), while C3 flips to (3<em>S</em>) because its apparent <em>R</em> trace has <code dir="ltr" class="bidi-ltr">-H</code> on a forward wedge.</p>
+        <p>(a) Structure A is <em>meso</em>: a vertical mirror plane (<code dir="ltr" class="bidi-ltr">σ</code>) bisects the C2-C3 bond and maps each pair of <code dir="ltr" class="bidi-ltr">-CH₃</code>, <code dir="ltr" class="bidi-ltr">-Cl</code>, and <code dir="ltr" class="bidi-ltr">-H</code> groups onto itself. (b) A and B are diastereomers (one center inverted, one retained). (c) The enantiomer of B is <strong>(2<em>R</em>,3<em>R</em>)-2,3-dichlorobutane</strong>.</p>
+      </div>
+
+      <div class="callout callout-summary">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <path d="m9 11 3 3L22 4"/>
+          </svg>
+          <span>Where to review next</span>
+        </div>
+        <p>If you missed Exercise 02, drill wedge-dash swaps on three amino acids (L-serine, L-valine, L-cysteine) before the lab quiz. If you missed Exercise 03(a), redraw 2,3-butanediol in eclipsed conformation to test for an internal plane of symmetry. <bdi lang="fa" dir="rtl">ایزومر مزو (<span class="bidi-ltr" dir="ltr">meso</span>) از نظر نوری غیرفعال است.</bdi></p>
+      </div>
+    </article>
+
+    <footer class="doc-footer">
+      <span>CHEM 241 &middot; Workbook 04 (Chirality)</span>
+      <span>Template: Lumi sketch &middot; 30px ruled margin spec</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const dirBtn = document.getElementById('dir-toggle');
+      const dirLabel = document.getElementById('dir-label');
+      const printBtn = document.getElementById('print-btn');
+
+      if (dirBtn) {
+        dirBtn.addEventListener('click', function () {
+          const isRtl = root.dir === 'rtl';
+          const nextDir = isRtl ? 'ltr' : 'rtl';
+          root.dir = nextDir;
+          root.lang = nextDir === 'rtl' ? 'fa' : 'en';
+          dirBtn.setAttribute('aria-pressed', String(!isRtl));
+          dirLabel.textContent = nextDir === 'rtl' ? 'Direction: RTL' : 'Direction: LTR';
+          const status = document.getElementById('dirStatus');
+          if (status) {
+            status.textContent = nextDir === 'rtl' ? 'Layout switched to right-to-left.' : 'Layout switched to left-to-right.';
+          }
+
+          document.querySelectorAll('[data-en][data-fa]').forEach(function (el) {
+            el.textContent = nextDir === 'rtl' ? el.getAttribute('data-fa') : el.getAttribute('data-en');
+          });
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

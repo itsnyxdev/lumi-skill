@@ -125,10 +125,11 @@ class TestWidgetValidator(unittest.TestCase):
 
 class TestV130RepoIntegrity(unittest.TestCase):
     def test_samples_commands_wrappers_and_skill_validation(self) -> None:
-        samples_dir = ROOT / "templates" / "samples"
+        templates_dir = ROOT / "templates"
         for tpl in export_document.TEMPLATES:
-            self.assertTrue((samples_dir / f"{tpl}-fa.html").is_file(), f"Missing {tpl}-fa.html")
-            self.assertTrue((samples_dir / f"{tpl}-en.html").is_file(), f"Missing {tpl}-en.html")
+            tpl_dir = templates_dir / tpl
+            for filename in ("DESIGN.md", "template.css", "sample.html", "style-guide.html"):
+                self.assertTrue((tpl_dir / filename).is_file(), f"Missing templates/{tpl}/{filename}")
 
         commands = {p.stem for p in (ROOT / "commands").glob("*.md")}
         self.assertEqual(len(commands), 20)

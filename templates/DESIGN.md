@@ -1,10 +1,10 @@
 # Lumi Visual Design System (`Template × Palette`)
 
-Lumi separates **structure (`Template`)** from **color (`Palette`)** so every educational document has a distinct editorial personality while supporting interchangeable color themes. This specification is the single source of truth shared across:
+Lumi uses standalone, enhanced **per-template directories** (`templates/<name>/`), each following a 4-file contract (`DESIGN.md`, `template.css`, `sample.html`, `style-guide.html`). Zero dependency on shared legacy base/palette CSS files. This specification is the index shared across:
 
-- **HTML / CSS baseline** ([export_document.py](../scripts/export_document.py) + `templates/*.css`)
+- **HTML / CSS runtime** ([export_document.py](../scripts/export_document.py) + `templates/<name>/template.css`)
 - **Figma** (Frame sizes, Auto Layout grids, Variable Collections & Modes)
-- **External / Agent-chosen renderers** (Playwright/Chrome, Typst, LaTeX, Pandoc)
+- **External / Agent-chosen renderers** (Chromium/Playwright, WeasyPrint, Typst, LaTeX, Pandoc)
 
 ---
 
@@ -130,7 +130,40 @@ Lumi's Markdown exporter (`scripts/export_document.py`) and external renderer gu
 
 ---
 
-## 5. Non-HTML Renderer Mapping (Typst / LaTeX / Playwright)
+## 5. Shared Architecture Contracts (Diagrams, Persian RTL, PDF & WCAG 2.2 AA)
 
-- **Playwright / Chrome:** Load the generated self-contained HTML directly; `@page` and `@media print` rules are embedded inline.
+Every standalone template (`templates/{breeze,folio,spark,chalk,sketch,margin}/`) implements:
+
+### Diagram, Shape & Flowchart Kit (`--diag-*` + `.diag-*`)
+Each `template.css` defines `--diag-bg`, `--diag-node-fill`, `--diag-node-stroke`, `--diag-primary-{fill,stroke,text}`, `--diag-secondary-{fill,stroke,text}`, `--diag-accent-{fill,stroke,text}`, `--diag-group-{fill,stroke}`, `--diag-edge`, `--diag-edge-muted`, `--diag-text`, `--diag-text-muted`, `--diag-radius`, `--diag-stroke-w`, `--diag-edge-w`, `--diag-font`, `--diag-font-mono`, and reusable SVG classes (`.diag-canvas`, `.diag-group`, `.diag-group-label`, `.diag-node`, `.diag-node-primary`, `.diag-node-secondary`, `.diag-node-accent`, `.diag-terminal`, `.diag-decision`, `.diag-io`, `.diag-badge`, `.diag-edge`, `.diag-edge-primary`, `.diag-edge-dashed`, `.diag-arrow`, `.diag-title`, `.diag-label`, `.diag-sublabel`, `.diag-mono`). Each template's `DESIGN.md` includes a matching `mermaid.initialize({ theme: 'base', themeVariables: { ... } })` block.
+
+### Distinct Persian Font Pairings
+| Template | Persian Display | Persian Body | Persian UI / Tables | RTL Leading |
+|---|---|---|---|---|
+| `breeze` | `Vazirmatn` | `Vazirmatn` | `IBM Plex Sans Arabic` | `1.82` |
+| `folio` | `Amiri` | `Noto Naskh Arabic` | `Vazirmatn` | `1.92` |
+| `spark` | `IBM Plex Sans Arabic` | `IBM Plex Sans Arabic` | `IBM Plex Sans Arabic` | `1.62` |
+| `chalk` | `Vazirmatn` | `Noto Naskh Arabic` | `Vazirmatn` | `1.85` |
+| `sketch` | `Vazirmatn` | `Vazirmatn` | `IBM Plex Sans Arabic` | `1.85` |
+| `margin` | `Amiri` | `Vazirmatn` | `Vazirmatn` | `1.82` |
+
+All templates enforce `letter-spacing: 0` in RTL/`lang="fa"`, `hyphens: none; overflow-wrap: break-word;`, `tabular-nums`, and `.bidi-ltr` isolation.
+
+### Dual-Engine PDF Optimization (Chromium/Playwright + WeasyPrint)
+- `@page` A4 portrait margins with `@top-left` / `@top-right` running headers, `@bottom-center` pagination, and `@page :first` header suppression.
+- `orphans` / `widows`, `thead { display: table-header-group; }`, `tfoot { display: table-footer-group; }`, and `tr` / `figure` / `pre` / `.callout-formula` / `.answer-box` break protection (never outer `table { break-inside: avoid; }`).
+- WeasyPrint `bookmark-level: 1|2|3` PDF outlines on `.doc-title`/`h1`, `h2`, `h3`.
+- `print-color-adjust: exact` on color templates; strict `#FFFFFF` zero-fill on `chalk`.
+
+### WCAG 2.2 AA Accessibility Baseline
+- `.skip-link` -> `#main-content` (`tabindex="-1"`), hidden in print.
+- `.sr-only` utility + `#dirStatus` (`aria-live="polite"`) on direction toggle.
+- `24px+` minimum interactive target sizing (`32px+` buttons) and `2px solid` `:focus-visible` outlines.
+- `<th scope="col">` on all column headers and keyboard-focusable table scroll regions.
+- Accessible content SVGs (`role="img"`, `aria-labelledby`, `<title>`, `<desc>`) and decorative icons (`aria-hidden="true" focusable="false"`).
+- `@media (prefers-reduced-motion: reduce)`, `@media (prefers-contrast: more)`, and `@media (forced-colors: active)` with zero `!important`.
+
+## 6. Non-HTML Renderer Mapping (Typst / LaTeX / Playwright)
+
+- **Playwright / Chrome / WeasyPrint:** Load the generated self-contained HTML directly; `@page` and `@media print` rules are embedded inline.
 - **Typst / LaTeX:** Mirror the template's exact margin geometry, font families, and active palette hex values from Section 2 & Section 3. Always preserve BiDi isolation (`#text(dir: ltr)` in Typst, `\textlatin{}` / `\LR{}` in XeLaTeX) and Persian ZWNJ (`U+200C`).

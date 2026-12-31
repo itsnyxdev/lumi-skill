@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-template="breeze">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>breeze living style guide — Lumi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./template.css">
+  <style>
+    /* Specimen grid layout only; all component tokens live in ./template.css */
+    .sg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 0.85rem;
+      margin-block: 1rem 1.5rem;
+    }
+
+    .sg-swatch {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .sg-chip {
+      height: 52px;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .sg-meta {
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+
+    .sg-name {
+      display: block;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sg-val {
+      display: block;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sg-scale-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 0.45rem;
+      border-block-end: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .sg-scale-row:last-child {
+      border-block-end: 0;
+    }
+
+    .sg-scale-label {
+      width: 112px;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .sg-bar {
+      height: 12px;
+      border-radius: 3px;
+      background: var(--primary);
+    }
+
+    .sg-radii-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-block: 1rem 1.5rem;
+    }
+
+    .sg-radius-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 112px;
+      height: 68px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-control);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .sg-state-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-block: 0.85rem 1.25rem;
+    }
+
+    .sg-focus-demo {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .sg-type-row {
+      padding-block: 0.75rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .sg-type-row:last-child {
+      border-block-end: 0;
+    }
+
+    .sg-type-spec {
+      display: block;
+      margin-block-start: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .sg-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sg-scale-label {
+        width: 86px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="doc-shell" tabindex="-1">
+    <header class="doc-header">
+      <h1 class="doc-title">breeze living style guide</h1>
+      <div class="doc-meta">
+        <div class="doc-meta-items">
+          <span class="doc-badge">breeze · Read mode</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>Digital study monograph</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>Standalone CSS specification</span>
+        </div>
+        <button type="button" class="doc-control" id="dirToggle" aria-pressed="false" aria-label="Switch style guide layout direction to RTL">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 5h11M10.5 2.5 13.5 5l-3 2.5"/>
+            <path d="M13.5 11h-11M5.5 8.5 2.5 11l3 2.5"/>
+          </svg>
+          <span id="dirToggleLabel">Preview RTL</span>
+        </button>
+        <span id="dirStatus" class="sr-only" aria-live="polite"></span>
+      </div>
+
+      <section class="thesis-plate" aria-label="Template specification summary">
+        <p class="thesis-claim">Every component in <code>template.css</code> derives from flat hairline stratification, cool alabaster surfaces, and a Newsreader plus IBM Plex Sans pairing tuned for long-form technical reading and A4 print.</p>
+        <dl class="thesis-metrics">
+          <div class="thesis-metric">
+            <dt class="thesis-metric-label">Dials (F / D / O)</dt>
+            <dd class="thesis-metric-value">7 / 5 / 2</dd>
+          </div>
+          <div class="thesis-metric">
+            <dt class="thesis-metric-label">Body measure</dt>
+            <dd class="thesis-metric-value">max 68ch</dd>
+          </div>
+          <div class="thesis-metric">
+            <dt class="thesis-metric-label">Leading (LTR / RTL)</dt>
+            <dd class="thesis-metric-value">1.50 / 1.80</dd>
+          </div>
+        </dl>
+      </section>
+    </header>
+
+    <article class="doc-body">
+      <h2>Palette tokens keep AA+ contrast across tinted surfaces</h2>
+      <p>Cool alabaster paper pairs with deep fjord cerulean, muted sea-glass, and warm ochre. Secondary ink on every tinted callout takes its hue from the fill rather than neutral gray.</p>
+
+      <h3>Surfaces and neutrals</h3>
+      <div class="sg-grid">
+        <div class="sg-swatch"><div class="sg-chip" style="background:#F8FAFB"></div><div class="sg-meta"><span class="sg-name">--bg</span><span class="sg-val">#F8FAFB · canvas</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#FFFFFF"></div><div class="sg-meta"><span class="sg-name">--surface</span><span class="sg-val">#FFFFFF · raised</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#EEF4F6"></div><div class="sg-meta"><span class="sg-name">--surface-tonal</span><span class="sg-val">#EEF4F6 · recessed</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#102027"></div><div class="sg-meta"><span class="sg-name">--text</span><span class="sg-val">#102027 · 15.95:1</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#4A606A"></div><div class="sg-meta"><span class="sg-name">--text-muted</span><span class="sg-val">#4A606A · 6.32:1</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#D3DFE4"></div><div class="sg-meta"><span class="sg-name">--border</span><span class="sg-val">#D3DFE4 · hairline</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#B6C9D1"></div><div class="sg-meta"><span class="sg-name">--border-strong</span><span class="sg-val">#B6C9D1 · frame</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#6A8590"></div><div class="sg-meta"><span class="sg-name">--border-control</span><span class="sg-val">#6A8590 · 3.91:1</span></div></div>
+      </div>
+
+      <h3>Semantic accents and tints</h3>
+      <div class="sg-grid">
+        <div class="sg-swatch"><div class="sg-chip" style="background:#0B5E7A"></div><div class="sg-meta"><span class="sg-name">--primary</span><span class="sg-val">#0B5E7A · 6.93:1</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#08475C"></div><div class="sg-meta"><span class="sg-name">--primary-ink</span><span class="sg-val">#08475C · 8.75:1 soft</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#E4F0F4"></div><div class="sg-meta"><span class="sg-name">--primary-soft</span><span class="sg-val">#E4F0F4 · note tint</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#147A6F"></div><div class="sg-meta"><span class="sg-name">--secondary</span><span class="sg-val">#147A6F · 4.96:1</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#0E5C54"></div><div class="sg-meta"><span class="sg-name">--secondary-ink</span><span class="sg-val">#0E5C54 · 6.82:1 soft</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#E4F2F0"></div><div class="sg-meta"><span class="sg-name">--secondary-soft</span><span class="sg-val">#E4F2F0 · tip tint</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#B45309"></div><div class="sg-meta"><span class="sg-name">--accent</span><span class="sg-val">#B45309 · 4.80:1</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#8A3E06"></div><div class="sg-meta"><span class="sg-name">--accent-ink</span><span class="sg-val">#8A3E06 · 6.94:1 soft</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#FCF4E8"></div><div class="sg-meta"><span class="sg-name">--accent-soft</span><span class="sg-val">#FCF4E8 · warn tint</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#9F1239"></div><div class="sg-meta"><span class="sg-name">--danger</span><span class="sg-val">#9F1239 · error</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#FDF2F4"></div><div class="sg-meta"><span class="sg-name">--danger-soft</span><span class="sg-val">#FDF2F4 · error tint</span></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#DCEEF3"></div><div class="sg-meta"><span class="sg-name">--mark-bg</span><span class="sg-val">#DCEEF3 · 13.97:1</span></div></div>
+      </div>
+
+      <h2>Newsreader display and IBM Plex Sans body establish monograph hierarchy</h2>
+      <div class="sg-type-row">
+        <div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;letter-spacing:-0.02em;line-height:1.12;">Monograph display title</div>
+        <span class="sg-type-spec">.doc-title · Newsreader 700 · clamp(2rem, 4vw, 2.6rem) / 1.12 · -0.02em</span>
+      </div>
+      <div class="sg-type-row">
+        <div style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;letter-spacing:-0.02em;line-height:1.2;">Section heading H1</div>
+        <span class="sg-type-spec">h1 · Newsreader 700 · 1.85rem / 1.20 · -0.02em</span>
+      </div>
+      <div class="sg-type-row">
+        <div style="font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;letter-spacing:-0.02em;color:var(--primary-ink);line-height:1.2;">Chapter heading H2</div>
+        <span class="sg-type-spec">h2 · Newsreader 600 · 1.50rem / 1.20 · #08475C · hairline bottom</span>
+      </div>
+      <div class="sg-type-row">
+        <div style="font-family:var(--font-display);font-size:var(--text-md);font-weight:600;letter-spacing:-0.012em;line-height:1.2;">Subsection heading H3</div>
+        <span class="sg-type-spec">h3 · Newsreader 600 · 1.15rem / 1.20 · -0.012em</span>
+      </div>
+      <div class="sg-type-row">
+        <p style="margin:0;">Body copy uses IBM Plex Sans at 16px with 1.50 line height inside a 68ch measure, combining <mark>key-term highlights</mark>, <code class="bidi-ltr">code_tokens</code>, <a href="#components">underlined links</a>, and compact citations <span class="source-tag">§5.2</span>.</p>
+        <span class="sg-type-spec">p · IBM Plex Sans 400 · 1rem / 1.50 · max-width 68ch</span>
+      </div>
+      <div class="sg-type-row" dir="rtl" lang="fa">
+        <p style="margin:0;">متن فارسی با قلم Vazirmatn و ارتفاع خط ۱.۸۰ برای خوانایی بلندمدت تنظیم شده است و اصطلاحات <code dir="ltr" class="bidi-ltr">RequestVote</code> و ارجاعات <span class="source-tag">§5.2</span> به‌صورت ایزوله نمایش داده می‌شوند.</p>
+        <span class="sg-type-spec" dir="ltr" style="text-align:left">p[dir="rtl"] · Vazirmatn 400 · 1rem / 1.80 · BiDi isolated inline LTR</span>
+      </div>
+
+      <h2>Spacing scale and corner radii</h2>
+      <div class="sg-scale-row"><span class="sg-scale-label">--space-1 (4px)</span><span class="sg-bar" style="width:16px"></span></div>
+      <div class="sg-scale-row"><span class="sg-scale-label">--space-2 (8px)</span><span class="sg-bar" style="width:32px"></span></div>
+      <div class="sg-scale-row"><span class="sg-scale-label">--space-3 (12px)</span><span class="sg-bar" style="width:48px"></span></div>
+      <div class="sg-scale-row"><span class="sg-scale-label">--space-4 (16px)</span><span class="sg-bar" style="width:64px"></span></div>
+      <div class="sg-scale-row"><span class="sg-scale-label">--space-6 (24px)</span><span class="sg-bar" style="width:96px"></span></div>
+      <div class="sg-scale-row"><span class="sg-scale-label">--space-8 (32px)</span><span class="sg-bar" style="width:128px"></span></div>
+      <div class="sg-scale-row"><span class="sg-scale-label">--space-10 (40px)</span><span class="sg-bar" style="width:160px"></span></div>
+
+      <div class="sg-radii-row">
+        <div class="sg-radius-box" style="border-radius:var(--radius-xs)">xs · 4px</div>
+        <div class="sg-radius-box" style="border-radius:var(--radius-sm)">sm · 6px</div>
+        <div class="sg-radius-box" style="border-radius:var(--radius-md)">md · 10px</div>
+        <div class="sg-radius-box" style="border-radius:var(--radius-lg)">lg · 14px</div>
+        <div class="sg-radius-box" style="border-radius:var(--radius-pill);width:128px">pill · 9999px</div>
+      </div>
+
+      <h2 id="components">Callout variants distinguish role through surface geometry</h2>
+
+      <div class="callout callout-note">
+        <div class="callout-title">
+          <svg class="callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v4.5M10 6.5h.01"/></svg>
+          <span>Formal definition (.callout-note)</span>
+        </div>
+        <p>Soft fjord-cerulean wash with a full hairline perimeter border and hue-tinted source tags <span class="source-tag">p. 14</span>.</p>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">
+          <svg class="callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5a5 5 0 0 0-3 9v2a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2a5 5 0 0 0-3-9zM8 17h4"/></svg>
+          <span>Practical tip (.callout-tip)</span>
+        </div>
+        <p>Soft sea-glass surface reserved for heuristics, shortcuts, and tuning guidance <span class="source-tag">§5.6</span>.</p>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">
+          <svg class="callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 2.5 16.5h15L10 3z"/><path d="M10 8v4M10 14.3h.01"/></svg>
+          <span>Common pitfall (.callout-warning)</span>
+        </div>
+        <p>Soft warm-ochre surface highlighting failure modes, persistence hazards, and edge bugs <span class="source-tag">§5.2</span>.</p>
+      </div>
+
+      <div class="callout callout-example">
+        <div class="callout-title">
+          <svg class="callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h10"/></svg>
+          <span>Worked example (.callout-example)</span>
+        </div>
+        <div class="callout-example-body">
+          <ol class="trace-list">
+            <li><span class="trace-tag">step 1</span><span>White card frame with a tonal header band separating the label from trace steps.</span></li>
+            <li><span class="trace-tag">step 2</span><span>Paired with <code>.trace-list</code> for structured, scannable walkthroughs.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="callout callout-formula">
+        <div class="callout-title">Invariant plate (.callout-formula)</div>
+        <div class="formula-expr">T(n) = T(n / 2) + O(1) &nbsp;&rArr;&nbsp; T(n) = O(log n)</div>
+        <p class="formula-note">Horizontal-ruled mathematical plate in sentence case with centered BiDi-isolated expression.</p>
+      </div>
+
+      <div class="callout callout-summary">
+        <div class="callout-title">Implications band (.callout-summary)</div>
+        <p>Echoes the opening <code>.thesis-plate</code> rule geometry (2px fjord top rule, 1px bottom rule) to anchor next actions at the close of a monograph.</p>
+      </div>
+
+      <h2>Tables, pull quotes, and code invert cleanly for print</h2>
+
+      <blockquote>
+        <p>Typographic pull quotes sit directly on the alabaster canvas in italic Newsreader between crisp horizontal rules.</p>
+        <cite>Editorial rule · breeze monograph</cite>
+      </blockquote>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Component token specifications">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Stroke</th>
+              <th scope="col" class="num">Radius (px)</th>
+              <th scope="col">Print behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.callout-note</code></td>
+              <td><code>1px solid #BDD5DE</code></td>
+              <td class="num">14</td>
+              <td><code>break-inside: avoid</code></td>
+            </tr>
+            <tr>
+              <td><code>.callout-formula</code></td>
+              <td><code>border-block: 1px</code></td>
+              <td class="num">0</td>
+              <td>Exact tint preserved</td>
+            </tr>
+            <tr>
+              <td><code>pre / .code-block</code></td>
+              <td>None on screen</td>
+              <td class="num">10</td>
+              <td>Inverts to <code>#F4F7F8</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span>tokens.py · Syntax palette on #102027</span>
+          <span>AA+ verified</span>
+        </div>
+        <pre><code><span class="tok-kw">def</span> <span class="tok-fn">quorum_size</span>(nodes):
+    <span class="tok-cmt"># Strict majority guarantees pairwise overlap</span>
+    <span class="tok-kw">return</span> (nodes <span class="tok-op">//</span> <span class="tok-num">2</span>) <span class="tok-op">+</span> <span class="tok-num">1</span></code></pre>
+      </div>
+
+      <h2>Interactive, empty, and error states</h2>
+
+      <h3>Controls</h3>
+      <div class="sg-state-row">
+        <button type="button" class="doc-control">Default</button>
+        <button type="button" class="doc-control sg-focus-demo">Focus visible</button>
+        <button type="button" class="doc-control" aria-pressed="true">Pressed</button>
+        <button type="button" class="doc-control" disabled>Disabled</button>
+      </div>
+
+      <h3>Task list checkboxes</h3>
+      <ul class="task-list">
+        <li class="task-item"><label><input type="checkbox"><span>Unchecked interactive item (hover row or click)</span></label></li>
+        <li class="task-item"><label><input type="checkbox" checked><span>Checked completed item in muted sea-glass</span></label></li>
+        <li class="task-item"><label><input type="checkbox" disabled><span>Disabled unchecked item</span></label></li>
+        <li class="task-item"><label><input type="checkbox" checked disabled><span>Disabled checked item</span></label></li>
+      </ul>
+
+      <h3>Answer boxes, empty, and error states</h3>
+      <div class="answer-box answer-box-sm">
+        <textarea aria-label="Default small answer box specimen" placeholder="Default writing box (.answer-box-sm). Click to inspect focus ring."></textarea>
+      </div>
+      <p class="field-hint">Helper text states expectations directly.</p>
+
+      <div class="answer-box answer-box-sm answer-box-error">
+        <textarea aria-label="Error answer box specimen" placeholder="Invalid or incomplete response state."></textarea>
+      </div>
+      <p class="field-error">Explanation missing: state both the quorum value and crash tolerance before submitting.</p>
+
+      <div class="callout callout-error">
+        <div class="callout-title">
+          <svg class="callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M12.5 7.5 7.5 12.5M7.5 7.5l5 5"/></svg>
+          <span>Processing error (.callout-error)</span>
+        </div>
+        <p>Could not render citation <code>§5.9</code> because that section is absent from the source file. Verify the section number and regenerate.</p>
+      </div>
+
+      <div class="empty-state">
+        <strong>No annotations yet</strong>
+        Highlight a term or add a reflection answer above to populate your study summary.
+      </div>
+
+      <h2>Diagram, shape and flowchart theme</h2>
+      <p>Every flowchart and schematic consumes the fjord <code>--diag-*</code> tokens and reusable <code>.diag-*</code> SVG classes so diagrams automatically adapt to RTL typography, high contrast, forced colors, and print.</p>
+      <figure class="diagram-figure">
+        <svg viewBox="0 0 680 190" role="img" aria-labelledby="breeze-sg-diag-title breeze-sg-diag-desc">
+          <title id="breeze-sg-diag-title">Breeze flowchart and shape specimen</title>
+          <desc id="breeze-sg-diag-desc">Terminal start pill flows into a process node inside a dashed subgraph, then into a decision diamond branching to a primary verified outcome or an ochre retry path.</desc>
+          <defs>
+            <marker id="sg-breeze-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path class="diag-arrow" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
+            </marker>
+            <marker id="sg-breeze-arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path class="diag-arrow-primary" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
+            </marker>
+          </defs>
+          <rect class="diag-group" x="152" y="18" width="356" height="148"/>
+          <text class="diag-group-label" x="166" y="36">Study verification subgraph</text>
+
+          <rect class="diag-terminal" x="20" y="70" width="100" height="44"/>
+          <text class="diag-label diag-label-primary" x="70" y="96" text-anchor="middle">Start</text>
+
+          <rect class="diag-node" x="172" y="66" width="132" height="52"/>
+          <text class="diag-label" x="238" y="88" text-anchor="middle">Parse source</text>
+          <text class="diag-sublabel" x="238" y="105" text-anchor="middle">extract claims</text>
+
+          <polygon class="diag-decision" points="410,56 474,92 410,128 346,92"/>
+          <text class="diag-label diag-label-accent" x="410" y="96" text-anchor="middle">Valid?</text>
+
+          <rect class="diag-node-secondary" x="536" y="42" width="124" height="46"/>
+          <text class="diag-label diag-label-secondary" x="598" y="69" text-anchor="middle">Export PDF</text>
+
+          <rect class="diag-node-accent" x="536" y="112" width="124" height="46"/>
+          <text class="diag-label diag-label-accent" x="598" y="139" text-anchor="middle">Flag gap</text>
+
+          <line class="diag-edge-primary" x1="120" y1="92" x2="170" y2="92" marker-end="url(#sg-breeze-arr-p)"/>
+          <line class="diag-edge" x1="304" y1="92" x2="344" y2="92" marker-end="url(#sg-breeze-arr)"/>
+          <path class="diag-edge-primary" d="M 474 92 L 505 92 L 505 65 L 534 65" marker-end="url(#sg-breeze-arr-p)"/>
+          <path class="diag-edge-dashed" d="M 410 128 L 410 135 L 534 135" marker-end="url(#sg-breeze-arr)"/>
+          <text class="diag-sublabel" x="502" y="56" text-anchor="middle">yes</text>
+          <text class="diag-sublabel" x="472" y="150" text-anchor="middle">no / retry</text>
+        </svg>
+        <figcaption><span class="fig-label">Figure SG-1.</span> Native SVG flowchart kit using <code>--diag-*</code> fjord tokens (<code>8px</code> radius, <code>1.5px</code> strokes). Matching Mermaid <code>themeVariables</code> are documented in <code>DESIGN.md</code>.</figcaption>
+      </figure>
+
+      <h2>Persian typography specimen</h2>
+      <div class="callout callout-note" dir="rtl" lang="fa">
+        <div class="callout-title">نمونه تایپوگرافی فارسی (Vazirmatn + IBM Plex Sans Arabic)</div>
+        <p>در الگوی مطالعهٔ «بریز»، تیترها با فونت <strong>وزیرمتن</strong> و برچسب‌ها، جدول‌ها و برچسب نمودارها با <span class="bidi-ltr" dir="ltr" lang="en">IBM Plex Sans Arabic</span> تنظیم می‌شوند. نیم‌فاصلهٔ استاندارد در واژه‌هایی مانند «می‌شود»، «کتاب‌ها» و «برنامه‌نویسی» حفظ می‌شود؛ همچنین عبارت‌های فنی مانند <code class="bidi-ltr" dir="ltr" lang="en">RequestVote</code> و ارجاع‌های <span class="source-tag">[Source: §5.1]</span> به‌صورت چپ‌به‌راست ایزوله می‌مانند؟</p>
+      </div>
+    </article>
+
+    <footer class="doc-footer">
+      <span>Lumi enhanced template · <strong>breeze</strong></span>
+      <span><a href="./sample.html">Raft leader election sample</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('dirToggle');
+      const label = document.getElementById('dirToggleLabel');
+      if (!btn || !label) return;
+      btn.addEventListener('click', function () {
+        const isRtl = document.documentElement.dir === 'rtl';
+        document.documentElement.dir = isRtl ? 'ltr' : 'rtl';
+        btn.setAttribute('aria-pressed', String(!isRtl));
+        btn.setAttribute(
+          'aria-label',
+          isRtl ? 'Switch style guide layout direction to RTL' : 'Switch style guide layout direction back to LTR'
+        );
+        label.textContent = isRtl ? 'Preview RTL' : 'Back to LTR';
+        const status = document.getElementById('dirStatus');
+        if (status) {
+          status.textContent = isRtl ? 'Layout switched to left-to-right.' : 'Layout switched to right-to-left.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

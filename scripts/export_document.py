@@ -65,7 +65,7 @@ def probe_export_capabilities() -> dict[str, bool]:
 
 def list_templates() -> dict[str, object]:
     """Return discovered templates, signature mappings, and shared palettes."""
-    available = [name for name in TEMPLATES if (TEMPLATES_DIR / f"{name}.css").is_file()]
+    available = [name for name in TEMPLATES if (TEMPLATES_DIR / name / "template.css").is_file()]
     return {
         "templates": available,
         "default_template": "breeze",
@@ -102,19 +102,15 @@ def resolve_palette(template: str, palette: str | None = "signature") -> str:
 
 
 def load_template_css(template: str) -> str:
-    """Load and concatenate _base.css, palettes.css, and <template>.css inline."""
+    """Load standalone template CSS from templates/<template>/template.css."""
     tpl = resolve_template(template)
-    parts: list[str] = []
-    for filename in ("_base.css", "palettes.css", f"{tpl}.css"):
-        css_path = TEMPLATES_DIR / filename
-        if css_path.is_file():
-            parts.append(css_path.read_text(encoding="utf-8"))
-    if not parts:
-        return (
-            "body { max-width: 78ch; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.75; }\n"
-            ".bidi-ltr { unicode-bidi: isolate; direction: ltr; }\n"
-        )
-    return "\n\n".join(parts)
+    css_path = TEMPLATES_DIR / tpl / "template.css"
+    if css_path.is_file():
+        return css_path.read_text(encoding="utf-8")
+    return (
+        "body { max-width: 78ch; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.75; }\n"
+        ".bidi-ltr { unicode-bidi: isolate; direction: ltr; }\n"
+    )
 
 
 def _inline_to_html(text: str) -> str:
@@ -411,7 +407,8 @@ def render_html(
         f'  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         f"  <title>{html.escape(title)}</title>\n"
         f"  <style>\n{css}\n  </style>\n</head>\n<body>\n"
-        f'  <main class="doc-shell">\n'
+        f'  <a class="skip-link" href="#main-content">Skip to main content</a>\n'
+        f'  <main id="main-content" class="doc-shell" tabindex="-1">\n'
         f'    <header class="doc-header">\n'
         f'      <h1 class="doc-title">{html.escape(title)}</h1>\n'
         f'      <div class="doc-meta">'

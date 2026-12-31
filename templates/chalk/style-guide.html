@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-template="chalk" data-palette="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>chalk: living style guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./template.css">
+  <style>
+    /* Minimal specimen scaffolding only; components render directly from ./template.css */
+    .sg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.75rem;
+      margin-block: 1rem 1.5rem;
+    }
+
+    .sg-swatch {
+      border: 1px solid var(--ink-rule);
+      padding: 0.65rem;
+      background: var(--paper);
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      line-height: 1.4;
+    }
+
+    .sg-swatch-chip {
+      height: 16px;
+      width: 100%;
+      margin-block-end: 0.5rem;
+      border: 1px solid var(--ink-primary);
+    }
+
+    .sg-swatch-chip.is-paper {
+      background: #FFFFFF;
+      border-style: dashed;
+      border-color: #666666;
+    }
+
+    .sg-swatch-chip.is-primary { background: #000000; }
+    .sg-swatch-chip.is-body { background: #1A1A1A; }
+    .sg-swatch-chip.is-muted { background: #4A4A4A; }
+    .sg-swatch-chip.is-rule { background: #666666; }
+
+    .sg-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      margin-block: 0.75rem 1.25rem;
+    }
+
+    .sg-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-block: 0.75rem 1.5rem;
+    }
+
+    .sg-type-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 0.5rem 1rem;
+      align-items: baseline;
+      padding-block: 0.65rem;
+      border-block-end: 1px solid var(--ink-rule);
+    }
+
+    .sg-spec {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .sg-type-row .doc-title,
+    .sg-type-row h1,
+    .sg-type-row h2,
+    .sg-type-row h3,
+    .sg-type-row h4,
+    .sg-type-row p {
+      margin: 0;
+    }
+
+    .sg-space-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0.75rem;
+      align-items: center;
+      margin-block: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+    }
+
+    .sg-space-bar {
+      height: 10px;
+      border: 1px solid var(--ink-primary);
+      background: var(--paper);
+    }
+
+    .sg-stroke-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-block: 0.75rem 1.5rem;
+    }
+
+    .sg-stroke-sample {
+      padding: 0.75rem;
+      background: var(--paper);
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      color: var(--ink-body);
+    }
+
+    .sg-field {
+      max-width: 420px;
+    }
+
+    .sg-field label {
+      display: block;
+      margin-block-end: 0.25rem;
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .sg-state-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      margin-block-start: 0.25rem;
+      display: block;
+    }
+
+    @media (max-width: 680px) {
+      .sg-type-row {
+        grid-template-columns: 1fr;
+      }
+
+      .sg-space-row {
+        grid-template-columns: 95px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="doc-shell" tabindex="-1">
+    <header class="doc-header">
+      <div class="doc-header-row">
+        <h1 class="doc-title">chalk: zero-fill print style guide</h1>
+        <button type="button" class="dir-toggle no-print" id="sgDirToggle" aria-pressed="false" aria-label="Toggle direction between LTR and RTL">
+          Flip to RTL
+        </button>
+        <span id="dirStatus" class="sr-only" aria-live="polite"></span>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-badge">graphite · locked</span>
+        <span>FORMALITY 7 · DENSITY 6 · ORNAMENT 1</span>
+        <span class="doc-meta-sep" aria-hidden="true">|</span>
+        <a href="./sample.html">Open sample.html</a>
+      </div>
+    </header>
+
+    <div class="stroke-key" role="note" aria-label="Signature stroke grammar key">
+      <span class="stroke-key-label">Stroke key:</span>
+      <span class="stroke-key-item"><span class="stroke-chip is-def" aria-hidden="true"></span><span>Definition</span></span>
+      <span class="stroke-key-item"><span class="stroke-chip is-law" aria-hidden="true"></span><span>Law</span></span>
+      <span class="stroke-key-item"><span class="stroke-chip is-pitfall" aria-hidden="true"></span><span>Pitfall</span></span>
+      <span class="stroke-key-item"><span class="stroke-chip is-tip" aria-hidden="true"></span><span>Heuristic</span></span>
+      <span class="stroke-key-item"><span class="stroke-chip is-example" aria-hidden="true"></span><span>Worked case</span></span>
+      <span class="stroke-key-item"><span class="stroke-chip is-action" aria-hidden="true"></span><span>Next action</span></span>
+    </div>
+
+    <article class="doc-body">
+      <p class="doc-bluf">
+        Every surface in <code>chalk</code> stays pure white (<code>#FFFFFF</code>). Structure, hierarchy, and pedagogical role rely solely on typographic scale, four-step monochrome ink contrast, and the six-stroke key bar echoed by every callout block.
+      </p>
+
+      <section>
+        <h2>Four ink tokens keep toner-save pages legible</h2>
+        <p>No gray lighter than <code>#666666</code> is permitted on text, borders, or answer rulings; contrast ratios below are measured against <code>#FFFFFF</code>.</p>
+
+        <div class="sg-grid">
+          <div class="sg-swatch">
+            <div class="sg-swatch-chip is-paper" aria-hidden="true"></div>
+            <strong>--paper</strong><br>
+            <code>#FFFFFF</code><br>
+            <span class="caption">1.00:1 · All surfaces</span>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch-chip is-primary" aria-hidden="true"></div>
+            <strong>--ink-primary</strong><br>
+            <code>#000000</code><br>
+            <span class="caption">21.00:1 · AAA · Titles</span>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch-chip is-body" aria-hidden="true"></div>
+            <strong>--ink-body</strong><br>
+            <code>#1A1A1A</code><br>
+            <span class="caption">17.40:1 · AAA · Prose</span>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch-chip is-muted" aria-hidden="true"></div>
+            <strong>--ink-muted</strong><br>
+            <code>#4A4A4A</code><br>
+            <span class="caption">8.86:1 · AAA · Labels</span>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch-chip is-rule" aria-hidden="true"></div>
+            <strong>--ink-rule</strong><br>
+            <code>#666666</code><br>
+            <span class="caption">5.74:1 · AA · Rules</span>
+          </div>
+        </div>
+        <p class="caption">Ink bars above document density only. Production components never use filled backgrounds.</p>
+      </section>
+
+      <section>
+        <h2>Literata, IBM Plex Sans, and Mono replace generic defaults</h2>
+        <p>LTR prose and headings use Literata; UI labels, metadata, and table headers use IBM Plex Sans; equations, code, and right-aligned numbers use IBM Plex Mono; RTL Persian and Arabic use Vazirmatn. All headings follow sentence case.</p>
+
+        <div class="sg-type-row">
+          <div class="sg-spec">.doc-title<br>2rem / 700 / 1.18<br>track: -0.025em</div>
+          <div class="doc-title">Energy balance and the Carnot ceiling</div>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-spec">h1<br>1.5rem / 700 / 1.24<br>2px bottom rule</div>
+          <h1>Major unit heading</h1>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-spec">h2<br>1.24rem / 700 / 1.28<br>1px bottom rule</div>
+          <h2>Informative section heading</h2>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-spec">h3<br>1.03rem / 700 / 1.35</div>
+          <h3>Subsection and exercise heading</h3>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-spec">h4 (IBM Plex Sans)<br>0.875rem / 700 / 1.4</div>
+          <h4>Minor structural label</h4>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-spec">body / p<br>0.9375rem / 400<br>1.48 LTR · 1.78 RTL</div>
+          <p>Internal energy is a <mark>state function</mark>; heat and work depend on the path between equilibrium states <span class="source-tag">[Schroeder 2000, §1.4]</span>.</p>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-spec">RTL specimen<br>Vazirmatn / 1.78<br>track: 0</div>
+          <p dir="rtl" lang="fa">قانون اول ترمودینامیک (<span class="bidi-ltr">ΔU = Q − W</span>) پایستگی انرژی را در سامانه بسته بیان می‌کند.</p>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-spec">.formula-expr<br>IBM Plex Mono<br>1.06rem / 500</div>
+          <div class="formula-expr">η<sub>max</sub> = 1 − (T<sub>C</sub> / T<sub>H</sub>)</div>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-spec">code / .caption<br>0.87em mono / 0.75rem</div>
+          <div><code>dU = δQ − δW</code> &nbsp; <span class="caption">Tabular numerals: 0123456789</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Zero-radius spacing and stroke weights define geometry</h2>
+        <p>Corner radius stays at <code>0px</code> on every component. Spatial rhythm scales from a 4px unit.</p>
+
+        <div class="sg-space-row"><span>--space-1 (4px)</span><div class="sg-space-bar" style="width: 4px;"></div></div>
+        <div class="sg-space-row"><span>--space-2 (8px)</span><div class="sg-space-bar" style="width: 8px;"></div></div>
+        <div class="sg-space-row"><span>--space-3 (12px)</span><div class="sg-space-bar" style="width: 12px;"></div></div>
+        <div class="sg-space-row"><span>--space-4 (16px)</span><div class="sg-space-bar" style="width: 16px;"></div></div>
+        <div class="sg-space-row"><span>--space-5 (20px)</span><div class="sg-space-bar" style="width: 20px;"></div></div>
+        <div class="sg-space-row"><span>--space-6 (24px)</span><div class="sg-space-bar" style="width: 24px;"></div></div>
+        <div class="sg-space-row"><span>--space-8 (32px)</span><div class="sg-space-bar" style="width: 32px;"></div></div>
+        <div class="sg-space-row"><span>--space-10 (40px)</span><div class="sg-space-bar" style="width: 40px;"></div></div>
+        <div class="sg-space-row"><span>--space-12 (48px)</span><div class="sg-space-bar" style="width: 48px;"></div></div>
+
+        <div class="sg-stroke-grid">
+          <div class="sg-stroke-sample" style="border-inline-start: 3px solid #000000; border-block-end: 1px solid #666666;">
+            <strong>--stroke-bar</strong><br><code>3px solid #000000</code><br>Definition bar
+          </div>
+          <div class="sg-stroke-sample" style="border: 3px double #000000;">
+            <strong>--stroke-double</strong><br><code>3px double #000000</code><br>Formula frame
+          </div>
+          <div class="sg-stroke-sample" style="border: 1.5px dashed #1A1A1A;">
+            <strong>--stroke-med dashed</strong><br><code>1.5px dashed #1A1A1A</code><br>Pitfall box
+          </div>
+          <div class="sg-stroke-sample" style="border: 1.5px dotted #4A4A4A;">
+            <strong>--stroke-med dotted</strong><br><code>1.5px dotted #4A4A4A</code><br>Study heuristic
+          </div>
+          <div class="sg-stroke-sample" style="border-block: 2px solid #000000;">
+            <strong>--stroke-heavy</strong><br><code>2px solid #000000</code><br>Next action / table outer
+          </div>
+          <div class="sg-stroke-sample" style="border: 1px solid #666666;">
+            <strong>--stroke-hair</strong><br><code>1px solid #666666</code><br>Row / tag / inline code
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Six callout strokes match the masthead key bar</h2>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Definition (.callout-note)</div>
+          <p>Solid <code>3px</code> inline-start bar in <code>#000000</code> with open top, bottom, and inline-end edges.</p>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">Canonical law (.callout-formula)</div>
+          <div class="formula-expr">ΔU = Q − W</div>
+          <p class="formula-note">Double <code>3px</code> outer frame in <code>#000000</code> centered around an isolated equation.</p>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">Pitfall (.callout-warning)</div>
+          <p>Dashed <code>1.5px</code> full outer frame in <code>#1A1A1A</code>. No Unicode glyph prefix.</p>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Heuristic (.callout-tip)</div>
+          <p>Dotted <code>1.5px</code> full outer frame in <code>#4A4A4A</code>. No decorative icon prefix.</p>
+        </div>
+
+        <div class="callout callout-example">
+          <div class="callout-title">Worked case (.callout-example)</div>
+          <p>Hairline <code>1px solid #4A4A4A</code> inline-start rule closed by a <code>1px solid #666666</code> bottom rule.</p>
+        </div>
+
+        <div class="callout callout-summary">
+          <div class="callout-title">Next action (.callout-summary)</div>
+          <p>Heavy <code>2px solid #000000</code> top and bottom rules with open sides for closing steps.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Tables use horizontal rules and right-aligned monospace data</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Table 1. Table border rules without vertical grid lines or header fills.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Border rule</th>
+                <th scope="col">Fill</th>
+                <th scope="col" class="num">Contrast</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Outer top and bottom</td>
+                <td><code>2px solid #000000</code></td>
+                <td><code>#FFFFFF</code></td>
+                <td class="num">21.00:1</td>
+              </tr>
+              <tr>
+                <td>Under <code>thead</code></td>
+                <td><code>1px solid #000000</code></td>
+                <td><code>#FFFFFF</code></td>
+                <td class="num">21.00:1</td>
+              </tr>
+              <tr>
+                <td>Row dividers</td>
+                <td><code>1px solid #666666</code></td>
+                <td><code>#FFFFFF</code></td>
+                <td class="num">5.74:1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <blockquote>
+          <p>Clarity on cheap recycled paper comes from structural line grammar, never pale background tints.</p>
+          <cite>chalk design principle</cite>
+        </blockquote>
+
+        <div class="sg-row">
+          <span class="doc-badge">.doc-badge</span>
+          <span class="source-tag">[Source: p. 14]</span>
+          <span>Text with <mark>underlined highlight</mark></span>
+          <span>Inline <code>code</code></span>
+          <a href="#states">Standard link</a>
+        </div>
+
+        <pre dir="ltr" class="bidi-ltr"><code># Preformatted block: 1px solid #000000, zero fill
+def efficiency(t_cold_k, t_hot_k):
+    return 1.0 - (t_cold_k / t_hot_k)</code></pre>
+      </section>
+
+      <section id="states">
+        <h2>Interactive controls encode state through border style</h2>
+        <p>Use <kbd>Tab</kbd> to verify keyboard <code>:focus-visible</code> outlines across buttons, checkboxes, and inputs.</p>
+
+        <h3>Buttons (<code>.chalk-btn</code> and <code>.dir-toggle</code>)</h3>
+        <div class="sg-row">
+          <div>
+            <button type="button" class="chalk-btn">Default action</button>
+            <span class="sg-state-label">1px solid #000000</span>
+          </div>
+          <div>
+            <button type="button" class="chalk-btn" style="box-shadow: inset 0 0 0 1px #000000;">Hover state</button>
+            <span class="sg-state-label">inset 1px ring</span>
+          </div>
+          <div>
+            <button type="button" class="chalk-btn" style="border-style: double; border-width: 3px; padding: calc(0.3rem - 2px) calc(0.7rem - 2px);">Active state</button>
+            <span class="sg-state-label">3px double #000000</span>
+          </div>
+          <div>
+            <button type="button" class="chalk-btn" style="outline: 2px solid #000000; outline-offset: 2px;">Focus-visible</button>
+            <span class="sg-state-label">2px solid outline</span>
+          </div>
+          <div>
+            <button type="button" class="chalk-btn" disabled>Disabled</button>
+            <span class="sg-state-label">1px dashed #666666</span>
+          </div>
+        </div>
+
+        <h3>Task list checkboxes (<code>ul.task-list</code>)</h3>
+        <ul class="task-list">
+          <li class="task-item"><label><input type="checkbox"><span>Unchecked task item (zero-fill square)</span></label></li>
+          <li class="task-item"><label><input type="checkbox" checked><span>Checked task item (strikethrough muted ink)</span></label></li>
+          <li class="task-item"><label><input type="checkbox" disabled><span>Disabled unchecked item (dashed border)</span></label></li>
+          <li class="task-item"><label><input type="checkbox" checked disabled><span>Disabled checked item</span></label></li>
+        </ul>
+
+        <h3>Text inputs and validation states</h3>
+        <div class="sg-stack">
+          <div class="sg-field">
+            <label for="in-default">Default input</label>
+            <input id="in-default" type="text" class="chalk-input" placeholder="Enter temperature in kelvin (e.g. 300.15)">
+          </div>
+          <div class="sg-field">
+            <label for="in-error">Error state (<code>aria-invalid="true"</code>)</label>
+            <input id="in-error" type="text" class="chalk-input is-error" aria-invalid="true" value="-15 K">
+            <p class="field-error">Invalid value: absolute kelvin temperature cannot be negative. Add 273.15 to °C.</p>
+          </div>
+          <div class="sg-field">
+            <label for="in-disabled">Disabled input</label>
+            <input id="in-disabled" type="text" class="chalk-input" value="Locked until lab session" disabled>
+          </div>
+        </div>
+
+        <h3>Empty state (<code>.empty-state</code>)</h3>
+        <div class="empty-state">
+          <strong>No worked solutions saved yet</strong>
+          Record derivations inside the ruled answer boxes below to build your revision sheet.
+        </div>
+
+        <h3>Ruled answer boxes (<code>.answer-box</code>)</h3>
+        <p class="caption"><code>.answer-box-sm</code> (56px min-height)</p>
+        <div class="answer-box answer-box-sm" aria-label="Small ruled answer box"></div>
+        <p class="caption"><code>.answer-box</code> (112px min-height)</p>
+        <div class="answer-box" aria-label="Standard ruled answer box"></div>
+        <p class="caption"><code>.answer-box-lg</code> (196px min-height)</p>
+        <div class="answer-box answer-box-lg" aria-label="Large ruled answer box"></div>
+
+        <h3>Page break divider (<code>.page-break</code>)</h3>
+        <p class="caption">Renders as a dashed hairline on screen; triggers <code>break-before: page</code> when printed.</p>
+        <div class="page-break" aria-hidden="true"></div>
+
+        <h3>Zero-fill diagram and flowchart theme (<code>--diag-*</code>)</h3>
+        <figure class="doc-figure">
+          <svg viewBox="0 0 640 164" role="img" aria-labelledby="chalk-sg-diag-title chalk-sg-diag-desc">
+            <title id="chalk-sg-diag-title">Chalk monochrome zero-fill flowchart specimen</title>
+            <desc id="chalk-sg-diag-desc">All nodes use pure white fills. Solid heavy outline marks start terminal, solid normal marks process, dotted marks heuristic check, and dashed marks pitfall branch.</desc>
+            <defs>
+              <marker id="sg-chalk-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path class="diag-arrow" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
+              </marker>
+              <marker id="sg-chalk-arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path class="diag-arrow-primary" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
+              </marker>
+            </defs>
+            <rect class="diag-group" x="142" y="14" width="332" height="136"/>
+            <text class="diag-group-label" x="154" y="31">Toner-free stroke grammar</text>
+            <rect class="diag-terminal" x="16" y="60" width="96" height="40"/>
+            <text class="diag-label diag-label-primary" x="64" y="84" text-anchor="middle">State A</text>
+            <rect class="diag-node" x="160" y="56" width="122" height="48"/>
+            <text class="diag-label" x="221" y="77" text-anchor="middle">Process step</text>
+            <text class="diag-sublabel" x="221" y="93" text-anchor="middle">solid 1.5px</text>
+            <polygon class="diag-decision" points="384,48 450,80 384,112 318,80"/>
+            <text class="diag-label" x="384" y="84" text-anchor="middle">Check?</text>
+            <rect class="diag-node-secondary" x="500" y="32" width="124" height="40"/>
+            <text class="diag-label" x="562" y="56" text-anchor="middle">Heuristic (dotted)</text>
+            <rect class="diag-node-accent" x="500" y="94" width="124" height="40"/>
+            <text class="diag-label" x="562" y="118" text-anchor="middle">Pitfall (dashed)</text>
+            <line class="diag-edge-primary" x1="112" y1="80" x2="158" y2="80" marker-end="url(#sg-chalk-arr-p)"/>
+            <line class="diag-edge" x1="282" y1="80" x2="316" y2="80" marker-end="url(#sg-chalk-arr)"/>
+            <path class="diag-edge-secondary" d="M 450 80 L 476 80 L 476 52 L 498 52" marker-end="url(#sg-chalk-arr)"/>
+            <path class="diag-edge-accent" d="M 384 112 L 384 114 L 498 114" marker-end="url(#sg-chalk-arr)"/>
+          </svg>
+          <figcaption><strong>Figure SG-1.</strong> Strict <code>#FFFFFF</code> zero-fill schematic kit. Source: Lumi chalk design system.</figcaption>
+        </figure>
+
+        <div class="callout callout-note" dir="rtl" lang="fa">
+          <div class="callout-title">نمونه تایپوگرافی چاپی فارسی (Vazirmatn + Noto Naskh Arabic)</div>
+          <p>در الگوی اقتصادی «چاک»، متن بلند با فونت نسخ <strong>Noto Naskh Arabic</strong> و تیترها و جدول‌ها با <strong>وزیرمتن</strong> چاپ می‌شوند. بدون هیچ‌گونه رنگ پس‌زمینه، کنتراست جوهر مشکی و نیم‌فاصلهٔ دقیق در واژه‌هایی مانند «برنامه‌نویسی» و «می‌شود» خوانایی کامل در حالت صرفه‌جویی تونر را تضمین می‌کند.</p>
+        </div>
+      </section>
+    </article>
+
+    <footer class="doc-footer">
+      <span>Lumi <code>chalk</code> · living style guide</span>
+      <span>Standalone stylesheet: <code>./template.css</code></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('sgDirToggle');
+      const root = document.documentElement;
+      btn.addEventListener('click', function () {
+        const nextRtl = root.dir !== 'rtl';
+        root.dir = nextRtl ? 'rtl' : 'ltr';
+        btn.setAttribute('aria-pressed', String(nextRtl));
+        btn.textContent = nextRtl ? 'Flip to LTR' : 'Flip to RTL';
+        const status = document.getElementById('dirStatus');
+        if (status) {
+          status.textContent = nextRtl ? 'Layout switched to right-to-left.' : 'Layout switched to left-to-right.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-template="spark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>spark — Living style guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./template.css">
+  <style>
+    /* Minimal scaffolding strictly for style-guide specimen grids */
+    .sg-section {
+      margin-block-end: 2rem;
+    }
+
+    .sg-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+      gap: 0.65rem;
+      margin-block: 0.65rem;
+    }
+
+    .sg-swatch {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+      break-inside: avoid;
+    }
+
+    .sg-chip {
+      height: 44px;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .sg-meta {
+      padding: 0.45rem 0.55rem;
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .sg-name {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sg-val {
+      display: block;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .sg-ratio {
+      display: block;
+      margin-block-start: 0.15rem;
+      color: var(--secondary);
+      font-size: 0.75rem;
+    }
+
+    .sg-scale-list {
+      display: flex;
+      flex-direction: column;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .sg-scale-row {
+      display: grid;
+      grid-template-columns: 112px 68px 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      padding-block: 0.42rem;
+      border-block-end: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+
+    .sg-bar {
+      height: 10px;
+      background: var(--primary);
+      border-radius: 1px;
+    }
+
+    .sg-radii-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+      gap: 0.65rem;
+      margin-block: 0.65rem;
+    }
+
+    .sg-box-specimen {
+      padding: 0.65rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-tonal);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .sg-state-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-block: 0.6rem;
+    }
+
+    .sg-state-card {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 152px;
+    }
+
+    .sg-state-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Visual simulations solely to document pseudo-states statically */
+    .sg-sim-hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+    }
+
+    .sg-sim-focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sg-sim-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .sg-type-row {
+      padding-block: 0.55rem;
+      border-block-end: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.4rem 1rem;
+      align-items: baseline;
+    }
+
+    .sg-type-spec {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .sg-spec-h1 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: var(--leading-tight);
+      color: var(--text);
+    }
+
+    .sg-spec-h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: var(--leading-tight);
+      color: var(--text);
+    }
+
+    .sg-spec-h3 {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.005em;
+      color: var(--secondary);
+    }
+
+    .sg-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 680px) {
+      .sg-scale-row {
+        grid-template-columns: 92px 62px 1fr;
+      }
+
+      .sg-type-row {
+        grid-template-columns: 1fr;
+      }
+
+      .sg-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="doc-shell" tabindex="-1">
+    <header class="doc-header">
+      <div class="doc-header-main">
+        <h1 class="doc-title">spark: Living style guide</h1>
+        <p class="doc-subtitle">Live token swatches, typography scale, figures, ledger primitives, and control states rendered from <code>./template.css</code>.</p>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-badge">Design system</span>
+        <span class="doc-meta-sep" aria-hidden="true">|</span>
+        <span class="doc-meta-item">Mode: Operate</span>
+        <span class="doc-meta-sep" aria-hidden="true">|</span>
+        <button type="button" class="doc-control no-print" id="dirToggle" aria-pressed="false">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 5h12M11 2l3 3-3 3M14 11H2M5 8l-3 3 3 3"/>
+          </svg>
+          <span id="dirLabel">RTL preview</span>
+        </button>
+        <span id="dirStatus" class="sr-only" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <aside class="sheet-bluf" aria-label="System specification">
+      <span class="bluf-label">Signature &amp; dials</span>
+      <p>FORMALITY 7 / DENSITY 9 / ORNAMENT 1. Single signature element: <strong>Vermilion Index Ledger</strong> (hairline top rule, vermilion bottom rule, tabular section numeral, sentence-case informative title, and right-aligned mono anchor) <span class="source-tag">DESIGN.md §2</span>.</p>
+    </aside>
+
+    <!-- 01 Color tokens -->
+    <section class="sg-section" aria-labelledby="sg-01">
+      <h2 id="sg-01">
+        <span class="sec-num">01</span>
+        <span>Color tokens meet WCAG 2.1 AA or AAA</span>
+        <span class="sec-meta">16 tokens</span>
+      </h2>
+      <div class="sg-swatch-grid">
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--bg);"></div>
+          <div class="sg-meta"><span class="sg-name">--bg / --surface</span><span class="sg-val">#FFFFFF</span><span class="sg-ratio">Canvas &amp; sheet base</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--surface-tonal);"></div>
+          <div class="sg-meta"><span class="sg-name">--surface-tonal</span><span class="sg-val">#F4F4F5</span><span class="sg-ratio">16.12:1 with --text (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--text);"></div>
+          <div class="sg-meta"><span class="sg-name">--text / --ink-rule</span><span class="sg-val">#18181B</span><span class="sg-ratio">17.72:1 on #FFFFFF (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--secondary);"></div>
+          <div class="sg-meta"><span class="sg-name">--secondary</span><span class="sg-val">#3F3F46</span><span class="sg-ratio">10.44:1 on #FFFFFF (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--text-muted);"></div>
+          <div class="sg-meta"><span class="sg-name">--text-muted</span><span class="sg-val">#52525B</span><span class="sg-ratio">7.73:1 on #FFFFFF (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--primary);"></div>
+          <div class="sg-meta"><span class="sg-name">--primary</span><span class="sg-val">#C2410C</span><span class="sg-ratio">5.18:1 on #FFFFFF (AA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--primary-strong);"></div>
+          <div class="sg-meta"><span class="sg-name">--primary-strong</span><span class="sg-val">#9A3412</span><span class="sg-ratio">6.63:1 on #FFF1EC (AA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--primary-soft);"></div>
+          <div class="sg-meta"><span class="sg-name">--primary-soft</span><span class="sg-val">#FFF1EC</span><span class="sg-ratio">16.07:1 with --text (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--primary-muted);"></div>
+          <div class="sg-meta"><span class="sg-name">--primary-muted</span><span class="sg-val">#7C2D12</span><span class="sg-ratio">8.50:1 on #FFF1EC (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--accent);"></div>
+          <div class="sg-meta"><span class="sg-name">--accent</span><span class="sg-val">#991B1B</span><span class="sg-ratio">7.60:1 on #FEF2F2 (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--accent-soft);"></div>
+          <div class="sg-meta"><span class="sg-name">--accent-soft</span><span class="sg-val">#FEF2F2</span><span class="sg-ratio">16.20:1 with --text (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--accent-muted);"></div>
+          <div class="sg-meta"><span class="sg-name">--accent-muted</span><span class="sg-val">#7F1D1D</span><span class="sg-ratio">9.16:1 on #FEF2F2 (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--pass);"></div>
+          <div class="sg-meta"><span class="sg-name">--pass</span><span class="sg-val">#115E59</span><span class="sg-ratio">7.27:1 on #F0FDFA (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--pass-soft);"></div>
+          <div class="sg-meta"><span class="sg-name">--pass-soft</span><span class="sg-val">#F0FDFA</span><span class="sg-ratio">7.27:1 with --pass (AAA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--border-strong);"></div>
+          <div class="sg-meta"><span class="sg-name">--border-strong</span><span class="sg-val">#71717A</span><span class="sg-ratio">4.83:1 on #FFFFFF (UI AA)</span></div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-chip" style="background: var(--border);"></div>
+          <div class="sg-meta"><span class="sg-name">--border</span><span class="sg-val">#D4D4D8</span><span class="sg-ratio">1.48:1 (decorative rule)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Typography scale -->
+    <section class="sg-section" aria-labelledby="sg-02">
+      <h2 id="sg-02">
+        <span class="sec-num">02</span>
+        <span>Editorial font pairing keeps prose and data distinct</span>
+        <span class="sec-meta">4 families</span>
+      </h2>
+      <div class="sg-type-row">
+        <span class="doc-title">Document title (.doc-title)</span>
+        <span class="sg-type-spec">Space Grotesk 700 · clamp(1.35rem, 2.2vw, 1.75rem) · -0.025em</span>
+      </div>
+      <div class="sg-type-row">
+        <span class="sg-spec-h1">Chapter heading (h1)</span>
+        <span class="sg-type-spec">Space Grotesk 700 · 1.35rem · -0.02em</span>
+      </div>
+      <div class="sg-type-row">
+        <span class="sg-spec-h2"><span class="sec-num">02</span><span>Section heading (h2 + .sec-num)</span></span>
+        <span class="sg-type-spec">Space Grotesk 700 · 1.0625rem · tabular-nums</span>
+      </div>
+      <div class="sg-type-row">
+        <span class="sg-spec-h3">Subheading (h3)</span>
+        <span class="sg-type-spec">Space Grotesk 700 · 0.875rem · --secondary</span>
+      </div>
+      <div class="sg-type-row">
+        <span>Body copy: Balanced multi-way B-Tree pages hold 200 to 500 sorted keys, keeping height at three to four levels. <mark>Highlighted key term</mark> and <span class="source-tag">PG-Docs §11.2</span>.</span>
+        <span class="sg-type-spec">IBM Plex Sans 400 · 14px · 1.45 leading</span>
+      </div>
+      <div class="sg-type-row">
+        <span dir="rtl" lang="fa" style="font-family: var(--font-rtl); font-size: 14px; line-height: 1.62;">متن فارسی: شاخص ترکیبی با ترتیب برابری، مرتب‌سازی و بازه (<code class="bidi-ltr">ESR</code>) خواندن دیسک را کاهش می‌دهد.</span>
+        <span class="sg-type-spec">Vazirmatn 400 · 14px · 1.62 leading</span>
+      </div>
+      <div class="sg-type-row">
+        <span class="bidi-ltr" style="font-family: var(--font-mono); font-size: 12px;">SELECT id, total_cents FROM orders WHERE tenant_id = 42 AND status = 'open';</span>
+        <span class="sg-type-spec">JetBrains Mono 400 · 12px · 1.5 leading</span>
+      </div>
+    </section>
+
+    <!-- 03 Spacing, radii & strokes -->
+    <section class="sg-section" aria-labelledby="sg-03">
+      <h2 id="sg-03">
+        <span class="sec-num">03</span>
+        <span>Four-pixel grid and sharp hairline strokes replace shadows</span>
+        <span class="sec-meta">4px grid</span>
+      </h2>
+      <div class="sg-scale-list">
+        <div class="sg-scale-row"><code>--space-1</code><span>4px</span><div class="sg-bar" style="width: 12px;"></div></div>
+        <div class="sg-scale-row"><code>--space-2</code><span>8px</span><div class="sg-bar" style="width: 24px;"></div></div>
+        <div class="sg-scale-row"><code>--space-3</code><span>12px</span><div class="sg-bar" style="width: 36px;"></div></div>
+        <div class="sg-scale-row"><code>--space-4</code><span>16px</span><div class="sg-bar" style="width: 48px;"></div></div>
+        <div class="sg-scale-row"><code>--space-5</code><span>20px</span><div class="sg-bar" style="width: 60px;"></div></div>
+        <div class="sg-scale-row"><code>--space-6</code><span>24px</span><div class="sg-bar" style="width: 72px;"></div></div>
+        <div class="sg-scale-row"><code>--space-8</code><span>32px</span><div class="sg-bar" style="width: 96px;"></div></div>
+      </div>
+
+      <div class="sg-radii-grid">
+        <div class="sg-box-specimen" style="border-radius: var(--radius-none);">--radius-none<br>0px (h2, pre, fig)</div>
+        <div class="sg-box-specimen" style="border-radius: var(--radius-sm);">--radius-sm<br>2px (callouts, tags)</div>
+        <div class="sg-box-specimen" style="border-radius: var(--radius-md);">--radius-md<br>4px (optional)</div>
+        <div class="sg-box-specimen" style="border-width: var(--stroke-hairline); border-color: var(--border-strong);">--stroke-hairline<br>1px solid</div>
+        <div class="sg-box-specimen" style="border-width: var(--stroke-rule); border-color: var(--primary);">--stroke-rule<br>1.5px solid</div>
+        <div class="sg-box-specimen" style="border-width: var(--stroke-ledger); border-color: var(--ink-rule);">--stroke-ledger<br>2px solid</div>
+      </div>
+    </section>
+
+    <!-- 04 Callout variants -->
+    <section class="sg-section" aria-labelledby="sg-04">
+      <h2 id="sg-04">
+        <span class="sec-num">04</span>
+        <span>Callouts use full perimeter frames and semantic tint</span>
+        <span class="sec-meta">6 variants</span>
+      </h2>
+      <div class="sg-two-col">
+        <div class="callout callout-note">
+          <div class="callout-title">
+            <svg class="callout-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 4.5v.5"/></svg>
+            <span>callout-note</span>
+          </div>
+          <p>White fill, 1px <code>--border-strong</code> perimeter, vermilion label.</p>
+        </div>
+        <div class="callout callout-tip">
+          <div class="callout-title">
+            <svg class="callout-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a4 4 0 0 0-2.5 7.1V11h5V9.1A4 4 0 0 0 8 2zM6 13.5h4"/></svg>
+            <span>callout-tip</span>
+          </div>
+          <p>Tonal <code>#F4F4F5</code> wash for optimization heuristics and shortcuts.</p>
+        </div>
+        <div class="callout callout-warning">
+          <div class="callout-title">
+            <svg class="callout-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2L1.5 13.5h13L8 2zM8 6.5v3.2M8 11.4v.4"/></svg>
+            <span>callout-warning</span>
+          </div>
+          <p>High-contrast pitfall alert with tinted inline <code>code</code> chip styling.</p>
+        </div>
+        <div class="callout callout-example">
+          <div class="callout-title">
+            <svg class="callout-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM6 7h4M6 10h2.5"/></svg>
+            <span>callout-example</span>
+          </div>
+          <p>Dashed perimeter frame separating worked rewrites from rules.</p>
+        </div>
+        <div class="callout callout-formula">
+          <div class="callout-title">
+            <svg class="callout-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 12h10M6 4l4 8"/></svg>
+            <span>callout-formula</span>
+          </div>
+          <span class="formula-expr">S(col) = |distinct(col)| / N</span>
+          <span class="formula-note">Soft vermilion wash with hue-tinted secondary annotation.</span>
+        </div>
+        <div class="callout callout-summary">
+          <div class="callout-title">
+            <svg class="callout-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>
+            <span>callout-summary</span>
+          </div>
+          <p>Top and bottom 1.5px graphite ledger rules with zero side borders.</p>
+        </div>
+      </div>
+      <div class="formula-strip">
+        <span class="formula-label">.formula-strip</span>
+        <code class="bidi-ltr">Cost = O(log_B N) + ceil(f · N / P)</code>
+      </div>
+    </section>
+
+    <!-- 05 Tables, figures, pipeline, code & writing box -->
+    <section class="sg-section" aria-labelledby="sg-05">
+      <h2 id="sg-05">
+        <span class="sec-num">05</span>
+        <span>Ledger tables, figures, pipeline strip, and writing box</span>
+        <span class="sec-meta">Primitives</span>
+      </h2>
+
+      <figure class="sheet-fig" style="margin-block-end: 0.9rem;">
+        <svg viewBox="0 0 560 54" role="img" aria-labelledby="sg-fig1-title sg-fig1-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="sg-fig1-title">Anatomy of the Vermilion Index Ledger section heading</title>
+          <desc id="sg-fig1-desc">Double-bar section header pairing a 1px graphite top rule, vermilion tabular index numeral 01, sentence-case rule title, right-aligned monospace anchor, and 1.5px vermilion bottom rule.</desc>
+          <line class="diag-edge" x1="8" y1="12" x2="552" y2="12" stroke-width="1"/>
+          <text class="diag-title diag-label-primary" x="10" y="32" font-size="14">01</text>
+          <text class="diag-title" x="34" y="32" font-size="14">Sentence-case title stating the section rule</text>
+          <text class="diag-mono" x="550" y="31" text-anchor="end" font-size="10">mono anchor</text>
+          <line class="diag-edge-primary" x1="8" y1="42" x2="552" y2="42" stroke-width="1.5"/>
+        </svg>
+        <figcaption><span class="fig-num">Figure 1.</span> The Vermilion Index Ledger pairs a 1px graphite top rule, a tabular vermilion index numeral, a sentence-case takeaway, and a 1.5px vermilion bottom rule. <span class="fig-source">Source: spark DESIGN.md §2</span></figcaption>
+      </figure>
+
+      <div class="exec-strip" style="margin-block-end: 0.9rem;">
+        <div class="exec-step exec-step--hot"><span class="exec-idx">1</span><span class="exec-clause">FROM</span><span class="exec-desc">Base scan</span></div>
+        <div class="exec-step exec-step--hot"><span class="exec-idx">2</span><span class="exec-clause">WHERE</span><span class="exec-desc">Index filter</span></div>
+        <div class="exec-step"><span class="exec-idx">3</span><span class="exec-clause">GROUP</span><span class="exec-desc">Aggregate</span></div>
+        <div class="exec-step"><span class="exec-idx">4</span><span class="exec-clause">HAVING</span><span class="exec-desc">Post-filter</span></div>
+        <div class="exec-step"><span class="exec-idx">5</span><span class="exec-clause">SELECT</span><span class="exec-desc">Project</span></div>
+        <div class="exec-step exec-step--hot"><span class="exec-idx">6</span><span class="exec-clause">ORDER</span><span class="exec-desc">Sort key</span></div>
+        <div class="exec-step"><span class="exec-idx">7</span><span class="exec-clause">LIMIT</span><span class="exec-desc">Slice rows</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Status chip</th>
+              <th scope="col" class="cell-num">Est. ms</th>
+              <th scope="col">Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Index Only Scan</td>
+              <td><span class="status-chip status-chip--pass">Pass</span></td>
+              <td class="cell-num">0.18</td>
+              <td>Heap fetches zero; visibility map clean</td>
+            </tr>
+            <tr>
+              <td>Bitmap Heap Scan</td>
+              <td><span class="status-chip status-chip--warn">Partial</span></td>
+              <td class="cell-num">14.20</td>
+              <td>Multiple ranges merged before heap read</td>
+            </tr>
+            <tr>
+              <td>Sequential Scan</td>
+              <td><span class="status-chip status-chip--fail">Miss</span></td>
+              <td class="cell-num">482.50</td>
+              <td>Non-sargable predicate skipped index</td>
+            </tr>
+            <tr>
+              <td>Hash Index</td>
+              <td><span class="status-chip status-chip--neutral">Neutral</span></td>
+              <td class="cell-num">0.21</td>
+              <td>Equality lookups only; unordered</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sg-two-col">
+        <div>
+          <div class="code-label"><span>sql · syntax token colors</span><span>AA+ on #F4F4F5</span></div>
+          <pre><code><span class="tok-kw">SELECT</span> id, total_cents <span class="tok-cm">-- keyword &amp; comment</span>
+<span class="tok-kw">FROM</span> orders <span class="tok-kw">WHERE</span> <span class="tok-fn">LOWER</span>(email) = <span class="tok-bad">'%bad'</span>
+  <span class="tok-kw">AND</span> status = <span class="tok-good">'paid'</span>;</code></pre>
+          <blockquote>
+            <p>Measure actual buffers before rewriting queries on intuition alone.</p>
+            <cite>Blockquote with hairline start rule</cite>
+          </blockquote>
+        </div>
+        <div>
+          <div class="answer-box answer-box-sm" aria-label="Small answer box specimen"></div>
+          <div class="answer-box" aria-label="Default answer box specimen"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Interactive & edge states -->
+    <section class="sg-section" aria-labelledby="sg-06">
+      <h2 id="sg-06">
+        <span class="sec-num">06</span>
+        <span>Interactive, empty, and error states stay flat and legible</span>
+        <span class="sec-meta">Controls</span>
+      </h2>
+      <div class="sg-state-row">
+        <div class="sg-state-card">
+          <span class="sg-state-tag">Default</span>
+          <button type="button" class="doc-control">Toggle layout</button>
+        </div>
+        <div class="sg-state-card">
+          <span class="sg-state-tag">Hover (simulated)</span>
+          <button type="button" class="doc-control sg-sim-hover">Toggle layout</button>
+        </div>
+        <div class="sg-state-card">
+          <span class="sg-state-tag">Focus-visible (simulated)</span>
+          <button type="button" class="doc-control sg-sim-focus">Toggle layout</button>
+        </div>
+        <div class="sg-state-card">
+          <span class="sg-state-tag">Active (simulated)</span>
+          <button type="button" class="doc-control sg-sim-active">Toggle layout</button>
+        </div>
+        <div class="sg-state-card">
+          <span class="sg-state-tag">Disabled</span>
+          <button type="button" class="doc-control" disabled>Toggle layout</button>
+        </div>
+      </div>
+
+      <div class="sg-two-col" style="margin-block-start: 0.9rem;">
+        <div>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox"><span>Unchecked interactive task item</span></label></li>
+            <li class="task-item"><label><input type="checkbox" checked><span>Checked task item (muted with strikethrough)</span></label></li>
+            <li class="task-item"><label><input type="checkbox" disabled><span>Disabled pending item</span></label></li>
+          </ul>
+          <p style="margin-block-start: 0.6rem;">Link states: <a href="#sg-06">default inline link</a> · <span style="font-size: 0.8125rem; color: var(--text-muted);">Tab to test live <code>:focus-visible</code> outline.</span></p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.55rem;">
+          <div class="state-empty"><strong>Empty state (.state-empty):</strong> No index statistics captured yet. Run <code>ANALYZE orders;</code> to populate planner histograms.</div>
+          <div class="state-error"><strong>Error state (.state-error):</strong> Query plan timed out after 5,000 ms. Add a selective predicate on <code>tenant_id</code> and retry.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section">
+      <h2><span class="sec-num">07</span><span>Diagram, shape and flowchart theme</span><span class="sec-meta">--diag-*</span></h2>
+      <figure class="sheet-fig">
+        <svg viewBox="0 0 640 160" role="img" aria-labelledby="spark-sg-diag-title spark-sg-diag-desc">
+          <title id="spark-sg-diag-title">Spark Swiss schematic flowchart specimen</title>
+          <desc id="spark-sg-diag-desc">Sharp zero-radius query planner flow: input SQL enters a grouped rewrite stage, passes a cost check diamond, then branches to index scan or fallback seq scan.</desc>
+          <defs>
+            <marker id="sg-spark-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path class="diag-arrow" d="M 1 1 L 8.5 5 L 1 9 z"/>
+            </marker>
+            <marker id="sg-spark-arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path class="diag-arrow-primary" d="M 1 1 L 8.5 5 L 1 9 z"/>
+            </marker>
+          </defs>
+          <rect class="diag-group" x="140" y="14" width="336" height="132"/>
+          <text class="diag-group-label" x="150" y="30">Query planner (0px Swiss grid)</text>
+          <rect class="diag-terminal" x="14" y="58" width="96" height="40"/>
+          <text class="diag-label diag-label-primary" x="62" y="82" text-anchor="middle">SQL input</text>
+          <rect class="diag-node" x="156" y="54" width="122" height="48"/>
+          <text class="diag-label" x="217" y="75" text-anchor="middle">Rewrite AST</text>
+          <text class="diag-mono" x="217" y="91" text-anchor="middle">EXPLAIN</text>
+          <polygon class="diag-decision" points="384,46 452,78 384,110 316,78"/>
+          <text class="diag-label diag-label-secondary" x="384" y="82" text-anchor="middle">Index?</text>
+          <rect class="diag-node-primary" x="504" y="30" width="120" height="38"/>
+          <text class="diag-label diag-label-primary" x="564" y="53" text-anchor="middle">Index scan</text>
+          <rect class="diag-node-accent" x="504" y="92" width="120" height="38"/>
+          <text class="diag-label diag-label-accent" x="564" y="115" text-anchor="middle">Seq scan</text>
+          <line class="diag-edge-primary" x1="110" y1="78" x2="154" y2="78" marker-end="url(#sg-spark-arr-p)"/>
+          <line class="diag-edge" x1="278" y1="78" x2="314" y2="78" marker-end="url(#sg-spark-arr)"/>
+          <path class="diag-edge-primary" d="M 452 78 L 480 78 L 480 49 L 502 49" marker-end="url(#sg-spark-arr-p)"/>
+          <path class="diag-edge-dashed" d="M 384 110 L 384 111 L 502 111" marker-end="url(#sg-spark-arr)"/>
+        </svg>
+        <figcaption><span class="fig-num">Figure SG-1.</span> Zero-radius vermilion schematic kit (<code>0px</code> radius, <code>1.25px</code> stroke).</figcaption>
+      </figure>
+      <div class="callout callout-note" dir="rtl" lang="fa">
+        <div class="callout-title">نمونه تایپوگرافی فشرده فارسی (IBM Plex Sans Arabic)</div>
+        <p>در برگهٔ تقلب امتحانی «اسپارک»، تمام متن، تیترها و برچسب جدول‌ها با <span class="bidi-ltr" dir="ltr" lang="en">IBM Plex Sans Arabic</span> و ارتفاع خط <code>1.62</code> تنظیم می‌شوند تا حداکثر چگالی بدون آسیب به خوانایی واژه‌هایی چون «شاخص‌گذاری» و «می‌کند» حاصل شود.</p>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <span>Lumi <strong>spark</strong> · Vermilion Index Ledger</span>
+      <span>Synced with <code>./DESIGN.md</code> and <code>./template.css</code></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('dirToggle');
+      var label = document.getElementById('dirLabel');
+      var html = document.documentElement;
+      if (!btn || !label) return;
+      btn.addEventListener('click', function () {
+        var isRtl = html.getAttribute('dir') === 'rtl';
+        var nextDir = isRtl ? 'ltr' : 'rtl';
+        html.setAttribute('dir', nextDir);
+        html.setAttribute('lang', nextDir === 'rtl' ? 'fa' : 'en');
+        btn.setAttribute('aria-pressed', String(nextDir === 'rtl'));
+        label.textContent = nextDir === 'rtl' ? 'LTR view' : 'RTL preview';
+        var status = document.getElementById('dirStatus');
+        if (status) {
+          status.textContent = nextDir === 'rtl' ? 'Layout switched to right-to-left.' : 'Layout switched to left-to-right.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
