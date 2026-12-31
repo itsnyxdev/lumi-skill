@@ -14,8 +14,9 @@ Create structured study materials from sources or topics.
 ## Execution Steps
 
 Follow [workflows/content-generation.md](../workflows/content-generation.md):
-1. Analyze provided sources with `scripts/extract_source.py`.
-2. Clarify target format, depth, and language only if ambiguous.
-3. Generate grounded content (`SOURCE_SUPPORTED`, `DERIVED`, `SUPPLEMENTARY`).
-4. Export to `.md` or `.html` (or probed `.docx`/`.pdf`) via `scripts/export_document.py`.
-5. Run `scripts/generate_report.py` when generating substantial materials.
+1. Check defaults via `python3 scripts/lumi_config.py show` (explicit chat instructions override config).
+2. Analyze provided sources with [workflows/source-analysis.md](../workflows/source-analysis.md) (clean text via `scripts/extract_source.py`; OCR/visual content defaults to the host agent's own Vision engine).
+3. Clarify target format, depth, and language only if ambiguous or unset.
+4. Generate grounded content (`SOURCE_SUPPORTED`, `DERIVED`, `SUPPLEMENTARY`).
+5. Export using `scripts/export_document.py` as an optional RTL-ready baseline/fallback, or use a user/agent-chosen renderer (Typst, LaTeX, Pandoc, Playwright/Chrome, or another PDF skill) per `export_mode`.
+6. Run `scripts/generate_report.py` per `generation_report` (`substantial` | `always` | `never`).
