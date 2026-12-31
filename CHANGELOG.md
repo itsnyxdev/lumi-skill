@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-31
+
+### Fixed
+- `scripts/audit_coverage.py`: Kept `PARTIALLY_READABLE` and `NEEDS_REVIEW` source segments flagged as `NEEDS_REVIEW` even when recovered token overlap is high, while retaining `measured_token_overlap` (#1).
+- `scripts/generate_anki.py`: Preserved optional deck-level `lang` in JSON exports so subsequent exports inherit the deck language instead of falling back to `fa` (#2).
+- `scripts/extract_source.py`: Skipped whitespace-only introductions before the first Markdown heading so empty `Document Intro` segments are no longer created (#3).
+- `.github/workflows/ci.yml` & `.github/workflows/release.yml`: Removed invalid `cache: false` from `setup-python` and upgraded `actions/checkout` (`v7`, #5) and `actions/setup-python` (`v7`, #4) to restore CI and SHA-256 repository checkout support.
+
+### Security
+- Added repository governance and security files (`.github/SECURITY.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/CODEOWNERS`, `.github/dependabot.yml`) and hardened GitHub Actions workflows (`concurrency`, `timeout-minutes`, `persist-credentials: false`, and safe env-var tag quoting).
+
 ## [1.1.0] - 2026-12-15
 
 ### Added

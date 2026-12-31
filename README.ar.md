@@ -8,7 +8,7 @@
 
 <p><a href="README.md">English</a> · <a href="README.fa.md">فارسی</a> · <strong>العربية</strong></p>
 
-![Version](https://img.shields.io/badge/version-v1.1.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.1.1-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -205,7 +205,7 @@ lumi-skill/
 ├── workflows/                # مسارات عمل معيارية (التعلّم، التحليل، التدقيق، التصدير...)
 ├── references/               # قواعد التوثيق وأساليب التعليم ومواصفات RTL وAnki وSVG
 ├── scripts/                  # أدوات سطر أوامر ومدقّقات بلغة بايثون (Stdlib-first)
-├── tests/                    # اختبارات آلية للوحدات والتكامل (v0.1.0–v1.1.0)
+├── tests/                    # اختبارات آلية للوحدات والتكامل (v0.1.0–v1.1.1)
 ├── .github/workflows/        # أتمتة الإصدارات (تغليف حزمة lumi-skill.skill)
 └── .agents/skills/lumi       # رابط رمزي لجذر المستودع لاكتشافه في Antigravity
 ```

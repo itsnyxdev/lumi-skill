@@ -8,7 +8,7 @@
 
 <p><strong>English</strong> · <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v1.1.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.1.1-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -199,7 +199,7 @@ lumi-skill/
 ├── workflows/                # Modular workflows (learning, analysis, audit, export, etc.)
 ├── references/               # Grounding rules, educational methods, RTL, Anki & SVG specs
 ├── scripts/                  # Stdlib-first Python CLI utilities and validators
-├── tests/                    # Automated unit & end-to-end test suites (v0.1.0–v1.1.0)
+├── tests/                    # Automated unit & end-to-end test suites (v0.1.0–v1.1.1)
 ├── .github/workflows/        # Release automation (lumi-skill.skill packaging)
 └── .agents/skills/lumi       # Symlink to repository root for Antigravity discovery
 ```

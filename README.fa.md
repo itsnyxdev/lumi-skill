@@ -8,7 +8,7 @@
 
 <p><a href="README.md">English</a> · <strong>فارسی</strong> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v1.1.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.1.1-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -205,7 +205,7 @@ lumi-skill/
 ├── workflows/                # گردش‌کارهای ماژولار (آموزش، تحلیل، ممیزی، خروجی و...)
 ├── references/               # قواعد استناد، روش‌های آموزشی، مشخصات RTL، Anki و SVG
 ├── scripts/                  # ابزارها و اعتبارسنج‌های پایتون (مبتنی بر stdlib)
-├── tests/                    # آزمون‌های خودکار واحد و سرتاسری (v0.1.0–v1.1.0)
+├── tests/                    # آزمون‌های خودکار واحد و سرتاسری (v0.1.0–v1.1.1)
 ├── .github/workflows/        # خودکارسازی انتشار (ساخت بستهٔ lumi-skill.skill)
 └── .agents/skills/lumi       # پیوند نمادین به ریشهٔ مخزن برای شناسایی در Antigravity
 ```
