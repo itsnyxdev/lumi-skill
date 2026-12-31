@@ -13,12 +13,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **M3 Expressive `/lumi-widget`**: Added `commands/widget.md`, `workflows/widget-generation.md`, `references/widget-guidelines.md`, `.agents/skills/lumi-widget/SKILL.md`, `.claude/commands/lumi-widget.md`, and `templates/samples/widget-m3-expressive-fa.html`.
 - **Deterministic Widget Validator**: Added pure-stdlib `scripts/validate_widget.py` enforcing single-file offline safety, RTL/LTR attributes, interactive controls, M3/Lumi color tokens, and `prefers-reduced-motion`.
 - **Test Suite**: Added `tests/test_v1_3_0.py` covering templates, palettes, `chalk` monochrome lock, Cornell auto-mapping, widget validation, and 20-command / 7-wrapper discovery integrity.
+- **Template Audit Suite**: Added `tests/test_enhanced_templates.py` verifying standalone template suites, diagram tokens, font pairings, live palette overrides, and accessibility checks.
 
 ### Changed
+- **Standalone Template Suites (`templates/<name>/`)**: Replaced legacy `templates/*.css` and `templates/samples/*-{en,fa}.html` with standalone `templates/<name>/{DESIGN.md,template.css,sample.html,style-guide.html}` suites featuring distinct design archetypes, zero-overlap typography stacks, distinct Persian font pairings with RTL tracking resets, live `[data-palette]` shared palette overrides, per-template `--diag-*` SVG/Mermaid diagram themes, PDF pagination/bookmark optimizations, WCAG 2.2 AA accessibility, and full exporter CSS parity.
 - **`scripts/lumi_config.py`**: Added `default_template` (default `breeze`) and `default_palette` (default `signature`).
 - **`scripts/export_document.py`**: Added `--template`, `--palette`, `--list-templates`, inline CSS bundling, callouts, task-list checkboxes, lined answer boxes, explicit page breaks, inline source tags/highlights, and automatic Cornell `H2 → Cue` alignment for `margin`.
 - **`scripts/validate_skill.py`**: Added `templates` to `SCAN_DIRS` and `check_templates()` asset verification.
 - **Docs & Metadata**: Bumped version to `1.3.0` and command count to `20` across `SKILL.md`, `commands/help.md`, `README.md`, `README.fa.md`, and `README.ar.md`.
+
+### Breaking Changes
+- Legacy `templates/*.css` and `templates/samples/*-{en,fa}.html` paths were replaced by `templates/<name>/{DESIGN.md,template.css,sample.html,style-guide.html}`.
 
 ## [1.2.0] - 2026-12-31
 
