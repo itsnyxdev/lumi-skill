@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-31
+
+### Added
+- **`Template × Palette` Visual Design System (`templates/`)**: Added 6 distinct RTL/LTR-optimized templates (`breeze` default, `folio`, `spark`, `chalk` locked monochrome, `sketch`, `margin`), 5 shared palettes (`sky`, `matcha`, `latte`, `berry`, `coral`), 6 signature palettes (`glacier`, `oxford`, `amber`, `graphite`, `cobalt`, `linen`), `templates/_base.css`, `templates/palettes.css`, and unified Figma/Typst/LaTeX/HTML spec in `templates/DESIGN.md`.
+- **Template Sample Outputs (`templates/samples/`)**: Added 12 self-contained HTML sample documents (Persian RTL bilingual + English LTR for all 6 templates).
+- **M3 Expressive `/lumi-widget`**: Added `commands/widget.md`, `workflows/widget-generation.md`, `references/widget-guidelines.md`, `.agents/skills/lumi-widget/SKILL.md`, `.claude/commands/lumi-widget.md`, and `templates/samples/widget-m3-expressive-fa.html`.
+- **Deterministic Widget Validator**: Added pure-stdlib `scripts/validate_widget.py` enforcing single-file offline safety, RTL/LTR attributes, interactive controls, M3/Lumi color tokens, and `prefers-reduced-motion`.
+- **Test Suite**: Added `tests/test_v1_3_0.py` covering templates, palettes, `chalk` monochrome lock, Cornell auto-mapping, widget validation, and 20-command / 7-wrapper discovery integrity.
+
+### Changed
+- **`scripts/lumi_config.py`**: Added `default_template` (default `breeze`) and `default_palette` (default `signature`).
+- **`scripts/export_document.py`**: Added `--template`, `--palette`, `--list-templates`, inline CSS bundling, callouts, task-list checkboxes, lined answer boxes, explicit page breaks, inline source tags/highlights, and automatic Cornell `H2 → Cue` alignment for `margin`.
+- **`scripts/validate_skill.py`**: Added `templates` to `SCAN_DIRS` and `check_templates()` asset verification.
+- **Docs & Metadata**: Bumped version to `1.3.0` and command count to `20` across `SKILL.md`, `commands/help.md`, `README.md`, `README.fa.md`, and `README.ar.md`.
+
 ## [1.2.0] - 2026-12-31
 
 ### Added

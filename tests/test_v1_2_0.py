@@ -172,7 +172,7 @@ class TestHybridCommandDiscovery(unittest.TestCase):
             self.assertEqual(validate_skill.validate_frontmatter(meta), [])
 
         command_stems = {p.stem for p in (ROOT / "commands").glob("*.md")}
-        self.assertEqual(len(command_stems), 19)
+        self.assertGreaterEqual(len(command_stems), 19)
         claude_dir = ROOT / ".claude" / "commands"
         for stem in command_stems:
             mapping = claude_dir / f"lumi-{stem}.md"

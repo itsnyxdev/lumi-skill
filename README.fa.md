@@ -8,10 +8,10 @@
 
 <p><a href="README.md">English</a> · <strong>فارسی</strong> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v1.2.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.3.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
-![Commands](https://img.shields.io/badge/Commands-19_%2Flumi--*-0EA5E9?style=for-the-badge)
+![Commands](https://img.shields.io/badge/Commands-20_%2Flumi--*-0EA5E9?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-00A8FF?style=for-the-badge)
 
 <p>
@@ -69,7 +69,7 @@
 <a id="commands"></a>
 ## دستورها
 
-هر **۱۹ دستور** لومی پیاده‌سازی شده و از طریق [SKILL.md](./SKILL.md) مسیریابی می‌شوند:
+هر **۲۰ دستور** لومی پیاده‌سازی شده و از طریق [SKILL.md](./SKILL.md) مسیریابی می‌شوند:
 
 ### آموزش و یادگیری
 
@@ -97,6 +97,7 @@
 | `/lumi-cards` | ساخت فلش‌کارت‌های بازیابی فعال و بسته‌های Anki | [commands/cards.md](./commands/cards.md) |
 | `/lumi-quiz` | طراحی آزمون‌های تشخیصی و ارزیابی | [commands/quiz.md](./commands/quiz.md) |
 | `/lumi-map` | ساخت و اعتبارسنجی نقشه‌های مفهومی و نمودارهای SVG | [commands/map.md](./commands/map.md) |
+| `/lumi-widget` | ساخت ویجت‌های یادگیری تعاملی تک‌فایلی (M3 Expressive) | [commands/widget.md](./commands/widget.md) |
 | `/lumi-audit` | ممیزی پوشش منبع و راستی‌آزمایی ارجاع‌ها | [commands/audit.md](./commands/audit.md) |
 | `/lumi-report` | تولید گزارش ساختاریافته در فایل `generation-report.md` | [commands/report.md](./commands/report.md) |
 
@@ -160,6 +161,7 @@ python3 -m unittest discover -s tests -v
 | `scripts/export_document.py` | خروجی جزوه‌ها در قالب `.md`، HTML راست‌به‌چین/چپ‌به‌چین، `.pdf` یا `.docx` | `python3 scripts/export_document.py --check-capabilities` |
 | `scripts/generate_anki.py` | خروجی فلش‌کارت در قالب `.tsv`، `.csv`، `.txt`، `.json` یا `.apkg` | `python3 scripts/generate_anki.py --check-capabilities` |
 | `scripts/validate_svg.py` | بررسی صحت XML و ابعاد نمودارهای مفهومی SVG | `python3 scripts/validate_svg.py diagram.svg` |
+| `scripts/validate_widget.py` | اعتبارسنجی ویجت‌های تعاملی HTML (آفلاین، RTL/LTR، M3 Expressive) | `python3 scripts/validate_widget.py widget.html` |
 | `scripts/learning_state.py` | مدیریت `.lumi-state.json` (تسلط، بدفهمی‌ها و زمان‌بندی SM-2) | `python3 scripts/learning_state.py --help` |
 | `scripts/audit_coverage.py` | اجرای ممیزی قطعی پوشش منبع در سطح بخش‌ها | `python3 scripts/audit_coverage.py --help` |
 | `scripts/generate_report.py` | ساخت خلاصهٔ ساختاریافتهٔ `generation-report.md` | `python3 scripts/generate_report.py --help` |
@@ -203,14 +205,15 @@ lumi-skill/
 ├── CONTRIBUTING.md           # قوانین مشارکت و قالب کامیت‌ها
 ├── LICENSE                   # مجوز MIT
 ├── assets/                   # دارایی‌های بصری (banner.png)
-├── commands/                 # راهنمای تمام ۱۹ دستور /lumi-*
-├── workflows/                # گردش‌کارهای ماژولار (آموزش، تحلیل، ممیزی، خروجی و...)
-├── references/               # قواعد استناد، روش‌های آموزشی، مشخصات RTL، Anki و SVG
+├── commands/                 # راهنمای تمام ۲۰ دستور /lumi-*
+├── workflows/                # گردش‌کارهای ماژولار (آموزش، تحلیل، ممیزی، خروجی، ویجت و...)
+├── references/               # قواعد استناد، روش‌های آموزشی، مشخصات RTL، Anki، SVG و ویجت
+├── templates/                # سیستم بصری Template × Palette (۶ قالب، ۱۱ پالت و نمونه‌ها)
 ├── scripts/                  # ابزارها و اعتبارسنج‌های پایتون (مبتنی بر stdlib)
-├── tests/                    # آزمون‌های خودکار واحد و سرتاسری (v0.1.0–v1.2.0)
+├── tests/                    # آزمون‌های خودکار واحد و سرتاسری (v0.1.0–v1.3.0)
 ├── .github/workflows/        # خودکارسازی CI و انتشار (ساخت بستهٔ lumi-skill.skill)
-├── .claude/commands/         # نگاشت بومی دستورهای /lumi-* برای Claude Code (۱۹ دستور)
-└── .agents/skills/           # پیوند نمادین اصلی lumi + ۶ مهارت پوششی سبک
+├── .claude/commands/         # نگاشت بومی دستورهای /lumi-* برای Claude Code (۲۰ دستور)
+└── .agents/skills/           # پیوند نمادین اصلی lumi + ۷ مهارت پوششی سبک
 ```
 
 ---

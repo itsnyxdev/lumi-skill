@@ -10,7 +10,18 @@ from pathlib import Path
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]+\]\((\.[^)#\s]+)(?:#[^)]*)?\)")
 ROOT_DOCS = ("SKILL.md", "README.md", "README.fa.md", "README.ar.md", "CONTRIBUTING.md")
-SCAN_DIRS = ("commands", "workflows", "references")
+SCAN_DIRS = ("commands", "workflows", "references", "templates")
+REQUIRED_TEMPLATE_FILES = (
+    "DESIGN.md",
+    "_base.css",
+    "palettes.css",
+    "breeze.css",
+    "folio.css",
+    "spark.css",
+    "chalk.css",
+    "sketch.css",
+    "margin.css",
+)
 
 
 def _unquote(val: str) -> str:
@@ -205,6 +216,19 @@ def check_claude_commands(root: Path) -> list[str]:
     return errors
 
 
+def check_templates(root: Path) -> list[str]:
+    """Ensure required Template x Palette design system files exist and are non-empty."""
+    errors: list[str] = []
+    tpl_dir = root / "templates"
+    if not tpl_dir.is_dir():
+        return errors
+    for filename in REQUIRED_TEMPLATE_FILES:
+        path = tpl_dir / filename
+        if not path.is_file() or not path.read_text(encoding="utf-8").strip():
+            errors.append(f"Missing or empty template asset: templates/{filename}")
+    return errors
+
+
 def validate_repo(root: Path) -> list[str]:
     """Run all validation checks and return a list of error messages."""
     skill_md = root / "SKILL.md"
@@ -219,6 +243,7 @@ def validate_repo(root: Path) -> list[str]:
         errors.append(str(exc))
 
     errors.extend(check_architecture(root))
+    errors.extend(check_templates(root))
     errors.extend(check_links(root))
     errors.extend(check_wrapper_skills(root))
     errors.extend(check_claude_commands(root))

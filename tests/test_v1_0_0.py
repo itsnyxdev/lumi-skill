@@ -22,7 +22,7 @@ class TestV100DistributionAndRelease(unittest.TestCase):
     def test_skill_md_version_is_1_0_0(self) -> None:
         text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         meta = validate_skill.parse_frontmatter(text)
-        self.assertEqual(meta["metadata"]["version"], "1.2.0")
+        self.assertEqual(meta["metadata"]["version"], "1.3.0")
 
     def test_all_readmes_document_npx_skills_and_v1_0_0(self) -> None:
         for readme_name in ("README.md", "README.fa.md", "README.ar.md"):
@@ -33,9 +33,9 @@ class TestV100DistributionAndRelease(unittest.TestCase):
                 f"{readme_name} must document npx skills add itsnyxdev/lumi-skill",
             )
             self.assertIn(
-                "v1.2.0",
+                "v1.3.0",
                 content,
-                f"{readme_name} must reference v1.2.0",
+                f"{readme_name} must reference v1.3.0",
             )
 
     def test_release_workflow_configuration(self) -> None:

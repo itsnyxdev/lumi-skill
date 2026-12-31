@@ -8,10 +8,10 @@
 
 <p><a href="README.md">English</a> · <a href="README.fa.md">فارسی</a> · <strong>العربية</strong></p>
 
-![Version](https://img.shields.io/badge/version-v1.2.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.3.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
-![Commands](https://img.shields.io/badge/Commands-19_%2Flumi--*-0EA5E9?style=for-the-badge)
+![Commands](https://img.shields.io/badge/Commands-20_%2Flumi--*-0EA5E9?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-00A8FF?style=for-the-badge)
 
 <p>
@@ -69,7 +69,7 @@
 <a id="commands"></a>
 ## الأوامر
 
-جميع الأوامر **الـ 19** منفّذةٌ وموجّهةٌ عبر [SKILL.md](./SKILL.md):
+جميع الأوامر **الـ 20** منفّذةٌ وموجّهةٌ عبر [SKILL.md](./SKILL.md):
 
 ### التعلّم والتدريس
 
@@ -97,6 +97,7 @@
 | `/lumi-cards` | توليد بطاقات استرجاع نشط وحزم Anki | [commands/cards.md](./commands/cards.md) |
 | `/lumi-quiz` | إعداد اختبارات تشخيصية وتقييمية | [commands/quiz.md](./commands/quiz.md) |
 | `/lumi-map` | توليد خرائط مفاهيم ورسوم بيانية بصيغة SVG والتحقق منها | [commands/map.md](./commands/map.md) |
+| `/lumi-widget` | توليد أدوات تعلّم تفاعلية أحادية الملف بأسلوب M3 Expressive | [commands/widget.md](./commands/widget.md) |
 | `/lumi-audit` | تدقيق تغطية المصدر والتحقق من توثيق الادعاءات | [commands/audit.md](./commands/audit.md) |
 | `/lumi-report` | إنشاء تقرير مهيكل في الملف `generation-report.md` | [commands/report.md](./commands/report.md) |
 
@@ -160,6 +161,7 @@ python3 -m unittest discover -s tests -v
 | `scripts/export_document.py` | تصدير أدلة الدراسة إلى `.md` و`.html` (RTL/LTR) و`.pdf` و`.docx` | `python3 scripts/export_document.py --check-capabilities` |
 | `scripts/generate_anki.py` | تصدير البطاقات إلى `.tsv` و`.csv` و`.txt` و`.json` و`.apkg` | `python3 scripts/generate_anki.py --check-capabilities` |
 | `scripts/validate_svg.py` | فحص خرائط المفاهيم SVG من حيث سلامة XML والأبعاد | `python3 scripts/validate_svg.py diagram.svg` |
+| `scripts/validate_widget.py` | التحقق من أدوات HTML التفاعلية (دون اتصال، RTL/LTR، M3 Expressive) | `python3 scripts/validate_widget.py widget.html` |
 | `scripts/learning_state.py` | إدارة `.lumi-state.json` للإتقان والأخطاء الشائعة ومراجعات SM-2 | `python3 scripts/learning_state.py --help` |
 | `scripts/audit_coverage.py` | إجراء تدقيقٍ حتميٍّ لتغطية المصدر على مستوى المقاطع | `python3 scripts/audit_coverage.py --help` |
 | `scripts/generate_report.py` | بناء ملخصات مهيكلة في `generation-report.md` | `python3 scripts/generate_report.py --help` |
@@ -203,14 +205,15 @@ lumi-skill/
 ├── CONTRIBUTING.md           # قواعد المساهمة وصيغة الالتزامات
 ├── LICENSE                   # رخصة MIT
 ├── assets/                   # الأصول المرئية (banner.png)
-├── commands/                 # أدلة الأوامر لجميع أوامر /lumi-* الـ 19
-├── workflows/                # مسارات عمل معيارية (التعلّم، التحليل، التدقيق، التصدير...)
-├── references/               # قواعد التوثيق وأساليب التعليم ومواصفات RTL وAnki وSVG
+├── commands/                 # أدلة الأوامر لجميع أوامر /lumi-* الـ 20
+├── workflows/                # مسارات عمل معيارية (التعلّم، التحليل، التدقيق، التصدير، الأدوات...)
+├── references/               # قواعد التوثيق وأساليب التعليم ومواصفات RTL وAnki وSVG والأدوات
+├── templates/                # نظام التصميم Template × Palette (6 قوالب، 11 لوحة ألوان ونماذج)
 ├── scripts/                  # أدوات سطر أوامر ومدقّقات بلغة بايثون (Stdlib-first)
-├── tests/                    # اختبارات آلية للوحدات والتكامل (v0.1.0–v1.2.0)
+├── tests/                    # اختبارات آلية للوحدات والتكامل (v0.1.0–v1.3.0)
 ├── .github/workflows/        # أتمتة CI والإصدارات (تغليف حزمة lumi-skill.skill)
-├── .claude/commands/         # أوامر /lumi-* الأصلية لـ Claude Code (19 أمرًا)
-└── .agents/skills/           # الرابط الرمزي الرئيسي lumi + 6 مهارات غلاف خفيفة
+├── .claude/commands/         # أوامر /lumi-* الأصلية لـ Claude Code (20 أمرًا)
+└── .agents/skills/           # الرابط الرمزي الرئيسي lumi + 7 مهارات غلاف خفيفة
 ```
 
 ---

@@ -8,10 +8,10 @@
 
 <p><strong>English</strong> · <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v1.2.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.3.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
-![Commands](https://img.shields.io/badge/Commands-19_%2Flumi--*-0EA5E9?style=for-the-badge)
+![Commands](https://img.shields.io/badge/Commands-20_%2Flumi--*-0EA5E9?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-00A8FF?style=for-the-badge)
 
 <p>
@@ -66,7 +66,7 @@ Packaged as a standalone [Agent Skill](https://agentskills.io/) at [SKILL.md](./
 
 ## Commands
 
-All **19 commands** are implemented and routed from [SKILL.md](./SKILL.md):
+All **20 commands** are implemented and routed from [SKILL.md](./SKILL.md):
 
 ### Learning & Tutoring
 
@@ -94,6 +94,7 @@ All **19 commands** are implemented and routed from [SKILL.md](./SKILL.md):
 | `/lumi-cards` | Generate active-recall flashcards and Anki decks | [commands/cards.md](./commands/cards.md) |
 | `/lumi-quiz` | Generate diagnostic quizzes and assessments | [commands/quiz.md](./commands/quiz.md) |
 | `/lumi-map` | Generate and validate SVG concept maps and diagrams | [commands/map.md](./commands/map.md) |
+| `/lumi-widget` | Generate M3 Expressive single-file interactive HTML learning widgets | [commands/widget.md](./commands/widget.md) |
 | `/lumi-audit` | Audit source coverage and claim grounding | [commands/audit.md](./commands/audit.md) |
 | `/lumi-report` | Generate a structured `generation-report.md` | [commands/report.md](./commands/report.md) |
 
@@ -155,6 +156,7 @@ Lumi includes deterministic Python utilities in `scripts/` so extraction, export
 | `scripts/export_document.py` | Export study guides to `.md`, RTL/LTR `.html`, `.pdf`, or `.docx` | `python3 scripts/export_document.py --check-capabilities` |
 | `scripts/generate_anki.py` | Export flashcards to `.tsv`, `.csv`, `.txt`, `.json`, or `.apkg` | `python3 scripts/generate_anki.py --check-capabilities` |
 | `scripts/validate_svg.py` | Validate SVG concept maps for XML validity and dimensions | `python3 scripts/validate_svg.py diagram.svg` |
+| `scripts/validate_widget.py` | Validate single-file M3 Expressive HTML widgets (offline, RTL/LTR, interactivity) | `python3 scripts/validate_widget.py widget.html` |
 | `scripts/learning_state.py` | Manage `.lumi-state.json` mastery, misconceptions, and SM-2 reviews | `python3 scripts/learning_state.py --help` |
 | `scripts/audit_coverage.py` | Run deterministic segment-level source coverage audits | `python3 scripts/audit_coverage.py --help` |
 | `scripts/generate_report.py` | Build structured `generation-report.md` summaries | `python3 scripts/generate_report.py --help` |
@@ -197,14 +199,15 @@ lumi-skill/
 ├── CONTRIBUTING.md           # Contribution rules and commit format
 ├── LICENSE                   # MIT License
 ├── assets/                   # Visual assets (banner.png)
-├── commands/                 # Command guides for all 19 /lumi-* commands
-├── workflows/                # Modular workflows (learning, analysis, audit, export, etc.)
-├── references/               # Grounding rules, educational methods, RTL, Anki & SVG specs
+├── commands/                 # Command guides for all 20 /lumi-* commands
+├── workflows/                # Modular workflows (learning, analysis, audit, export, widgets, etc.)
+├── references/               # Grounding rules, educational methods, RTL, Anki, SVG & widget specs
+├── templates/                # Template x Palette visual system (6 templates, 11 palettes, samples)
 ├── scripts/                  # Stdlib-first Python CLI utilities and validators
-├── tests/                    # Automated unit & end-to-end test suites (v0.1.0–v1.2.0)
+├── tests/                    # Automated unit & end-to-end test suites (v0.1.0–v1.3.0)
 ├── .github/workflows/        # CI and release automation (lumi-skill.skill packaging)
-├── .claude/commands/         # Native Claude Code slash-command mappings (19 commands)
-└── .agents/skills/           # Main lumi symlink + 6 lightweight core wrapper skills
+├── .claude/commands/         # Native Claude Code slash-command mappings (20 commands)
+└── .agents/skills/           # Main lumi symlink + 7 lightweight core wrapper skills
 ```
 
 ---
