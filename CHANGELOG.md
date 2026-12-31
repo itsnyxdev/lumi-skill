@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-31
+
+### Added
+- **Two-Tier Configuration & `/lumi-config`**: Added stdlib-only `scripts/lumi_config.py` (`show`, `get`, `set`, `reset`) and `commands/config.md` supporting global (`~/.config/lumi/config.json`) and project (`.lumi/config.json`) preferences with precedence `chat > project > global > default`.
+- **Hybrid Command Discovery**: Added 6 lightweight wrapper skills under `.agents/skills/` (`lumi-analyze`, `lumi-create`, `lumi-learn`, `lumi-quiz`, `lumi-translate`, `lumi-config`) and 19 native Claude Code command mappings under `.claude/commands/lumi-*.md`.
+- **Discovery Validation**: Extended `scripts/validate_skill.py` to validate `.agents/skills/lumi-*/SKILL.md` frontmatter/names/links and `.claude/commands/lumi-*.md` parity/links.
+- **Test Suite**: Added `tests/test_v1_2_0.py` covering `lumi_config.py`, OCR/export policy rules, and hybrid command discovery.
+
+### Changed
+- **User & Agent Choice for OCR & Export**: Defaulted `ocr_mode` to `agent_vision` so the host agent's native multimodal/Vision engine is used for visual/scanned sources and Lumi's internal OCR path is never used unless explicitly requested or configured (`ocr_mode = "internal"`). Reframed `scripts/export_document.py` as an optional RTL-ready baseline/fallback alongside user/agent-chosen renderers (Typst, LaTeX, Pandoc, Playwright/Chrome).
+- **Release Packaging**: Excluded `.claude/` from `lumi-skill.skill` in `.github/workflows/release.yml`.
+- **Docs & Metadata**: Bumped version to `1.2.0` and command count to `19` across `SKILL.md`, `commands/help.md`, `README.md`, `README.fa.md`, and `README.ar.md`.
+
 ## [1.1.1] - 2026-12-31
 
 ### Fixed

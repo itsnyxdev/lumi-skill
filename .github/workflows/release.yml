@@ -28,6 +28,7 @@ jobs:
           zip -r lumi-skill.zip . \
             -x ".git/*" ".git" \
             -x ".agents/*" ".agents" \
+            -x ".claude/*" ".claude" \
             -x "tests/*" "tests"
           mv lumi-skill.zip lumi-skill.skill
 

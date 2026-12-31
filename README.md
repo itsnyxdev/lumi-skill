@@ -8,10 +8,10 @@
 
 <p><strong>English</strong> · <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v1.1.1-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.2.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
-![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
+![Commands](https://img.shields.io/badge/Commands-19_%2Flumi--*-0EA5E9?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-00A8FF?style=for-the-badge)
 
 <p>
@@ -66,13 +66,14 @@ Packaged as a standalone [Agent Skill](https://agentskills.io/) at [SKILL.md](./
 
 ## Commands
 
-All **18 commands** are implemented and routed from [SKILL.md](./SKILL.md):
+All **19 commands** are implemented and routed from [SKILL.md](./SKILL.md):
 
 ### Learning & Tutoring
 
 | Command | Purpose | Guide |
 |---|---|---|
 | `/lumi-help` | Show available commands, usage, and active environment capabilities | [commands/help.md](./commands/help.md) |
+| `/lumi-config` | View or update global and project Lumi preferences | [commands/config.md](./commands/config.md) |
 | `/lumi-learn` | Start an interactive, adaptive learning session | [commands/learn.md](./commands/learn.md) |
 | `/lumi-explain` | Explain difficult concepts (simple, technical, analogy, worked example) | [commands/explain.md](./commands/explain.md) |
 | `/lumi-practice` | Interactive problem solving with progressive hints | [commands/practice.md](./commands/practice.md) |
@@ -157,6 +158,7 @@ Lumi includes deterministic Python utilities in `scripts/` so extraction, export
 | `scripts/learning_state.py` | Manage `.lumi-state.json` mastery, misconceptions, and SM-2 reviews | `python3 scripts/learning_state.py --help` |
 | `scripts/audit_coverage.py` | Run deterministic segment-level source coverage audits | `python3 scripts/audit_coverage.py --help` |
 | `scripts/generate_report.py` | Build structured `generation-report.md` summaries | `python3 scripts/generate_report.py --help` |
+| `scripts/lumi_config.py` | Manage two-tier global & project JSON preferences (`.lumi/config.json`) | `python3 scripts/lumi_config.py show` |
 
 <details>
 <summary>Capability Matrix &amp; Optional Enhancers (Probed at Runtime)</summary>
@@ -195,13 +197,14 @@ lumi-skill/
 ├── CONTRIBUTING.md           # Contribution rules and commit format
 ├── LICENSE                   # MIT License
 ├── assets/                   # Visual assets (banner.png)
-├── commands/                 # Command guides for all 18 /lumi-* commands
+├── commands/                 # Command guides for all 19 /lumi-* commands
 ├── workflows/                # Modular workflows (learning, analysis, audit, export, etc.)
 ├── references/               # Grounding rules, educational methods, RTL, Anki & SVG specs
 ├── scripts/                  # Stdlib-first Python CLI utilities and validators
-├── tests/                    # Automated unit & end-to-end test suites (v0.1.0–v1.1.1)
-├── .github/workflows/        # Release automation (lumi-skill.skill packaging)
-└── .agents/skills/lumi       # Symlink to repository root for Antigravity discovery
+├── tests/                    # Automated unit & end-to-end test suites (v0.1.0–v1.2.0)
+├── .github/workflows/        # CI and release automation (lumi-skill.skill packaging)
+├── .claude/commands/         # Native Claude Code slash-command mappings (19 commands)
+└── .agents/skills/           # Main lumi symlink + 6 lightweight core wrapper skills
 ```
 
 ---

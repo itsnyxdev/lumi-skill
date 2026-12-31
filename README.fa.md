@@ -8,10 +8,10 @@
 
 <p><a href="README.md">English</a> · <strong>فارسی</strong> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v1.1.1-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.2.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
-![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
+![Commands](https://img.shields.io/badge/Commands-19_%2Flumi--*-0EA5E9?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-00A8FF?style=for-the-badge)
 
 <p>
@@ -69,13 +69,14 @@
 <a id="commands"></a>
 ## دستورها
 
-هر **۱۸ دستور** لومی پیاده‌سازی شده و از طریق [SKILL.md](./SKILL.md) مسیریابی می‌شوند:
+هر **۱۹ دستور** لومی پیاده‌سازی شده و از طریق [SKILL.md](./SKILL.md) مسیریابی می‌شوند:
 
 ### آموزش و یادگیری
 
 | دستور | کاربرد | راهنما |
 |---|---|---|
 | `/lumi-help` | نمایش فهرست دستورها، نحوهٔ استفاده و قابلیت‌های فعال محیط | [commands/help.md](./commands/help.md) |
+| `/lumi-config` | مشاهده یا تغییر تنظیمات سراسری و پروژه‌ای لومی | [commands/config.md](./commands/config.md) |
 | `/lumi-learn` | شروع یک جلسهٔ یادگیری تعاملی و تطبیقی | [commands/learn.md](./commands/learn.md) |
 | `/lumi-explain` | توضیح مفاهیم دشوار (ساده، فنی، تشبیهی یا همراه با مثال حل‌شده) | [commands/explain.md](./commands/explain.md) |
 | `/lumi-practice` | حل تمرین تعاملی با راهنمایی‌های مرحله‌به‌مرحله | [commands/practice.md](./commands/practice.md) |
@@ -162,6 +163,7 @@ python3 -m unittest discover -s tests -v
 | `scripts/learning_state.py` | مدیریت `.lumi-state.json` (تسلط، بدفهمی‌ها و زمان‌بندی SM-2) | `python3 scripts/learning_state.py --help` |
 | `scripts/audit_coverage.py` | اجرای ممیزی قطعی پوشش منبع در سطح بخش‌ها | `python3 scripts/audit_coverage.py --help` |
 | `scripts/generate_report.py` | ساخت خلاصهٔ ساختاریافتهٔ `generation-report.md` | `python3 scripts/generate_report.py --help` |
+| `scripts/lumi_config.py` | مدیریت تنظیمات دوسطحی JSON (سراسری و `.lumi/config.json`) | `python3 scripts/lumi_config.py show` |
 
 <details>
 <summary>ماتریس قابلیت‌ها و بسته‌های اختیاری (بررسی خودکار در زمان اجرا)</summary>
@@ -201,13 +203,14 @@ lumi-skill/
 ├── CONTRIBUTING.md           # قوانین مشارکت و قالب کامیت‌ها
 ├── LICENSE                   # مجوز MIT
 ├── assets/                   # دارایی‌های بصری (banner.png)
-├── commands/                 # راهنمای تمام ۱۸ دستور /lumi-*
+├── commands/                 # راهنمای تمام ۱۹ دستور /lumi-*
 ├── workflows/                # گردش‌کارهای ماژولار (آموزش، تحلیل، ممیزی، خروجی و...)
 ├── references/               # قواعد استناد، روش‌های آموزشی، مشخصات RTL، Anki و SVG
 ├── scripts/                  # ابزارها و اعتبارسنج‌های پایتون (مبتنی بر stdlib)
-├── tests/                    # آزمون‌های خودکار واحد و سرتاسری (v0.1.0–v1.1.1)
-├── .github/workflows/        # خودکارسازی انتشار (ساخت بستهٔ lumi-skill.skill)
-└── .agents/skills/lumi       # پیوند نمادین به ریشهٔ مخزن برای شناسایی در Antigravity
+├── tests/                    # آزمون‌های خودکار واحد و سرتاسری (v0.1.0–v1.2.0)
+├── .github/workflows/        # خودکارسازی CI و انتشار (ساخت بستهٔ lumi-skill.skill)
+├── .claude/commands/         # نگاشت بومی دستورهای /lumi-* برای Claude Code (۱۹ دستور)
+└── .agents/skills/           # پیوند نمادین اصلی lumi + ۶ مهارت پوششی سبک
 ```
 
 ---

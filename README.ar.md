@@ -8,10 +8,10 @@
 
 <p><a href="README.md">English</a> · <a href="README.fa.md">فارسی</a> · <strong>العربية</strong></p>
 
-![Version](https://img.shields.io/badge/version-v1.1.1-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.2.0-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
-![Commands](https://img.shields.io/badge/Commands-18_%2Flumi--*-0EA5E9?style=for-the-badge)
+![Commands](https://img.shields.io/badge/Commands-19_%2Flumi--*-0EA5E9?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-00A8FF?style=for-the-badge)
 
 <p>
@@ -69,13 +69,14 @@
 <a id="commands"></a>
 ## الأوامر
 
-جميع الأوامر **الـ 18** منفّذةٌ وموجّهةٌ عبر [SKILL.md](./SKILL.md):
+جميع الأوامر **الـ 19** منفّذةٌ وموجّهةٌ عبر [SKILL.md](./SKILL.md):
 
 ### التعلّم والتدريس
 
 | الأمر | الوظيفة | الدليل |
 |---|---|---|
 | `/lumi-help` | عرض الأوامر المتاحة وطريقة الاستخدام وقدرات البيئة الحالية | [commands/help.md](./commands/help.md) |
+| `/lumi-config` | عرض تفضيلات لومي العامة وعلى مستوى المشروع أو تعديلها | [commands/config.md](./commands/config.md) |
 | `/lumi-learn` | بدء جلسة تعلّم تفاعلية متكيّفة | [commands/learn.md](./commands/learn.md) |
 | `/lumi-explain` | شرح المفاهيم الصعبة (بأسلوب مبسّط أو تقني أو تشبيهي أو بمثال محلول) | [commands/explain.md](./commands/explain.md) |
 | `/lumi-practice` | تدريب تفاعلي على حل المسائل مع تلميحات متدرّجة | [commands/practice.md](./commands/practice.md) |
@@ -162,6 +163,7 @@ python3 -m unittest discover -s tests -v
 | `scripts/learning_state.py` | إدارة `.lumi-state.json` للإتقان والأخطاء الشائعة ومراجعات SM-2 | `python3 scripts/learning_state.py --help` |
 | `scripts/audit_coverage.py` | إجراء تدقيقٍ حتميٍّ لتغطية المصدر على مستوى المقاطع | `python3 scripts/audit_coverage.py --help` |
 | `scripts/generate_report.py` | بناء ملخصات مهيكلة في `generation-report.md` | `python3 scripts/generate_report.py --help` |
+| `scripts/lumi_config.py` | إدارة تفضيلات JSON ذات المستويين (العامة و`.lumi/config.json`) | `python3 scripts/lumi_config.py show` |
 
 <details>
 <summary>مصفوفة القدرات والحزم الاختيارية (تُفحَص تلقائيًا عند التشغيل)</summary>
@@ -201,13 +203,14 @@ lumi-skill/
 ├── CONTRIBUTING.md           # قواعد المساهمة وصيغة الالتزامات
 ├── LICENSE                   # رخصة MIT
 ├── assets/                   # الأصول المرئية (banner.png)
-├── commands/                 # أدلة الأوامر لجميع أوامر /lumi-* الـ 18
+├── commands/                 # أدلة الأوامر لجميع أوامر /lumi-* الـ 19
 ├── workflows/                # مسارات عمل معيارية (التعلّم، التحليل، التدقيق، التصدير...)
 ├── references/               # قواعد التوثيق وأساليب التعليم ومواصفات RTL وAnki وSVG
 ├── scripts/                  # أدوات سطر أوامر ومدقّقات بلغة بايثون (Stdlib-first)
-├── tests/                    # اختبارات آلية للوحدات والتكامل (v0.1.0–v1.1.1)
-├── .github/workflows/        # أتمتة الإصدارات (تغليف حزمة lumi-skill.skill)
-└── .agents/skills/lumi       # رابط رمزي لجذر المستودع لاكتشافه في Antigravity
+├── tests/                    # اختبارات آلية للوحدات والتكامل (v0.1.0–v1.2.0)
+├── .github/workflows/        # أتمتة CI والإصدارات (تغليف حزمة lumi-skill.skill)
+├── .claude/commands/         # أوامر /lumi-* الأصلية لـ Claude Code (19 أمرًا)
+└── .agents/skills/           # الرابط الرمزي الرئيسي lumi + 6 مهارات غلاف خفيفة
 ```
 
 ---
