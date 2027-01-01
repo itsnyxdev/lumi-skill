@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import re
 import shutil
 import subprocess
@@ -335,8 +336,12 @@ class TestPDFAndWCAG22(unittest.TestCase):
 
                 weasyprint.HTML(filename=str(sample)).write_pdf(str(pdf_out))
             else:
+                flags = ["--headless", "--disable-gpu"]
+                if os.environ.get("GITHUB_ACTIONS") == "true":
+                    # Hosted runners can disable the user namespaces Chromium needs.
+                    flags.append("--no-sandbox")
                 subprocess.run(
-                    [chrome, "--headless", "--disable-gpu", f"--print-to-pdf={pdf_out}", sample.as_uri()],
+                    [chrome, *flags, f"--print-to-pdf={pdf_out}", sample.as_uri()],
                     check=True,
                 )
             self.assertTrue(pdf_out.is_file() and pdf_out.stat().st_size > 1024)
