@@ -1,408 +1,488 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="light" data-palette="sky">
+<html lang="fa" dir="rtl" data-theme="light" data-palette="sky" data-contrast="standard" data-grounding="MODEL_GENERATED">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lumi M3 Expressive Widget — رشد زمانی O(n) در برابر O(log n)</title>
+  <title>رشد زمانی جست‌وجوی خطی در برابر دودویی</title>
   <style>
     :root {
       --font-rtl: 'Vazirmatn', 'Sahel', 'Noto Sans Arabic', Tahoma, sans-serif;
       --font-mono: 'Vazir Code', 'JetBrains Mono', ui-monospace, monospace;
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease-m3: cubic-bezier(0.2, 0, 0, 1);
 
-      /* Default Light Sky M3 Expressive Roles */
-      --md-sys-color-surface: #F6FAFF;
-      --md-sys-color-surface-container-low: #FFFFFF;
-      --md-sys-color-surface-container: #EDF4FC;
-      --md-sys-color-surface-container-high: #E2EEF9;
-      --md-sys-color-on-surface: #0F172A;
-      --md-sys-color-on-surface-variant: #475569;
-      --md-sys-color-primary: #0284C7;
+      --md-sys-shape-corner-none: 0px;
+      --md-sys-shape-corner-xs: 4px;
+      --md-sys-shape-corner-sm: 8px;
+      --md-sys-shape-corner-md: 12px;
+      --md-sys-shape-corner-lg: 16px;
+      --md-sys-shape-corner-lg-inc: 20px;
+      --md-sys-shape-corner-xl: 28px;
+      --md-sys-shape-corner-full: 9999px;
+
+
+      /* 6-Step Tonal Surface Ladder — Light Sky */
+      --md-sys-color-surface: #F4F8FC;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #ECF3FA;
+      --md-sys-color-surface-container: #E3EDF7;
+      --md-sys-color-surface-container-high: #D8E5F2;
+      --md-sys-color-surface-container-highest: #CBDCED;
+
+      --md-sys-color-on-surface: #122030;
+      --md-sys-color-on-surface-variant: #44566C;
+      --md-sys-color-outline: #5C7088;
+      --md-sys-color-outline-variant: #C2D2E3;
+      --md-sys-color-scrim: #101824;
+
+      --md-sys-color-primary: #0369A1;
       --md-sys-color-on-primary: #FFFFFF;
-      --md-sys-color-primary-container: #CFEAFE;
-      --md-sys-color-on-primary-container: #063854;
-      --md-sys-color-secondary-container: #CCFBF1;
-      --md-sys-color-on-secondary-container: #0F4B43;
-      --md-sys-color-tertiary-container: #FEF3C7;
-      --md-sys-color-on-tertiary-container: #663800;
-      --md-sys-color-error-container: #FEE2E2;
-      --md-sys-color-on-error-container: #7F1D1D;
-      --md-sys-color-outline-variant: #CBD5E1;
+      --md-sys-color-primary-container: #CEEAFE;
+      --md-sys-color-on-primary-container: #063552;
+      --md-sys-color-secondary-container: #D3F2EC;
+      --md-sys-color-on-secondary-container: #0C473F;
+      --md-sys-color-tertiary-container: #FDECC8;
+      --md-sys-color-on-tertiary-container: #5C3400;
+      --md-sys-color-error-container: #FDE2E2;
+      --md-sys-color-on-error-container: #7C1919;
     }
+
 
     :root[data-palette="matcha"] {
-      --md-sys-color-primary: #3F704D;
-      --md-sys-color-primary-container: #D8EDE0;
-      --md-sys-color-on-primary-container: #143520;
-    }
-    :root[data-palette="berry"] {
-      --md-sys-color-primary: #6D28D9;
-      --md-sys-color-primary-container: #EAE2FF;
-      --md-sys-color-on-primary-container: #2B0D63;
-    }
-    :root[data-palette="coral"] {
-      --md-sys-color-primary: #DC5B42;
-      --md-sys-color-primary-container: #FFE0D8;
-      --md-sys-color-on-primary-container: #5C1A0E;
+      --md-sys-color-surface: #F3F8F4;
+      --md-sys-color-surface-container-low: #EBF2EC;
+      --md-sys-color-surface-container: #E1ECE3;
+      --md-sys-color-surface-container-high: #D5E4D8;
+      --md-sys-color-surface-container-highest: #C7DBCB;
+      --md-sys-color-on-surface: #142219;
+      --md-sys-color-on-surface-variant: #42574A;
+      --md-sys-color-outline-variant: #C0D3C6;
+      --md-sys-color-primary: #2E6041;
+      --md-sys-color-primary-container: #D2ECDC;
+      --md-sys-color-on-primary-container: #0F331C;
     }
     :root[data-palette="latte"] {
-      --md-sys-color-primary: #8C5A3C;
-      --md-sys-color-primary-container: #F2E2D5;
-      --md-sys-color-on-primary-container: #3D2212;
+      --md-sys-color-surface: #F9F5F0;
+      --md-sys-color-surface-container-low: #F2EBE2;
+      --md-sys-color-surface-container: #EBE1D5;
+      --md-sys-color-surface-container-high: #E2D4C5;
+      --md-sys-color-surface-container-highest: #D8C7B4;
+      --md-sys-color-on-surface: #261C15;
+      --md-sys-color-on-surface-variant: #5E4E42;
+      --md-sys-color-outline-variant: #D8CBBE;
+      --md-sys-color-primary: #7A4B2E;
+      --md-sys-color-primary-container: #F2DFCF;
+      --md-sys-color-on-primary-container: #381E0E;
+    }
+    :root[data-palette="berry"] {
+      --md-sys-color-surface: #F9F4F7;
+      --md-sys-color-surface-container-low: #F2E9EE;
+      --md-sys-color-surface-container: #EAE0E6;
+      --md-sys-color-surface-container-high: #E1D2DC;
+      --md-sys-color-surface-container-highest: #D7C2D0;
+      --md-sys-color-on-surface: #261722;
+      --md-sys-color-on-surface-variant: #5B4655;
+      --md-sys-color-outline-variant: #D8C6D3;
+      --md-sys-color-primary: #7A2454;
+      --md-sys-color-primary-container: #F4DCEB;
+      --md-sys-color-on-primary-container: #3E0B28;
+    }
+    :root[data-palette="coral"] {
+      --md-sys-color-surface: #FCF5F2;
+      --md-sys-color-surface-container-low: #F7EBE6;
+      --md-sys-color-surface-container: #F0E0D9;
+      --md-sys-color-surface-container-high: #E9D3CA;
+      --md-sys-color-surface-container-highest: #E0C4B9;
+      --md-sys-color-on-surface: #261915;
+      --md-sys-color-on-surface-variant: #604840;
+      --md-sys-color-outline-variant: #DFC7BE;
+      --md-sys-color-primary: #B8402C;
+      --md-sys-color-primary-container: #FCE0D8;
+      --md-sys-color-on-primary-container: #54160B;
     }
 
     :root[data-theme="dark"] {
-      --md-sys-color-surface: #0D1117;
-      --md-sys-color-surface-container-low: #151B23;
-      --md-sys-color-surface-container: #1C2430;
-      --md-sys-color-surface-container-high: #263141;
-      --md-sys-color-on-surface: #F1F5F9;
-      --md-sys-color-on-surface-variant: #94A3B8;
+      color-scheme: dark;
+      --md-sys-color-surface-container-lowest: #0F0D13;
+      --md-sys-color-surface: #141218;
+      --md-sys-color-surface-dim: var(--md-sys-color-surface);
+      --md-sys-color-surface-container-low: #1D1B20;
+      --md-sys-color-surface-container: #211F26;
+      --md-sys-color-surface-container-high: #2B2930;
+      --md-sys-color-surface-container-highest: #36343B;
+      --md-sys-color-surface-bright: #3B383E;
+      --md-sys-color-on-surface: #E6E0E9;
+      --md-sys-color-on-surface-variant: #CAC4D0;
+      --md-sys-color-outline: #938F99;
+      --md-sys-color-outline-variant: #49454F;
+    }
+    :root[data-theme="dark"] {
+      --md-sys-color-scrim: #090D12;
+
       --md-sys-color-primary: #7DD3FC;
       --md-sys-color-on-primary: #06283D;
       --md-sys-color-primary-container: #0C4A6E;
       --md-sys-color-on-primary-container: #E0F2FE;
       --md-sys-color-secondary-container: #115E59;
       --md-sys-color-on-secondary-container: #CCFBF1;
-      --md-sys-color-tertiary-container: #78350F;
+      --md-sys-color-tertiary-container: #6E3908;
       --md-sys-color-on-tertiary-container: #FEF3C7;
       --md-sys-color-error-container: #7F1D1D;
       --md-sys-color-on-error-container: #FEE2E2;
-      --md-sys-color-outline-variant: #334155;
     }
-
     :root[data-theme="dark"][data-palette="matcha"] {
       --md-sys-color-primary: #86EFAC;
-      --md-sys-color-on-primary: #0B2E17;
+      --md-sys-color-on-primary: #0A2E17;
       --md-sys-color-primary-container: #1E462C;
       --md-sys-color-on-primary-container: #DCFCE7;
     }
+    :root[data-theme="dark"][data-palette="latte"] {
+      --md-sys-color-primary: #E7C8AE;
+      --md-sys-color-on-primary: #382011;
+      --md-sys-color-primary-container: #5C3A26;
+      --md-sys-color-on-primary-container: #F6EAE0;
+    }
     :root[data-theme="dark"][data-palette="berry"] {
-      --md-sys-color-primary: #C4B5FD;
-      --md-sys-color-on-primary: #270D5C;
-      --md-sys-color-primary-container: #4C1D95;
-      --md-sys-color-on-primary-container: #EDE9FE;
+      --md-sys-color-primary: #F0ABFC;
+      --md-sys-color-on-primary: #420B32;
+      --md-sys-color-primary-container: #641E49;
+      --md-sys-color-on-primary-container: #FAE8FF;
     }
     :root[data-theme="dark"][data-palette="coral"] {
       --md-sys-color-primary: #FDBA74;
-      --md-sys-color-on-primary: #4A180D;
+      --md-sys-color-on-primary: #49160B;
       --md-sys-color-primary-container: #7C2D12;
       --md-sys-color-on-primary-container: #FFEDD5;
     }
-    :root[data-theme="dark"][data-palette="latte"] {
-      --md-sys-color-primary: #E7C8AE;
-      --md-sys-color-on-primary: #3A2213;
-      --md-sys-color-primary-container: #5C3A26;
-      --md-sys-color-on-primary-container: #F5E9DF;
+
+    :root[data-contrast="high"] {
+      --md-sys-color-outline-variant: var(--md-sys-color-outline);
+      --md-sys-color-on-surface-variant: var(--md-sys-color-on-surface);
+    }
+    @media (prefers-contrast: more) {
+      :root[data-theme] {
+        --md-sys-color-outline-variant: var(--md-sys-color-outline);
+        --md-sys-color-on-surface-variant: var(--md-sys-color-on-surface);
+      }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
+    math { direction: ltr; unicode-bidi: isolate; font-size: 1.1em; }
+    math[display="block"] { margin-block: 1rem; font-size: 1.25rem; }
+
     body {
       margin: 0;
-      min-height: 100vh;
-      padding: 1.5rem 1rem 3rem;
+      min-height: 100dvh;
+      padding: clamp(1rem, 3vw, 2rem) 1rem 3.5rem;
       font-family: var(--font-rtl);
       background: var(--md-sys-color-surface);
       color: var(--md-sys-color-on-surface);
       line-height: 1.75;
-      transition: background 240ms var(--ease-m3), color 240ms var(--ease-m3);
     }
 
-    .bidi-ltr {
-      unicode-bidi: isolate;
-      direction: ltr;
-      display: inline-block;
+    :focus-visible {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
     }
+
+    .bidi-ltr { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
     code {
       font-family: var(--font-mono);
-      font-size: 0.9em;
-      padding: 0.08rem 0.45rem;
-      border-radius: 8px;
-      background: var(--md-sys-color-surface-container-high);
+      font-size: 0.88em;
+      padding: 0.08rem 0.4rem;
+      border-radius: var(--md-sys-shape-corner-sm);
+      background: var(--md-sys-color-surface-container);
     }
 
-    .widget-shell {
-      max-width: 760px;
+    .readout-list, .readout-item, .shell, .studio-surface, .tracer-section, .slider-block {
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+    }
+    .stage-grid > *, .section-head > * { min-width: 0; }
+    .shell {
+      max-width: 900px;
       margin: 0 auto;
       display: grid;
-      gap: 1.1rem;
+      gap: clamp(1.1rem, 2.5vw, 1.75rem);
     }
 
-    .hero-card {
-      background: var(--md-sys-color-surface-container-low);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: 28px;
-      padding: 1.4rem 1.5rem;
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .top-bar {
+    /* Open-canvas header (no outer bordered card, no eyebrow pill above H1) */
+    .page-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-block-end: 1.1rem;
+      border-block-end: 1px solid var(--md-sys-color-outline-variant);
     }
 
-    .source-pill {
-      display: inline-flex;
-      align-items: center;
+    .header-copy {
+      display: grid;
       gap: 0.4rem;
-      padding: 0.2rem 0.75rem;
-      border-radius: 9999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .pill-btn, .palette-dot {
-      border: 1px solid var(--md-sys-color-outline-variant);
-      background: var(--md-sys-color-surface-container);
-      color: var(--md-sys-color-on-surface);
-      font-family: inherit;
-      cursor: pointer;
-      transition: transform 280ms var(--spring), border-radius 260ms var(--spring), background 180ms var(--ease-m3);
-    }
-
-    .pill-btn {
-      padding: 0.42rem 0.9rem;
-      border-radius: 9999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .pill-btn:hover { transform: translateY(-1px); }
-    .pill-btn:active { transform: scale(0.96); }
-
-    .palette-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 9999px;
-      padding: 0;
-    }
-    .palette-dot[aria-pressed="true"] {
-      border-radius: 10px;
-      outline: 2.5px solid var(--md-sys-color-primary);
-      outline-offset: 2px;
-      transform: scale(1.06);
+      max-width: 62ch;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
       font-weight: 800;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
-    .subtitle {
+    .lead {
       margin: 0;
       color: var(--md-sys-color-on-surface-variant);
-      font-size: 0.95rem;
+      font-size: 1rem;
+      max-width: 62ch;
     }
 
-    /* M3 Expressive Connected Segmented Control with Shape Morphing */
-    .segmented {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 6px;
-      background: var(--md-sys-color-surface-container);
-      border-radius: 9999px;
-      border: 1px solid var(--md-sys-color-outline-variant);
-    }
-
-    .seg-btn {
-      border: 0;
-      background: transparent;
-      color: var(--md-sys-color-on-surface-variant);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 0.65rem 0.75rem;
-      border-radius: 9999px;
-      cursor: pointer;
-      transition: all 320ms var(--spring);
-    }
-
-    .seg-btn[aria-selected="true"] {
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-      border-radius: 14px;
-      transform: scale(1.02);
-    }
-
-    .panel {
-      background: var(--md-sys-color-surface-container-low);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: 26px;
-      padding: 1.35rem 1.5rem;
-      display: grid;
-      gap: 1.1rem;
-    }
-
-    .panel[hidden] { display: none; }
-
-    /* M3 Expressive Thick Slider */
-    .slider-header {
+    .chrome-actions {
+      position: relative;
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
-      font-weight: 700;
+      gap: 0.4rem;
     }
 
-    .value-bubble {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 72px;
-      padding: 0.25rem 0.85rem;
-      border-radius: 9999px;
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-      font-family: var(--font-mono);
-      font-weight: 800;
-      transition: transform 280ms var(--spring);
-    }
+    .tool-btn {
+      min-height: 44px;
+      padding-inline: 14px;
+      border: 0;
 
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 14px;
-      border-radius: 9999px;
-      background: var(--md-sys-color-surface-container-high);
-      outline: none;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 9999px;
-      background: var(--md-sys-color-primary);
-      border: 3px solid var(--md-sys-color-surface-container-low);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-      transition: transform 240ms var(--spring), border-radius 240ms var(--spring);
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
-      border-radius: 10px;
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 28px;
-      height: 28px;
-      border-radius: 9999px;
-      background: var(--md-sys-color-primary);
-      border: 3px solid var(--md-sys-color-surface-container-low);
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .metric-card {
-      background: var(--md-sys-color-surface-container);
-      border-radius: 20px;
-      padding: 1rem 1.1rem;
-      display: grid;
-      gap: 0.35rem;
-    }
-
-    .metric-card.highlight {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-    }
-
-    .metric-label { font-size: 0.84rem; opacity: 0.85; font-weight: 600; }
-    .metric-val { font-family: var(--font-mono); font-size: 1.55rem; font-weight: 800; }
-
-    .bar-track {
-      height: 16px;
-      border-radius: 9999px;
-      background: var(--md-sys-color-surface-container-high);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 9999px;
-      transition: width 360ms var(--spring);
-    }
-
-    .bar-linear { background: var(--md-sys-color-on-surface-variant); }
-    .bar-binary { background: var(--md-sys-color-primary); }
-
-    .quiz-options {
-      display: grid;
-      gap: 0.65rem;
-    }
-
-    .choice-btn {
-      text-align: start;
-      padding: 0.8rem 1.1rem;
-      border-radius: 18px;
-      border: 1.5px solid var(--md-sys-color-outline-variant);
       background: var(--md-sys-color-surface-container);
       color: var(--md-sys-color-on-surface);
       font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 260ms var(--spring), border-color 180ms var(--ease-m3), background 180ms var(--ease-m3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),
+      color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects);
+    }
+    .tool-btn:hover {
+      background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container));
+    }
+    .tool-btn--primary {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+    .tool-btn--primary:hover {
+      background: color-mix(in srgb, var(--md-sys-color-on-primary) 10%, var(--md-sys-color-primary));
     }
 
-    .choice-btn:hover { transform: translateX(-3px); border-color: var(--md-sys-color-primary); }
-
-    .feedback-box {
-      border-radius: 18px;
-      padding: 0.9rem 1.1rem;
-      font-weight: 600;
-      display: none;
+    .popover-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      inset-inline-end: 0;
+      z-index: 30;
+      width: min(264px, 100%);
+      padding: 0.85rem;
+      border-radius: var(--md-sys-shape-corner-lg);
+      background: var(--md-sys-color-surface-container-highest);
+      box-shadow: 0 12px 28px color-mix(in srgb, var(--md-sys-color-scrim) 18%, transparent);
+      display: grid;
+      gap: 0.7rem;
+    }
+    .popover-menu[hidden] { display: none; }
+    .popover-label { font-size: 0.8rem; font-weight: 700; color: var(--md-sys-color-on-surface-variant); }
+    .palette-row { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; }
+    .palette-dot {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--md-sys-shape-corner-full);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
     }
 
-    .feedback-box.ok {
-      display: block;
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
+    .palette-dot[aria-pressed="true"] {
+      border-color: var(--md-sys-color-on-surface);
     }
 
-    .feedback-box.bad {
-      display: block;
-      background: var(--md-sys-color-error-container);
-      color: var(--md-sys-color-on-error-container);
+    /* Main Single-Stage Studio Surface (tonal, no nested borders) */
+    .studio-surface {
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-corner-xl);
+      padding: clamp(1.15rem, 2.5vw, 1.75rem);
+      display: grid;
+      gap: 1.5rem;
     }
 
-    .stepper-card {
-      background: var(--md-sys-color-surface-container);
-      border-radius: 20px;
-      padding: 1.15rem 1.25rem;
-    }
-
-    .stepper-actions {
+    .control-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
     }
+
+    .value-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding-inline: 12px;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Split Button */
+    .m3-split { position: relative; display: inline-flex; gap: 2px; }
+    .m3-split__lead, .m3-split__trail {
+      min-height: 44px;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects);
+    }
+    .m3-split__lead {
+      padding-inline: 18px 14px;
+    }
+    .m3-split__trail {
+      min-width: 44px;
+    }
+    .m3-menu-item {
+      text-align: start;
+      border: 0;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .m3-menu-item:hover {
+      background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+    }
+
+    /* Thick Expressive Slider */
+    .slider-block { display: grid; gap: 0.35rem; }
+    .m3-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 20px;
+      margin: 8px 0;
+      border-radius: var(--md-sys-shape-corner-full);
+      cursor: pointer;
+    }
+    [dir="rtl"] .m3-slider {
+      background: linear-gradient(to left, var(--md-sys-color-primary) var(--pct, 60%), var(--md-sys-color-surface-container-highest) var(--pct, 60%));
+    }
+    [dir="ltr"] .m3-slider {
+      background: linear-gradient(to right, var(--md-sys-color-primary) var(--pct, 60%), var(--md-sys-color-surface-container-highest) var(--pct, 60%));
+    }
+    .m3-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 8px;
+      height: 36px;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 4px var(--md-sys-color-surface-container-low);
+    }
+
+    .m3-slider::-moz-range-thumb {
+      width: 8px;
+      height: 36px;
+      border: 0;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 4px var(--md-sys-color-surface-container-low);
+    }
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--md-sys-color-on-surface-variant);
+      direction: rtl;
+    }
+
+    /* Signature Stage: Live Growth Curve + Readout Strip */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+      gap: 1.25rem;
+      align-items: center;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--md-sys-color-outline-variant);
+    }
+    @media (max-width: 767px) {
+      .stage-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .curve-frame {
+      background: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--md-sys-shape-corner-lg);
+      padding: 0.85rem;
+    }
+    .curve-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .readout-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+    .readout-item {
+      display: grid;
+      gap: 0.15rem;
+      padding-block-end: 0.85rem;
+      border-block-end: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .readout-item:last-child {
+      padding-block-end: 0;
+      border-block-end: 0;
+    }
+    .readout-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .readout-val {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--md-sys-color-on-surface);
+    }
+    .readout-val--accent { color: var(--md-sys-color-primary); }
+    .readout-note { font-size: 0.84rem; color: var(--md-sys-color-on-surface-variant); }
+
+    /* Integrated Halving Tracer (flat hairline section, not a separate tab) */
+    .tracer-section {
+      display: grid;
+      gap: 1rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .section-title { margin: 0; font-size: 1.05rem; font-weight: 800; }
 
     .array-strip {
       display: flex;
@@ -410,122 +490,394 @@
       gap: 0.45rem;
       direction: ltr;
       justify-content: center;
-      margin-block: 0.8rem;
+      padding: 0.9rem;
+      border-radius: var(--md-sys-shape-corner-lg);
+      background: var(--md-sys-color-surface-container);
     }
-
     .cell {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 14px;
-      font-family: var(--font-mono);
-      font-weight: 800;
-      background: var(--md-sys-color-surface-container-high);
+      border-radius: var(--md-sys-shape-corner-md);
+      background: var(--md-sys-color-surface-container-highest);
       color: var(--md-sys-color-on-surface-variant);
-      transition: all 300ms var(--spring);
-    }
+      font-weight: 800;
 
+      opacity: 0.45;
+    }
     .cell.active {
+      opacity: 1;
       background: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
     }
-
     .cell.mid {
+      opacity: 1;
       background: var(--md-sys-color-primary);
       color: var(--md-sys-color-on-primary);
-      transform: scale(1.1);
-      border-radius: 9999px;
+      transform: scale(1.08);
+      border-radius: var(--md-sys-shape-corner-full);
     }
-
     .cell.found {
+      opacity: 1;
       background: var(--md-sys-color-secondary-container);
       color: var(--md-sys-color-on-secondary-container);
-      outline: 2.5px solid var(--md-sys-color-on-secondary-container);
-      transform: scale(1.1);
+      outline: 2px solid var(--md-sys-color-on-secondary-container);
+      transform: scale(1.08);
+      border-radius: var(--md-sys-shape-corner-full);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
+    .m3-btn-group { display: inline-flex; gap: 2px; max-width: 100%; }
+    .m3-btn-group__item {
+      min-height: 44px;
+      padding-inline: 16px;
+      border: 0;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+
+      transition: background-color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),
+      color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects);
     }
+    .m3-btn-group__item:hover {
+      background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-high));
+    }
+
+    .m3-wavy { display: flex; align-items: center; gap: 6px; height: 14px; }
+    .m3-wavy__active {
+      width: var(--progress, 33%);
+      min-width: 14px;
+      height: 14px;
+      overflow: hidden;
+      color: var(--md-sys-color-primary);
+    }
+    .m3-wavy__active svg { width: 100%; height: 14px; display: block; }
+    .m3-wavy__track {
+      flex: 1;
+      height: 4px;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: var(--md-sys-color-surface-container-highest);
+    }
+
+    /* Footer grounding metadata (subtle, human-readable) */
+    .widget-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding-inline: 14px;
+      border-radius: var(--md-sys-shape-corner-sm);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects),
+      color var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects),
+      border-color var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+    }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: transparent;
+      border-radius: 22px;
+    }
+
+    /* Dialog */
+    dialog.m3-dialog {
+      max-width: min(520px, calc(100vw - 24px));
+      width: 100%;
+      border: 0;
+      border-radius: var(--md-sys-shape-corner-xl);
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      padding: 1.45rem;
+      font-family: inherit;
+      box-shadow: 0 20px 44px color-mix(in srgb, var(--md-sys-color-scrim) 24%, transparent);
+    }
+    dialog.m3-dialog::backdrop {
+      background: color-mix(in srgb, var(--md-sys-color-scrim) 44%, transparent);
+    }
+    .quiz-options { display: grid; gap: 0.55rem; margin-block: 1rem; }
+    .choice-btn {
+      text-align: start;
+      min-height: 44px;
+      padding: 0.8rem 1rem;
+
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),
+      border-color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects);
+    }
+    .choice-btn:hover {
+      border-color: var(--md-sys-color-primary);
+      background: color-mix(in srgb, var(--md-sys-color-primary) 7%, var(--md-sys-color-surface-container-lowest));
+    }
+    .feedback-box {
+      border-radius: var(--md-sys-shape-corner-md);
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .feedback-box.ok {
+      display: block;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+    .feedback-box.bad {
+      display: block;
+      background: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+    }
+
+:root {
+  --md-sys-motion-spring-fast-spatial-duration: 360ms;
+  --md-sys-motion-spring-fast-spatial: linear(0, 0.0077 1.25%, 0.0292 2.50%, 0.0700 4.00%, 0.1237 5.50%, 0.1760 6.75%, 0.2452 8.25%, 0.5328 14.00%, 0.6513 16.50%, 0.7579 19.00%, 0.8499 21.50%, 0.9191 23.75%, 0.9809 26.25%, 1.0275 28.75%, 1.0628 31.50%, 1.0778 33.25%, 1.0886 35.25%, 1.0939 37.25%, 1.0944 39.50%, 1.0814 44.50%, 1.0186 58.75%, 1.0065 62.75%, 0.9979 67.00%, 0.9925 72.00%, 0.9910 77.75%, 1);
+  --md-sys-motion-spring-default-spatial-duration: 440ms;
+  --md-sys-motion-spring-default-spatial: linear(0, 0.0054 1.25%, 0.0245 2.75%, 0.0546 4.25%, 0.1004 6.00%, 0.1462 7.50%, 0.1963 9.00%, 0.4295 15.50%, 0.5400 18.75%, 0.6394 22.00%, 0.7193 25.00%, 0.7875 28.00%, 0.8483 31.25%, 0.8967 34.50%, 0.9341 37.75%, 0.9640 41.25%, 0.9874 45.25%, 1.0034 49.75%, 1.0122 54.75%, 1.0147 64.00%, 1);
+  --md-sys-motion-spring-slow-spatial-duration: 600ms;
+  --md-sys-motion-spring-slow-spatial: linear(0, 0.0053 1.25%, 0.0240 2.75%, 0.0536 4.25%, 0.0985 6.00%, 0.1436 7.50%, 0.2015 9.25%, 0.4323 15.75%, 0.5334 18.75%, 0.6326 22.00%, 0.7188 25.25%, 0.7864 28.25%, 0.8468 31.50%, 0.8951 34.75%, 0.9325 38.00%, 0.9643 41.75%, 0.9875 45.75%, 1.0033 50.25%, 1.0121 55.25%, 1.0147 64.75%, 1);
+  --md-sys-motion-spring-fast-effects-duration: 150ms;
+  --md-sys-motion-spring-fast-effects: linear(0, 0.0040 1.00%, 0.0189 2.25%, 0.0423 3.50%, 0.0790 5.00%, 0.1616 7.75%, 0.3630 13.75%, 0.4660 17.00%, 0.5584 20.25%, 0.6388 23.50%, 0.7072 26.75%, 0.7684 30.25%, 0.8182 33.75%, 0.8606 37.50%, 0.8995 42.00%, 0.9294 46.75%, 0.9535 52.25%, 0.9713 58.50%, 0.9835 65.50%, 0.9915 73.75%, 1);
+  --md-sys-motion-spring-default-effects-duration: 240ms;
+  --md-sys-motion-spring-default-effects: linear(0, 0.0043 1.00%, 0.0202 2.25%, 0.0453 3.50%, 0.0842 5.00%, 0.1628 7.50%, 0.3632 13.25%, 0.4621 16.25%, 0.5582 19.50%, 0.6415 22.75%, 0.7119 26.00%, 0.7743 29.50%, 0.8246 33.00%, 0.8670 36.75%, 0.9054 41.25%, 0.9346 46.00%, 0.9568 51.25%, 0.9739 57.50%, 0.9853 64.50%, 0.9928 73.00%, 1);
+  --md-sys-motion-spring-slow-effects-duration: 330ms;
+  --md-sys-motion-spring-slow-effects: linear(0, 0.0041 1.00%, 0.0192 2.25%, 0.0430 3.50%, 0.0803 5.00%, 0.1558 7.50%, 0.3673 13.75%, 0.4632 16.75%, 0.5567 20.00%, 0.6381 23.25%, 0.7072 26.50%, 0.7689 30.00%, 0.8190 33.50%, 0.8616 37.25%, 0.9006 41.75%, 0.9304 46.50%, 0.9543 52.00%, 0.9720 58.25%, 0.9839 65.25%, 0.9918 73.50%, 1);
+}
+
+/* Inline after component styles. Keep the hit box outside the painted shape. */
+:is(.btn,.tool-btn,.choice-btn,.m3-btn-group__item,.m3-split__lead,.m3-split__trail,.icon-btn) {
+  --height: 40px;
+  --square: 12px;
+  --pressed: 8px;
+  --round: calc(var(--height) / 2);
+  --corner: var(--round);
+  position: relative;
+  box-sizing: border-box;
+  height: var(--height);
+  min-height: 0;
+  padding-block: 0;
+  border-radius: var(--corner);
+}
+button[data-size="xs"] { --height: 32px; }
+button[data-size="m"] { --height: 56px; --square: 16px; --pressed: 12px; }
+button[data-size="l"] { --height: 96px; --square: 28px; --pressed: 16px; }
+button[data-size="xl"] { --height: 136px; --square: 28px; --pressed: 16px; }
+button[data-shape="square"], button[aria-pressed="true"] { --corner: var(--square); }
+:where(button)[data-shape="square"][aria-pressed="true"] { --corner: var(--round); }
+button:enabled:active { --corner: var(--pressed); }
+:is(.btn,.tool-btn,.choice-btn,.m3-btn-group__item,.m3-split__lead,.m3-split__trail,.icon-btn)::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+}
+.m3-btn-group { width: 100%; }
+.m3-btn-group > .m3-btn-group__item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .popover-menu, .m3-menu {
+    transition: scale var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial),
+      opacity var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+    @starting-style { scale: 0.95; opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: opacity var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects) !important;
+    scroll-behavior: auto !important;
+  }
+}
   </style>
 </head>
 <body>
-  <main class="widget-shell">
-    <section class="hero-card">
-      <div class="top-bar">
-        <span class="source-pill">MODEL_GENERATED · M3 Expressive</span>
-        <div class="toolbar">
-          <button class="palette-dot" data-pal="sky" aria-label="پالت sky" aria-pressed="true" style="background:#0284C7"></button>
-          <button class="palette-dot" data-pal="matcha" aria-label="پالت matcha" aria-pressed="false" style="background:#3F704D"></button>
-          <button class="palette-dot" data-pal="latte" aria-label="پالت latte" aria-pressed="false" style="background:#8C5A3C"></button>
-          <button class="palette-dot" data-pal="berry" aria-label="پالت berry" aria-pressed="false" style="background:#6D28D9"></button>
-          <button class="palette-dot" data-pal="coral" aria-label="پالت coral" aria-pressed="false" style="background:#DC5B42"></button>
-          <button class="pill-btn" id="themeToggle" type="button">حالت تاریک</button>
+  <main class="shell">
+    <!-- signature: live log-vs-linear comparison curve with halving ruler -->
+    <header class="page-header">
+      <div class="header-copy">
+        <h1>جست‌وجوی خطی یا دودویی؟</h1>
+        <p class="lead">اندازهٔ آرایه را دو برابر کنید. در بدترین حالت، هر روش چند مقایسهٔ بیشتر لازم دارد؟</p>
+      </div>
+      <div class="chrome-actions">
+        <button class="tool-btn tool-btn--primary" id="checkBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2a4 4 0 0 0-4 4c0 1.4.8 2.4 1.7 3 .6.4.8 1 .8 1.6v.4h3v-.4c0-.6.2-1.2.8-1.6.9-.6 1.7-1.6 1.7-3a4 4 0 0 0-4-4Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M6.2 13.5h3.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          آزمون سریع
+        </button>
+        <button class="tool-btn" id="themeToggle" type="button" aria-label="تغییر حالت روشن و تاریک">حالت تاریک</button>
+        <button class="tool-btn" id="settingsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="settingsMenu">
+          رنگ و کنتراست
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="popover-menu" id="settingsMenu" hidden>
+          <div class="popover-label">پالت رنگی</div>
+          <div class="palette-row">
+            <button class="palette-dot" data-pal="sky" aria-label="پالت آبی آسمانی" aria-pressed="true" style="background:#0369A1" type="button"></button>
+            <button class="palette-dot" data-pal="matcha" aria-label="پالت سبز ماچا" aria-pressed="false" style="background:#2E6041" type="button"></button>
+            <button class="palette-dot" data-pal="latte" aria-label="پالت قهوه‌ای لاته" aria-pressed="false" style="background:#7A4B2E" type="button"></button>
+            <button class="palette-dot" data-pal="berry" aria-label="پالت توتی" aria-pressed="false" style="background:#7A2454" type="button"></button>
+            <button class="palette-dot" data-pal="coral" aria-label="پالت مرجانی" aria-pressed="false" style="background:#B8402C" type="button"></button>
+          </div>
+          <button class="filter-chip" id="contrastToggle" aria-pressed="false" type="button">کنتراست بالا</button>
         </div>
       </div>
-      <h1>چرا جست‌وجوی دودویی (<span class="bidi-ltr"><code>O(log n)</code></span>) انقدر سریع‌تر است؟</h1>
-      <p class="subtitle">تعداد عناصر آرایه را تغییر دهید، گام‌های جست‌وجو را پیش‌بینی کنید و تفاوت رشد خطی و لگاریتمی را به‌صورت زنده ببینید.</p>
+    </header>
 
-      <div class="segmented" role="tablist" aria-label="حالت یادگیری">
-        <button class="seg-btn" role="tab" aria-selected="true" data-tab="explore" type="button">۱. کاوش</button>
-        <button class="seg-btn" role="tab" aria-selected="false" data-tab="step" type="button">۲. گام‌به‌گام</button>
-        <button class="seg-btn" role="tab" aria-selected="false" data-tab="check" type="button">۳. آزمونک</button>
+    <section class="studio-surface" aria-label="آزمایشگاه مقایسه رشد زمانی">
+      <div class="slider-block">
+        <div class="control-bar">
+          <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+            <label for="nSlider" style="font-weight:700;">اندازهٔ آرایه مرتب‌شده <math dir="ltr"><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>k</mi></msup></math></label>
+            <output class="value-pill bidi-ltr num" id="nBubble" for="nSlider">1,024</output>
+          </div>
+          <div class="m3-split">
+            <button class="m3-split__lead" id="doubleBtn" type="button">دو برابر کردن n</button>
+            <button class="m3-split__trail" id="presetBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="presetMenu" aria-label="پیش‌تنظیم اندازه آرایه">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="popover-menu" id="presetMenu" role="menu" hidden style="inset-inline-start:0;inset-inline-end:auto;min-width:175px;padding:6px;gap:2px;">
+              <button class="m3-menu-item" role="menuitem" data-exp="4" type="button">کوچک (<span class="bidi-ltr num">n = 16</span>)</button>
+              <button class="m3-menu-item" role="menuitem" data-exp="10" type="button">متوسط (<span class="bidi-ltr num">n = 1,024</span>)</button>
+              <button class="m3-menu-item" role="menuitem" data-exp="16" type="button">بزرگ (<span class="bidi-ltr num">n = 65,536</span>)</button>
+            </div>
+          </div>
+        </div>
+        <input class="m3-slider" id="nSlider" type="range" min="1" max="16" value="10" step="1">
+        <div class="slider-ticks num"><span>2</span><span>16</span><span>256</span><span>4,096</span><span>65,536</span></div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="curve-frame">
+          <svg direction="ltr" id="growthSvg" viewBox="0 0 420 220" role="img" aria-label="نمودار مقایسه حداکثر تعداد مقایسه در جست‌وجوی خطی و دودویی">
+            <line x1="42" y1="186" x2="398" y2="186" stroke="var(--md-sys-color-outline-variant)" stroke-width="1.5"/>
+            <line x1="42" y1="24" x2="42" y2="186" stroke="var(--md-sys-color-outline-variant)" stroke-width="1.5"/>
+            <line x1="42" y1="105" x2="398" y2="105" stroke="var(--md-sys-color-outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="42" y1="45" x2="398" y2="45" stroke="var(--md-sys-color-outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+            <path id="linearPath" fill="none" stroke="var(--md-sys-color-outline)" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+            <path id="binaryPath" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="3.5" stroke-linecap="round"/>
+            <line id="cursorLine" x1="250" y1="24" x2="250" y2="186" stroke="var(--md-sys-color-primary)" stroke-width="1.5" opacity="0.45"/>
+            <circle id="linearDot" cx="250" cy="40" r="5.5" fill="var(--md-sys-color-outline)"/>
+            <circle id="binaryDot" cx="250" cy="176" r="6.5" fill="var(--md-sys-color-primary)"/>
+            <text x="398" y="18" direction="rtl" font-size="16" font-weight="700" fill="var(--md-sys-color-on-surface-variant)">حداکثر تعداد گام‌ها</text>
+            <text x="398" y="206" text-anchor="end" font-family="ui-monospace, monospace" font-size="15" fill="var(--md-sys-color-on-surface-variant)" id="axisMaxLabel">n = 1,024</text>
+            <text x="42" y="206" font-family="ui-monospace, monospace" font-size="15" fill="var(--md-sys-color-on-surface-variant)">n = 2</text>
+          </svg>
+        </div>
+
+        <div class="readout-list">
+          <div class="readout-item">
+            <span class="readout-label">جست‌وجوی خطی <math dir="ltr"><mi>O</mi><mo>(</mo><mi>n</mi><mo>)</mo></math></span>
+            <span class="readout-val bidi-ltr num" id="linearVal">1,024</span>
+            <span class="readout-note">حداکثر مقایسه در بدترین حالت</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">جست‌وجوی دودویی <math dir="ltr"><mi>O</mi><mo>(</mo><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mi>n</mi><mo>)</mo></math></span>
+            <span class="readout-val readout-val--accent bidi-ltr num" id="binaryVal">11</span>
+            <span class="readout-note" id="ratioNote">حدود <strong>93x</strong> مقایسهٔ کمتر</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">صرفه‌جویی در گام‌های بررسی</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <span class="bidi-ltr num" style="font-weight:800;font-size:0.95rem;" id="savePct">98.9%</span>
+            </div>
+            <div class="m3-wavy" id="saveWavy" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99" style="--progress: 98.9%;">
+              <div class="m3-wavy__active">
+                <svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 7 Q10 1 20 7 T40 7 T60 7 T80 7 T100 7 T120 7 T140 7 T160 7 T180 7 T200 7 T220 7 T240 7 T260 7 T280 7 T300 7 T320 7"
+                        fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="m3-wavy__track"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracer-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">جست‌وجوی عدد ۲۳ در آرایه</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+            <span class="value-pill bidi-ltr num" id="stepCounter">1 / 3</span>
+            <div class="m3-btn-group" role="group" aria-label="کنترل گام‌های جست‌وجو">
+              <button class="m3-btn-group__item" id="prevStep" type="button">گام قبل</button>
+              <button class="m3-btn-group__item" id="resetStep" type="button">از ابتدا</button>
+              <button class="m3-btn-group__item" id="nextStep" type="button">گام بعد</button>
+            </div>
+          </div>
+        </div>
+        <div class="array-strip num" id="arrayStrip"></div>
+        <p id="stepCaption" style="margin:0;font-weight:700;font-size:0.94rem;max-width:65ch;"></p>
       </div>
     </section>
 
-    <section class="panel" id="panel-explore" role="tabpanel">
-      <div>
-        <div class="slider-header">
-          <label for="nSlider">اندازه آرایه‌ی مرتب‌شده (<span class="bidi-ltr"><code>n</code></span>)</label>
-          <span class="value-bubble bidi-ltr" id="nBubble">1,024</span>
-        </div>
-        <input id="nSlider" type="range" min="1" max="16" value="10" step="1">
-      </div>
-
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <span class="metric-label">جست‌وجوی خطی (<span class="bidi-ltr"><code>O(n)</code></span>)</span>
-          <span class="metric-val bidi-ltr" id="linearVal">1,024</span>
-          <div class="bar-track"><div class="bar-fill bar-linear" id="linearBar" style="width:100%"></div></div>
-        </div>
-        <div class="metric-card highlight">
-          <span class="metric-label">جست‌وجوی دودویی (<span class="bidi-ltr"><code>O(log n)</code></span>)</span>
-          <span class="metric-val bidi-ltr" id="binaryVal">11</span>
-          <div class="bar-track"><div class="bar-fill bar-binary" id="binaryBar" style="width:6%"></div></div>
-        </div>
-      </div>
-
-      <p class="subtitle" id="ratioNote">با این اندازه داده، جست‌وجوی دودویی حدود <strong>۹۳ برابر</strong> کمتر بررسی انجام می‌دهد.</p>
-    </section>
-
-    <section class="panel" id="panel-step" role="tabpanel" hidden>
-      <div class="stepper-card">
-        <div class="subtitle">هدف جست‌وجو: <span class="bidi-ltr"><code>target = 23</code></span> در آرایه‌ی مرتب زیر</div>
-        <div class="array-strip" id="arrayStrip"></div>
-        <p id="stepCaption" style="margin:0.4rem 0 0;font-weight:700;"></p>
-      </div>
-      <div class="stepper-actions">
-        <button class="pill-btn" id="prevStep" type="button">گام قبل</button>
-        <span class="value-bubble bidi-ltr" id="stepCounter">1 / 3</span>
-        <button class="pill-btn" id="nextStep" type="button">گام بعد</button>
-      </div>
-    </section>
-
-    <section class="panel" id="panel-check" role="tabpanel" hidden>
-      <p style="margin:0;font-weight:700;">اگر اندازه یک آرایه‌ی مرتب را از <span class="bidi-ltr"><code>1,024</code></span> به <span class="bidi-ltr"><code>2,048</code></span> (دو برابر) برسانیم، حداکثر تعداد گام‌های جست‌وجوی دودویی چقدر بیشتر می‌شود؟</p>
-      <div class="quiz-options">
-        <button class="choice-btn" data-ok="false" type="button">الف) دو برابر می‌شود</button>
-        <button class="choice-btn" data-ok="true" type="button">ب) فقط ۱ گام اضافه می‌شود</button>
-        <button class="choice-btn" data-ok="false" type="button">ج) حدود ۱۰ گام اضافه می‌شود</button>
-      </div>
-      <div class="feedback-box" id="quizFeedback" role="status"></div>
-    </section>
+    <footer class="widget-footer">
+      <span data-grounding="MODEL_GENERATED">حداکثر تعداد مقایسه‌ها در جست‌وجوی دودویی <math dir="ltr"><mo>⌊</mo><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>⌋</mo><mo>+</mo><mn>1</mn></math></span>
+      <button class="tool-btn" id="hintBtn" type="button">فرمول و شهود ریاضی</button>
+    </footer>
   </main>
+
+  <dialog class="m3-dialog" id="hintDialog">
+    <h2 style="margin:0 0 0.5rem;font-size:1.15rem;">شهود ریاضی</h2>
+    <p class="lead" style="color:var(--md-sys-color-on-surface);">
+      در هر گام، عنصر میانی را با عدد هدف مقایسه می‌کنیم. اگر برابر نباشند، حداکثر نصف عناصر برای جست‌وجو باقی می‌مانند. در بدترین حالت، آخرین عنصر هم یک مقایسه لازم دارد.
+    </p>
+    <math dir="ltr" display="block"><mo>⌊</mo><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mo>(</mo><mn id="formulaN">1024</mn><mo>)</mo><mo>⌋</mo><mo>+</mo><mn>1</mn><mo>=</mo><mn id="formulaSteps">11</mn></math>
+    <div style="display:flex;justify-content:flex-end;margin-top:1.1rem;">
+      <button class="tool-btn" id="closeHint" type="button">بستن</button>
+    </div>
+  </dialog>
+
+  <dialog class="m3-dialog" id="checkDialog">
+    <h2 style="margin:0 0 0.5rem;font-size:1.15rem;">آزمون کوتاه درک</h2>
+    <p style="margin:0;font-weight:600;max-width:60ch;">
+      اگر اندازهٔ یک آرایهٔ مرتب از <span class="bidi-ltr num"><code>1,024</code></span> به <span class="bidi-ltr num"><code>2,048</code></span> (دو برابر) برسد، حداکثر تعداد گام‌های جست‌وجوی دودویی چقدر اضافه می‌شود؟
+    </p>
+    <div class="quiz-options">
+      <button class="choice-btn" data-ok="false" type="button">دو برابر می‌شود</button>
+      <button class="choice-btn" data-ok="true" type="button">فقط ۱ گام اضافه می‌شود</button>
+      <button class="choice-btn" data-ok="false" type="button">حدود ۱۰ گام اضافه می‌شود</button>
+    </div>
+    <div class="feedback-box" id="quizFeedback" role="status"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+      <button class="tool-btn" id="closeCheck" type="button">بستن</button>
+    </div>
+  </dialog>
 
   <script>
     const root = document.documentElement;
@@ -536,6 +888,14 @@
       themeToggle.textContent = dark ? "حالت تاریک" : "حالت روشن";
     });
 
+    const settingsBtn = document.getElementById("settingsBtn");
+    const settingsMenu = document.getElementById("settingsMenu");
+    settingsBtn.addEventListener("click", () => {
+      const open = !settingsMenu.hidden;
+      settingsMenu.hidden = open;
+      settingsBtn.setAttribute("aria-expanded", String(!open));
+    });
+
     document.querySelectorAll(".palette-dot").forEach((btn) => {
       btn.addEventListener("click", () => {
         root.setAttribute("data-palette", btn.dataset.pal);
@@ -543,50 +903,119 @@
       });
     });
 
-    const tabs = document.querySelectorAll(".seg-btn");
-    const panels = {
-      explore: document.getElementById("panel-explore"),
-      step: document.getElementById("panel-step"),
-      check: document.getElementById("panel-check"),
-    };
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-        Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== tab.dataset.tab; });
-      });
+    const contrastToggle = document.getElementById("contrastToggle");
+    contrastToggle.addEventListener("click", () => {
+      const high = root.getAttribute("data-contrast") === "high";
+      root.setAttribute("data-contrast", high ? "standard" : "high");
+      contrastToggle.setAttribute("aria-pressed", String(!high));
     });
+
+    const hintDialog = document.getElementById("hintDialog");
+    document.getElementById("hintBtn").addEventListener("click", () => hintDialog.showModal());
+    document.getElementById("closeHint").addEventListener("click", () => hintDialog.close());
+
+    const checkDialog = document.getElementById("checkDialog");
+    document.getElementById("checkBtn").addEventListener("click", () => checkDialog.showModal());
+    document.getElementById("closeCheck").addEventListener("click", () => checkDialog.close());
 
     const nSlider = document.getElementById("nSlider");
     const nBubble = document.getElementById("nBubble");
     const linearVal = document.getElementById("linearVal");
     const binaryVal = document.getElementById("binaryVal");
-    const binaryBar = document.getElementById("binaryBar");
     const ratioNote = document.getElementById("ratioNote");
+    const savePct = document.getElementById("savePct");
+    const saveWavy = document.getElementById("saveWavy");
+    const axisMaxLabel = document.getElementById("axisMaxLabel");
+    const linearPath = document.getElementById("linearPath");
+    const binaryPath = document.getElementById("binaryPath");
+    const cursorLine = document.getElementById("cursorLine");
+    const linearDot = document.getElementById("linearDot");
+    const binaryDot = document.getElementById("binaryDot");
+
+    const drawCurve = (maxExp) => {
+      const x0 = 42, x1 = 398, y0 = 186, y1 = 30;
+      const nMax = 2 ** maxExp;
+      const linPts = [];
+      const binPts = [];
+      const samples = 24;
+      for (let i = 0; i <= samples; i++) {
+        const t = i / samples;
+        const n = Math.max(2, 2 + (nMax - 2) * t);
+        const x = x0 + (x1 - x0) * t;
+        const yLin = y0 - (n / nMax) * (y0 - y1);
+        const bSteps = Math.floor(Math.log2(n)) + 1;
+        const yBin = y0 - (bSteps / nMax) * (y0 - y1);
+        linPts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${yLin.toFixed(1)}`);
+        binPts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${yBin.toFixed(1)}`);
+      }
+      linearPath.setAttribute("d", linPts.join(" "));
+      binaryPath.setAttribute("d", binPts.join(" "));
+      const curX = x1;
+      const curBinY = y0 - ((maxExp + 1) / nMax) * (y0 - y1);
+      cursorLine.setAttribute("x1", String(curX));
+      cursorLine.setAttribute("x2", String(curX));
+      linearDot.setAttribute("cx", String(curX));
+      linearDot.setAttribute("cy", String(y1));
+      binaryDot.setAttribute("cx", String(curX));
+      binaryDot.setAttribute("cy", curBinY.toFixed(1));
+      axisMaxLabel.textContent = `n = ${nMax.toLocaleString("en-US")}`;
+    };
+
     const updateExplorer = () => {
       const exp = Number(nSlider.value);
       const n = 2 ** exp;
       const binSteps = exp + 1;
+      const pctTrack = ((exp - 1) / 15) * 100;
+      nSlider.style.setProperty("--pct", `${pctTrack.toFixed(1)}%`);
       nBubble.textContent = n.toLocaleString("en-US");
       linearVal.textContent = n.toLocaleString("en-US");
       binaryVal.textContent = String(binSteps);
-      const pct = Math.max(4, Math.min(100, (binSteps / n) * 100));
-      binaryBar.style.width = `${pct.toFixed(1)}%`;
-      const ratio = Math.max(1, Math.round(n / binSteps)).toLocaleString("fa-IR");
-      ratioNote.innerHTML = `با این اندازه داده، جست‌وجوی دودویی حدود <strong>${ratio} برابر</strong> کمتر بررسی انجام می‌دهد.`;
+      document.getElementById("formulaN").textContent = String(n);
+      document.getElementById("formulaSteps").textContent = String(binSteps);
+      const ratio = Math.max(1, n / binSteps);
+      const ratioStr = ratio >= 10 ? Math.round(ratio).toLocaleString("en-US") : ratio.toFixed(1);
+      const saved = Math.max(0, Math.min(99.9, ((n - binSteps) / n) * 100));
+      ratioNote.innerHTML = `حدود <strong class="bidi-ltr num">${ratioStr}x</strong> مقایسهٔ کمتر`;
+      savePct.textContent = `${saved.toFixed(1)}%`;
+      saveWavy.style.setProperty("--progress", `${Math.max(8, saved).toFixed(1)}%`);
+      saveWavy.setAttribute("aria-valuenow", String(Math.round(saved)));
+      drawCurve(exp);
     };
     nSlider.addEventListener("input", updateExplorer);
+
+    document.getElementById("doubleBtn").addEventListener("click", () => {
+      nSlider.value = String(Math.min(16, Number(nSlider.value) + 1));
+      updateExplorer();
+    });
+
+    const presetBtn = document.getElementById("presetBtn");
+    const presetMenu = document.getElementById("presetMenu");
+    presetBtn.addEventListener("click", () => {
+      const open = !presetMenu.hidden;
+      presetMenu.hidden = open;
+      presetBtn.setAttribute("aria-expanded", String(!open));
+    });
+    presetMenu.querySelectorAll("[data-exp]").forEach((item) => {
+      item.addEventListener("click", () => {
+        nSlider.value = item.dataset.exp;
+        updateExplorer();
+        presetMenu.hidden = true;
+        presetBtn.setAttribute("aria-expanded", "false");
+      });
+    });
     updateExplorer();
 
     const arr = [2, 5, 8, 12, 16, 23, 38, 56, 72];
     const steps = [
-      { lo: 0, hi: 8, mid: 4, found: false, text: "گام ۱: mid=4 مقدار 16 است که از 23 کوچک‌تر است؛ پس نیمه‌ی چپ حذف می‌شود." },
-      { lo: 5, hi: 8, mid: 6, found: false, text: "گام ۲: در بازه‌ی [5..8]، mid=6 مقدار 38 است که از 23 بزرگ‌تر است؛ نیمه‌ی راست حذف می‌شود." },
-      { lo: 5, hi: 5, mid: 5, found: true, text: "گام ۳: mid=5 دقیقاً برابر 23 است — هدف پیدا شد!" },
+      { lo: 0, hi: 8, mid: 4, found: false, text: "گام اول: عنصر میانی (اندیس 4، مقدار 16) از 23 کوچک‌تر است؛ نیمهٔ چپ حذف می‌شود." },
+      { lo: 5, hi: 8, mid: 6, found: false, text: "گام دوم: در بازهٔ [5..8]، عنصر میانی (اندیس 6، مقدار 38) از 23 بزرگ‌تر است؛ نیمهٔ راست حذف می‌شود." },
+      { lo: 5, hi: 5, mid: 5, found: true, text: "گام سوم: عنصر میانی (اندیس 5) دقیقاً برابر 23 است و جست‌وجو پایان می‌یابد." },
     ];
     let stepIdx = 0;
     const arrayStrip = document.getElementById("arrayStrip");
     const stepCaption = document.getElementById("stepCaption");
     const stepCounter = document.getElementById("stepCounter");
+
     const renderStep = () => {
       const s = steps[stepIdx];
       arrayStrip.innerHTML = arr.map((val, idx) => {
@@ -598,14 +1027,9 @@
       stepCaption.textContent = s.text;
       stepCounter.textContent = `${stepIdx + 1} / ${steps.length}`;
     };
-    document.getElementById("prevStep").addEventListener("click", () => {
-      stepIdx = (stepIdx - 1 + steps.length) % steps.length;
-      renderStep();
-    });
-    document.getElementById("nextStep").addEventListener("click", () => {
-      stepIdx = (stepIdx + 1) % steps.length;
-      renderStep();
-    });
+    document.getElementById("prevStep").addEventListener("click", () => { stepIdx = (stepIdx - 1 + steps.length) % steps.length; renderStep(); });
+    document.getElementById("resetStep").addEventListener("click", () => { stepIdx = 0; renderStep(); });
+    document.getElementById("nextStep").addEventListener("click", () => { stepIdx = (stepIdx + 1) % steps.length; renderStep(); });
     renderStep();
 
     const feedback = document.getElementById("quizFeedback");
@@ -614,10 +1038,124 @@
         const ok = btn.dataset.ok === "true";
         feedback.className = `feedback-box ${ok ? "ok" : "bad"}`;
         feedback.textContent = ok
-          ? "آفرین! چون در هر گام بازه نصف می‌شود، دو برابر شدن n فقط ۱ گام جدید اضافه می‌کند (DERIVED از تعریف لگاریتم در مبنای ۲)."
-          : "دوباره بررسی کنید: در جست‌وجوی دودویی اولین مقایسه بازه‌ی 2048تایی را بلافاصله به 1024تایی تبدیل می‌کند!";
+          ? "درست است: چون اولین مقایسه بازهٔ 2,048 تایی را نصف می‌کند و به 1,024 می‌رساند، تنها ۱ گام اضافه می‌شود."
+          : "دوباره بررسی کنید: در جست‌وجوی دودویی هر مقایسه اندازهٔ بازه را نصف می‌کند، پس دو برابر شدن n فقط یک گام جدید می‌خواهد.";
       });
     });
+
+    document.addEventListener("click", (e) => {
+      if (!settingsBtn.contains(e.target) && !settingsMenu.contains(e.target)) {
+        settingsMenu.hidden = true;
+        settingsBtn.setAttribute("aria-expanded", "false");
+      }
+      if (!presetBtn.contains(e.target) && !presetMenu.contains(e.target)) {
+        presetMenu.hidden = true;
+        presetBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+  <script>
+const spring = {
+  fastSpatial: { type: 'spring', stiffness: 800, damping: 33.94, mass: 1 },
+  defaultSpatial: { type: 'spring', stiffness: 380, damping: 31.19, mass: 1 },
+  slowSpatial: { type: 'spring', stiffness: 200, damping: 22.63, mass: 1 },
+  fastEffects: { type: 'spring', stiffness: 3800, damping: 123.29, mass: 1 },
+  defaultEffects: { type: 'spring', stiffness: 1600, damping: 80.00, mass: 1 },
+  slowEffects: { type: 'spring', stiffness: 800, damping: 56.57, mass: 1 },
+};
+
+// Exact unit-mass step. Retargeting changes the goal without resetting velocity.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+function drive(initial, token, paint) {
+  let value = initial, goal = initial, velocity = 0, frame, last;
+  const decay = token.damping / 2;
+  const frequency = Math.sqrt(Math.max(0, token.stiffness - decay ** 2));
+  function tick(now) {
+    const dt = Math.max(0, now - last) / 1000;
+    last = now;
+    const x = value - goal;
+    const c = Math.cos(frequency * dt);
+    const s = frequency ? Math.sin(frequency * dt) / frequency : dt;
+    const envelope = Math.exp(-decay * dt);
+    value = goal + envelope * (x * c + (velocity + decay * x) * s);
+    velocity = envelope * (velocity * c - (decay * velocity + token.stiffness * x) * s);
+    if (reduced.matches || (!frequency && x * (value - goal) <= 0) ||
+        Math.max(Math.abs(value - goal), Math.abs(velocity)) < 0.001) {
+      value = goal;
+      velocity = frame = 0;
+    } else frame = requestAnimationFrame(tick);
+    paint(value);
+  }
+  return next => {
+    if (next === goal) return;
+    goal = next;
+    if (!frame) tick(last = performance.now());
+  };
+}
+
+const pressures = new WeakMap();
+document.querySelectorAll('.btn,.icon-btn,.tool-btn,.choice-btn,.m3-btn-group__item,.m3-split__lead,.m3-split__trail').forEach(button => {
+  const group = button.closest('.m3-btn-group');
+  const toggle = button.hasAttribute('aria-pressed');
+  const style = getComputedStyle(button);
+  const radius = () => {
+    const square = button.dataset.shape === 'square';
+    const selected = button.getAttribute('aria-pressed') === 'true';
+    return square !== selected ? parseFloat(style.getPropertyValue('--square')) : parseFloat(style.getPropertyValue("--height")) / 2;
+  };
+  const corner = drive(radius(), toggle ? spring.fastSpatial : spring.defaultEffects,
+    value => button.style.borderRadius = value + 'px');
+  const grow = group && drive(0, spring.fastSpatial, progress => {
+    const count = group.children.length;
+    if (count < 2) return;
+    pressures.set(button, progress);
+    const total = Array.from(group.children).reduce((sum, item) => sum + (pressures.get(item) || 0), 0);
+    for (const item of group.children) {
+      const own = pressures.get(item) || 0;
+      item.style.flexGrow = 1 + 0.15 * (own - (total - own) / (count - 1));
+    }
+  });
+  let pressed = false;
+  function update(down) {
+    pressed = down;
+    corner(down ? parseFloat(style.getPropertyValue('--pressed')) : radius());
+    if (grow) grow(Number(down));
+  }
+  button.addEventListener('pointerdown', event => {
+    if (event.button || button.disabled) return;
+    button.setPointerCapture(event.pointerId);
+    update(true);
+  });
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    button.addEventListener(event, () => update(false));
+  }
+  button.addEventListener('blur', () => update(false));
+  for (const type of ['keydown', 'keyup']) button.addEventListener(type, event => {
+    if ([' ', 'Enter'].includes(event.key)) update(type === 'keydown');
+  });
+  if (toggle) new MutationObserver(() => update(pressed)).observe(button, {attributeFilter: ['aria-pressed']});
+});
+
+document.querySelectorAll('.m3-switch').forEach(control => {
+  const thumb = control.querySelector('.m3-switch__thumb');
+  const checked = () => Number(control.getAttribute('aria-checked') === 'true');
+  const move = drive(checked(), spring.fastSpatial, progress => {
+    const size = 16 + 8 * progress;
+    const icon = thumb.querySelector('svg');
+    if (icon) icon.style.transform = 'scale(' + (0.5 + progress / 2) + ')';
+    thumb.style.width = thumb.style.height = size + 'px';
+    const direction = control.matches(':dir(rtl)') ? -1 : 1;
+    thumb.style.transform = 'translateX(' + direction * 16 * progress + 'px)';
+  });
+  new MutationObserver(() => move(checked())).observe(control, {attributeFilter: ['aria-checked']});
+});
+
+document.querySelectorAll('.filter-chip,.m3-chip[aria-pressed]').forEach(chip => {
+  const selected = () => chip.getAttribute('aria-pressed') === 'true';
+  const radius = () => selected() ? chip.offsetHeight / 2 : 8;
+  const corner = drive(radius(), spring.fastSpatial, value => chip.style.borderRadius = value + 'px');
+  new MutationObserver(() => corner(radius())).observe(chip, {attributeFilter: ['aria-pressed']});
+});
   </script>
 </body>
 </html>

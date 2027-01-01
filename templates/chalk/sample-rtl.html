@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-template="chalk" data-palette="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کار و گرما در گازها</title>
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">رفتن به متن</a>
+  <main class="doc-shell" id="main-content" tabindex="-1">
+    <nav class="languages" aria-live="polite" aria-label="زبان">
+      <a href="sample-ltr.html" lang="en" dir="ltr">English</a>
+    </nav>
+    <article class="sheet">
+      <header class="running"><span>ترمودینامیک</span><span>قانون اول</span></header>
+      <h1>کار و گرما در گازها</h1>
+      <div class="paired">
+        <p>گاز در یک سیلندر ۵۰۰ ژول گرما می‌گیرد و با حرکت دادن پیستون ۱۸۰ ژول کار انجام می‌دهد. انرژی درونی گاز چقدر تغییر می‌کند؟</p>
+        <figure>
+          <svg class="diag-canvas" viewBox="0 0 330 160" role="img" aria-labelledby="cylinder-title cylinder-desc">
+            <title id="cylinder-title">تراز انرژی سیلندر</title>
+            <desc id="cylinder-desc">۵۰۰ ژول گرما از چپ وارد گاز می‌شود. پیستون به راست می‌رود و ۱۸۰ ژول کار انجام می‌شود.</desc>
+            <path class="diag-edge-primary" d="M276 34H50V144H276"/>
+            <path class="diag-edge" d="M50 29H276M50 149H276M226 82H307V96H226"/>
+            <path class="diag-edge-dashed" d="M159 35V143"/>
+            <path class="diag-node" d="M210 35H226V143H210Z"/>
+            <path class="diag-edge" d="M210 55l16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16"/>
+            <path class="diag-arrow" d="M8 89H100m-11-7 11 7-11 7M237 65H320m-11-7 11 7-11 7"/>
+            <text class="diag-title" x="44" y="20">Q = 500 J</text>
+            <text class="diag-title" x="228" y="20">W = 180 J</text>
+            <text class="diag-label" x="106" y="125">∆U</text>
+          </svg>
+        </figure>
+      </div>
+      <p class="callout-note"><strong class="callout-title">قرارداد علامت</strong> مرز دستگاه را دور گاز می‌کشیم. گرمایی که وارد گاز می‌شود (<bdi dir="ltr">Q</bdi>) و کاری که گاز انجام می‌دهد (<bdi dir="ltr">W</bdi>) هر دو مثبت‌اند.</p>
+      <section class="solution callout-example">
+        <h3>تراز انرژی</h3>
+        <dl>
+          <div class="step">
+            <dt>برای دستگاه بسته، قانون اول را می‌نویسیم.</dt>
+            <dd dir="ltr">∆U = Q − W</dd>
+          </div>
+          <div class="step">
+            <dt>گرمای ورودی و کار خروجی را با یک واحد می‌نویسیم.</dt>
+            <dd dir="ltr">Q = +500 J &nbsp; &nbsp; W = +180 J</dd>
+          </div>
+          <div class="step">
+            <dt>کار گاز را از گرمای ورودی کم می‌کنیم.</dt>
+            <dd dir="ltr">∆U = 500 J − 180 J</dd>
+          </div>
+          <div class="step result">
+            <dt>انرژی درونی گاز افزایش می‌یابد.</dt>
+            <dd dir="ltr">∆U = +320 J</dd>
+          </div>
+        </dl>
+      </section>
+      <p class="callout-warning"><strong class="callout-title">خطای رایج</strong> در قانون اول، علامت منفی از قبل جلوی <bdi dir="ltr">W</bdi> آمده است. اگر کار خروجی را منفی بنویسیم، به‌اشتباه ۱۸۰ ژول به گرمای ورودی اضافه می‌کنیم.</p>
+      <section class="exercise">
+        <h3>اگر پیستون به داخل حرکت کند چه می‌شود؟</h3>
+        <p>این بار گاز همچنان ۵۰۰ ژول گرما می‌گیرد، اما پیستون ۱۸۰ ژول کار روی آن انجام می‌دهد. علامت کار و تغییر انرژی درونی را به دست آورید.</p>
+        <div class="answer-box" aria-hidden="true"></div>
+      </section>
+    </article>
+    <article class="sheet">
+      <header class="running"><span>ترمودینامیک</span><span>انبساط هم‌دما</span></header>
+      <h2>چرا دمای گاز ثابت می‌ماند؟</h2>
+      <p>یک مول گاز آرمانی در دمای ثابت ۳۰۰ کلوین، به‌طور برگشت‌پذیر از ۲ به ۶ لیتر منبسط می‌شود. برای ثابت ماندن دما چقدر گرما باید وارد گاز شود؟</p>
+      <div class="paired">
+        <div>
+          <h3>مساحت زیر منحنی</h3>
+          <p>با جلو رفتن پیستون، فشار کاهش می‌یابد. مساحت زیر منحنی بین دو حجم، کار انجام‌شده توسط گاز را نشان می‌دهد.</p>
+        </div>
+        <figure>
+          <svg class="diag-canvas" viewBox="0 0 330 218" role="img" aria-labelledby="pv-title pv-desc">
+            <title id="pv-title">انبساط هم‌دما</title>
+            <desc id="pv-desc">با افزایش حجم از دو به شش لیتر، فشار از ۱۲٫۵ به ۴٫۲ بار می‌رسد.</desc>
+            <path class="diag-edge" d="M48 12V178H321M43 36H48M43 131H48M130 178v5M294 178v5"/>
+            <path class="diag-edge-dashed" d="M48 36H130V178M48 131H294V178"/>
+            <path class="diag-edge-primary" d="M130 36L134.1 42.8 L138.2 48.9 L142.3 54.5 L146.4 59.7 L150.5 64.4 L154.6 68.8 L158.7 72.8 L162.8 76.6 L166.9 80.1 L171.0 83.3 L175.1 86.4 L179.2 89.2 L183.3 91.9 L187.4 94.5 L191.5 96.9 L195.6 99.1 L199.7 101.2 L203.8 103.3 L207.9 105.2 L212.0 107.0 L216.1 108.7 L220.2 110.4 L224.3 112.0 L228.4 113.5 L232.5 114.9 L236.6 116.3 L240.7 117.6 L244.8 118.8 L248.9 120.0 L253.0 121.2 L257.1 122.3 L261.2 123.4 L265.3 124.4 L269.4 125.4 L273.5 126.4 L277.6 127.3 L281.7 128.2 L285.8 129.0 L289.9 129.9 L294.0 130.7"/>
+            <path class="diag-arrow" d="M194 90L201 102L187 104"/>
+            <circle class="diag-node" cx="130" cy="36" r="4"/>
+            <circle class="diag-node" cx="294" cy="131" r="4"/>
+            <g class="diag-label">
+              <text x="58" y="17">P (bar)</text>
+              <text x="247" y="213">V (L)</text>
+              <text x="36" y="42" text-anchor="end">12.5</text>
+              <text x="36" y="137" text-anchor="end">4.2</text>
+              <text x="130" y="201" text-anchor="middle">2</text>
+              <text x="294" y="201" text-anchor="middle">6</text>
+              <text x="215" y="66">T = 300 K</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <section class="solution callout-example">
+        <h3>محاسبهٔ کار و گرما</h3>
+        <dl>
+          <div class="step">
+            <dt>انرژی درونی گاز آرمانی فقط به دما بستگی دارد.</dt>
+            <dd dir="ltr">∆T = 0 &nbsp; &nbsp; ∆U = 0</dd>
+          </div>
+          <div class="step">
+            <dt>برای انبساط هم‌دما و برگشت‌پذیر، فشار را برحسب حجم می‌نویسیم.</dt>
+            <dd dir="ltr">P = nRT / V</dd>
+          </div>
+          <div class="step">
+            <dt>فشار را از حجم اولیه تا حجم نهایی انتگرال می‌گیریم.</dt>
+            <dd dir="ltr">W = nRT ln(V<sub>2</sub> / V<sub>1</sub>)</dd>
+          </div>
+          <div class="step">
+            <dt>حجم سه برابر شده است.</dt>
+            <dd dir="ltr">W = 1 × 8.314 × 300 × ln(3) J</dd>
+          </div>
+          <div class="step result">
+            <dt>گرمای ورودی کار گاز را جبران می‌کند.</dt>
+            <dd dir="ltr">Q = W ≈ +2.74 kJ</dd>
+          </div>
+        </dl>
+      </section>
+      <p class="callout-tip"><strong class="callout-title">وارسی واحدها</strong> در نسبت دو حجم، لیتر حذف می‌شود. با <bdi dir="ltr">R = 8.314 J/(mol·K)</bdi> کار برحسب ژول به دست می‌آید.</p>
+    </article>
+    <article class="sheet">
+      <header class="running"><span>ترمودینامیک</span><span>تراکم هم‌دما</span></header>
+      <h2>اگر مسیر را برگردانیم چه می‌شود؟</h2>
+      <p>همان یک مول گاز آرمانی را در دمای ۳۰۰ کلوین از ۶ به ۲ لیتر برگردانید. اگر پیستون دقیقاً مسیر قبل را طی کند، کار و گرما چه علامتی خواهند داشت؟</p>
+      <section class="exercise">
+        <h3>پیش‌بینی پیش از محاسبه</h3>
+        <p>بدون محاسبهٔ دوبارهٔ لگاریتم، کار خالص چرخه را از روی نمودار توجیه کنید.</p>
+        <div class="answer-box" aria-hidden="true"></div>
+      </section>
+      <h3>رفت و برگشت روی یک منحنی</h3>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="تراز انرژی چرخه">
+        <table>
+          <thead><tr><th scope="col">فرایند</th><th scope="col">حجم (لیتر)</th><th scope="col"><bdi dir="ltr">W (kJ)</bdi></th><th scope="col"><bdi dir="ltr">Q (kJ)</bdi></th><th scope="col"><bdi dir="ltr">∆U (kJ)</bdi></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">انبساط</th><td><bdi dir="ltr">2 → 6</bdi></td><td><bdi dir="ltr">+2.74</bdi></td><td><bdi dir="ltr">+2.74</bdi></td><td>0</td></tr>
+            <tr><th scope="row">تراکم</th><td><bdi dir="ltr">6 → 2</bdi></td><td><bdi dir="ltr">−2.74</bdi></td><td><bdi dir="ltr">−2.74</bdi></td><td>0</td></tr>
+            <tr><th scope="row">چرخه</th><td><bdi dir="ltr">2 → 6 → 2</bdi></td><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>در تراکم، پیستون روی گاز کار می‌کند و گاز گرما پس می‌دهد. چون دو مسیر بر هم منطبق‌اند و جهت عکس دارند، کار خالص صفر است.</p>
+      <h3>کنترل عددی با پایتون</h3>
+      <pre dir="ltr"><code>from math import log
+work = 8.314 * 300 * log(2 / 6)
+print(round(work / 1000, 2))  # −2.74 kJ</code></pre>
+      <aside class="callout-summary">
+        <h3>پاسخ تمرین برگ اول</h3>
+        <p>پیستون روی گاز کار می‌کند، پس <bdi dir="ltr">W = −180 J</bdi>.</p>
+        <div class="callout-formula"><p dir="ltr">∆U = 500 J − (−180 J) = +680 J</p></div>
+      </aside>
+    </article>
+  </main>
+</body>
+</html>

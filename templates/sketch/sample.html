@@ -1,259 +1,228 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr" data-template="sketch" data-palette="cobalt">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assigning R/S stereocenters and spotting meso isomers — sketch</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Outfit:wght@500;600;700&family=Space+Mono:wght@400;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./template.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Engineering drawing · Sketch</title>
+  <link rel="stylesheet" href="template.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <nav class="doc-toolbar no-print" aria-label="Workbook controls">
-    <div class="toolbar-brand">CHEM 241 · WB-04 · ENGINEERING PAD</div>
-    <div class="toolbar-actions">
-      <button type="button" class="btn" id="dir-toggle" aria-pressed="false">
-        <span id="dir-label">Direction: LTR</span>
-      </button>
-      <span id="dirStatus" class="sr-only" aria-live="polite"></span>
-      <button type="button" class="btn btn-primary" id="print-btn">Print / PDF</button>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="doc-toolbar" aria-label="Sheet controls">
+  <a href="sample-rtl.html" lang="fa">فارسی</a>
+  <a href="style-guide-ltr.html">Guide</a>
+  <select aria-label="Palette" id="paletteSelect"><option value="cobalt">Cobalt</option><option value="sky">Sky</option><option value="matcha">Matcha</option><option value="latte">Latte</option><option value="berry">Berry</option><option value="coral">Coral</option></select>
+  <button type="button" onclick="window.print()">Print</button>
+  <span aria-live="polite" class="sr-only"></span>
+</nav>
+<main id="main-content" tabindex="-1" class="workbook">
+<section class="sheet">
+<header class="sheet-head">
+  <div class="title-block"><span>Engineering drawing</span><span>Sheet 1</span></div>
+  <h1>Drawing a drilled plate</h1>
+  <div class="instructions">
+    <p>Use the lower left corner as the origin. Reflect the first hole across the vertical centreline to locate the second.</p>
+    <aside>Plate size<bdi dir="ltr">80 × 50 mm</bdi></aside>
+  </div>
+</header>
+<figure class="drawing-field">
+<svg class="diag-drawing" role="img" viewBox="0 0 170 130">
+  <title>Plate dimensions</title>
+  <desc>The origin is the lower left corner. Hole A lies 20 mm from the left and 25 mm from the bottom.</desc>
+  <defs>
+    <marker id="head1" viewBox="0 0 3 1" markerWidth="3" markerHeight="1" refX="3" refY=".5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path class="tip" d="M0 0L3 .5L0 1Z"/>
+    </marker>
+  </defs>
+  <rect x="45" y="40" width="80" height="50"/>
+  <circle cx="65" cy="65" r="5"/>
+  <path class="axis" d="M39 65H131 M65 57V73 M85 34V96"/>
+  <text x="65" y="55">A</text>
+  <g class="measure">
+    <path d="M45 38V22 M125 38V22 M43 40H23 M43 90H23 M127 65H145 M127 90H145"/>
+    <path d="M45 25H125" marker-start="url(#head1)" marker-end="url(#head1)"/>
+    <path d="M26 40V90" marker-start="url(#head1)" marker-end="url(#head1)"/>
+    <path d="M142 65V90" marker-start="url(#head1)" marker-end="url(#head1)"/>
+    <path d="M68.54 61.46L79 51H82" marker-start="url(#head1)"/>
+  </g>
+  <text x="85" y="23">80</text>
+  <text transform="translate(24 65) rotate(-90)">50</text>
+  <text transform="translate(140 77.5) rotate(-90)">25</text>
+  <text x="78" y="49">Ø10</text>
+  <g class="measure">
+    <path d="M45 95V108 M65 75V108"/>
+    <path d="M45 105H65" marker-start="url(#head1)" marker-end="url(#head1)"/>
+  </g>
+  <text x="55" y="103">20</text>
+  <g class="measure"><circle cx="45" cy="90" r="1.1"/><path d="M41 90h8 M45 86v8"/></g>
+  <text x="41" y="96">O</text>
+</svg>
+</figure>
+<div class="calibration">
+  <span>Check at actual print size</span>
+  <svg viewBox="0 0 50 7" aria-hidden="true">
+    <path class="measure" d="M0 3v4 M0 5H50 M50 3v4 M10 4v2 M20 4v2 M30 4v2 M40 4v2"/>
+    <text x="25" y="3">50 mm</text>
+  </svg>
+</div>
+<div class="details">
+  <div>
+    <h2>Reference dimensions</h2>
+    <table>
+<thead><tr><th scope="col">Feature</th><th scope="col">Millimetres</th></tr></thead>
+<tbody>
+<tr><td>First centre from left</td><td>20</td></tr>
+<tr><td>First centre from base</td><td>25</td></tr>
+<tr><td>Hole diameter</td><td>10</td></tr>
+</tbody>
+</table>
+  </div>
+  <aside><label>Name<input name="student" autocomplete="name"></label>
+  <label>Date<input name="date"></label></aside>
+</div>
+</section>
+<section class="sheet">
+<header class="sheet-head">
+  <div class="title-block"><span>Engineering drawing</span><span>Sheet 2</span></div>
+  <h2>Locate the second centre</h2>
+  <div class="instructions">
+    <p>Draw the outline 16 squares to the right and 10 squares up from the origin. Mark the symmetry axis and draw both holes.</p>
+    <aside>Grid pitch<bdi dir="ltr">5 mm</bdi></aside>
+  </div>
+</header>
+<figure class="drawing-field answer-box answer-box-grid">
+<svg class="diag-drawing" role="img" viewBox="0 0 170 130">
+  <title>Drawing grid</title>
+  <desc>The origin is nine cells from the left and eight from the bottom.</desc>
+  <defs>
+    <pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path class="hatch" d="M0 0H5 M0 0V5" style="stroke-width:.36"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="170" height="130" stroke="none" fill="url(#grid)"/>
+  <g class="measure"><circle cx="45" cy="90" r="1.1"/><path d="M41 90h8 M45 86v8"/></g>
+  <text x="41" y="96">O</text>
+</svg>
+</figure>
+<div class="calibration">
+  <span>Check at actual print size</span>
+  <svg viewBox="0 0 50 7" aria-hidden="true">
+    <path class="measure" d="M0 3v4 M0 5H50 M50 3v4 M10 4v2 M20 4v2 M30 4v2 M40 4v2"/>
+    <text x="25" y="3">50 mm</text>
+  </svg>
+</div>
+<div class="details">
+  <div>
+    <h3>Record both centres</h3>
+    <div class="answer-box answer-box-sm">
+      <textarea dir="ltr" aria-label="Coordinates of both centres" rows="2" placeholder="A = (x, y)   B = (x, y)"></textarea>
     </div>
-  </nav>
+  </div>
+  <aside>Measure in millimetres from the left edge first, then from the base.</aside>
+</div>
+</section>
+<section class="sheet">
+<header class="sheet-head">
+  <div class="title-block"><span>Engineering drawing</span><span>Sheet 3</span></div>
+  <h2>Draw without the grid</h2>
+  <div class="instructions">
+    <p>Transfer the dimensions from sheet 1 with a ruler. Use a compass for the holes. Dimension their diameter and centre spacing.</p>
+    <aside>Drawing scale<bdi dir="ltr">1:1</bdi></aside>
+  </div>
+</header>
+<figure class="drawing-field answer-box answer-box-blank">
+<svg class="diag-drawing" role="img" viewBox="0 0 170 130">
+  <title>Plain drawing field</title>
+  <desc>A cross inside a circle locates the origin.</desc>
 
-  <main id="main-content" class="doc-shell" tabindex="-1">
-    <header class="doc-header">
-      <div class="doc-header-main">
-        <div class="doc-meta">
-          <span class="doc-badge">Practice workbook</span>
-          <span>Module 04: Chirality</span>
-          <span>·</span>
-          <span>20 marks · ~25 min</span>
-        </div>
-        <h1 class="doc-title">Assigning R/S stereocenters and spotting meso isomers</h1>
-        <p class="doc-bluf">Locate priority group 4 before reading rotation direction. Three graded problems step through CIP tie-breaking, wedge-hydrogen inversion, and symmetry planes in 2,3-dichlorobutane.</p>
-      </div>
+  <g class="measure"><circle cx="45" cy="90" r="1.1"/><path d="M41 90h8 M45 86v8"/></g>
+  <text x="41" y="96">O</text>
+</svg>
+</figure>
+<div class="calibration">
+  <span>Check at actual print size</span>
+  <svg viewBox="0 0 50 7" aria-hidden="true">
+    <path class="measure" d="M0 3v4 M0 5H50 M50 3v4 M10 4v2 M20 4v2 M30 4v2 M40 4v2"/>
+    <text x="25" y="3">50 mm</text>
+  </svg>
+</div>
+<div class="details">
+  <div>
+    <h3>Before submission</h3>
+    <ul class="task-list"><li><label><input type="checkbox"> The centres lie on one horizontal line.</label></li><li><label><input type="checkbox"> Dimension lines sit outside the plate.</label></li></ul>
+  </div>
+  <aside>Set the compass to the radius of 5 mm.</aside>
+</div>
+</section>
+<section class="sheet">
+<header class="sheet-head">
+  <div class="title-block"><span>Engineering drawing</span><span>Sheet 4</span></div>
+  <h2>Check the drawing</h2>
+  <div class="instructions">
+    <p>Align this sheet with your drawing at the origin. Check that the plate edges and both hole centres coincide.</p>
+    <aside>Second centre<bdi dir="ltr">B = (60, 25)</bdi></aside>
+  </div>
+</header>
+<figure class="drawing-field">
+<svg class="diag-drawing" role="img" viewBox="0 0 170 130">
+  <title>Completed drawing</title>
+  <desc>The centres lie 40 mm apart on one horizontal line.</desc>
+  <defs>
+    <marker id="head4" viewBox="0 0 3 1" markerWidth="3" markerHeight="1" refX="3" refY=".5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path class="tip" d="M0 0L3 .5L0 1Z"/>
+    </marker>
+  </defs>
+  <rect x="45" y="40" width="80" height="50"/>
+  <circle cx="65" cy="65" r="5"/>
+  <path class="axis" d="M39 65H131 M65 57V73 M85 34V96"/>
+  <text x="65" y="55">A</text>
+  <g class="measure">
+    <path d="M45 38V22 M125 38V22 M43 40H23 M43 90H23 M127 65H145 M127 90H145"/>
+    <path d="M45 25H125" marker-start="url(#head4)" marker-end="url(#head4)"/>
+    <path d="M26 40V90" marker-start="url(#head4)" marker-end="url(#head4)"/>
+    <path d="M142 65V90" marker-start="url(#head4)" marker-end="url(#head4)"/>
+    <path d="M68.54 61.46L79 51H82" marker-start="url(#head4)"/>
+  </g>
+  <text x="85" y="23">80</text>
+  <text transform="translate(24 65) rotate(-90)">50</text>
+  <text transform="translate(140 77.5) rotate(-90)">25</text>
+  <text x="78" y="49">Ø10</text>
+  <circle cx="105" cy="65" r="5"/>
+  <path class="axis" d="M105 57V73"/>
+  <text x="105" y="55">B</text>
+  <g class="measure">
+    <path d="M65 75V108 M105 75V108"/>
+    <path d="M65 105H105" marker-start="url(#head4)" marker-end="url(#head4)"/>
+  </g>
+  <text x="85" y="103">40</text>
+  <g class="measure"><circle cx="45" cy="90" r="1.1"/><path d="M41 90h8 M45 86v8"/></g>
+  <text x="41" y="96">O</text>
+</svg>
+</figure>
+<div class="calibration">
+  <span>Check at actual print size</span>
+  <svg viewBox="0 0 50 7" aria-hidden="true">
+    <path class="measure" d="M0 3v4 M0 5H50 M50 3v4 M10 4v2 M20 4v2 M30 4v2 M40 4v2"/>
+    <text x="25" y="3">50 mm</text>
+  </svg>
+</div>
+<div class="details">
+  <div>
+    <h3>Check the symmetry</h3>
+    <p class="formula">x₂ = W − x₁ = 80 − 20 = 60 mm</p>
+    <pre><code>assert x1 + x2 == width</code></pre>
+  </div>
+  <aside>Each hole has 15 mm of clearance to the nearest vertical edge.</aside>
+</div>
+</section>
 
-      <!-- ISO-style corner drawing title block -->
-      <div class="title-block" role="group" aria-label="Engineering drawing title block">
-        <div class="title-block-head">
-          <span>CHEM-241 / WB-04</span>
-          <span>REV 01</span>
-        </div>
-        <div class="title-block-cell title-block-cell--full">
-          <label class="meta-label" for="student-name" data-en="STUDENT" data-fa="نام دانشجو">STUDENT</label>
-          <input class="meta-input" id="student-name" type="text" placeholder="Full name" autocomplete="name">
-        </div>
-        <div class="title-block-cell">
-          <label class="meta-label" for="work-date" data-en="DATE" data-fa="تاریخ">DATE</label>
-          <input class="meta-input" id="work-date" type="text" placeholder="YYYY-MM-DD" inputmode="numeric">
-        </div>
-        <div class="title-block-cell">
-          <label class="meta-label" for="work-score" data-en="MARKS" data-fa="نمره">MARKS</label>
-          <div class="score-pair">
-            <input class="meta-input" id="work-score" type="number" min="0" max="20" placeholder="—" aria-label="Earned marks">
-            <span>/</span>
-            <span class="score-max">20</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <article class="doc-body">
-      <h2><span class="section-index">§01</span><span>Group 4 sets the sign; CIP rules order the rest</span></h2>
-      <p>The <mark>Cahn-Ingold-Prelog (CIP) sequence rules</mark> rank the four substituents on an <code dir="ltr" class="bidi-ltr">sp³</code> chiral carbon from 1 (highest) to 4 (lowest) <span class="source-tag">[Wade &amp; Simek, Ch. 5, p. 192]</span>.</p>
-
-      <div class="callout callout-note">
-        <div class="callout-title"><span class="callout-tag">[CIP RULE]</span><span>Three steps assign every priority</span></div>
-        <ol>
-          <li>Compare atomic numbers (<code>Z</code>) of the atoms bonded directly to the stereocenter (<code>Br &gt; Cl &gt; O &gt; N &gt; C &gt; H</code>).</li>
-          <li>Break ties outward by listing each atom's remaining three neighbors in descending <code>Z</code> order.</li>
-          <li>Expand multiple bonds with phantom atoms: treat <code>C=O</code> as <code>(O, O, ...)</code> and <code>C≡N</code> as <code>(N, N, N)</code>.</li>
-        </ol>
-      </div>
-
-      <div class="callout callout-formula">
-        <div class="callout-title">Orienting rule (group 4 receding on a dash)</div>
-        <div class="formula-expr">1 &rarr; 2 &rarr; 3 clockwise = (R) &nbsp;|&nbsp; counter-clockwise = (S)</div>
-      </div>
-
-      <div class="table-wrap" tabindex="0" role="region" aria-label="CIP priority ranking table">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Substituent</th>
-              <th scope="col">Attached atom</th>
-              <th scope="col" class="num">Z</th>
-              <th scope="col">CIP tie-break list</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><code>-Br</code></td><td>Bromine</td><td class="num">35</td><td>Decided at first atom</td></tr>
-            <tr><td><code>-Cl</code></td><td>Chlorine</td><td class="num">17</td><td>Decided at first atom</td></tr>
-            <tr><td><code>-COOH</code></td><td>Carbon</td><td class="num">6</td><td><code>(O, O, O)</code></td></tr>
-            <tr><td><code>-CH₂CH₃</code></td><td>Carbon</td><td class="num">6</td><td><code>(C, H, H)</code></td></tr>
-            <tr><td><code>-CH₃</code></td><td>Carbon</td><td class="num">6</td><td><code>(H, H, H)</code></td></tr>
-          </tbody>
-        </table>
-        <p class="table-note">Table 1. Common substituents ordered by CIP priority. Source: IUPAC Blue Book (2013), P-92.1.3.</p>
-      </div>
-
-      <div class="callout callout-warning">
-        <div class="callout-title"><span class="callout-tag">[INVERSION TRAP]</span><span>A wedged group 4 flips the apparent label</span></div>
-        <p>When priority 4 (often <code>-H</code>) sits on a solid wedge pointing toward you, trace <code>1 &rarr; 2 &rarr; 3</code> and invert: apparent (R) becomes <strong>(S)</strong>, and apparent (S) becomes <strong>(R)</strong>.</p>
-      </div>
-
-      <h2><span class="section-index">§02</span><span>Three exercises step from single to dual stereocenters</span></h2>
-
-      <!-- Exercise 01: Lined Answer Area (break-inside: avoid keeps Q + Diagram + Pad together) -->
-      <section class="exercise-block" aria-labelledby="ex-1">
-        <h3 id="ex-1">
-          <span class="ex-num">01</span>
-          <span class="ex-title">2-bromobutane with receding hydrogen</span>
-          <span class="ex-meta"><span class="ex-marks">4 marks</span><span class="ex-level">Tier I</span></span>
-        </h3>
-        <p>Inspect stereocenter C2 of <code>CH₃-CH(Br)-CH₂CH₃</code> in Figure 1. Rank all four groups by CIP priority and state the absolute configuration.</p>
-
-        <figure class="mol-figure">
-          <svg width="240" height="156" viewBox="0 0 260 175" role="img" aria-labelledby="sketch-m1-title sketch-m1-desc">
-            <title id="sketch-m1-title">2-bromobutane C2 stereocenter</title>
-            <desc id="sketch-m1-desc">Tetrahedral structure of 2-bromobutane with Br up in-plane, CH2CH3 down-right in-plane, CH3 on a wedge down-left, and H on a dash far left.</desc>
-            <line class="diag-edge" x1="130" y1="88" x2="130" y2="38" style="stroke: var(--diag-text);" stroke-width="2"/>
-            <line class="diag-edge" x1="130" y1="88" x2="182" y2="118" style="stroke: var(--diag-text);" stroke-width="2"/>
-            <polygon points="130,88 86,133 99,142" style="fill: var(--diag-text);"/>
-            <g style="stroke: var(--diag-edge);" stroke-width="1.8" stroke-linecap="round">
-              <line x1="119" y1="90" x2="118" y2="93"/>
-              <line x1="108" y1="92" x2="106" y2="97"/>
-              <line x1="96" y1="94" x2="93" y2="102"/>
-              <line x1="84" y1="96" x2="80" y2="106"/>
-              <line x1="72" y1="97" x2="67" y2="110"/>
-            </g>
-            <circle cx="130" cy="88" r="3" style="fill: var(--diag-primary-stroke);"/>
-            <text class="diag-mono diag-label-accent" x="130" y="27" text-anchor="middle">Br</text>
-            <text class="diag-mono" x="188" y="123" text-anchor="start">CH₂CH₃</text>
-            <text class="diag-mono" x="86" y="159" text-anchor="middle">CH₃</text>
-            <text class="diag-mono diag-sublabel" x="58" y="108" text-anchor="end">H</text>
-            <text class="diag-label diag-label-primary" x="142" y="83">C2*</text>
-          </svg>
-          <figcaption><span class="fig-num">Fig 1.</span> Receding dash on <code>-H</code> allows direct reading of <code>1 &rarr; 2 &rarr; 3</code>. <span class="fig-source">Wade &amp; Simek, 9th ed., Ch. 5.</span></figcaption>
-        </figure>
-
-        <div class="answer-label">
-          <label for="ans-1">Answer pad (lined · 30px pitch)</label>
-          <span>2 lines</span>
-        </div>
-        <div class="answer-box answer-box-sm">
-          <textarea id="ans-1" placeholder="1: ...  2: ...  3: ...  4: ...   Configuration: ( )"></textarea>
-        </div>
-      </section>
-
-      <!-- Exercise 02: 5mm Grid Answer Area for drawing + calculation -->
-      <section class="exercise-block" aria-labelledby="ex-2">
-        <h3 id="ex-2">
-          <span class="ex-num">02</span>
-          <span class="ex-title">L-alanine with a forward-wedged hydrogen</span>
-          <span class="ex-meta"><span class="ex-marks">6 marks</span><span class="ex-level">Tier II</span></span>
-        </h3>
-        <p>Sketch the inverted Newman/wedge-dash view at the <code>α</code>-carbon of L-alanine on the 5mm grid below, break the carbon tie between <code>-COOH</code> and <code>-CH₃</code>, and assign (R) or (S).</p>
-
-        <div class="callout callout-tip">
-          <div class="callout-title"><span class="callout-tag">[HINT]</span><span>Breaking the carbon tie</span></div>
-          <p>The carboxyl carbon of <code>-COOH</code> expands via phantom atoms to <code>(O, O, O)</code>.</p>
-        </div>
-
-        <div class="answer-label">
-          <label for="ans-2">Answer pad (5mm engineering grid · sketch &amp; steps)</label>
-          <span>5mm grid</span>
-        </div>
-        <div class="answer-box answer-box-grid answer-box-md">
-          <textarea id="ans-2" placeholder="Sketch wedge-dash swap and write tie-break justification..."></textarea>
-        </div>
-      </section>
-
-      <!-- Exercise 03: Open Blank Drafting Area for freehand stereoisomer drawing -->
-      <section class="exercise-block" aria-labelledby="ex-3">
-        <h3 id="ex-3">
-          <span class="ex-num">03</span>
-          <span class="ex-title">2,3-dichlorobutane: meso isomer vs. chiral diastereomer</span>
-          <span class="ex-meta"><span class="ex-marks">10 marks</span><span class="ex-level">Tier III</span></span>
-        </h3>
-        <p>Draw both stereoisomers of 2,3-dichlorobutane in the blank drafting frame below, mark the internal mirror plane <code>σ</code> on the achiral <em>meso</em> isomer, and give the full IUPAC name of the chiral enantiomer pair.</p>
-
-        <div class="answer-label">
-          <label for="ans-3">Drafting area (blank · freehand molecular structures)</label>
-          <span>Blank frame</span>
-        </div>
-        <div class="answer-box answer-box-blank answer-box-lg">
-          <textarea id="ans-3" placeholder="Freehand drawing space for Structures A (meso) & B (chiral) + IUPAC name..."></textarea>
-        </div>
-      </section>
-
-      <div class="page-break">
-        <span class="page-break-label">--- Tear / Page break: Answer key begins on next sheet ---</span>
-      </div>
-
-      <h2><span class="section-index">§03</span><span>Answer key: verified configurations and grading notes</span></h2>
-
-      <div class="answer-key-item">
-        <div class="answer-key-head">
-          <span class="answer-key-index">01 · 4 marks</span>
-          <span class="answer-key-verdict">(<em>R</em>)-2-bromobutane</span>
-        </div>
-        <p>CIP ranking: <code>1: -Br (35) &gt; 2: -CH₂CH₃ (C,H,H) &gt; 3: -CH₃ (H,H,H) &gt; 4: -H (1)</code>. With <code>-H</code> dashed, 1 &rarr; 2 &rarr; 3 runs clockwise: <strong>(<em>R</em>)</strong>.</p>
-      </div>
-
-      <div class="answer-key-item">
-        <div class="answer-key-head">
-          <span class="answer-key-index">02 · 6 marks</span>
-          <span class="answer-key-verdict">(<em>S</em>)-alanine (L-alanine)</span>
-        </div>
-        <p>CIP ranking: <code>1: -NH₂ &gt; 2: -COOH (O,O,O) &gt; 3: -CH₃ (H,H,H) &gt; 4: -H</code>. Clockwise trace with wedged <code>-H</code> inverts to <strong>(<em>S</em>)</strong>.</p>
-      </div>
-
-      <div class="answer-key-item">
-        <div class="answer-key-head">
-          <span class="answer-key-index">03 · 10 marks</span>
-          <span class="answer-key-verdict">A: (2<em>S</em>,3<em>R</em>) meso | B: (2<em>S</em>,3<em>S</em>) chiral</span>
-        </div>
-        <p>Mirror plane <code>σ</code> bisects C2–C3 in Structure A (meso). A and B are diastereomers; B's enantiomer is <strong>(2<em>R</em>,3<em>R</em>)-2,3-dichlorobutane</strong>.</p>
-      </div>
-
-      <div class="callout callout-summary">
-        <div class="callout-title"><span class="callout-tag">[NEXT DRILL]</span><span>Where to review next</span></div>
-        <p>If you missed 02, drill wedge-dash swaps on L-serine and L-cysteine. <bdi lang="fa" dir="rtl">ایزومر مزو (<span class="bidi-ltr" dir="ltr">meso</span>) از نظر نوری غیرفعال است.</bdi></p>
-      </div>
-    </article>
-
-    <footer class="doc-footer">
-      <span>CHEM 241 · Workbook 04</span>
-      <span>Lumi sketch · Engineering drawing pad</span>
-    </footer>
-  </main>
-
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const dirBtn = document.getElementById('dir-toggle');
-      const dirLabel = document.getElementById('dir-label');
-      const printBtn = document.getElementById('print-btn');
-      if (dirBtn && dirLabel) {
-        dirBtn.addEventListener('click', function () {
-          const isRtl = root.dir === 'rtl';
-          const nextDir = isRtl ? 'ltr' : 'rtl';
-          root.dir = nextDir;
-          root.lang = nextDir === 'rtl' ? 'fa' : 'en';
-          dirBtn.setAttribute('aria-pressed', String(!isRtl));
-          dirLabel.textContent = nextDir === 'rtl' ? 'Direction: RTL' : 'Direction: LTR';
-          const status = document.getElementById('dirStatus');
-          if (status) status.textContent = nextDir === 'rtl' ? 'Layout switched to RTL.' : 'Layout switched to LTR.';
-          document.querySelectorAll('[data-en][data-fa]').forEach(function (el) {
-            el.textContent = nextDir === 'rtl' ? el.getAttribute('data-fa') : el.getAttribute('data-en');
-          });
-        });
-      }
-      if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
-    })();
-  </script>
+</main>
+<script>
+  const palette = document.getElementById("paletteSelect");
+  palette.addEventListener("change", () => {
+    document.documentElement.dataset.palette = palette.value;
+    document.querySelector("[aria-live]").textContent = palette.selectedOptions[0].text;
+  });
+</script>
 </body>
 </html>

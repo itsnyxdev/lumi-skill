@@ -25,15 +25,17 @@ jobs:
 
       - name: Package Skill
         run: |
-          zip -r lumi-skill.zip . \
-            -x ".git/*" ".git" \
-            -x ".agents/*" ".agents" \
-            -x ".claude/*" ".claude" \
-            -x "tests/*" "tests"
-          mv lumi-skill.zip lumi-skill.skill
+          python3 scripts/package_skill.py
+          sha256sum lumi-skill.skill > SHA256SUMS
 
-      - name: Upload Skill package to GitHub Release
+      - name: Upload missing release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" lumi-skill.skill --clobber
+        run: |
+          assets="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name')"
+          for asset in lumi-skill.skill SHA256SUMS; do
+            if ! grep -Fxq "$asset" <<< "$assets"; then
+              gh release upload "$RELEASE_TAG" "$asset"
+            fi
+          done

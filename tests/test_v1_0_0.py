@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import shutil
+import sys
 import subprocess
 import sys
 import tempfile
@@ -22,7 +22,7 @@ class TestV100DistributionAndRelease(unittest.TestCase):
     def test_skill_md_version_is_1_0_0(self) -> None:
         text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         meta = validate_skill.parse_frontmatter(text)
-        self.assertEqual(meta["metadata"]["version"], "1.3.0")
+        self.assertEqual(meta["metadata"]["version"], "1.3.0-beta.2")
 
     def test_all_readmes_document_npx_skills_and_v1_0_0(self) -> None:
         for readme_name in ("README.md", "README.fa.md", "README.ar.md"):
@@ -33,9 +33,9 @@ class TestV100DistributionAndRelease(unittest.TestCase):
                 f"{readme_name} must document npx skills add itsnyxdev/lumi-skill",
             )
             self.assertIn(
-                "v1.3.0",
+                "version-v1.3.0--beta.2-",
                 content,
-                f"{readme_name} must reference v1.3.0",
+                f"{readme_name} must display v1.3.0-beta.2",
             )
 
     def test_release_workflow_configuration(self) -> None:
@@ -44,40 +44,28 @@ class TestV100DistributionAndRelease(unittest.TestCase):
         raw = workflow_path.read_text(encoding="utf-8")
         self.assertIn("release:", raw)
         self.assertIn("types: [published]", raw)
-        self.assertIn("lumi-skill.zip", raw)
+        self.assertIn("scripts/package_skill.py", raw)
         self.assertIn("lumi-skill.skill", raw)
-        for excluded in (".agents", ".claude", "tests"):
-            self.assertIn(excluded, raw)
 
-    @unittest.skipUnless(shutil.which("zip"), "zip CLI not installed")
     def test_skill_archive_excludes_dev_directories(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
-            zip_path = Path(tmpdir) / "lumi-skill.zip"
             skill_path = Path(tmpdir) / "lumi-skill.skill"
             subprocess.run(
-                [
-                    "zip",
-                    "-r",
-                    "-q",
-                    str(zip_path),
-                    ".",
-                    "-x",
-                    ".git/*",
-                    ".git",
-                    ".agents/*",
-                    ".agents",
-                    ".claude/*",
-                    ".claude",
-                    "tests/*",
-                    "tests",
-                ],
+                [sys.executable, "scripts/package_skill.py", str(skill_path)],
                 cwd=ROOT,
                 check=True,
             )
-            zip_path.rename(skill_path)
-            self.assertTrue(skill_path.is_file())
-            with zipfile.ZipFile(skill_path, "r") as zf:
-                names = zf.namelist()
+            install = Path(tmpdir) / "install"
+            with zipfile.ZipFile(skill_path, "r") as archive:
+                names = archive.namelist()
+                self.assertIn("templates/sketch/fonts.css", names)
+                archive.extractall(install)
+            subprocess.run(
+                [sys.executable, str(install / "scripts/validate_skill.py"), "--package"],
+                check=True,
+            )
+            for name in names:
+                self.assertNotRegex(name, r"(?:sample|style-guide|/design/|\.(?:woff2?|ttf|pdf)$)")
             self.assertIn("SKILL.md", names)
             self.assertIn("commands/help.md", names)
             self.assertIn("LICENSE", names)

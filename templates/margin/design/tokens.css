@@ -1,0 +1,378 @@
+/* ==========================================================================
+   Lumi Template: margin — Visual Design Tokens
+   Default Direction: Option 1 (Recommended) — Botanical Stationery Notebook
+   Typography: Arad (RTL OFL-1.1) + Source Sans 3 (LTR OFL-1.1)
+               + Inconsolata (Code OFL-1.1) — 2 families + 1 monospace.
+   Palette Contract: 12 Lumi semantic tokens + 7 stationery tokens + 23 --diag-*
+   Palettes: linen (default) + sky, matcha, latte, berry, coral on #FFFFFF.
+   Zero !important · Writable light cue margin · B&W photocopy proof.
+   ========================================================================== */
+
+:root {
+  /* --- 12 Core Lumi Semantic Tokens (Signature Palette: linen) --- */
+  --bg: #FFFFFF;               /* Pure white notes paper canvas */
+  --surface: #FFFFFF;          /* Formula strips, figures, controls */
+  --surface-tonal: #F3F6F4;    /* Quiet tint for code, formulas, fold bar & summary */
+
+  --primary: #1F4E3D;          /* Deep pine: spine, fold line, cues, links (9.48:1 on #FFF) */
+  --primary-soft: #E9F2EC;     /* Selection, active focus & primary diagram node */
+
+  --secondary: #4E5A53;        /* Pine-slate: tip rule & secondary diagram stroke (7.21:1) */
+  --secondary-soft: #F3F6F4;   /* Secondary diagram node fill */
+
+  --accent: #9A4A2E;           /* Warm rust: strictly pitfalls/warnings (6.19:1 on #FFF) */
+  --accent-soft: #F7ECE6;      /* Accent diagram node fill */
+
+  --text: #1B221E;             /* Primary prose & cue-question ink (16.23:1 on #FFF) */
+  --text-muted: #4E5A53;       /* Metadata, captions, running heads, tags (7.21:1) */
+  --border: #D4DCD7;           /* Row hairlines, table body rules, writing lines */
+
+  /* --- Stationery-Precision Supporting Tokens --- */
+  --cue-bg: #F5F8F6;           /* Writable whisper-sage cue margin (<4% ink, lum 0.935) */
+  --primary-hover: #15382B;    /* Pressed link & diagram primary ink (12.86:1 on #FFF) */
+  --secondary-ink: #38433D;    /* Deepened slate: tip title & diagram text (10.30:1) */
+  --accent-ink: #73341E;       /* Deepened rust: diagram accent ink (9.38:1) */
+  --rule-ink: #25302A;         /* Header closure, Booktabs, summary capstone (13.68:1) */
+  --border-strong: #66756C;    /* Code frame, checkboxes, controls, neutral stroke (4.85:1) */
+  --mark-bg: #E1EFE6;          /* Key-term <mark> tint (13.67:1 with --text) */
+
+  /* --- Font Stacks (Option 1: Arad + Source Sans 3 + Inconsolata) ---
+     To switch to Option 2: --font-rtl-display: 'Mikhak', ...; --font-rtl-body: 'Mikhak', ...;
+     To switch to Option 3: --font-rtl-display: 'Normal Sans', ...; --font-rtl-body: 'Noto Sans Arabic', ...;
+  */
+  --font-rtl-display: 'Arad', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-rtl-body: 'Arad', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-ltr-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Active Role Stacks (LTR default; overridden for [dir="rtl"] below) */
+  --font-heading: var(--font-ltr-sans);
+  --font-body: var(--font-ltr-sans);
+  --font-ui: var(--font-ltr-sans);
+
+  /* --- Type Scale (Screen Values; Print pt Locked in @media print) --- */
+  --fs-cover-title: 2.125rem;  /* 34px screen | 24pt print */
+  --fs-h1: 1.65rem;            /* 26.5px screen | 18pt print */
+  --fs-h3: 1.05rem;            /* 16.8px screen | 11.5pt print */
+  --fs-body: 1rem;             /* 16px screen | 11pt print */
+  --fs-cue-h2: 1rem;           /* 16px screen | 11pt print */
+  --fs-sub: 0.9375rem;         /* 15px screen | 10.5pt print (essential Q, intro, callouts, summary) */
+  --fs-cue-q: 0.875rem;        /* 14px screen | 9.5pt print */
+  --fs-table: 0.85rem;         /* 13.5px screen | 9pt print */
+  --fs-code: 0.825rem;         /* 13.2px screen | 8.5pt print */
+  --fs-meta: 0.8rem;           /* 12.8px screen | 8.5pt print */
+  --fs-micro: 0.75rem;         /* 12px screen | 8pt print */
+
+  /* --- Line-Height Rhythm (LTR Default; RTL Overrides Below) --- */
+  --lh-h1: 1.20;
+  --lh-h2: 1.30;
+  --lh-h3: 1.30;
+  --lh-body: 1.58;             /* 1.55 in print */
+  --lh-sub: 1.48;
+  --lh-cue-q: 1.42;
+  --lh-table: 1.32;
+  --lh-code: 1.45;
+  --lh-meta: 1.30;
+
+  /* --- Spacing Scale & Writing Pitch (Aligned to layout-spec.md) --- */
+  --space-1: 0.25rem;          /* 4px  | 1–1.5mm */
+  --space-2: 0.5rem;           /* 8px  | 2–2.5mm */
+  --space-3: 0.75rem;          /* 12px | 3–3.5mm */
+  --space-4: 1rem;             /* 16px | 4.5mm   */
+  --space-5: 1.25rem;          /* 20px | 5mm     */
+  --space-6: 1.5rem;           /* 24px | 6mm     */
+  --space-8: 2rem;             /* 32px | 8mm     */
+  --write-pitch: 28px;         /* 7.5mm (21.3pt) in print */
+
+  /* --- Cornell Sheet Geometry (from layout-spec.md) --- */
+  --shell-max: 940px;
+  --cue-track: 29.2%;          /* 52mm in A4 print */
+  --notes-track: 70.8%;        /* 126mm in A4 print */
+
+  /* --- Stationery Rules & Radii (Zero 9999px Pills) --- */
+  --rule-hairline: 0.5pt;
+  --rule-thin: 0.75pt;
+  --rule-fold: 1pt;
+  --rule-mid: 1.5pt;
+  --rule-bar: 2.5pt;
+  --rule-double: 3pt;
+  --radius-none: 0px;
+  --radius-sm: 2px;
+
+  /* --- 23 Diagram, Shape & Flowchart Tokens (Stationery Schematic) --- */
+  --diag-bg: #FFFFFF;
+  --diag-node-fill: #F3F6F4;
+  --diag-node-stroke: #66756C;
+  --diag-primary-fill: #E9F2EC;
+  --diag-primary-stroke: #1F4E3D;
+  --diag-primary-text: #15382B;       /* 11.26:1 on --diag-primary-fill */
+  --diag-secondary-fill: #F3F6F4;
+  --diag-secondary-stroke: #4E5A53;
+  --diag-secondary-text: #38433D;     /* 9.47:1 on --diag-secondary-fill */
+  --diag-accent-fill: #F7ECE6;
+  --diag-accent-stroke: #9A4A2E;
+  --diag-accent-text: #73341E;        /* 8.08:1 on --diag-accent-fill */
+  --diag-group-fill: #FFFFFF;
+  --diag-group-stroke: #D4DCD7;
+  --diag-edge: #25302A;
+  --diag-edge-muted: #66756C;
+  --diag-text: #1B221E;
+  --diag-text-muted: #4E5A53;
+  --diag-radius: 2px;
+  --diag-stroke-w: 1.35px;
+  --diag-edge-w: 1.5px;
+  --diag-font: var(--font-ui);
+  --diag-font-mono: var(--font-mono);
+
+  /* --- Motion (Subtle Screen Transitions Only) --- */
+  --ease-stationery: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+}
+
+/* ==========================================================================
+   RTL / Persian Typography Role Overrides
+   ========================================================================== */
+
+[dir="rtl"],
+:lang(fa),
+:lang(ar) {
+  --font-heading: var(--font-rtl-display);
+  --font-body: var(--font-rtl-body);
+  --font-ui: var(--font-rtl-body);
+  --lh-h1: 1.32;
+  --lh-h2: 1.45;
+  --lh-h3: 1.45;
+  --lh-body: 1.80;
+  --lh-sub: 1.70;
+  --lh-cue-q: 1.60;
+  --lh-table: 1.42;
+}
+
+/* ==========================================================================
+   Shared Lumi Palette Overrides (Pure #FFFFFF Notes + Writable Light Cue)
+   ========================================================================== */
+
+:root[data-palette="sky"] {
+  --bg: #FFFFFF;
+  --surface: #F3F8FD;
+  --surface-tonal: #EAF2FA;
+  --cue-bg: #F3F8FD;
+  --primary: #0369A1;
+  --primary-hover: #074F79;
+  --primary-soft: #E2F2FC;
+  --secondary: #334E68;
+  --secondary-ink: #243B53;
+  --secondary-soft: #EAF2FA;
+  --accent: #9A3412;
+  --accent-ink: #7C2D12;
+  --accent-soft: #FFEDD5;
+  --text: #0F1B2A;
+  --text-muted: #46586C;
+  --rule-ink: #1B2A3C;
+  --border: #CEDBE8;
+  --border-strong: #62768A;
+  --mark-bg: #D9EEFB;
+
+  --diag-node-fill: #EAF2FA;
+  --diag-node-stroke: #62768A;
+  --diag-primary-fill: #E2F2FC;
+  --diag-primary-stroke: #0369A1;
+  --diag-primary-text: #074F79;
+  --diag-secondary-fill: #EAF2FA;
+  --diag-secondary-stroke: #334E68;
+  --diag-secondary-text: #243B53;
+  --diag-accent-fill: #FFEDD5;
+  --diag-accent-stroke: #9A3412;
+  --diag-accent-text: #7C2D12;
+  --diag-group-stroke: #CEDBE8;
+  --diag-edge: #1B2A3C;
+  --diag-edge-muted: #62768A;
+  --diag-text: #0F1B2A;
+  --diag-text-muted: #46586C;
+}
+
+:root[data-palette="matcha"] {
+  --bg: #FFFFFF;
+  --surface: #F4F9F5;
+  --surface-tonal: #EBF2EC;
+  --cue-bg: #F4F9F5;
+  --primary: #2E6041;
+  --primary-hover: #20472F;
+  --primary-soft: #E4F0E7;
+  --secondary: #3E5447;
+  --secondary-ink: #2B3D32;
+  --secondary-soft: #EBF2EC;
+  --accent: #9A3412;
+  --accent-ink: #7C2D12;
+  --accent-soft: #FFEDD5;
+  --text: #17221B;
+  --text-muted: #4A5A4E;
+  --rule-ink: #203026;
+  --border: #CFDCD2;
+  --border-strong: #647668;
+  --mark-bg: #DBEBE0;
+
+  --diag-node-fill: #EBF2EC;
+  --diag-node-stroke: #647668;
+  --diag-primary-fill: #E4F0E7;
+  --diag-primary-stroke: #2E6041;
+  --diag-primary-text: #20472F;
+  --diag-secondary-fill: #EBF2EC;
+  --diag-secondary-stroke: #3E5447;
+  --diag-secondary-text: #2B3D32;
+  --diag-accent-fill: #FFEDD5;
+  --diag-accent-stroke: #9A3412;
+  --diag-accent-text: #7C2D12;
+  --diag-group-stroke: #CFDCD2;
+  --diag-edge: #203026;
+  --diag-edge-muted: #647668;
+  --diag-text: #17221B;
+  --diag-text-muted: #4A5A4E;
+}
+
+:root[data-palette="latte"] {
+  --bg: #FFFFFF;
+  --surface: #FAF6F0;
+  --surface-tonal: #F1EBE0;
+  --cue-bg: #FAF6F0;
+  --primary: #7A4B2E;
+  --primary-hover: #5C3720;
+  --primary-soft: #F5EAE1;
+  --secondary: #594D43;
+  --secondary-ink: #423931;
+  --secondary-soft: #F1EBE0;
+  --accent: #9A3412;
+  --accent-ink: #7C2D12;
+  --accent-soft: #FEF3C7;
+  --text: #261E18;
+  --text-muted: #5E5045;
+  --rule-ink: #362B23;
+  --border: #DDD3C5;
+  --border-strong: #776A5D;
+  --mark-bg: #EFE2D4;
+
+  --diag-node-fill: #F1EBE0;
+  --diag-node-stroke: #776A5D;
+  --diag-primary-fill: #F5EAE1;
+  --diag-primary-stroke: #7A4B2E;
+  --diag-primary-text: #5C3720;
+  --diag-secondary-fill: #F1EBE0;
+  --diag-secondary-stroke: #594D43;
+  --diag-secondary-text: #423931;
+  --diag-accent-fill: #FEF3C7;
+  --diag-accent-stroke: #9A3412;
+  --diag-accent-text: #7C2D12;
+  --diag-group-stroke: #DDD3C5;
+  --diag-edge: #362B23;
+  --diag-edge-muted: #776A5D;
+  --diag-text: #261E18;
+  --diag-text-muted: #5E5045;
+}
+
+:root[data-palette="berry"] {
+  --bg: #FFFFFF;
+  --surface: #FAF6F8;
+  --surface-tonal: #F2EBF0;
+  --cue-bg: #FAF6F8;
+  --primary: #7A2454;
+  --primary-hover: #5C193E;
+  --primary-soft: #F6E7F0;
+  --secondary: #544650;
+  --secondary-ink: #3E333B;
+  --secondary-soft: #F2EBF0;
+  --accent: #991B1B;
+  --accent-ink: #7F1D1D;
+  --accent-soft: #FEE2E2;
+  --text: #221920;
+  --text-muted: #5A4B56;
+  --rule-ink: #32252F;
+  --border: #DDD0D9;
+  --border-strong: #756570;
+  --mark-bg: #F2DFEA;
+
+  --diag-node-fill: #F2EBF0;
+  --diag-node-stroke: #756570;
+  --diag-primary-fill: #F6E7F0;
+  --diag-primary-stroke: #7A2454;
+  --diag-primary-text: #5C193E;
+  --diag-secondary-fill: #F2EBF0;
+  --diag-secondary-stroke: #544650;
+  --diag-secondary-text: #3E333B;
+  --diag-accent-fill: #FEE2E2;
+  --diag-accent-stroke: #991B1B;
+  --diag-accent-text: #7F1D1D;
+  --diag-group-stroke: #DDD0D9;
+  --diag-edge: #32252F;
+  --diag-edge-muted: #756570;
+  --diag-text: #221920;
+  --diag-text-muted: #5A4B56;
+}
+
+:root[data-palette="coral"] {
+  --bg: #FFFFFF;
+  --surface: #FDF6F4;
+  --surface-tonal: #F7ECE8;
+  --cue-bg: #FDF6F4;
+  --primary: #B8402C;
+  --primary-hover: #8C2E1E;
+  --primary-soft: #FCEAE6;
+  --secondary: #594642;
+  --secondary-ink: #423431;
+  --secondary-soft: #F7ECE8;
+  --accent: #991B1B;
+  --accent-ink: #7F1D1D;
+  --accent-soft: #FEE2E2;
+  --text: #241917;
+  --text-muted: #5D4B47;
+  --rule-ink: #352522;
+  --border: #E2D2CD;
+  --border-strong: #7A6763;
+  --mark-bg: #F9E0DA;
+
+  --diag-node-fill: #F7ECE8;
+  --diag-node-stroke: #7A6763;
+  --diag-primary-fill: #FCEAE6;
+  --diag-primary-stroke: #B8402C;
+  --diag-primary-text: #8C2E1E;
+  --diag-secondary-fill: #F7ECE8;
+  --diag-secondary-stroke: #594642;
+  --diag-secondary-text: #423431;
+  --diag-accent-fill: #FEE2E2;
+  --diag-accent-stroke: #991B1B;
+  --diag-accent-text: #7F1D1D;
+  --diag-group-stroke: #E2D2CD;
+  --diag-edge: #352522;
+  --diag-edge-muted: #7A6763;
+  --diag-text: #241917;
+  --diag-text-muted: #5D4B47;
+}
+
+/* ==========================================================================
+   Accessibility Media Overrides (Zero !important)
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  :root {
+    --cue-bg: #FFFFFF;
+    --border: #4E5A53;
+    --border-strong: #1B221E;
+    --text-muted: #1B221E;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --bg: Canvas;
+    --surface: Canvas;
+    --surface-tonal: Canvas;
+    --cue-bg: Canvas;
+    --text: CanvasText;
+    --text-muted: CanvasText;
+    --primary: Highlight;
+    --secondary: CanvasText;
+    --accent: Highlight;
+    --rule-ink: CanvasText;
+    --border: CanvasText;
+    --border-strong: CanvasText;
+  }
+}

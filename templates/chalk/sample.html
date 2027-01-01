@@ -1,300 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr" data-template="chalk" data-palette="graphite">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thermodynamics: energy balance and the Carnot ceiling | chalk</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800;900&family=Work+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./template.css">
+  <title>Work and heat in gases</title>
+  <link rel="stylesheet" href="template.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <main id="main-content" class="doc-shell" tabindex="-1">
-    <header class="doc-header">
-      <div class="doc-header-row">
-        <h1 class="doc-title" data-i18n="title">Thermodynamics: energy balance and the Carnot ceiling</h1>
-        <button type="button" class="dir-toggle no-print" id="dirToggle" aria-pressed="false" aria-label="Switch reading direction to Persian RTL">
-          FA / RTL
-        </button>
-        <span id="dirStatus" class="sr-only" aria-live="polite"></span>
-      </div>
-      <div class="doc-meta">
-        <span class="doc-badge" data-i18n="badge">Print edition</span>
-        <span class="doc-meta-sep" aria-hidden="true">|</span>
-        <span data-i18n="course">PHYS 202 · Thermal physics</span>
-        <span class="doc-meta-sep" aria-hidden="true">|</span>
-        <span data-i18n="lectures">Lectures 11 to 12</span>
-        <span class="doc-meta-sep" aria-hidden="true">|</span>
-        <span data-i18n="dirLabel">Zero-fill photocopy sheet</span>
-      </div>
-    </header>
-
-    <div class="stroke-key" role="note" aria-label="Stroke grammar key">
-      <span class="stroke-key-label" data-i18n="sk-label">Stroke key:</span>
-      <span class="stroke-key-item"><span class="stroke-chip is-def" aria-hidden="true"></span><span data-i18n="sk-def">Definition (5px solid)</span></span>
-      <span class="stroke-key-item"><span class="stroke-chip is-law" aria-hidden="true"></span><span data-i18n="sk-law">Law (6px double)</span></span>
-      <span class="stroke-key-item"><span class="stroke-chip is-pitfall" aria-hidden="true"></span><span data-i18n="sk-pitfall">Pitfall (dashed)</span></span>
-      <span class="stroke-key-item"><span class="stroke-chip is-tip" aria-hidden="true"></span><span data-i18n="sk-tip">Heuristic (dotted)</span></span>
-      <span class="stroke-key-item"><span class="stroke-chip is-example" aria-hidden="true"></span><span data-i18n="sk-example">Worked case</span></span>
-      <span class="stroke-key-item"><span class="stroke-chip is-action" aria-hidden="true"></span><span data-i18n="sk-action">Next action</span></span>
-    </div>
-
-    <article class="doc-body">
-      <p class="doc-bluf" data-i18n="bluf">
-        Energy is conserved in every thermal process, yet no cyclic engine converts all absorbed heat into work: the first law fixes the ledger (<span class="bidi-ltr">ΔU = Q − W</span>) and the second law caps efficiency at <span class="bidi-ltr">η = 1 − T<sub>C</sub>/T<sub>H</sub></span> in kelvin. Checking one sign convention and spotting which variable equals zero solves standard exam problems without extra memorization.
-      </p>
-
-      <section>
-        <h2 data-i18n="h-first-law">Internal energy depends on state, not path</h2>
-        <p data-i18n="p-first-law">
-          Heat and work depend on the path a gas follows between pressure and volume coordinates. Internal energy <code>U</code> does not: it is a <mark>state function</mark> fixed solely by the equilibrium state <span class="source-tag">[Schroeder 2000, §1.4]</span>. Moving between two states along different curves changes <code>Q</code> and <code>W</code> individually while leaving their difference identical.
-        </p>
-
-        <div class="callout callout-note">
-          <div class="callout-title" data-i18n="note-title">Definition: internal energy balance</div>
-          <p data-i18n="note-body">
-            For a closed system moving between two equilibrium states, the change in internal energy equals net heat transferred <em>into</em> the system minus net mechanical work done <em>by</em> the system.
-          </p>
-        </div>
-
-        <div class="callout callout-formula">
-          <div class="callout-title" data-i18n="f1-title">First law (physics convention)</div>
-          <div class="formula-expr">ΔU = Q − W &nbsp;&nbsp;|&nbsp;&nbsp; dU = δQ − δW</div>
-          <p class="formula-note" data-i18n="f1-note">
-            <code>Q &gt; 0</code>: heat enters system · <code>W &gt; 0</code>: work done by system (expansion, <span class="bidi-ltr">dW = P dV</span>)
-          </p>
-        </div>
-
-        <div class="callout callout-warning">
-          <div class="callout-title" data-i18n="warn-title">Sign convention pitfall: physics versus chemistry</div>
-          <p data-i18n="warn-body">
-            Physics textbooks define <code>W</code> as work done <strong>by</strong> the system (<span class="bidi-ltr">ΔU = Q − W</span>). Chemistry textbooks define <code>w</code> as work done <strong>on</strong> the system (<span class="bidi-ltr">ΔU = q + w</span>). During expansion (<span class="bidi-ltr">ΔV &gt; 0</span>), physics records <span class="bidi-ltr">W &gt; 0</span> while chemistry records <span class="bidi-ltr">w &lt; 0</span>. Both yield the same <code>ΔU</code>; never mix terms across conventions.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <h2 data-i18n="h-processes">Four zero-variable constraints collapse the first law</h2>
-        <p data-i18n="p-processes">
-          Standard ideal-gas problems hold one variable constant or eliminate heat flow entirely <span class="source-tag">[Halliday 11e, Ch. 18]</span>. Table 1 lists the resulting simplifications under the physics sign convention.
-        </p>
-
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Ideal gas processes table">
-          <table>
-            <caption data-i18n="tbl-caption">Table 1. Quasi-static ideal-gas processes (physics convention, n moles).</caption>
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="th-proc">Process</th>
-                <th scope="col" data-i18n="th-const">Constraint</th>
-                <th scope="col" class="num" data-i18n="th-work">Work (W)</th>
-                <th scope="col" class="num" data-i18n="th-heat">Heat (Q)</th>
-                <th scope="col" class="num" data-i18n="th-du">Internal energy (ΔU)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td data-i18n="proc-iso-b">Isobaric</td><td><span class="bidi-ltr">ΔP = 0</span></td><td class="num"><span class="bidi-ltr">P(V<sub>f</sub> − V<sub>i</sub>)</span></td><td class="num"><span class="bidi-ltr">nC<sub>P</sub>ΔT</span></td><td class="num"><span class="bidi-ltr">nC<sub>V</sub>ΔT</span></td></tr>
-              <tr><td data-i18n="proc-iso-c">Isochoric</td><td><span class="bidi-ltr">ΔV = 0</span></td><td class="num"><span class="bidi-ltr">0</span></td><td class="num"><span class="bidi-ltr">nC<sub>V</sub>ΔT</span></td><td class="num"><span class="bidi-ltr">Q</span></td></tr>
-              <tr><td data-i18n="proc-iso-t">Isothermal</td><td><span class="bidi-ltr">ΔT = 0</span></td><td class="num"><span class="bidi-ltr">nRT ln(V<sub>f</sub>/V<sub>i</sub>)</span></td><td class="num"><span class="bidi-ltr">W</span></td><td class="num"><span class="bidi-ltr">0</span></td></tr>
-              <tr><td data-i18n="proc-adia">Adiabatic</td><td><span class="bidi-ltr">Q = 0</span></td><td class="num"><span class="bidi-ltr">−ΔU</span></td><td class="num"><span class="bidi-ltr">0</span></td><td class="num"><span class="bidi-ltr">nC<sub>V</sub>ΔT</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout callout-tip">
-          <div class="callout-title" data-i18n="tip-title">Exam heuristic: spot the zero first</div>
-          <p data-i18n="tip-body">
-            Read the prompt for three phrases before substituting numbers: <em>rigid tank</em> (<span class="bidi-ltr">W = 0</span>), <em>constant-temperature ideal gas</em> (<span class="bidi-ltr">ΔU = 0</span>), or <em>well-insulated and rapid</em> (<span class="bidi-ltr">Q = 0</span>). On a <span class="bidi-ltr">P–V</span> curve, signed work equals the area beneath the path.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <h2 data-i18n="h-second-law">Every cyclic engine rejects heat below the Carnot ceiling</h2>
-        <blockquote data-i18n="quote-kp">
-          <p>It is impossible for any cyclic heat engine to extract energy as heat from a single thermal reservoir and convert all of it completely into mechanical work.</p>
-          <cite>Kelvin–Planck statement, second law of thermodynamics</cite>
-        </blockquote>
-
-        <p data-i18n="p-carnot">
-          Waste heat <code>Q_C</code> must exit to a cold reservoir in every cycle. A reversible Carnot engine operating between absolute temperatures <span class="bidi-ltr">T<sub>H</sub></span> and <span class="bidi-ltr">T<sub>C</sub></span> sets the upper bound <span class="source-tag">[Schroeder 2000, §4.1]</span>.
-        </p>
-
-        <div class="callout callout-formula">
-          <div class="callout-title" data-i18n="f2-title">Maximum (Carnot) thermal efficiency</div>
-          <div class="formula-expr">η<sub>max</sub> = 1 − (T<sub>C</sub> / T<sub>H</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; W<sub>net</sub> = Q<sub>H</sub> − |Q<sub>C</sub>|</div>
-          <p class="formula-note" data-i18n="f2-note">
-            Express <span class="bidi-ltr">T<sub>C</sub></span> and <span class="bidi-ltr">T<sub>H</sub></span> in <strong>kelvin</strong> (<span class="bidi-ltr">T[K] = T[°C] + 273.15</span>).
-          </p>
-        </div>
-
-        <!-- Unboxed code block with monospace line numbers so frames remain strictly semantic -->
-        <pre dir="ltr" class="bidi-ltr"><code class="code-lines"><span class="code-line">import math</span><span class="code-line">R = 8.314  # J / (mol * K)</span><span class="code-line"></span><span class="code-line">def isothermal_work(n, t_kelvin, v_initial, v_final):</span><span class="code-line">    return n * R * t_kelvin * math.log(v_final / v_initial)</span><span class="code-line"></span><span class="code-line">def carnot_efficiency(t_cold_c, t_hot_c):</span><span class="code-line">    return 1.0 - ((t_cold_c + 273.15) / (t_hot_c + 273.15))</span><span class="code-line"></span><span class="code-line">print(f"W = {isothermal_work(1.0, 300.0, 2.0, 6.0):.2f} J")  # 2740.16 J</span><span class="code-line">print(f"eta = {carnot_efficiency(27.0, 527.0):.4f}")          # 0.6249</span></code></pre>
-      </section>
-
-      <section>
-        <h2 data-i18n="h-worked">Tripling volume at 300 K produces 2.74 kJ of work</h2>
-
-        <div class="callout callout-example">
-          <div class="callout-title" data-i18n="ex-title">Worked case: reversible isothermal expansion</div>
-          <p data-i18n="ex-setup">
-            Find <code>ΔU</code>, <code>W</code>, and <code>Q</code> when <span class="bidi-ltr">n = 1.00 mol</span> of an ideal gas expands isothermally at <span class="bidi-ltr">T = 300.0 K</span> from <span class="bidi-ltr">V<sub>i</sub> = 2.00 L</span> to <span class="bidi-ltr">V<sub>f</sub> = 6.00 L</span>.
-          </p>
-          <ol data-i18n="ex-steps">
-            <li>Set <span class="bidi-ltr">ΔU = 0 J</span> because temperature is fixed (<span class="bidi-ltr">ΔT = 0</span>) for an ideal gas.</li>
-            <li>Write <span class="bidi-ltr">W = nRT ln(V<sub>f</sub>/V<sub>i</sub>) = (1.00)(8.314)(300.0) ln(6.00/2.00)</span>.</li>
-            <li>Evaluate <span class="bidi-ltr">2494.2 × 1.0986 = +2740.16 J (+2.74 kJ)</span>.</li>
-            <li>Apply <span class="bidi-ltr">0 = Q − W</span> to obtain heat absorbed: <span class="bidi-ltr">Q = +2.74 kJ</span>.</li>
-          </ol>
-        </div>
-
-        <figure class="doc-figure">
-          <svg viewBox="0 0 500 225" role="img" aria-labelledby="fig1-title fig1-desc">
-            <title id="fig1-title">P-V diagram of reversible isothermal expansion at 300 K</title>
-            <desc id="fig1-desc">Hyperbolic isotherm decreasing from 1247 kPa at 2.00 L to 416 kPa at 6.00 L with diagonal monochrome hatching marking the 2.74 kJ work area.</desc>
-            <defs>
-              <pattern id="chalk-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" style="stroke: var(--diag-group-stroke);" stroke-width="1"/>
-              </pattern>
-            </defs>
-            <line class="diag-edge" x1="68" y1="22" x2="68" y2="180"/>
-            <line class="diag-edge" x1="68" y1="180" x2="462" y2="180"/>
-            <path d="M 132 180 L 132 42 Q 210 108 388 134 L 388 180 Z" fill="url(#chalk-hatch)" stroke="none"/>
-            <line class="diag-edge-dashed" x1="68" y1="42" x2="132" y2="42"/>
-            <line class="diag-edge-dashed" x1="132" y1="42" x2="132" y2="180"/>
-            <line class="diag-edge-dashed" x1="68" y1="134" x2="388" y2="134"/>
-            <line class="diag-edge-dashed" x1="388" y1="134" x2="388" y2="180"/>
-            <path class="diag-edge-primary" d="M 110 26 Q 120 34 132 42 Q 210 108 388 134 Q 422 140 448 143"/>
-            <circle cx="132" cy="42" r="3.8" style="fill: var(--diag-bg); stroke: var(--diag-primary-stroke);" stroke-width="2"/>
-            <circle cx="388" cy="134" r="3.8" style="fill: var(--diag-primary-stroke); stroke: var(--diag-primary-stroke);" stroke-width="2"/>
-            <text class="diag-label diag-label-primary" x="60" y="16" text-anchor="end">P (kPa)</text>
-            <text class="diag-mono" x="60" y="46" text-anchor="end">1247</text>
-            <text class="diag-mono" x="60" y="138" text-anchor="end">416</text>
-            <text class="diag-mono" x="132" y="198" text-anchor="middle">2.00</text>
-            <text class="diag-mono" x="388" y="198" text-anchor="middle">6.00</text>
-            <text class="diag-label diag-label-primary" x="260" y="216" text-anchor="middle">Volume V (L)</text>
-            <text class="diag-label" x="142" y="39">Initial state (i)</text>
-            <text class="diag-label" x="386" y="123" text-anchor="end">Final state (f)</text>
-            <text class="diag-mono diag-label-primary" x="235" y="161" text-anchor="middle">W = +2.74 kJ</text>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="doc-shell" id="main-content" tabindex="-1">
+    <nav class="languages" aria-live="polite" aria-label="Language">
+      <a href="sample-rtl.html" lang="fa" dir="rtl">فارسی</a>
+    </nav>
+    <article class="sheet">
+      <header class="running"><span>Thermodynamics</span><span>The first law</span></header>
+      <h1>Work and heat in gases</h1>
+      <div class="paired">
+        <p>A gas absorbs 500 J of heat and does 180 J of work as it pushes a piston out. How much does its internal energy change?</p>
+        <figure>
+          <svg class="diag-canvas" viewBox="0 0 330 160" role="img" aria-labelledby="cylinder-title cylinder-desc">
+            <title id="cylinder-title">Energy balance in a cylinder</title>
+            <desc id="cylinder-desc">500 J of heat enters from the left. The piston moves right as the gas does 180 J of work.</desc>
+            <path class="diag-edge-primary" d="M276 34H50V144H276"/>
+            <path class="diag-edge" d="M50 29H276M50 149H276M226 82H307V96H226"/>
+            <path class="diag-edge-dashed" d="M159 35V143"/>
+            <path class="diag-node" d="M210 35H226V143H210Z"/>
+            <path class="diag-edge" d="M210 55l16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16"/>
+            <path class="diag-arrow" d="M8 89H100m-11-7 11 7-11 7M237 65H320m-11-7 11 7-11 7"/>
+            <text class="diag-title" x="44" y="20">Q = 500 J</text>
+            <text class="diag-title" x="228" y="20">W = 180 J</text>
+            <text class="diag-label" x="106" y="125">∆U</text>
           </svg>
-          <figcaption data-i18n="fig1-cap">
-            <strong>Figure 1.</strong> Isothermal expansion triples volume from <span class="bidi-ltr">2.00 L</span> to <span class="bidi-ltr">6.00 L</span> and delivers <span class="bidi-ltr">2.74 kJ</span> of work (hatched area) as pressure drops to one-third.
-            <span class="fig-source" data-i18n="fig1-src">Source: Ideal gas law, n = 1.00 mol, T = 300.0 K, R = 8.314 J/(mol·K) [Schroeder 2000, §1.4].</span>
-          </figcaption>
         </figure>
-
-        <h3 data-i18n="h-checklist">Verify four checkpoints before Lecture 13</h3>
-        <ul class="task-list">
-          <li class="task-item"><label><input type="checkbox" checked><span data-i18n="t1">Confirmed physics sign convention (<span class="bidi-ltr">ΔU = Q − W</span>) versus chemistry (<span class="bidi-ltr">ΔU = q + w</span>)</span></label></li>
-          <li class="task-item"><label><input type="checkbox"><span data-i18n="t2">Converted Celsius temperatures to kelvin by adding <span class="bidi-ltr">273.15</span> before dividing</span></label></li>
-          <li class="task-item"><label><input type="checkbox"><span data-i18n="t3">Re-derived isothermal work integral <span class="bidi-ltr">W = ∫ P dV</span> without notes</span></label></li>
-          <li class="task-item"><label><input type="checkbox" disabled><span data-i18n="t4">Completed lab worksheet (opens after Lecture 13)</span></label></li>
-        </ul>
-
-        <h3 data-i18n="h-ex1">Check the Carnot limit for a steam boiler</h3>
-        <p data-i18n="p-ex1">
-          A reversible heat engine operates between a steam boiler at <span class="bidi-ltr">527 °C</span> and a condenser at <span class="bidi-ltr">27 °C</span>. Compute its maximum theoretical efficiency <span class="bidi-ltr">η<sub>max</sub></span> as a percentage.
-        </p>
-        <div class="answer-box answer-box-sm" aria-label="Ruled space for Carnot efficiency calculation"></div>
+      </div>
+      <p class="callout-note"><strong class="callout-title">Sign convention</strong> Draw the system boundary around the gas. Heat entering the gas (<bdi dir="ltr">Q</bdi>) and work done by the gas (<bdi dir="ltr">W</bdi>) both count as positive.</p>
+      <section class="solution callout-example">
+        <h3>Energy balance</h3>
+        <dl>
+          <div class="step">
+            <dt>Apply the first law to the closed system.</dt>
+            <dd dir="ltr">∆U = Q − W</dd>
+          </div>
+          <div class="step">
+            <dt>Express both transfers in joules.</dt>
+            <dd dir="ltr">Q = +500 J &nbsp; &nbsp; W = +180 J</dd>
+          </div>
+          <div class="step">
+            <dt>Subtract the work from the heat input.</dt>
+            <dd dir="ltr">∆U = 500 J − 180 J</dd>
+          </div>
+          <div class="step result">
+            <dt>Internal energy increases.</dt>
+            <dd dir="ltr">∆U = +320 J</dd>
+          </div>
+        </dl>
       </section>
-
-      <section>
-        <div class="callout callout-summary">
-          <div class="callout-title" data-i18n="sum-title">Next action before Lecture 13</div>
-          <p data-i18n="sum-body">
-            Confirm your boiler answer against <span class="bidi-ltr">T<sub>H</sub> = 800.15 K</span>, <span class="bidi-ltr">T<sub>C</sub> = 300.15 K</span>, and <span class="bidi-ltr">η<sub>max</sub> = 62.5%</span> (rounded from <span class="bidi-ltr">0.6249</span>). Complete Problem Set 4 items 1 to 6 before Wednesday's recitation.
-          </p>
-        </div>
+      <p class="callout-warning"><strong class="callout-title">Sign check</strong> The first law already subtracts <bdi dir="ltr">W</bdi>. Giving outward work a negative sign here would add 180 J to the heat input.</p>
+      <section class="exercise">
+        <h3>What if the piston moves inward?</h3>
+        <p>The gas still absorbs 500 J of heat, but the piston now does 180 J of work on it. Find the sign of the work and the change in internal energy.</p>
+        <div class="answer-box" aria-hidden="true"></div>
       </section>
     </article>
-
-    <footer class="doc-footer">
-      <span>Lumi document system · <code>chalk</code> (bold zero-fill photocopy sheet)</span>
-      <span><a href="./style-guide.html">style-guide.html</a></span>
-    </footer>
+    <article class="sheet">
+      <header class="running"><span>Thermodynamics</span><span>Isothermal expansion</span></header>
+      <h2>What keeps the gas at 300 K?</h2>
+      <p>One mole of an ideal gas expands reversibly from 2 L to 6 L at a constant 300 K. How much heat must enter the gas to keep its temperature steady?</p>
+      <div class="paired">
+        <div>
+          <h3>Area under the curve</h3>
+          <p>As the piston moves out, the pressure falls. The area under the curve between the two volumes gives the work done by the gas.</p>
+        </div>
+        <figure>
+          <svg class="diag-canvas" viewBox="0 0 330 218" role="img" aria-labelledby="pv-title pv-desc">
+            <title id="pv-title">Isothermal expansion</title>
+            <desc id="pv-desc">As volume rises from two to six litres, pressure falls from 12.5 to 4.2 bar.</desc>
+            <path class="diag-edge" d="M48 12V178H321M43 36H48M43 131H48M130 178v5M294 178v5"/>
+            <path class="diag-edge-dashed" d="M48 36H130V178M48 131H294V178"/>
+            <path class="diag-edge-primary" d="M130 36L134.1 42.8 L138.2 48.9 L142.3 54.5 L146.4 59.7 L150.5 64.4 L154.6 68.8 L158.7 72.8 L162.8 76.6 L166.9 80.1 L171.0 83.3 L175.1 86.4 L179.2 89.2 L183.3 91.9 L187.4 94.5 L191.5 96.9 L195.6 99.1 L199.7 101.2 L203.8 103.3 L207.9 105.2 L212.0 107.0 L216.1 108.7 L220.2 110.4 L224.3 112.0 L228.4 113.5 L232.5 114.9 L236.6 116.3 L240.7 117.6 L244.8 118.8 L248.9 120.0 L253.0 121.2 L257.1 122.3 L261.2 123.4 L265.3 124.4 L269.4 125.4 L273.5 126.4 L277.6 127.3 L281.7 128.2 L285.8 129.0 L289.9 129.9 L294.0 130.7"/>
+            <path class="diag-arrow" d="M194 90L201 102L187 104"/>
+            <circle class="diag-node" cx="130" cy="36" r="4"/>
+            <circle class="diag-node" cx="294" cy="131" r="4"/>
+            <g class="diag-label">
+              <text x="58" y="17">P (bar)</text>
+              <text x="247" y="213">V (L)</text>
+              <text x="36" y="42" text-anchor="end">12.5</text>
+              <text x="36" y="137" text-anchor="end">4.2</text>
+              <text x="130" y="201" text-anchor="middle">2</text>
+              <text x="294" y="201" text-anchor="middle">6</text>
+              <text x="215" y="66">T = 300 K</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <section class="solution callout-example">
+        <h3>Finding work and heat</h3>
+        <dl>
+          <div class="step">
+            <dt>Internal energy of an ideal gas depends only on temperature.</dt>
+            <dd dir="ltr">∆T = 0 &nbsp; &nbsp; ∆U = 0</dd>
+          </div>
+          <div class="step">
+            <dt>Express the pressure in terms of volume along the isotherm.</dt>
+            <dd dir="ltr">P = nRT / V</dd>
+          </div>
+          <div class="step">
+            <dt>Integrate pressure from the initial volume to the final volume.</dt>
+            <dd dir="ltr">W = nRT ln(V<sub>2</sub> / V<sub>1</sub>)</dd>
+          </div>
+          <div class="step">
+            <dt>The volume triples.</dt>
+            <dd dir="ltr">W = 1 × 8.314 × 300 × ln(3) J</dd>
+          </div>
+          <div class="step result">
+            <dt>Heat entering replaces the energy lost as work.</dt>
+            <dd dir="ltr">Q = W ≈ +2.74 kJ</dd>
+          </div>
+        </dl>
+      </section>
+      <p class="callout-tip"><strong class="callout-title">Unit check</strong> The litres cancel in the volume ratio. Using <bdi dir="ltr">R = 8.314 J/(mol·K)</bdi> gives work in joules.</p>
+    </article>
+    <article class="sheet">
+      <header class="running"><span>Thermodynamics</span><span>Isothermal compression</span></header>
+      <h2>What changes on the way back?</h2>
+      <p>Compress the same mole of ideal gas from 6 L to 2 L at 300 K. If the piston retraces the expansion path exactly, what signs will work and heat have?</p>
+      <section class="exercise">
+        <h3>Predict the outcome</h3>
+        <p>Use the graph to predict the net work without evaluating another logarithm.</p>
+        <div class="answer-box" aria-hidden="true"></div>
+      </section>
+      <h3>Out and back on one curve</h3>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Cycle energy balance">
+        <table>
+          <thead><tr><th scope="col">Process</th><th scope="col">Volume (L)</th><th scope="col"><bdi dir="ltr">W (kJ)</bdi></th><th scope="col"><bdi dir="ltr">Q (kJ)</bdi></th><th scope="col"><bdi dir="ltr">∆U (kJ)</bdi></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Expansion</th><td><bdi dir="ltr">2 → 6</bdi></td><td><bdi dir="ltr">+2.74</bdi></td><td><bdi dir="ltr">+2.74</bdi></td><td>0</td></tr>
+            <tr><th scope="row">Compression</th><td><bdi dir="ltr">6 → 2</bdi></td><td><bdi dir="ltr">−2.74</bdi></td><td><bdi dir="ltr">−2.74</bdi></td><td>0</td></tr>
+            <tr><th scope="row">Cycle</th><td><bdi dir="ltr">2 → 6 → 2</bdi></td><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Heat leaves the gas during compression. The two paths cover the same area in opposite directions, so the work cancels.</p>
+      <h3>Check the compression in Python</h3>
+      <pre dir="ltr"><code>from math import log
+work = 8.314 * 300 * log(2 / 6)
+print(round(work / 1000, 2))  # −2.74 kJ</code></pre>
+      <aside class="callout-summary">
+        <h3>Answer to the first exercise</h3>
+        <p>Work is done on the gas, so <bdi dir="ltr">W = −180 J</bdi>.</p>
+        <div class="callout-formula"><p dir="ltr">∆U = 500 J − (−180 J) = +680 J</p></div>
+      </aside>
+    </article>
   </main>
-
-  <script>
-    (function () {
-      const btn = document.getElementById('dirToggle');
-      const root = document.documentElement;
-      const fa = {
-        title: 'ترمودینامیک: تراز انرژی و سقف کارنو',
-        badge: 'نسخه چاپی',
-        course: 'فیزیک ۲۰۲ · فیزیک گرمایی',
-        lectures: 'جلسات ۱۱ و ۱۲',
-        dirLabel: 'برگه فتوکپی بدون پرکردن',
-        'sk-label': 'راهنمای خط:',
-        'sk-def': 'تعریف (۵px توپر)',
-        'sk-law': 'قانون (دوتایی)',
-        'sk-pitfall': 'دام علامت (خط‌چین)',
-        'sk-tip': 'راهکار (نقطه‌چین)',
-        'sk-example': 'مثال حل‌شده',
-        'sk-action': 'گام بعدی',
-        bluf: 'انرژی در هر فرایند گرمایی پایسته می‌ماند، اما هیچ موتور چرخه‌ای تمام گرمای جذب‌شده را به کار تبدیل نمی‌کند: قانون اول تراز انرژی (<span class="bidi-ltr">ΔU = Q − W</span>) را تعیین می‌کند و قانون دوم بازده را به سقف <span class="bidi-ltr">η = 1 − T<sub>C</sub>/T<sub>H</sub></span> بر حسب کلوین محدود می‌سازد.',
-        'h-first-law': 'انرژی درونی به حالت وابسته است، نه مسیر',
-        'p-first-law': 'گرما و کار به مسیری وابسته‌اند که گاز میان دما و حجم طی می‌کند، اما انرژی درونی <code>U</code> یک <mark>تابع حالت</mark> است که فقط با حالت تعادلی مشخص می‌شود <span class="source-tag">[Schroeder 2000, §1.4]</span>.',
-        'note-title': 'تعریف: تراز انرژی درونی',
-        'note-body': 'در هر سامانه بسته میان دو حالت تعادلی، تغییر انرژی درونی برابر است با گرمای خالص ورودی <em>به</em> سامانه منهای کار مکانیکی خالص انجام‌شده <em>توسط</em> سامانه.',
-        'f1-title': 'قانون اول (قرارداد فیزیک)',
-        'f1-note': '<code>Q &gt; 0</code>: گرما وارد سامانه می‌شود · <code>W &gt; 0</code>: کار توسط سامانه انجام می‌شود (انبساط، <span class="bidi-ltr">dW = P dV</span>)',
-        'warn-title': 'دام قرارداد علامت: فیزیک در برابر شیمی',
-        'warn-body': 'در فیزیک، <code>W</code> کار انجام‌شده <strong>توسط</strong> سامانه است (<span class="bidi-ltr">ΔU = Q − W</span>). در شیمی، <code>w</code> کار انجام‌شده <strong>روی</strong> سامانه است (<span class="bidi-ltr">ΔU = q + w</span>).',
-        'h-processes': 'چهار قید صفرکننده قانون اول را ساده می‌کنند',
-        'p-processes': 'در مسئله‌های گاز ایده‌آل، یک متغیر ثابت نگه داشته می‌شود یا تبادل گرما صفر است <span class="source-tag">[Halliday 11e, Ch. 18]</span>.',
-        'tbl-caption': 'جدول ۱. فرایندهای شبه‌استاتیک گاز ایده‌آل (قرارداد فیزیک، n مول).',
-        'th-proc': 'فرایند',
-        'th-const': 'قید',
-        'th-work': 'کار (W)',
-        'th-heat': 'گرما (Q)',
-        'th-du': 'انرژی درونی (ΔU)',
-        'proc-iso-b': 'هم‌فشار',
-        'proc-iso-c': 'هم‌حجم',
-        'proc-iso-t': 'هم‌دما',
-        'proc-adia': 'بی‌دررو',
-        'tip-title': 'راهکار امتحان: ابتدا صفرها را پیدا کنید',
-        'tip-body': 'پیش از جای‌گذاری عدد، این سه عبارت را بجویید: <em>ظرف صلب</em> (<span class="bidi-ltr">W = 0</span>)، <em>گاز ایده‌آل هم‌دما</em> (<span class="bidi-ltr">ΔU = 0</span>)، و <em>عایق‌بندی کامل و سریع</em> (<span class="bidi-ltr">Q = 0</span>).',
-        'h-second-law': 'هر موتور چرخه‌ای زیر سقف کارنو گرما دفع می‌کند',
-        'quote-kp': '<p>ساخت موتور گرمایی چرخه‌ای که گرما را تنها از یک منبع بگیرد و تمام آن را به کار مکانیکی تبدیل کند، ناممکن است.</p><cite>بیان کلوین–پلانک، قانون دوم ترمودینامیک</cite>',
-        'p-carnot': 'بیشترین بازده قابل دستیابی تنها در چرخه برگشت‌پذیر کارنو میان دماهای مطلق <span class="bidi-ltr">T<sub>H</sub></span> و <span class="bidi-ltr">T<sub>C</sub></span> برقرار است <span class="source-tag">[Schroeder 2000, §4.1]</span>.',
-        'f2-title': 'بیشترین بازده گرمایی (کارنو)',
-        'f2-note': 'هر دو دمای <span class="bidi-ltr">T<sub>C</sub></span> و <span class="bidi-ltr">T<sub>H</sub></span> باید بر حسب <strong>کلوین</strong> باشند.',
-        'h-worked': 'سه برابر شدن حجم در ۳۰۰ کلوین ۲٫۷۴ کیلوژول کار می‌دهد',
-        'ex-title': 'مثال حل‌شده: انبساط هم‌دمای برگشت‌پذیر',
-        'ex-setup': 'مقدار <code>ΔU</code>، <code>W</code> و <code>Q</code> را برای <span class="bidi-ltr">n = 1.00 mol</span> گاز ایده‌آل در دمای <span class="bidi-ltr">T = 300.0 K</span> از <span class="bidi-ltr">V<sub>i</sub> = 2.00 L</span> تا <span class="bidi-ltr">V<sub>f</sub> = 6.00 L</span> بیابید.',
-        'ex-steps': '<li>مقدار <span class="bidi-ltr">ΔU = 0 J</span> است چون دما ثابت است.</li><li>بنویسید <span class="bidi-ltr">W = nRT ln(V<sub>f</sub>/V<sub>i</sub>)</span>.</li><li>محاسبه کنید: <span class="bidi-ltr">+2740.16 J (+2.74 kJ)</span>.</li><li>از <span class="bidi-ltr">0 = Q − W</span> گرمای جذب‌شده <span class="bidi-ltr">Q = +2.74 kJ</span> است.</li>',
-        'fig1-cap': '<strong>شکل ۱.</strong> انبساط هم‌دما حجم را از <span class="bidi-ltr">2.00 L</span> به <span class="bidi-ltr">6.00 L</span> می‌رساند و <span class="bidi-ltr">2.74 kJ</span> کار تولید می‌کند.',
-        'fig1-src': 'منبع: قانون گاز ایده‌آل [Schroeder 2000, §1.4].',
-        'h-checklist': 'بررسی چهار مورد پیش از جلسه ۱۳',
-        t1: 'قرارداد علامت فیزیک (<span class="bidi-ltr">ΔU = Q − W</span>) را با شیمی مقایسه کردم',
-        t2: 'تبدیل سلسیوس به کلوین با افزودن <span class="bidi-ltr">273.15</span> را بررسی کردم',
-        t3: 'انتگرال کار هم‌دما <span class="bidi-ltr">W = ∫ P dV</span> را بدون نگاه کردن اثبات کردم',
-        t4: 'برگه آزمایشگاه (پس از جلسه ۱۳ فعال می‌شود)',
-        'h-ex1': 'بررسی سقف کارنو برای یک دیگ بخار',
-        'p-ex1': 'یک موتور گرمایی برگشت‌پذیر میان دیگ بخار <span class="bidi-ltr">527 °C</span> و چگالنده <span class="bidi-ltr">27 °C</span> کار می‌کند. بیشترین بازده نظری <span class="bidi-ltr">η<sub>max</sub></span> را بیابید.',
-        'sum-title': 'گام بعدی پیش از جلسه ۱۳',
-        'sum-body': 'پاسخ خود را با <span class="bidi-ltr">η<sub>max</sub> = 62.5%</span> بررسی کنید و تمرین‌های ۱ تا ۶ سری ۴ را حل کنید.'
-      };
-      const en = {};
-      const nodes = document.querySelectorAll('[data-i18n]');
-      nodes.forEach((el) => { en[el.getAttribute('data-i18n')] = el.innerHTML; });
-      let isRtl = false;
-      btn.addEventListener('click', function () {
-        isRtl = !isRtl;
-        root.dir = isRtl ? 'rtl' : 'ltr';
-        root.lang = isRtl ? 'fa' : 'en';
-        btn.setAttribute('aria-pressed', String(isRtl));
-        btn.textContent = isRtl ? 'EN / LTR' : 'FA / RTL';
-        const status = document.getElementById('dirStatus');
-        if (status) status.textContent = isRtl ? 'Reading direction switched to Persian RTL.' : 'Reading direction switched to English LTR.';
-        const dict = isRtl ? fa : en;
-        nodes.forEach((el) => {
-          const key = el.getAttribute('data-i18n');
-          if (dict[key] !== undefined) el.innerHTML = dict[key];
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Folio Style Guide — Contemporary University Press</title>
+  <link rel="stylesheet" href="template.css" />
+  <style>
+    @page {
+      @top-left  { content: "Lumi Design System"; }
+      @top-right { content: "Folio Style Guide · Contemporary University Press"; }
+    }
+    @page :first {
+      @top-left  { content: none; }
+      @top-right { content: none; }
+    }
+  </style>
+</head>
+<body class="style-guide-doc">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="dirStatus" class="sr-only" aria-live="polite">Document direction: Left-to-Right (English) · Active palette: oxford</div>
+
+  <nav class="doc-toolbar" aria-label="Style guide preview controls">
+    <div class="doc-toolbar-group">
+      <label for="paletteSelect">Palette:</label>
+      <select id="paletteSelect" aria-label="Select color palette">
+        <option value="">oxford (Signature Default)</option>
+        <option value="sky">sky (Nordic Sky Blue)</option>
+        <option value="matcha">matcha (Botanical Sage)</option>
+        <option value="latte">latte (Archival Umber)</option>
+        <option value="berry">berry (Editorial Mulberry)</option>
+        <option value="coral">coral (Terracotta Vermilion)</option>
+      </select>
+    </div>
+    <div class="doc-toolbar-group">
+      <span>Option 1 · Contemporary University Press · Pure White Paper</span>
+    </div>
+  </nav>
+
+  <div class="page-shell">
+    <main id="main-content" class="folio-article" tabindex="-1">
+      <header class="doc-header">
+        <div class="doc-header-main">
+          <h1 class="doc-title">Folio Template Style Guide</h1>
+          <p class="doc-subtitle">Contemporary University Press · Formal academic booklet and monograph chapter on pure white paper</p>
+          <p class="doc-meta">Lumi Design System · Formality 9 / Density 6 / Ornament 2 · Native Persian (RTL) &amp; English (LTR)</p>
+        </div>
+        <div class="chapter-num" aria-label="Edition 02">
+          <span class="chapter-num-label">Edition</span>
+          <span class="chapter-num-value">02</span>
+        </div>
+      </header>
+
+      <p class="doc-lead">
+        <strong>Folio</strong> is the sole serif/Naskh university-press book archetype in the Lumi suite. Built for sustained, linear reading on bound A4 sheets or tablet PDFs, it pairs pure white paper (<code>#FFFFFF</code>) with Oxford oxblood ink (<code>#7C2D36</code>), unshaded press-rule academic blocks, and adaptive scholia with zero dead margin columns.
+      </p>
+
+      <h2><span class="sec-num">1</span>Visual Identity &amp; Semantic Colour Tokens (WCAG 2.2)</h2>
+      <p>
+        The default <code>oxford</code> signature palette and all five shared Lumi palettes (<code>sky</code>, <code>matcha</code>, <code>latte</code>, <code>berry</code>, <code>coral</code>) ship live inside <code>template.css</code>, preserving pure <code>#FFFFFF</code> paper and copier-proof grayscale hierarchy.
+      </p>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--bg);"></div>
+          <div class="swatch-name">--bg / --surface</div>
+          <div class="swatch-meta">#FFFFFF · Pure white paper</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--surface-tonal);"></div>
+          <div class="swatch-name">--surface-tonal</div>
+          <div class="swatch-meta">#F6F5F3 · Code &amp; summary only</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--primary);"></div>
+          <div class="swatch-name">--primary</div>
+          <div class="swatch-meta">#7C2D36 · 9.19:1 (AAA)</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--secondary);"></div>
+          <div class="swatch-name">--secondary / --secondary-ink</div>
+          <div class="swatch-meta">#8A6232 / #6E4C23 · 7.72:1 (AAA)</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--accent);"></div>
+          <div class="swatch-name">--accent</div>
+          <div class="swatch-meta">#8C3218 · 8.13:1 (AAA)</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--text);"></div>
+          <div class="swatch-name">--text / --text-muted</div>
+          <div class="swatch-meta">#1C1917 (17.49:1) / #57504A (7.92:1)</div>
+        </div>
+      </div>
+
+      <h2><span class="sec-num">2</span>Typography Scale &amp; Bilingual Specimen</h2>
+      <p>
+        The fonts load from versioned CDN URLs under SIL OFL 1.1 via <code>fonts.css</code>: <strong>Markazi Text</strong> for Persian display, prose, and tables; <strong>Source Serif 4</strong> for LTR display and prose; and <strong>IBM Plex Mono</strong> for code. Inline mathematics and code stay strictly LTR-isolated (<span class="math-inline">S<sub>N</sub>f(x) → ½[f(x⁺) + f(x⁻)]</span>), while Persian text enforces <code>letter-spacing: 0</code> and proper ZWNJ shaping (<bdi dir="rtl" lang="fa" class="bidi-rtl">سری‌های فوریه و همگرایی دیریکله</bdi>).
+      </p>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table 1 Typography Scale">
+        <table>
+          <caption><strong>Table 1.</strong> Print A4 and screen typography scale for Folio.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">Print A4</th>
+              <th scope="col">Screen</th>
+              <th scope="col">Leading (RTL / LTR)</th>
+              <th scope="col">Type Family</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chapter Numeral (<code>.chapter-num</code>)</td>
+              <td class="num-col">38pt</td>
+              <td class="num-col">3.25rem</td>
+              <td>1.0 / 1.0</td>
+              <td>Markazi Text / Source Serif 4</td>
+            </tr>
+            <tr>
+              <td>Chapter Title (<code>h1</code>)</td>
+              <td class="num-col">22pt</td>
+              <td class="num-col">2rem</td>
+              <td>1.32 / 1.22</td>
+              <td>Markazi Text / Source Serif 4</td>
+            </tr>
+            <tr>
+              <td>Major Section (<code>h2</code>)</td>
+              <td class="num-col">15pt</td>
+              <td class="num-col">1.35rem</td>
+              <td>1.45 / 1.30</td>
+              <td>Markazi Text / Source Serif 4</td>
+            </tr>
+            <tr>
+              <td>Body Prose (<code>p</code>)</td>
+              <td class="num-col">11.5pt</td>
+              <td class="num-col">16.5px / 17px</td>
+              <td>1.85 / 1.55</td>
+              <td>Markazi Text / Source Serif 4</td>
+            </tr>
+            <tr>
+              <td>Scholia &amp; Tables (<code>.margin-note</code>, <code>table</code>)</td>
+              <td class="num-col">9.5pt</td>
+              <td class="num-col">0.85–0.875rem</td>
+              <td>1.65 / 1.45</td>
+              <td>Markazi Text / Source Serif 4</td>
+            </tr>
+            <tr>
+              <td>Code (<code>pre code</code>)</td>
+              <td class="num-col">8.75pt</td>
+              <td class="num-col">0.85rem</td>
+              <td>1.48</td>
+              <td>IBM Plex Mono</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><span class="sec-num">3</span>Spacing Scale &amp; A4 Book Grid</h2>
+      <p>
+        Print A4 uses a classical asymmetric single-column book grid: <code>34mm</code> inner binding margin (left in LTR, right in RTL), <code>28mm</code> outer fore-edge margin, <code>24mm</code> top, and <code>26mm</code> bottom, yielding a calm <code>148mm × 247mm</code> type area (~66–73 characters per line at <code>11.5pt</code>).
+      </p>
+
+      <div class="space-ruler" aria-label="Spacing token ruler">
+        <div class="space-row"><code>--space-1</code><div class="space-bar" style="width: 12px;"></div><span>4px / 1.5mm</span></div>
+        <div class="space-row"><code>--space-2</code><div class="space-bar" style="width: 24px;"></div><span>8px / 2.5mm</span></div>
+        <div class="space-row"><code>--space-3</code><div class="space-bar" style="width: 36px;"></div><span>12px / 3.5mm</span></div>
+        <div class="space-row"><code>--space-4</code><div class="space-bar" style="width: 48px;"></div><span>16px / 4.5mm</span></div>
+        <div class="space-row"><code>--space-5</code><div class="space-bar" style="width: 60px;"></div><span>20px / 5mm</span></div>
+        <div class="space-row"><code>--space-6</code><div class="space-bar" style="width: 72px;"></div><span>24px / 6.5mm</span></div>
+        <div class="space-row"><code>--space-8</code><div class="space-bar" style="width: 96px;"></div><span>32px / 8–9mm</span></div>
+        <div class="space-row"><code>--space-10</code><div class="space-bar" style="width: 120px;"></div><span>40px / 10mm</span></div>
+      </div>
+
+      <figure>
+        <svg class="diag-canvas" viewBox="0 0 640 240" role="img" aria-labelledby="grid-title grid-desc">
+          <title id="grid-title">A4 Book Grid Schematic and Folio Diagram Kit</title>
+          <desc id="grid-desc">Schematic diagram showing asymmetric A4 print margins (34mm inner binding, 28mm outer fore-edge, 148x247mm type area) alongside live .diag-* flowchart shapes.</desc>
+          <rect class="diag-group" x="1" y="1" width="638" height="238" />
+          <!-- Left side: A4 page schematic (LTR binding on left) -->
+          <rect class="diag-node" x="16" y="20" width="174" height="200" />
+          <rect class="diag-node-primary" x="58" y="38" width="98" height="162" />
+          <text class="diag-title" x="107" y="114" text-anchor="middle">Type Area</text>
+          <text class="diag-mono" x="107" y="132" text-anchor="middle">148 × 247 mm</text>
+          <text class="diag-sublabel" x="37" y="122" text-anchor="middle" font-size="8.5">34mm</text>
+          <text class="diag-sublabel" x="173" y="122" text-anchor="middle" font-size="8.5">28mm</text>
+          <text class="diag-sublabel" x="107" y="32" text-anchor="middle">24mm head</text>
+          <text class="diag-sublabel" x="107" y="214" text-anchor="middle">26mm folio</text>
+          <!-- Right side: Diagram Kit showcase -->
+          <rect class="diag-group" x="206" y="20" width="410" height="200" />
+          <text class="diag-group-label" x="220" y="40">Diagram &amp; Flowchart Kit (.diag-*)</text>
+          <rect class="diag-node-primary" x="222" y="58" width="122" height="44" />
+          <text class="diag-label" x="283" y="84" text-anchor="middle">Theorem / Def.</text>
+          <rect class="diag-node-secondary" x="368" y="58" width="114" height="44" />
+          <text class="diag-label" x="425" y="84" text-anchor="middle">Proof / Remark</text>
+          <rect class="diag-node-accent" x="506" y="58" width="92" height="44" />
+          <text class="diag-label" x="552" y="84" text-anchor="middle">Caution</text>
+          <line class="diag-edge-primary" x1="344" y1="80" x2="364" y2="80" />
+          <polygon class="diag-arrow" points="367,80 360,76 360,84" />
+          <line class="diag-edge" x1="482" y1="80" x2="502" y2="80" />
+          <polygon class="diag-arrow" points="505,80 498,76 498,84" />
+          <!-- Second row -->
+          <rect class="diag-terminal" x="222" y="136" width="122" height="36" />
+          <text class="diag-sublabel" x="283" y="158" text-anchor="middle">Terminal</text>
+          <polygon class="diag-decision" points="425,126 475,154 425,182 375,154" />
+          <text class="diag-sublabel" x="425" y="158" text-anchor="middle">Decision?</text>
+          <polygon class="diag-io" points="516,136 598,136 586,172 504,172" />
+          <text class="diag-sublabel" x="551" y="158" text-anchor="middle">Input / Output</text>
+          <line class="diag-edge-dashed" x1="344" y1="154" x2="374" y2="154" />
+          <line class="diag-edge" x1="475" y1="154" x2="506" y2="154" />
+        </svg>
+        <figcaption><strong>Figure 1.</strong> Asymmetric A4 book grid geometry (left) and Folio's university-press diagram kit (right), re-tokenized across all six palettes.</figcaption>
+      </figure>
+
+      <h2><span class="sec-num">4</span>Complete Component Gallery (Photocopy-Proof)</h2>
+      <p>
+        Every block carries a unique structural silhouette (rule weight, stroke pattern, indentation, and typographic marker) so a 1-bit black-and-white photocopy remains unambiguous.<sup class="note-ref" aria-label="Note 1">1</sup>
+      </p>
+
+      <aside class="margin-note" aria-label="Adaptive margin note specimen">
+        <span class="note-num">[1]</span> <strong>Adaptive marginalia.</strong> On wide screens (≥ 1120px), notes float cleanly in the 200px outer lane. In A4 print and smaller viewports, they render as inset scholia in normal flow with zero dead columns.
+      </aside>
+
+      <div class="callout callout-note">
+        <p class="callout-title">Theorem / Definition · 2.5pt solid rule + top/bottom hairlines</p>
+        <p>Anchors citable formal statements without background ink washes. Inline <mark>key terms</mark> pair a soft tint with a dotted underline so highlights survive B&amp;W photocopying <span class="source-tag">[Source: Folio Spec]</span>.</p>
+      </div>
+
+      <div class="proof">
+        <p><span class="proof-lead">Proof.</span> A 1pt dashed sidebar and inline-end tombstone clearly separate deductive proofs from worked calculations.<span class="qed" aria-label="End of proof">∎</span></p>
+      </div>
+
+      <div class="callout callout-formula">
+        <p class="callout-title">Equation 1.1 · Numbered Equation Block</p>
+        <div class="formula-row">
+          <div class="formula-expr" dir="ltr">∫<sub>−π</sub><sup>π</sup> cos(mx) cos(nx) dx = π δ<sub>mn</sub> &nbsp;&nbsp;(m, n ≥ 1)</div>
+          <div class="formula-num">(1.1)</div>
+        </div>
+      </div>
+
+      <div class="callout callout-example">
+        <p class="callout-title">Example 1.1 · 3.5pt double rule (never ∎)</p>
+        <p><strong>Step 1.</strong> Worked examples use bold run-in step labels and terminate with an evaluated result rather than a Q.E.D. tombstone.</p>
+      </div>
+
+      <div class="callout callout-tip">
+        <p class="callout-title">Remark 1.1 · 1pt solid antique-brass rule</p>
+        <p>Concise scholarly observations, symmetry shortcuts, or corollaries subordinated cleanly to the main theorem flow.</p>
+      </div>
+
+      <div class="callout callout-warning">
+        <p class="callout-title"><span class="caution-sigil" aria-hidden="true">▲</span>Analytical Caution · 2.5pt rule + 24mm top overbar + ▲ sigil</p>
+        <p>Flags genuine mathematical or conceptual pitfalls with a geometric sigil and overbar that remain unmistakable in grayscale.</p>
+      </div>
+
+      <blockquote>
+        <p>“Primary-source quotations and epigraphs sit at a deeper indent beneath a 1.5pt strong rule.”</p>
+        <cite>— Author Name, <em>Primary Source Title</em> (Year)</cite>
+      </blockquote>
+
+      <pre dir="ltr"><code># Isolated LTR computational check (IBM Plex Mono, 8.75pt print)
+def verify_orthogonality(n: int) -&gt; float:
+    return 0.0 if n != 0 else 1.0</code></pre>
+
+      <div class="callout callout-summary">
+        <p class="callout-title">Chapter Summary &amp; Print / Accessibility Checklist</p>
+        <ul>
+          <li>Localized <code>@page</code> running heads with automatic <code>@page :first</code> suppression and bare centered folios.</li>
+          <li>Heading break protection (<code>break-after: avoid</code>), repeating <code>thead</code> across multi-page tables, and <code>orphans: 3; widows: 3</code>.</li>
+          <li>WCAG 2.2 AA baseline: <code>.skip-link</code>, <code>prefers-reduced-motion</code>, <code>prefers-contrast: more</code>, and <code>forced-colors: active</code> with zero <code>!important</code>.</li>
+        </ul>
+      </div>
+
+      <section class="exercises" aria-labelledby="sg-ex">
+        <h3 id="sg-ex">End-of-Chapter Exercises Specimen</h3>
+        <ol>
+          <li data-num="1.1."><strong>Hanging exercise numerals.</strong> Graded problems use bold hanging numerals in a 7mm gutter without workbook answer boxes or SaaS checklists.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sel = document.getElementById('paletteSelect');
+      const status = document.getElementById('dirStatus');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        if (sel.value) {
+          document.documentElement.setAttribute('data-palette', sel.value);
+        } else {
+          document.documentElement.removeAttribute('data-palette');
+        }
+        if (status) {
+          status.textContent = 'Document direction: Left-to-Right (English) · Active palette: ' + (sel.value || 'oxford');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

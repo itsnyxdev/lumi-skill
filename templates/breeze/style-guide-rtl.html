@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-template="breeze" data-palette="glacier">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای طراحی — Breeze</title>
+  <link rel="stylesheet" href="./template.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">پرش به متن</a>
+<main class="doc-shell" id="main-content" tabindex="-1">
+<section class="sheet">
+  <div class="running"><b>Breeze</b><span>۰۱　حروف و رنگ</span></div>
+  <header class="opening"><h1>راهنمای طراحی</h1><p class="lead">تیترها را با استعداد و متن را با وزیرمتن بچینید. برای نشان دادن تفاوت نقش‌ها، ابتدا اندازه و وزن را تغییر دهید. رنگ را برای تأکید نگه دارید.</p></header>
+  <table>
+    <thead><tr><th scope="col">نقش</th><th scope="col">وزن</th><th scope="col">پیکسل</th><th scope="col">پوینت</th></tr></thead>
+    <tbody>
+      <tr><td>عنوان اصلی</td><td>۷۰۰</td><td>۴۰</td><td>۳۰</td></tr>
+      <tr><td>عنوان صفحه</td><td>۷۰۰</td><td>۳۲</td><td>۲۴</td></tr>
+      <tr><td>عنوان بخش</td><td>۷۰۰</td><td>۲۴</td><td>۱۸</td></tr>
+      <tr><td>نتیجه</td><td>۷۰۰</td><td>۲۰</td><td>۱۵</td></tr>
+      <tr><td>مقدمه</td><td>۴۰۰</td><td>۱۸</td><td>۱۳.۵</td></tr>
+      <tr><td>متن</td><td>۴۰۰</td><td>۱۶</td><td>۱۲</td></tr>
+      <tr><td>زیرنویس</td><td>۴۰۰</td><td>۱۴</td><td>۱۰.۵</td></tr>
+    </tbody>
+  </table>
+  <h2>تناژهای آبی یخی</h2>
+  <div class="swatches"><span style="--tone:var(--surface-tonal)">surface-tonal</span><span style="--tone:var(--primary-soft)">primary-soft</span><span style="--tone:var(--border)">border</span><span style="--tone:var(--primary)">primary</span><span style="--tone:var(--primary-ink)">primary-ink</span><span style="--tone:var(--text)">text</span></div>
+  <p>زمینهٔ نمایشگر کمی آبی است و در چاپ سفید می‌شود. برای سرستون‌ها از روشن‌ترین سایه، برای پیام اصلی از آبی روشن و برای تیتر و متن از جوهر تیره استفاده کنید.</p>
+  <label class="doc-control">تغییر پالت
+    <select id="paletteSelect" onchange="document.documentElement.dataset.palette=this.value">
+      <option value="glacier">Glacier</option><option value="sky">Sky</option><option value="matcha">Matcha</option><option value="latte">Latte</option><option value="berry">Berry</option><option value="coral">Coral</option>
+    </select>
+  </label>
+  <aside class="callout callout-note"><strong>واحد پایه</strong>
+    <p>هر گام برابر ۲ پیکسل یا ۱٫۵ پوینت است. فاصلهٔ خطوط در همهٔ اندازه‌ها ۱٫۶ برابر اندازهٔ قلم است. برای خطوط ظریف از نیم‌گام استفاده کنید.</p>
+  </aside>
+</section>
+<section class="sheet">
+  <div class="running"><b>Breeze</b><span>۰۲　اجزا و صفحه‌بندی</span></div>
+  <header class="opening"><h2>از پرسش تا تمرین</h2><p class="lead">هر بخش را با یک مسئله آغاز کنید. نتیجه را کوتاه بنویسید تا خواننده پیش از ورود به جزئیات بداند دنبال چه چیزی بگردد.</p></header>
+  <aside class="thesis-plate"><p class="thesis-claim">در هر دوره حداکثر یک رهبر انتخاب می‌شود.</p></aside>
+  <h2>شکل و زیرنویس</h2>
+  <p>در شکل زیر، دورخط پیوسته و خط‌چین دو گروه را حتی در چاپ سیاه‌وسفید جدا می‌کنند. زیرنویس توضیح می‌دهد چرا عضو مشترک مهم است.</p>
+  <figure class="diagram-figure">
+    <svg class="diag-view" viewBox="0 0 560 146" width="560" role="img">
+      <title>دو اکثریت ممکن</title>
+      <desc>سرور سوم در هر دو مجموعهٔ سه‌عضوی حضور دارد.</desc>
+      <rect x="14" y="16" width="310" height="96" rx="48" class="diag-node-primary"/>
+      <rect x="236" y="34" width="310" height="96" rx="48" class="diag-edge-dashed"/>
+      <circle cx="280" cy="74" r="32" class="diag-vote"/>
+      <circle cx="280" cy="74" r="38" class="diag-edge-primary"/>
+      <g class="diag-label-primary" transform="translate(0 80)">
+        <text x="76">S1</text><text x="178">S2</text>
+        <text class="diag-inverse" x="280">S3</text>
+        <text x="382">S4</text><text x="484">S5</text>
+      </g>
+    </svg>
+    <figcaption><span class="fig-label">شکل ۱</span>　هر دو گروه برای رسیدن به سه رأی به رأی سرور سوم نیاز دارند.</figcaption>
+  </figure>
+  <h2>فرمول و کد</h2>
+  <p>کد و فرمول را در متن فارسی هم از چپ به راست بنویسید. برای نمونه، در فرمول زیر <bdi>N</bdi> تعداد کل اعضای دارای حق رأی است.</p>
+  <div class="formula-expr" dir="ltr">q = floor(N / 2) + 1</div>
+  <h2>چاپ و مرور</h2>
+  <p>عرض متن را تا ۵۶۰ پیکسل نگه دارید. جدول و نمودار می‌توانند از تمام عرض ستون استفاده کنند. برای تمرین فضای نوشتن بگذارید. پاسخ در نسخهٔ چاپی باز است.</p>
+  <details aria-live="polite" class="screen-only"><summary>چک‌لیست پیش از چاپ</summary><p>در اندازهٔ واقعی، سرستون جدول، ترتیب اعداد و شکستن خطوط کد را کنترل کنید.</p></details>
+</section>
+  <nav class="doc-control">
+    <a href="style-guide-ltr.html" lang="en">English</a>
+    <a href="sample-rtl.html">نمونهٔ درس</a>
+  </nav>
+</main>
+</body>
+</html>

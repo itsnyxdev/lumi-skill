@@ -1,6 +1,6 @@
 # Lumi Visual Design System (`Template × Palette`)
 
-Lumi uses standalone, self-contained **per-template directories** (`templates/<name>/`), each following a 4-file contract (`DESIGN.md`, `template.css`, `sample.html`, `style-guide.html`). Zero dependency on shared legacy base or palette CSS files. Every template has a distinct structural archetype, its own zero-overlap typography stack, and a single unmistakable signature element so no two themes look like recolored variants of the same layout.
+Each template has a shared stylesheet, versioned CDN font declarations and a design guide. The repository also provides RTL and LTR specimens and style guides. HTML loads the original fonts online and uses system fallback fonts offline.
 
 This specification is the index shared across:
 
@@ -51,11 +51,11 @@ All 5 color templates (`breeze`, `folio`, `spark`, `sketch`, `margin`) ship live
 
 | Template | Signature Palette | `--bg` | `--surface` | `--surface-tonal` | `--primary` | `--primary-soft` | `--secondary` | `--secondary-soft` | `--accent` | `--accent-soft` | `--text` | `--text-muted` | `--border` |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `breeze` | `glacier` *(one-blue)* | `#FFFFFF` | `#F4F8FB` | `#EEF3F7` | `#035E8C` | `#E3F1F8` | `#334E68` | `#EEF3F7` | `#0F1D2B` | `#E5ECF2` | `#0F1D2B` | `#46586B` | `#D1DCE5` |
+| `breeze` | `glacier` *(one-blue)* | `#F5FAFD` | `#FFFFFF` | `#EAF3F8` | `#035E8C` | `#DBF0FA` | `#334E68` | `#EAF3F8` | `#0F1D2B` | `#E5ECF2` | `#0F1D2B` | `#46586B` | `#C5D9E5` |
 | `folio` | `oxford` *(oxblood on white)* | `#FFFFFF` | `#FFFFFF` | `#F6F5F3` | `#7C2D36` | `#F6ECEB` | `#8A6232` | `#F5EFE4` | `#8C3218` | `#F9ECE7` | `#1C1917` | `#57504A` | `#DFDBD4` |
 | `spark` | `amber` *(transit vermilion)* | `#FFFFFF` | `#FFFFFF` | `#F4F4F5` | `#C2410C` | `#FFF1EC` | `#3F3F46` | `#F4F4F5` | `#991B1B` | `#FEF2F2` | `#18181B` | `#52525B` | `#D4D4D8` |
 | `chalk` | `graphite` *(locked zero-fill)* | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#000000` | `#FFFFFF` | `#4A4A4A` | `#FFFFFF` | `#000000` | `#FFFFFF` | `#1A1A1A` | `#4A4A4A` | `#666666` |
-| `sketch` | `cobalt` *(vellum & blueprint)* | `#F8F7F2` | `#FFFFFF` | `#EEF1F5` | `#1D4ED8` | `#EBF2FE` | `#047857` | `#E8F8F1` | `#B91C1C` | `#FDEEEE` | `#151E2E` | `#465468` | `#CBD5E1` |
+| `sketch` | `cobalt` | `#FFFFFF` | `#FFFFFF` | `#EEF3F7` | `#195594` | `#E8F2FC` | `#334E68` | `#EDF3F6` | `#9A3412` | `#FFEDD5` | `#152838` | `#46586C` | `#B1C2D1` |
 | `margin` | `linen` *(white + solid pine)* | `#FFFFFF` | `#FFFFFF` | `#F3F6F4` | `#1F4E3D` | `#E9F2EC` | `#4E5A53` | `#F3F6F4` | `#9A4A2E` | `#F7ECE6` | `#1B221E` | `#4E5A53` | `#D4DCD7` |
 
 > **Palette Lock Rule:** Selecting template `chalk` always resolves to `graphite` (even if another palette is requested) to preserve zero-fill economical printing and copier-proof contrast.
@@ -66,24 +66,24 @@ All 5 color templates (`breeze`, `folio`, `spark`, `sketch`, `margin`) ship live
 
 | Template | Archetype | Dials (`F / D / O`) | LTR Display / Body / Mono | Signature Element |
 |---|---|---|---|---|
-| `breeze` | Modern Technical Brief | `4 / 4 / 2` | `Plus Jakarta Sans` / `Public Sans` / `Fira Code` | Framed `.thesis-plate` with oversized 3-figure KPI strip (sole framed block on the page) |
-| `folio` | Contemporary University Press | `9 / 6 / 2` | `Source Serif 4` / `Source Serif 4` / `IBM Plex Mono` *(only fully serif theme)* | Outer-margin display `.chapter-num` + `8.5pt` side marginalia on pure white paper |
+| `breeze` | Modern Technical Brief | `4 / 4 / 2` | Estedad / Vazirmatn / system monospace | A single reading column with glacier tints and a compact thesis |
+| `folio` | Contemporary University Press | `9 / 6 / 2` | `Source Serif 4` / `Source Serif 4` / `IBM Plex Mono` *(only fully serif theme)* | Two-zone `.chapter-num` opener + adaptive press-marked scholia on pure white paper |
 | `spark` | Transit-Timetable Reference | `5 / 9 / 1` | `Barlow Condensed` / `Barlow` / `JetBrains Mono` | Solid vermilion page-edge section tabs + condensed 2-column A4 two-sided grid |
-| `chalk` | Bold Photocopy Sheet | `6 / 6 / 1` | `Work Sans 800/900` / `Literata` / `Source Code Pro` | Copier-proof 6-stroke semantic grammar (`.stroke-key`) + zero fills + unboxed line-numbered code |
-| `sketch` | Engineering Drawing Pad | `5 / 5 / 2` | `Outfit` / `DM Sans` / `Space Mono` | ISO corner `.title-block` + lined / `5mm` grid / blank answer pads + perforated Answer Key |
-| `margin` | Active-Recall Cornell Sheet | `4 / 6 / 1` | `Source Sans 3` / `Source Sans 3` / `Inconsolata` | Solid pine cue band + dashed self-test fold line + toggleable blank-cue class mode |
+| `chalk` | Worked problems | `6 / 6 / 1` | Sahel Black / Sahel Regular / system monospace | Paired reasoning and calculation with handwriting space |
+| `sketch` | Engineering drawing workbook | `5 / 4 / 1` | Noto Kufi Arabic / Vazirmatn | Aligned drawing fields with a common origin and a 50 mm print check |
+| `margin` | Active-Recall Cornell Sheet | `4 / 6 / 1` | `Source Sans 3` / `Source Sans 3` / `Inconsolata` | Writable light sage cue margin (`#F5F8F6`) + `2.5pt` pine spine + `70.0mm` dashed self-test fold line + blank-cue class mode |
 
 ### `breeze` — Modern Technical Brief *(Default)*
-- **Signature Palette:** `glacier` — strictly one glacier blue (`#035E8C`) with cool slate ink (`#0F1D2B`), zero secondary rainbow callout colors.
-- **Grid & Margins:** Single-column `max-width: 760px` on screen; tightened A4 `15mm 16mm` margins in print with compact vertical cadence.
-- **Typography:** LTR `Plus Jakarta Sans` headings + `Public Sans` body (`15px`, `line-height: 1.62`) + `Fira Code`; RTL `Vazirmatn` + `IBM Plex Sans Arabic`.
-- **Distinctive Elements:** The opening `.thesis-plate` with oversized three-figure stat strip (`clamp(1.6rem, 3.1vw, 2.15rem)`, `16pt` print) is the **only framed card** on the page. Notes, tips, warnings, examples, and formulas are set as unboxed indented text with a short uppercase label and thin rule. Code blocks use a light tonal surface (`#EEF3F7`) matching the technical brief aesthetic.
+- **Glacier** uses a pale blue canvas, white paper, tonal fills for supporting material and deep blue for emphasis.
+- **Sizing** follows a 2px (1.5pt) scale with fine rules. A4 margins are 56px vertically and 64px horizontally.
+- **Typography** pairs CDN-hosted Estedad headings with Vazirmatn body text at 1.6 leading in both directions. Standalone HTML references versioned font URLs.
+- **Examples** demonstrate the component set in both directions. Their pagination and subject matter are illustrative.
 
 ### `folio` — Contemporary University Press *(Only Fully Serif Theme)*
-- **Signature Palette:** `oxford` — deep oxblood (`#7C2D36`) carrying all warmth against crisp `#FFFFFF` white paper.
-- **Grid & Margins:** Print-first A4 with wide outer marginalia track (`22mm 16mm 22mm 20mm` margins, running headers, `@page :first` suppression).
-- **Typography:** LTR `Source Serif 4` across display headings and body copy (`15.5px`, `line-height: 1.68`) + `IBM Plex Sans` for UI/table labels + `IBM Plex Mono`; RTL `Amiri` display + `Noto Naskh Arabic` prose + `Vazirmatn` UI.
-- **Distinctive Elements:** Oversized outer-margin `.chapter-num` focal point on page 1; `0.85rem` (`8.5pt` print) margin notes; fill-free theorems, propositions, definitions, remarks, and cautions separated strictly by hairline rules, left indents, and academic numbering; formal proofs ending with `∎`; Booktabs horizontal-only tables.
+- **Signature Palette:** `oxford` — deep oxblood (`#7C2D36`) and antique brass (`#8A6232` / `#6E4C23`) on crisp `#FFFFFF` white paper.
+- **Grid & Margins:** Asymmetric single-column A4 book grid (`24mm 28mm 26mm 34mm` LTR / `24mm 34mm 26mm 28mm` RTL via `@page rtl-page` → `148mm × 247mm` type area, localized running heads, `@page :first` suppression).
+- **Typography:** CDN-hosted OFL-1.1 fonts (`fonts.css`) — LTR `Source Serif 4` + `IBM Plex Mono`; RTL `Markazi Text` (Variable `400..700`, `11.5pt` print, `1.85` RTL / `1.55` LTR leading).
+- **Distinctive Elements:** Two-zone `.chapter-num` opener (`38pt` print) on page 1; adaptive `.margin-note` scholia (`200px` outer lane on `≥ 1120px` desktop, `10mm`-indented normal-flow scholia in A4 print and mobile); fill-free photocopy-proof press rules for theorems, proofs (`∎`), examples (`double` rule), remarks, and cautions (`▲` + overbar); Booktabs horizontal-only tables.
 
 ### `spark` — Transit-Timetable Reference *(Two-Sided A4 Cheatsheet)*
 - **Signature Palette:** `amber` — neutral zinc ink (`#18181B`) with high-visibility transit vermilion (`#C2410C`) reserved exclusively for section numbers/tabs and critical limits (zero vermilion formula fills or routine status chips).
@@ -91,33 +91,27 @@ All 5 color templates (`breeze`, `folio`, `spark`, `sketch`, `margin`) ship live
 - **Typography:** LTR `Barlow Condensed` for headings, edge tabs, and dense tables (preventing narrow-column operator/code wraps) + `Barlow` body (`12.5px` screen / `8.2pt` print) + `JetBrains Mono`; RTL `IBM Plex Sans Arabic` + `Vazirmatn`.
 - **Distinctive Elements:** Solid vermilion page-edge section tabs (`.sec-num` + `.edge-index-bar`), monochrome tonal formula strips, ultra-clean condensed reference tables, and critical-limit callout flags.
 
-### `chalk` — Bold Photocopy Sheet *(Locked Monochrome)*
-- **Signature Palette:** `graphite` (strictly locked `#FFFFFF` canvas & zero fills across all containers, badges, code, and SVG diagrams).
-- **Grid & Margins:** Single-column A4 with `14mm 15mm` margins and strict `0px` sharp corners.
-- **Typography:** LTR heavy black `Work Sans` (`800`/`900`) for display headings and labels + crisp `Literata` for body prose (`15px` / `9.8pt` print) + `Source Code Pro`; RTL `Vazirmatn` + `Noto Naskh Arabic`.
-- **Distinctive Elements:** Exaggerated copier-proof 6-stroke semantic grammar documented in `.stroke-key`:
-  - `definition`: `5px solid` start rule
-  - `law / formula`: `6px double` outer frame
-  - `pitfall / warning`: `2.5px dashed` frame
-  - `heuristic / tip`: `3px dotted` start rule
-  - `example`: `1.5px solid` architectural L-bracket
-  - `action / summary`: `3px solid` top & bottom rules
-  Inline code variables and `.source-tag` citations are unboxed so frames never compete with semantic borders; `pre` code blocks are unboxed with CSS-counter monospace line numbers.
+### `chalk` — Worked problems for photocopying
 
-### `sketch` — Engineering Drawing Pad *(Practice Workbook)*
-- **Signature Palette:** `cobalt` — warm drafting vellum (`#F8F7F2` screen, `#FFFFFF` print) with blueprint cobalt (`#1D4ED8`), emerald (`#047857`), and redline (`#B91C1C`) technical inks.
-- **Grid & Margins:** Single-column drafting sheet (`max-width: 780px`), `15mm 16mm` A4 print margins, `break-inside: avoid` on `.exercise-block` so no question splits from its answer pad, automatic `.page-break` before the perforated Answer Key.
-- **Typography:** LTR `Outfit` technical sans headings + `DM Sans` body + `Space Mono` numbering and title block; RTL `Vazirmatn` + `IBM Plex Sans Arabic`.
-- **Distinctive Elements:** ISO-style corner `.title-block` (student name, date, sheet code, score); three answer-pad modes — `.answer-box` (`30px` lined writing pad), `.answer-box-grid` (`5mm` square engineering grid for graphs/molecules/circuits), and `.answer-box-blank` (open drawing frame with corner registration ticks); unboxed margin annotations replacing colored callout cards; mark-based difficulty notation (`4 marks · Tier I`) instead of colored dots.
+- **Graphite** keeps the paper and every fill white. A short rule marks the result.
+- **Reading order** follows the reasoning and calculation together, one step per row. On phones each explanation precedes its equation.
+- **Print** uses one A4 sheet per worked problem, with space for an independent attempt.
+- **Type** uses Sahel Black for headings and Sahel Regular for prose. Keep equations left-to-right in both languages.
 
-### `margin` — Active-Recall Cornell Sheet *(Cornell Notes)*
-- **Signature Palette:** `linen` — pure `#FFFFFF` paper with ONE solid deep-pine (`#1F4E3D`) cue band (white text, `9.5:1` contrast) and hairline structural rules.
-- **Grid & Margins:** 3-zone logical layout that auto-flips cleanly between RTL and LTR:
-  1. Top metadata header (`18pt` print `.doc-title`)
-  2. Two-column CSS Grid (`30%` solid-pine Cue column at `inline-start` + `70%` white Notes column at `inline-end`, separated by a functional dashed **self-test fold line** `.cornell-fold-rule`)
-  3. Full-width bottom Synthesis / Summary footer box
-- **Typography:** LTR humanist `Source Sans 3` (display, cues, and notes) + `Inconsolata` mono; RTL `Amiri` display + `Vazirmatn` body/UI.
-- **Distinctive Elements:** Functional dashed fold line down the cue/notes seam so students can fold back the notes to quiz themselves; toggleable **blank-cue class mode** (`.is-blank-cues` switches the cue column to white ruled lines for live note-taking); plain scannable cue prompts (no keyword pill clouds or icon callouts); `.cornell-row` flows cleanly across page boundaries without trapping orphan whitespace.
+### `sketch` — Engineering drawing workbook
+
+A student can overlay the solution on a drawing to check alignment. Keep the same origin and axis directions across the reference, 5 mm grid, plain sheet and solution in both languages. Print at actual size and measure the 50 mm scale before drawing.
+
+Persian headings use Noto Kufi Arabic Bold. Vazirmatn sets the instructions and labels. The cobalt ink distinguishes construction marks, while stroke patterns preserve their meaning in grayscale.
+
+### `margin` — Active-Recall Cornell Sheet *(Botanical Stationery Notebook)*
+- **Signature Palette:** `linen` — pure `#FFFFFF` notes paper paired with a whisper-light writable sage cue margin (`--cue-bg: #F5F8F6`, <4% ink coverage, drops to white in B&W photocopy), deep pine (`#1F4E3D`) structural spine/fold-line ink, and warm rust (`#9A4A2E`) strictly for pitfalls.
+- **Grid & Margins:** 3-zone logical layout with exact 1/3 A4 physical fold registration (`20mm` top/bottom, `18mm` binding margin for ISO 838 binder punches, `14mm` outer margin):
+  1. Top session header (`18pt` print `.doc-title` + Essential Question `.doc-essential-q`)
+  2. Two-column CSS Grid (`52mm` / `29.2%` writable Cue column at `inline-start` + `126mm` / `70.8%` Notes column at `inline-end`, separated by a `1pt` dashed **self-test fold line** at `70.0mm` from the binding edge)
+  3. Full-width end-of-session Synthesis band, `7.5mm`-ruled write-in recall box, and mastery self-check
+- **Typography:** CDN-hosted OFL-1.1 fonts (`fonts.css`) — RTL variable `Arad` (`11pt` print, `1.80` leading), LTR variable `Source Sans 3` (`11pt` print, `1.55` leading), and `Inconsolata` mono.
+- **Distinctive Elements:** Pencil-writable light cue column anchored by a `2.5pt` pine binding spine; functional `70.0mm` dashed fold line (`✂`); toggleable **blank-cue class mode** (`.is-blank-cues`, `7.5mm` print / `28px` screen ruled lines); unboxed press-rule callouts (`NOTE`, `TIP`, `EXAMPLE`, `WARNING` with `▲` + overbar) distinguishable in 1-bit B&W photocopy; natural multi-page `.cornell-row` flow.
 
 ---
 
@@ -151,12 +145,12 @@ Each `template.css` defines all 23 `--diag-*` tokens (`--diag-bg`, `--diag-node-
 ### Distinct Persian Font Pairings
 | Template | Persian Display | Persian Body | Persian UI / Tables | RTL Leading |
 |---|---|---|---|---|
-| `breeze` | `Vazirmatn` | `Vazirmatn` | `IBM Plex Sans Arabic` | `1.82` |
-| `folio` | `Amiri` | `Noto Naskh Arabic` | `Vazirmatn` | `1.92` |
+| `breeze` | `Estedad` | `Vazirmatn` | `Vazirmatn` | `1.6` |
+| `folio` | `Markazi Text` | `Markazi Text` | `Markazi Text` | `1.85` |
 | `spark` | `IBM Plex Sans Arabic` | `IBM Plex Sans Arabic` | `IBM Plex Sans Arabic` | `1.60` |
-| `chalk` | `Vazirmatn` | `Noto Naskh Arabic` | `Vazirmatn` | `1.82` |
-| `sketch` | `Vazirmatn` | `Vazirmatn` | `IBM Plex Sans Arabic` | `1.82` |
-| `margin` | `Amiri` | `Vazirmatn` | `Vazirmatn` | `1.80` |
+| `chalk` | Sahel Black | Sahel Regular | Sahel | `1.75` |
+| `sketch` | Noto Kufi Arabic | Vazirmatn | Vazirmatn | `1.80` |
+| `margin` | `Arad` | `Arad` | `Arad` | `1.80` |
 
 All templates enforce `letter-spacing: 0` in RTL/`lang="fa"`, `hyphens: none; overflow-wrap: break-word;`, `tabular-nums`, and `.bidi-ltr` isolation.
 

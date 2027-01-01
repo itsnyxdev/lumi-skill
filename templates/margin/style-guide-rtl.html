@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>راهنمای سبک و سامانهٔ طراحی قالب margin — دفترچهٔ یادگیری فعال کرنل</title>
+  <link rel="stylesheet" href="template.css">
+  <style>
+    @page rtl-page {
+      @top-right { content: "راهنمای سبک قالب margin"; }
+      @top-left { content: "سامانهٔ طراحی لومی · دفترچهٔ یادگیری فعال"; }
+    }
+    @page rtl-page:first {
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+  <div id="dirStatus" class="sr-only" aria-live="polite"></div>
+
+  <div class="doc-shell">
+    <nav class="doc-toolbar no-print" aria-label="کنترل‌های راهنمای سبک">
+      <div class="doc-toolbar-group">
+        <label class="toolbar-label" for="paletteSelect">پالت رنگی:</label>
+        <select id="paletteSelect" class="palette-select" aria-label="انتخاب پالت رنگی">
+          <option value="linen" selected>linen (پیش‌فرض کاج و سفال)</option>
+          <option value="sky">sky (آبی آسمانی)</option>
+          <option value="matcha">matcha (سبز ماچا)</option>
+          <option value="latte">latte (کرم لاته)</option>
+          <option value="berry">berry (زرشکی)</option>
+          <option value="coral">coral (مرجانی)</option>
+        </select>
+        <button type="button" id="blankCueToggle" class="toolbar-btn" aria-pressed="false">پیش‌نمایش حالت کلاسی (خط‌دار)</button>
+      </div>
+      <div class="doc-toolbar-group">
+        <button type="button" class="toolbar-btn" onclick="window.print()">چاپ / PDF</button>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <header class="doc-header">
+        <div class="doc-meta">
+          <span>قالب <span class="bidi-ltr">margin</span></span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>گزینهٔ ۱: دفترچهٔ یادداشت‌برداری گیاه‌شناسی</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>فونت‌های بومی <span class="bidi-ltr">Arad + Source Sans 3 + Inconsolata</span></span>
+        </div>
+        <h1 class="doc-title">راهنمای سبک و سامانهٔ طراحی قالب <span class="bidi-ltr">margin</span></h1>
+        <p class="doc-essential-q">
+          <span class="doc-essential-label">هویت طراحی:</span>
+          برگهٔ یادگیری فعال و یادداشت‌برداری کرنل با کاغذ سفید خالص (<code>#FFFFFF</code>)، حاشیهٔ یادآوری نوشتنی بسیار روشن (<code>--cue-bg</code>) و خط تای فیزیکی دقیق در <strong>۷۰٫۰ میلی‌متری</strong> لبهٔ صحافی — خوانا در چاپ رنگی، فتوکپی سیاه‌وسفید و مطالعهٔ لمسی.
+        </p>
+      </header>
+
+      <!-- Section 1: Palette & Contrast -->
+      <section class="sg-section" aria-labelledby="sg-sec-1">
+        <h2 id="sg-sec-1" class="sg-section-title">۱. پالت معنایی و ممیزی کنتراست <span class="bidi-ltr">WCAG 2.2 AA</span></h2>
+        <p>
+          پالت پیش‌فرض <code>linen</code> از جوهر کاج تیره (<code>#1F4E3D</code>) برای ساختار و خط تا، و سفال گرم (<code>#9A4A2E</code>) منحصراً برای هشدارها و دام‌های رایج بهره می‌برد. تمامی ۵ پالت مشترک لومی (<code>sky</code>، <code>matcha</code>، <code>latte</code>، <code>berry</code>، <code>coral</code>) کاغذ یادداشت را <code>#FFFFFF</code> نگه می‌دارند.
+        </p>
+
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-bg"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--bg</span><span class="sg-swatch-meta"><span class="bidi-ltr">#FFFFFF</span> · کاغذ یادداشت</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-cue"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--cue-bg</span><span class="sg-swatch-meta"><span class="bidi-ltr">#F5F8F6</span> · ستون یادآوری (کمتر از ۴٪ جوهر)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-tonal"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--surface-tonal</span><span class="sg-swatch-meta"><span class="bidi-ltr">#F3F6F4</span> · کد، فرمول و جمع‌بندی</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-primary"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--primary</span><span class="sg-swatch-meta"><span class="bidi-ltr">#1F4E3D</span> · ۹٫۴۸:۱ (<span class="bidi-ltr">AAA</span>)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-primary-soft"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--primary-soft</span><span class="sg-swatch-meta"><span class="bidi-ltr">#E9F2EC</span> · انتخاب و گرهٔ اصلی</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-secondary"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--secondary</span><span class="sg-swatch-meta"><span class="bidi-ltr">#4E5A53</span> · ۷٫۲۱:۱ (<span class="bidi-ltr">AAA</span>)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-accent"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--accent</span><span class="sg-swatch-meta"><span class="bidi-ltr">#9A4A2E</span> · ۶٫۱۹:۱ (<span class="bidi-ltr">AA+</span>)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-text"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--text</span><span class="sg-swatch-meta"><span class="bidi-ltr">#1B221E</span> · ۱۶٫۲۳:۱ (<span class="bidi-ltr">AAA</span>)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-muted"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--text-muted</span><span class="sg-swatch-meta"><span class="bidi-ltr">#4E5A53</span> · ۷٫۲۱:۱ (<span class="bidi-ltr">AAA</span>)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-border"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--border</span><span class="sg-swatch-meta"><span class="bidi-ltr">#D4DCD7</span> · خط‌کش نوشتاری</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-border-strong"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--border-strong</span><span class="sg-swatch-meta"><span class="bidi-ltr">#66756C</span> · ۴٫۸۵:۱ (<span class="bidi-ltr">AA UI</span>)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-mark"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--mark-bg</span><span class="sg-swatch-meta"><span class="bidi-ltr">#E1EFE6</span> · زیرخط نقطه‌چین</span></div></div>
+        </div>
+
+        <div class="table-wrap" tabindex="0">
+          <table>
+            <caption><strong>جدول ۱.</strong> نسبت کنتراست محاسبه‌شدهٔ توکن‌های متنی در پالت پیش‌فرض <code>linen</code>.</caption>
+            <thead>
+              <tr>
+                <th scope="col">توکن</th>
+                <th scope="col">کد رنگ</th>
+                <th scope="col">روی <span class="bidi-ltr">#FFFFFF</span></th>
+                <th scope="col">روی <span class="bidi-ltr">--cue-bg</span></th>
+                <th scope="col">سطح <span class="bidi-ltr">WCAG</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--text</code></td><td class="num"><span class="bidi-ltr">#1B221E</span></td><td class="num">۱۶٫۲۳:۱</td><td class="num">۱۵٫۱۸:۱</td><td>AAA</td></tr>
+              <tr><td><code>--primary</code></td><td class="num"><span class="bidi-ltr">#1F4E3D</span></td><td class="num">۹٫۴۸:۱</td><td class="num">۸٫۸۷:۱</td><td>AAA</td></tr>
+              <tr><td><code>--text-muted</code></td><td class="num"><span class="bidi-ltr">#4E5A53</span></td><td class="num">۷٫۲۱:۱</td><td class="num">۶٫۷۵:۱</td><td>AAA</td></tr>
+              <tr><td><code>--accent</code></td><td class="num"><span class="bidi-ltr">#9A4A2E</span></td><td class="num">۶٫۱۹:۱</td><td class="num">۵٫۷۹:۱</td><td><span class="bidi-ltr">AA+</span></td></tr>
+              <tr><td><code>--border-strong</code></td><td class="num"><span class="bidi-ltr">#66756C</span></td><td class="num">۴٫۸۵:۱</td><td class="num">۴٫۵۴:۱</td><td><span class="bidi-ltr">AA (UI)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Typography & BiDi -->
+      <section class="sg-section" aria-labelledby="sg-sec-2">
+        <h2 id="sg-sec-2" class="sg-section-title">۲. مقیاس تایپوگرافی و نمونهٔ دوزبانه (<span class="bidi-ltr">BiDi</span>)</h2>
+        <p>
+          فونت متغیر <strong>آراد</strong> (<code>AradVF.woff2</code>، مجوز <span class="bidi-ltr">OFL-1.1</span>) همراه با <code>Source Sans 3</code> برای لاتین و <code>Inconsolata</code> برای کد و فرمول به‌صورت محلی در پوشهٔ <code>fonts/</code> بسته‌بندی شده است. در فارسی <code>letter-spacing: 0</code> و بدون <em>کج‌نویسی مصنوعی</em> رعایت می‌شود.
+        </p>
+
+        <div class="sg-type-list">
+          <div class="sg-type-row">
+            <span class="sg-type-meta">Cover · 24pt / 34px</span>
+            <span class="cover-title">طراحی الگوریتم‌ها — دفترچهٔ درس</span>
+          </div>
+          <div class="sg-type-row">
+            <span class="sg-type-meta">H1 · 18pt / 26.5px</span>
+            <span class="doc-title">الگوریتم دایکسترا و کوتاه‌ترین مسیر در گراف‌ها</span>
+          </div>
+          <div class="sg-type-row">
+            <span class="sg-type-meta">Cue H2 · 11pt / 16px</span>
+            <strong style="color: var(--primary);">۰۱ · مسئله و آزادسازی یال</strong>
+          </div>
+          <div class="sg-type-row">
+            <span class="sg-type-meta">Body · 11pt / 16px · LH 1.80</span>
+            <span>در گراف وزن‌دار <span class="math-inline">G = (V, E)</span> با وزن‌های نامنفی، <mark>آزادسازی یال</mark> برآورد فاصله را با نیم‌فاصلهٔ درست و کد ایزولهٔ <code>heapq.heappop(pq)</code> به‌روز می‌کند.</span>
+          </div>
+          <div class="sg-type-row">
+            <span class="sg-type-meta">Code · 8.5pt / 13.2px</span>
+            <code>d[v] = min(d[v], d[u] + w(u, v))  # O((V + E) log V)</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Spacing & A4 Cornell Grid Diagram -->
+      <section class="sg-section" aria-labelledby="sg-sec-3">
+        <h2 id="sg-sec-3" class="sg-section-title">۳. مقیاس فاصله‌گذاری، گام خط‌کشی و هندسهٔ صفحهٔ <span class="bidi-ltr">A4</span></h2>
+        <div class="sg-ruler-grid">
+          <div class="sg-ruler-item"><span class="bidi-ltr">--space-1 (4px / 1.5mm)</span><div class="sg-ruler-bar sg-bar-1"></div></div>
+          <div class="sg-ruler-item"><span class="bidi-ltr">--space-2 (8px / 2.5mm)</span><div class="sg-ruler-bar sg-bar-2"></div></div>
+          <div class="sg-ruler-item"><span class="bidi-ltr">--space-3 (12px / 3.5mm)</span><div class="sg-ruler-bar sg-bar-3"></div></div>
+          <div class="sg-ruler-item"><span class="bidi-ltr">--space-4 (16px / 4.5mm)</span><div class="sg-ruler-bar sg-bar-4"></div></div>
+          <div class="sg-ruler-item"><span class="bidi-ltr">--space-6 (24px / 6.0mm)</span><div class="sg-ruler-bar sg-bar-6"></div></div>
+          <div class="sg-ruler-item"><span class="bidi-ltr">--write-pitch (28px / 7.5mm)</span><div class="sg-ruler-bar sg-bar-pitch"></div></div>
+        </div>
+
+        <figure>
+          <div class="figure-frame">
+            <svg viewBox="0 0 520 190" role="img" aria-labelledby="grid-title-fa grid-desc-fa" dir="ltr">
+              <title id="grid-title-fa">نمودار هندسهٔ برگهٔ کرنل A4 (۲۱۰ × ۲۹۷ میلی‌متر)</title>
+              <desc id="grid-desc-fa">نقشهٔ مقیاس‌شدهٔ صفحهٔ A4 فارسی با حاشیهٔ صحافی ۱۸ میلی‌متری در سمت راست، ستون یادآوری ۵۲ میلی‌متری، خط تای دقیق در ۷۰ میلی‌متری لبهٔ صحافی، ستون یادداشت ۱۲۶ میلی‌متری و حاشیهٔ بیرونی ۱۴ میلی‌متری.</desc>
+              <rect x="0" y="0" width="520" height="190" class="diag-canvas"/>
+              <!-- A4 sheet outline scaled 2x: 420px wide (210mm) starting at x=50 -->
+              <rect x="50" y="18" width="420" height="148" class="diag-group"/>
+              <!-- Outer margin 14mm = 28px (left side in RTL) -->
+              <rect x="50" y="18" width="28" height="148" class="diag-node"/>
+              <text x="64" y="96" class="diag-sublabel" text-anchor="middle">۱۴mm</text>
+              <!-- Notes column 126mm = 252px -->
+              <rect x="78" y="34" width="252" height="116" class="diag-canvas" stroke="var(--diag-node-stroke)" stroke-width="1"/>
+              <text x="204" y="88" class="diag-title" text-anchor="middle" direction="rtl">ستون یادداشت (۱۲۶ میلی‌متر · ۷۰٫۸٪)</text>
+              <text x="204" y="106" class="diag-sublabel" text-anchor="middle" direction="rtl">عرض مفید ۱۲۰ میلی‌متر · ۵۸ تا ۶۸ نویسه</text>
+              <!-- Cue column 52mm = 104px (right side near binding in RTL) -->
+              <rect x="330" y="34" width="104" height="116" class="diag-node-primary"/>
+              <text x="382" y="88" class="diag-label-primary" text-anchor="middle" direction="rtl">یادآوری (۵۲ میلی‌متر)</text>
+              <text x="382" y="105" class="diag-sublabel" text-anchor="middle" direction="rtl">۲۹٫۲٪ نوشتنی</text>
+              <!-- Binding margin 18mm = 36px (right edge in RTL) -->
+              <rect x="434" y="18" width="36" height="148" class="diag-node-secondary"/>
+              <circle cx="452" cy="64" r="5" fill="#FFFFFF" stroke="var(--diag-secondary-stroke)" stroke-width="1.2"/>
+              <circle cx="452" cy="124" r="5" fill="#FFFFFF" stroke="var(--diag-secondary-stroke)" stroke-width="1.2"/>
+              <text x="452" y="97" class="diag-sublabel" text-anchor="middle">۱۸mm</text>
+              <!-- Fold line at 70.0mm from right binding edge (x = 470 - 140 = 330) -->
+              <line x1="330" y1="12" x2="330" y2="174" class="diag-edge-dashed"/>
+              <text x="260" y="184" class="diag-sublabel" text-anchor="middle" direction="rtl">✂ خط تای فیزیکی = ۷۰٫۰ میلی‌متر (یک‌سوم عرض صفحه از عطف)</text>
+            </svg>
+          </div>
+          <figcaption><strong>شکل ۱.</strong> هندسهٔ صفحهٔ <span class="bidi-ltr">A4</span> فارسی: حاشیهٔ صحافی ۱۸ میلی‌متری (مناسب پانچ استاندارد <span class="bidi-ltr">ISO 838</span>) + ستون یادآوری ۵۲ میلی‌متری = <strong>۷۰٫۰ میلی‌متر</strong> (دقیقاً یک‌سوم عرض صفحه).</figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 4: Rules, Marks & Diagram Kit -->
+      <section class="sg-section" aria-labelledby="sg-sec-4">
+        <h2 id="sg-sec-4" class="sg-section-title">۴. خطوط نوشت‌افزاری، نشانه‌ها و کیت نمودار (<span class="bidi-ltr">.diag-*</span>)</h2>
+        <div class="sg-rule-grid">
+          <div class="sg-rule-card"><strong>عطف ستون یادآوری (۲٫۵pt ممتد)</strong><div class="sg-rule-sample sg-rule-spine"></div><span>ستون یادآوری را به لبهٔ صحافی قفل می‌کند.</span></div>
+          <div class="sg-rule-card"><strong>خط تای فیزیکی (۱pt خط‌چین · ✂)</strong><div class="sg-rule-sample sg-rule-fold"></div><span>محل تا زدن برگه برای خودآزمایی در چاپ سیاه‌وسفید.</span></div>
+          <div class="sg-rule-card"><strong>قانون بوک‌تبز (۱٫۵pt جوهر خط)</strong><div class="sg-rule-sample sg-rule-booktabs"></div><span>بستن سرصفحه، جداول و نوار جمع‌بندی.</span></div>
+          <div class="sg-rule-card"><strong>خط‌کش نوشتاری (۰٫۵pt کم‌رنگ)</strong><div class="sg-rule-sample sg-rule-hairline"></div><span>گام ۷٫۵ میلی‌متری برای نوشتن با خودکار یا مداد.</span></div>
+        </div>
+
+        <figure>
+          <div class="figure-frame">
+            <svg viewBox="0 0 500 130" role="img" aria-labelledby="kit-title-fa kit-desc-fa" dir="ltr">
+              <title id="kit-title-fa">کیت کلاس‌های نمودار قالب margin</title>
+              <desc id="kit-desc-fa">نمایش گره‌های .diag-terminal، .diag-node-primary، .diag-decision، .diag-node-accent، .diag-io و یال‌های ممتد و خط‌چین.</desc>
+              <defs>
+                <marker id="kit-arr-fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="diag-arrow"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="500" height="130" class="diag-canvas"/>
+              <rect x="12" y="14" width="476" height="102" class="diag-group"/>
+              <text x="24" y="29" class="diag-group-label" text-anchor="start" direction="rtl">چرخهٔ یادگیری فعال</text>
+
+              <rect x="24" y="48" width="84" height="40" rx="20" class="diag-terminal"/>
+              <text x="66" y="72" class="diag-label-primary" text-anchor="middle" direction="rtl">ثبت یادداشت</text>
+
+              <rect x="136" y="48" width="90" height="40" class="diag-node-primary"/>
+              <text x="181" y="72" class="diag-label-primary" text-anchor="middle" direction="rtl">طرح پرسش</text>
+
+              <polygon points="292,40 338,68 292,96 246,68" class="diag-decision"/>
+              <text x="292" y="72" class="diag-label-secondary" text-anchor="middle" direction="rtl">یادآوری؟</text>
+
+              <rect x="372" y="32" width="102" height="32" class="diag-node-secondary"/>
+              <text x="423" y="52" class="diag-label-secondary" text-anchor="middle" direction="rtl">تأیید تسلط</text>
+
+              <rect x="372" y="74" width="102" height="32" class="diag-node-accent"/>
+              <text x="423" y="94" class="diag-label-accent" text-anchor="middle" direction="rtl">مرور خطا</text>
+
+              <line x1="108" y1="68" x2="134" y2="68" class="diag-edge-primary" marker-end="url(#kit-arr-fa)"/>
+              <line x1="226" y1="68" x2="244" y2="68" class="diag-edge-primary" marker-end="url(#kit-arr-fa)"/>
+              <line x1="338" y1="62" x2="370" y2="48" class="diag-edge-primary" marker-end="url(#kit-arr-fa)"/>
+              <line x1="338" y1="74" x2="370" y2="90" class="diag-edge-dashed" marker-end="url(#kit-arr-fa)"/>
+            </svg>
+          </div>
+          <figcaption><strong>شکل ۲.</strong> نمونهٔ زندهٔ کلاس‌های <code>.diag-*</code> — با تغییر پالت در نوار بالا، رنگ و کنتراست نمودار خودکار همگام می‌شود.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 5: Complete Component Gallery -->
+      <section class="sg-section" aria-labelledby="sg-sec-5">
+        <h2 id="sg-sec-5" class="sg-section-title">۵. گالری کامل اجزای کرنل (با تغییر زندهٔ حالت کلاسی)</h2>
+
+        <div class="cornell-grid" id="sgCornellGrid">
+          <div class="cornell-fold-bar" aria-hidden="true">
+            <div class="fold-bar-cue">پرسش‌های یادآوری</div>
+            <div class="fold-bar-notes">
+              <span class="fold-bar-notes-title">یادداشت‌های درس</span>
+              <span class="fold-bar-hint"><span class="fold-mark">✂</span>خط تای ۷۰٫۰ میلی‌متری</span>
+            </div>
+          </div>
+
+          <div class="cornell-row">
+            <aside class="cornell-cue" aria-label="نمونهٔ ستون یادآوری">
+              <span class="cue-index">۰۱</span>
+              <h2>تمایز جعبه‌های یادآوری</h2>
+              <ul class="cue-questions">
+                <li>چگونه در فتوکپی سیاه‌وسفید بین <code>NOTE</code>، <code>TIP</code>، <code>EXAMPLE</code> و <code>WARNING</code> تفاوت قائل شویم؟</li>
+                <li>دکمهٔ «پیش‌نمایش حالت کلاسی» در نوار بالا چه تغییری در این ستون ایجاد می‌کند؟</li>
+              </ul>
+            </aside>
+            <div class="cornell-notes">
+              <p>متن یادداشت با <mark>واژهٔ کلیدی برجسته‌شده</mark> (همراه با زیرخط نقطه‌چین ماندگار در فتوکپی) و برچسب منبع <span class="source-tag">[منبع: فصل ۲]</span>.</p>
+
+              <div class="callout-note">
+                <div class="callout-title">تعریف / ناوردای اصلی (<code class="bidi-ltr">.callout-note</code>)</div>
+                <p>خط کناری ۲٫۵pt ممتد + کروشهٔ بالا و پایین ۰٫۵pt برای تعاریف دقیق.</p>
+              </div>
+
+              <div class="callout-tip">
+                <div class="callout-title">قاعدهٔ یادآوری (<code class="bidi-ltr">.callout-tip</code>)</div>
+                <p>خط کناری ۱٫۵pt خط‌چین برای میان‌برهای ذهنی و نکات امتحانی.</p>
+              </div>
+
+              <div class="callout-example">
+                <div class="callout-title">مثال حل‌شده (<code class="bidi-ltr">.callout-example</code>)</div>
+                <p>خط کناری ۳pt دوتایی برای ردیابی گام‌به‌گام (قابل شکستن میان گام‌ها در چند صفحه).</p>
+              </div>
+
+              <div class="callout-warning">
+                <div class="callout-title"><span class="callout-sigil" aria-hidden="true">▲</span>دام رایج (<code class="bidi-ltr">.callout-warning</code>)</div>
+                <p>مثلث <code>▲</code> + خط افقی ۲۰ میلی‌متری بالا + نوار سفال ۲٫۵pt منحصراً برای خطاهای مفهومی.</p>
+              </div>
+
+              <div class="callout-formula">
+                <div class="callout-title">نوار فرمول (<code class="bidi-ltr">.callout-formula</code>)</div>
+                <div class="formula-expr" dir="ltr">T(n) = 2T(n/2) + Θ(n)  ⇒  T(n) = Θ(n log n)</div>
+              </div>
+
+              <pre dir="ltr" class="bidi-ltr"><code>def binary_search(arr, target):
+    lo, hi = 0, len(arr) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="cornell-summary">
+          <div class="cornell-summary-band">
+            <h3 class="cornell-summary-title">جمع‌بندی و خودآزمایی (<code class="bidi-ltr">.cornell-summary</code>)</h3>
+            <p>نوار جمع‌بندی تمام‌عرض برای خروج از دو ستون و یکپارچه‌سازی مدل ذهنی جلسه، به همراه کادر نوشتاری <code class="bidi-ltr">.answer-box-sm</code> و چک‌لیست تسلط <code class="bidi-ltr">.task-list</code> است.</p>
+          </div>
+          <div class="cornell-recall-section">
+            <div class="answer-box answer-box-sm" aria-label="نمونهٔ کادر نوشتاری کوتاه"></div>
+            <ul class="task-list">
+              <li class="task-item"><input type="checkbox" checked aria-label="مورد انجام‌شده"><span>نمونهٔ چک‌باکس تکمیل‌شده در چاپ و صفحه.</span></li>
+              <li class="task-item"><input type="checkbox" aria-label="مورد باز"><span>نمونهٔ چک‌باکس باز برای خودآزمایی روی کاغذ.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Cover Specimen & Print Checklist -->
+      <section class="sg-section" aria-labelledby="sg-sec-6">
+        <h2 id="sg-sec-6" class="sg-section-title">۶. نمونهٔ فهرست جلسات پوشهٔ درسی و چک‌لیست چاپ</h2>
+        <div class="cover-page">
+          <div class="cover-band">CS 302 · نیم‌سال پاییز ۱۴۰۵</div>
+          <div class="cover-title">طراحی الگوریتم‌ها</div>
+          <p class="cover-meta">مدرس: دکتر سارا فرهادی · دفترچهٔ برگه‌های یادگیری فعال کرنل</p>
+          <div class="table-wrap" tabindex="0">
+            <table class="session-index">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-num">جلسه</th>
+                  <th scope="col">عنوان و پرسش محوری</th>
+                  <th scope="col" class="col-page">صفحه</th>
+                  <th scope="col" class="col-review">مرور فاصله‌دار</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-num">۰۶</td>
+                  <td>جست‌وجوی اول‌سطح و کوتاه‌ترین مسیر بدون وزن<span class="session-eq-sub">چرا صف معمولی تضمین لایه‌به‌لایه می‌دهد؟</span></td>
+                  <td class="col-page">۱۹</td>
+                  <td class="col-review">☐ ۲۴س · ☐ ۷ر</td>
+                </tr>
+                <tr>
+                  <td class="col-num">۰۷</td>
+                  <td>الگوریتم دایکسترا در گراف‌های وزن‌دار<span class="session-eq-sub">چرا یک یال منفی ناوردای تثبیت را می‌شکند؟</span></td>
+                  <td class="col-page">۲۳</td>
+                  <td class="col-review">☐ ۲۴س · ☐ ۷ر</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var sel = document.getElementById('paletteSelect');
+      var btn = document.getElementById('blankCueToggle');
+      var grid = document.getElementById('sgCornellGrid');
+      var status = document.getElementById('dirStatus');
+      if (sel) {
+        sel.addEventListener('change', function () {
+          var val = sel.value;
+          if (val === 'linen') {
+            document.documentElement.removeAttribute('data-palette');
+          } else {
+            document.documentElement.setAttribute('data-palette', val);
+          }
+          if (status) status.textContent = 'پالت رنگی به ' + val + ' تغییر کرد.';
+        });
+      }
+      if (btn && grid) {
+        btn.addEventListener('click', function () {
+          var active = grid.classList.toggle('is-blank-cues');
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (status) status.textContent = active ? 'حالت کلاسی خط‌دار فعال شد.' : 'حالت پرسش‌های یادآوری فعال شد.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

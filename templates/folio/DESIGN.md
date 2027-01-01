@@ -1,96 +1,95 @@
 # `folio` Design & Document Specification (`DOC.md` + `DESIGN.md`)
 
-Single source of truth for Lumi **`folio`**: a contemporary university press academic textbook format built on crisp white paper with deep oxblood ink, an outer-margin chapter numeral, `8.5pt` ruled marginalia, unshaded theorem/remark press rules, and the **only fully serif LTR typography** in the Lumi suite.
+Single source of truth for Lumi **`folio`** (**Option 1 — Contemporary University Press**): a formal, book-like academic study booklet and monograph chapter built on pure `#FFFFFF` white paper with deep Oxford oxblood ink (`#7C2D36`), asymmetric A4 binding margins, unshaded press-rule academic blocks, adaptive marginalia/inset scholia, and CDN-hosted OFL-1.1 typography (`Markazi Text` for Persian/RTL + `Source Serif 4` for English/LTR + `IBM Plex Mono` for code).
 
 ---
 
 ## 0. Editorial Dials
 
-`FORMALITY: 8 | DENSITY: 6 | ORNAMENT: 2`
+`FORMALITY: 9 | DENSITY: 6 | ORNAMENT: 2`
 
-- **FORMALITY 8 (institutional scholarly):** Authoritative, plain, and precise.
-- **DENSITY 6 (textbook reading):** `66ch` prose measure paired with a dedicated `216px` / `46mm` outer marginalia lane.
-- **ORNAMENT 2 (press rules & typography):** Crisp white paper, oxblood rules, indents, numbering, and Q.E.D. tombstones—zero tinted theorem boxes, zero rounded SaaS cards, zero drop shadows.
+- **FORMALITY 9 (university press monograph):** Calm canonical noun-phrase headings, rigorous theorem–proof–example separation, zero blog assertions, zero SaaS checklists or workbook pads.
+- **DENSITY 6 (book reading):** Full `148mm × 247mm` A4 type area (`66–73 ch` at `11.5pt`), `1.85` Persian leading / `1.55` English leading.
+- **ORNAMENT 2 (press rules & typography):** Crisp white paper, press-rule weights/patterns, indentation, academic numbering, and Q.E.D. tombstones (`∎`)—zero tinted theorem cards, zero drop shadows, zero pill badges.
 
 ---
 
-## 1. Format, Engine & Structure (BLUF)
+## 1. Format, Engine & Layout Geometry
 
-- **Deliverable & engine:** Print-first A4 HTML/CSS textbook (`template.css` + `@media print`). Zero external template dependencies.
-- **White paper canvas:** Pure `#FFFFFF` background lets the oxblood (`#7C2D36`) ink carry all the warmth and separates Folio cleanly from warm-tinted themes.
-- **Outer-margin chapter focal point:** `.doc-header` aligns its title column with the `66ch` prose measure and sets a large oxblood `.chapter-num` (`clamp(3.25rem, 6vw, 4.75rem)`) directly in the outer inline-end margin gutter.
-- **Unshaded theorems & remarks:** `.callout-note`, `.callout-tip`, `.callout-warning`, and `.callout-example` use `background: transparent` and rely strictly on press rules, indentation, and numbered scholarly titles—never pink or beige tint boxes.
+- **Deliverable & engine:** Print-first A4 HTML/CSS booklet (`template.css` + `fonts.css`). Single shared stylesheet for RTL and LTR using CSS logical properties. Zero `!important` rules.
+- **Asymmetric A4 book grid:** `24mm` top, `26mm` bottom, `34mm` inner binding margin (right in RTL via `@page rtl-page`, left in LTR via `@page`), `28mm` outer fore-edge margin -> `148mm × 247mm` type area.
+- **Strict screen/print isolation:** Responsive breakpoints (`@media screen and (max-width: 679px)` and `@media screen and (min-width: 1120px)`) never trigger during A4 print.
+- **Localized running heads & bare folios:** Document-scoped `@page` strings (`@top-right` / `@top-left`) with `@page :first` suppression and centered bare folios (`counter(page, persian)` in RTL, `counter(page)` in LTR).
 
 ---
 
 ## 2. Signature Element (mandatory, exactly one)
 
-**The Ruled Oxblood Marginalia Gutter & Outer Chapter Numeral** — a reserved inline-end outer lane (`216px` desktop, `46mm` A4 print) anchored at the top by an oversized oxblood chapter numeral and populated along the chapter by `8.5pt` marginalia notes beneath a short `28px` oxblood press-mark linked to superscript numerals in the prose.
-
-- **Sustained in:** `.chapter-num`, `.margin-note`, `.margin-note::before`, `.note-ref`, `.note-num` across `template.css`, `sample.html`, `style-guide.html`, RTL mirroring, mobile inline collapse (`<= 860px`), and A4 print.
+**The Two-Zone Chapter Opener Numeral & Adaptive Press-Marked Scholia** — a ceremonial Page 1 lockup pairing a `112mm` canonical title zone with a `28mm` `38pt` oxblood `.chapter-num` at `inline-end`, echoed through the chapter by press-marked `.margin-note` scholia that float cleanly in a `200px` outer lane on wide screens (`≥ 1120px`) and settle into normal-flow `10mm`-indented scholia in A4 print and narrow screens (zero dead margin columns, zero overlap).
 
 ---
 
 ## 3. Visual Direction & Color Tokens (WCAG 2.2 AA/AAA)
 
-### Signature palette (`oxford` — Pure White Paper & Oxblood Ink)
+### Signature palette (`oxford` — Oxblood & Antique Brass on Pure White)
 
 | Token | Hex | Role | Contrast vs `#FFFFFF` |
 |---|---|---|---|
 | `--bg` | `#FFFFFF` | Pure white book paper canvas | Base |
-| `--surface` | `#FFFFFF` | Formula strips, figures, controls, answer pads | Base |
-| `--surface-tonal` | `#F6F5F3` | Quiet whisper tint for code listings & capstone only | Surface |
+| `--surface` | `#FFFFFF` | Formula strips, figures, controls | Base |
+| `--surface-tonal` | `#F6F5F3` | Quiet tint for code listings & Chapter Summary only | Surface |
 | `--text` | `#1C1917` | Charcoal press ink | **17.49:1** (AAA) |
-| `--text-muted` | `#57504A` | Captions, metadata, marginalia | **7.92:1** (AAA) |
-| `--primary` | `#7C2D36` | Deep oxblood chapter numeral, titles, rules, note marks, Q.E.D. | **9.19:1** (AAA) |
-| `--primary-hover` | `#5E2028` | Pressed oxblood | **12.26:1** (AAA) |
-| `--primary-soft` | `#F6ECEB` | Text selection & primary diagram node fill only (never callout fill) | Surface tint |
-| `--secondary` | `#8A6232` | Antique brass remark/proof press rules | **5.42:1** (AA) |
-| `--secondary-ink` | `#6E4C23` | Deepened brass for remark & proof titles | **7.72:1** (AAA) |
-| `--accent` | `#8C3218` | Venetian rust for cautions & errata rules | **8.12:1** (AAA) |
-| `--rule-ink` | `#2C2622` | Booktabs top/mid/bottom rules & capstone rules | **14.87:1** (AAA) |
-| `--border` | `#DFDBD4` | Hairline row separators | Decorative |
-| `--border-strong` | `#7E766C` | Interactive control strokes & framing rules | **4.43:1** (AA UI) |
+| `--text-muted` | `#57504A` | Captions, metadata, running heads, scholia | **7.92:1** (AAA) |
+| `--primary` | `#7C2D36` | Deep oxblood: `.chapter-num`, `H2` numerals, theorem/example rules, `∎`, links | **9.19:1** (AAA) |
+| `--primary-hover` | `#5E2028` | Pressed link & diagram primary text | **12.26:1** (AAA) |
+| `--primary-soft` | `#F6ECEB` | Text selection, `<mark>` highlight & diagram primary node fill | Surface tint |
+| `--secondary` | `#8A6232` | Antique brass remark & proof press rules | **5.42:1** (AA) |
+| `--secondary-ink` | `#6E4C23` | Deepened brass for remark titles & proof lead-ins | **7.72:1** (AAA) |
+| `--secondary-soft` | `#F5EFE4` | Diagram secondary node fill | Surface tint |
+| `--accent` | `#8C3218` | Venetian rust for analytical cautions & `▲` sigil | **8.13:1** (AAA) |
+| `--accent-ink` | `#6B2410` | Deepened rust for diagram accent text | **11.14:1** (AAA) |
+| `--accent-soft` | `#F9ECE7` | Diagram accent node fill | Surface tint |
+| `--rule-ink` | `#2C2622` | Booktabs top/mid/bottom rules, opener & summary rules | **14.92:1** (AAA) |
+| `--border` | `#DFDBD4` | Hairline row separators & formula dividers | Decorative |
+| `--border-strong` | `#766F66` | Interactive controls, code frame, blockquote rule | **4.96:1** (AA UI) |
 
 ### Shared palettes (`data-palette="sky|matcha|latte|berry|coral"`)
 
-`./template.css` defines `:root[data-palette="..."]` overrides for all five shared Lumi palettes while preserving Folio's crisp `#FFFFFF` paper canvas and unshaded theorem/remark rule system.
+`./template.css` defines live `:root[data-palette="..."]` overrides for all five shared Lumi palettes while preserving Folio's pure `#FFFFFF` paper canvas, unshaded theorem/remark rule system, and full `--diag-*` re-tokenization.
 
 ---
 
-## 4. Typography Scale & Font Pairing (Sole Fully-Serif Theme)
+## 4. CDN-hosted OFL 1.1 typography
 
-- **LTR display & prose (`--font-serif-ltr`):** `'Source Serif 4', 'Iowan Old Style', Georgia, serif`
-- **LTR UI, tables, captions, marginalia (`--font-sans-ltr`):** `'IBM Plex Sans', system-ui, -apple-system, sans-serif`
-- **RTL display (`--font-rtl-display`):** `'Amiri', 'Noto Naskh Arabic', 'Vazirmatn', Georgia, serif`
-- **RTL prose (`--font-rtl-body`):** `'Noto Naskh Arabic', 'Vazirmatn', 'Amiri', serif`
-- **RTL UI/tables/marginalia (`--font-rtl-ui`):** `'Vazirmatn', 'Noto Sans Arabic', sans-serif`
-- **Math, code & tabular table data (`--font-mono`):** `'IBM Plex Mono', 'Vazir Code', ui-monospace, monospace`
+Versioned font URLs and upstream sources are listed in [fonts.css](fonts.css).
 
-- Marginalia size: **`0.85rem`** on screen and **`8.5pt`** in `@media print` (raised from `7.5pt` so substantive commentary reads comfortably).
-- Measure: `--measure: 66ch`, leading `1.50` LTR / `1.92` RTL.
+- **RTL display, prose, tables & UI (`--font-rtl-display`, `--font-rtl-body`, `--font-rtl-ui`):** `'Markazi Text', 'Noto Naskh Arabic', serif` (Variable `400..700`, Arabic + Latin subsets)
+- **LTR display, prose & UI (`--font-ltr-serif`):** `'Source Serif 4', 'Iowan Old Style', Georgia, serif` (Variable `400..700` upright + `400` italic, Latin + Latin-ext + Greek subsets)
+- **Code & monospace (`--font-mono`):** `'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace` (`400` + `500` Latin)
+
+Print body: **`11.5pt`**, leading **`1.85`** (RTL) / **`1.55`** (LTR). RTL strictly enforces `letter-spacing: 0`, `hyphens: none`, `overflow-wrap: break-word`, and `.bidi-ltr` / `dir="ltr"` isolation for math and code.
 
 ---
 
 ## 5. Anti-Patterns (BANNED)
 
-- No cream/beige page background (pure `#FFFFFF` paper lets oxblood carry the warmth).
-- No pink, rose, or beige background washes behind `.callout-note`, `.callout-tip`, `.callout-warning`, or `.callout-example`.
-- No `Inter`, `Calibri`, or default `Times New Roman`.
-- No vertical grid borders on Booktabs tables, no SaaS icons inside callouts, and no `!important` rules.
+- No cream/beige page canvas (pure `#FFFFFF` paper lets oxblood carry the warmth).
+- No background washes behind `.callout-note`, `.callout-tip`, `.callout-warning`, `.callout-example`, or `.proof`.
+- No `∎` tombstone on worked examples (reserved strictly for `.proof`).
+- No vertical grid rules on Booktabs tables, no SaaS icons, no external Google Fonts `<link>` tags, and no `!important` rules.
 
 ---
 
 ## 6. Diagram, Shape & Flowchart Theme (`--diag-*` + Mermaid)
 
-University press plate schematic theme (`2px` radius, `1.25px` stroke, white canvas):
+University press schematic plate theme (`2px` radius, `1.25px` node stroke, `1.4px` edge weight, `#FFFFFF` canvas):
 
 ```js
 mermaid.initialize({
   theme: 'base',
   themeVariables: {
-    fontFamily: "'IBM Plex Sans', 'Vazirmatn', sans-serif",
-    fontSize: '12.5px',
+    fontFamily: "'Markazi Text', 'Source Serif 4', Georgia, serif",
+    fontSize: '13px',
     background: '#FFFFFF',
     primaryColor: '#F6ECEB',
     primaryBorderColor: '#7C2D36',
@@ -109,8 +108,10 @@ mermaid.initialize({
 });
 ```
 
-## 7. Persian Typography, Dual-Engine PDF & WCAG 2.2 AA
+---
 
-- **Persian pairing:** `Amiri` (display/headings) + `Noto Naskh Arabic` (long-form prose) + `Vazirmatn` (tables/marginalia/UI), RTL leading `1.92`, `letter-spacing: 0`, `hyphens: none`, `.bidi-ltr` isolation.
-- **PDF (Chromium/Playwright + WeasyPrint):** A4 portrait (`19mm 15mm 21mm 17mm`), `string(doc-title)` running header + `@page :first` suppression, `8.5pt` printed marginalia in a `46mm` outer gutter, `orphans: 3; widows: 3`, `thead { display: table-header-group; }`, `bookmark-level: 1|2|3`.
-- **WCAG 2.2 AA:** `.skip-link` -> `#main-content`, `.sr-only` + `#dirStatus`, `32px+` controls, `<th scope="col">`, accessible SVGs (`role="img"`, `<title>`, `<desc>`), `prefers-reduced-motion`, `prefers-contrast: more`, `forced-colors: active`.
+## 7. Dual-Engine PDF & WCAG 2.2 AA Baseline
+
+- **PDF (Chromium/Playwright + WeasyPrint):** Asymmetric A4 portrait margins (`24mm 28mm 26mm 34mm` LTR; `24mm 34mm 26mm 28mm` RTL via `@page rtl-page`), localized running heads + `@page :first` suppression, `orphans: 3; widows: 3`, `thead { display: table-header-group; }`, `bookmark-level: 1|2|3`.
+- **Photocopy-proof grammar:** Distinct rule weights/patterns (solid `2.5pt` + brackets for theorems, `1pt` dashed + `∎` for proofs, `3.5pt` double for examples, `1pt` solid for remarks, `2.5pt` + `24mm` overbar + `▲` for cautions, dotted underline on `<mark>`).
+- **WCAG 2.2 AA:** `.skip-link` -> `#main-content`, `.sr-only` + `#dirStatus` (`aria-live="polite"`), `32px+` interactive targets, `<th scope="col">`, accessible SVGs (`role="img"`, `<title>`, `<desc>`), `prefers-reduced-motion`, `prefers-contrast: more`, `forced-colors: active`.

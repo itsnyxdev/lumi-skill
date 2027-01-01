@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مکانیک کلاسیک: سینماتیک، قوانین نیوتن و کار و انرژی — برگهٔ مرور ۰۱</title>
+  <link rel="stylesheet" href="template.css">
+  <style>
+    :root {
+      --running-title-rtl: 'مکانیک کلاسیک · برگهٔ مرور ۰۱';
+      --running-scope-rtl: 'فصل‌های ۱ تا ۳ · فرمول‌نامه';
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+  <div id="dirStatus" class="sr-only" aria-live="polite"></div>
+
+  <main id="main-content" class="sheet" tabindex="-1">
+    <header class="doc-header">
+      <div class="doc-meta-row">
+        <span class="doc-meta">فیزیک پایه ۱ و کنکور ریاضی و تجربی · فصل‌های ۱ تا ۳</span>
+        <span class="sheet-code">برگهٔ مرور ۰۱</span>
+      </div>
+      <h1 class="doc-title">مکانیک کلاسیک: سینماتیک، قوانین نیوتن و کار و انرژی</h1>
+      <p class="doc-conventions">
+        <strong>قراردادهای پایه:</strong> تمام رابطه‌ها در دستگاه یکاهای <span class="bidi-ltr">SI</span> بیان شده‌اند؛ شتاب گرانش
+        <span class="math"><span class="math-var">g</span> = 9.8 m/s<sup>2</sup></span>
+        و جهت مثبت محورها مطابق نمودار آزاد جسم در هر مسئله تعریف می‌شود.
+      </p>
+    </header>
+
+    <!-- Section 01 -->
+    <section class="sec-body" aria-labelledby="sec-01">
+      <h2 id="sec-01" class="sec-head">
+        <span class="sec-num">۰۱</span>
+        <span class="sec-title">سینماتیک حرکت بر خط راست</span>
+      </h2>
+      <p>
+        سینماتیک حرکت را بدون توجه به عامل ایجاد آن (نیرو) توصیف می‌کند. سرعت و شتاب کمیت‌هایی برداری‌اند؛ در حرکت یک‌بعدی، علامت مثبت یا منفی بیانگر جهت آن‌هاست
+        <span class="source-tag">[منبع: هالیدی و رزنیک، فصل ۲]</span>.
+      </p>
+
+      <div class="callout callout-formula" role="region" aria-label="فرمول‌های ۱.۱ تا ۱.۴">
+        <div class="formula-header">
+          <span>فرمول‌های ۱.۱ تا ۱.۴ · معادلات حرکت با شتاب ثابت</span>
+          <span class="bidi-ltr">a = const</span>
+        </div>
+        <div class="formula-rows">
+          <div class="formula-row">
+            <div class="formula-code">(۱.۱)</div>
+            <div class="formula-eq"><span class="math-var">v</span> = <span class="math-var">v</span><sub>0</sub> + <span class="math-var">a</span><span class="math-var">t</span></div>
+            <div class="formula-note">کمیت غایب: جابه‌جایی <span class="math">Δ<span class="math-var">x</span></span></div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۱.۲)</div>
+            <div class="formula-eq">Δ<span class="math-var">x</span> = <span class="math-var">v</span><sub>0</sub><span class="math-var">t</span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span class="math-var">a</span><span class="math-var">t</span><sup>2</sup></div>
+            <div class="formula-note">کمیت غایب: سرعت پایانی <span class="math"><span class="math-var">v</span></span></div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۱.۳)</div>
+            <div class="formula-eq"><span class="math-var">v</span><sup>2</sup> − <span class="math-var">v</span><sub>0</sub><sup>2</sup> = 2<span class="math-var">a</span>Δ<span class="math-var">x</span></div>
+            <div class="formula-note">کمیت غایب: زمان <span class="math"><span class="math-var">t</span></span></div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۱.۴)</div>
+            <div class="formula-eq">Δ<span class="math-var">x</span> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>(<span class="math-var">v</span><sub>0</sub> + <span class="math-var">v</span>)<span class="math-var">t</span></div>
+            <div class="formula-note">کمیت غایب: شتاب <span class="math"><span class="math-var">a</span></span></div>
+          </div>
+        </div>
+        <div class="formula-footer">
+          <p>
+            <strong>شرط اعتبار:</strong> حرکت بر خط راست با <mark>شتاب ثابت</mark> (<span class="math"><span class="math-var">a</span> = const</span>). برای سقوط آزاد در خلأ، <span class="math"><span class="math-var">a</span> = −<span class="math-var">g</span></span> (با محور <span class="math"><span class="math-var">y</span></span> رو به بالا).
+          </p>
+          <p>
+            <strong>کلید یکاها (<span class="bidi-ltr">SI</span>):</strong> جابه‌جایی <span class="math">Δ<span class="math-var">x</span> (m)</span>، سرعت اولیه و پایانی <span class="math"><span class="math-var">v</span><sub>0</sub>, <span class="math-var">v</span> (m/s)</span>، شتاب <span class="math"><span class="math-var">a</span> (m/s<sup>2</sup>)</span>، زمان <span class="math"><span class="math-var">t</span> (s)</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="جدول ۱.۱ تفسیر هندسی نمودارهای سینماتیک">
+        <table>
+          <caption><strong>جدول ۱.۱.</strong> تفسیر هندسی نمودارهای سینماتیک یک‌بعدی. مساحت زیر محور زمان علامت منفی دارد.</caption>
+          <thead>
+            <tr>
+              <th scope="col">نمودار</th>
+              <th scope="col">شیب خط مماس</th>
+              <th scope="col">مساحت زیر نمودار</th>
+              <th scope="col">حرکت یکنواخت (<span class="math"><span class="math-var">a</span> = 0</span>)</th>
+              <th scope="col">حرکت با شتاب ثابت (<span class="math"><span class="math-var">a</span> ≠ 0</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">مکان–زمان (<span class="math"><span class="math-var">x</span>–<span class="math-var">t</span></span>)</th>
+              <td>سرعت لحظه‌ای <span class="math"><span class="math-var">v</span></span></td>
+              <td>کاربرد مستقیم ندارد</td>
+              <td>خط راست با شیب <span class="math"><span class="math-var">v</span></span></td>
+              <td>سهمی درجهٔ دو</td>
+            </tr>
+            <tr>
+              <th scope="row">سرعت–زمان (<span class="math"><span class="math-var">v</span>–<span class="math-var">t</span></span>)</th>
+              <td>شتاب لحظه‌ای <span class="math"><span class="math-var">a</span></span></td>
+              <td>جابه‌جایی <span class="math">Δ<span class="math-var">x</span></span></td>
+              <td>خط افقی</td>
+              <td>خط راست با شیب <span class="math"><span class="math-var">a</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">شتاب–زمان (<span class="math"><span class="math-var">a</span>–<span class="math-var">t</span></span>)</th>
+              <td>نرخ تغییر شتاب</td>
+              <td>تغییر سرعت <span class="math">Δ<span class="math-var">v</span></span></td>
+              <td>منطبق بر محور افقی</td>
+              <td>خط افقی</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">
+          <span class="trap-sigil" aria-hidden="true">▲</span>
+          <span>دام امتحانی · جابه‌جایی (<span class="math">Δ<span class="math-var">x</span></span>) با مسافت پیموده‌شده (<span class="math"><span class="math-var">d</span></span>) برابر نیست</span>
+        </div>
+        <p>
+          هرگاه سرعت در طول بازهٔ زمانی تغییر علامت دهد (<span class="math"><span class="math-var">v</span> = 0</span> در نقطهٔ بازگشت)، معادله‌های (۱.۲) تا (۱.۴) تنها <strong>جابه‌جایی خالص</strong> را می‌دهند، نه مسافت کل را. برای یافتن مسافت کل، بازه را در لحظهٔ <span class="math"><span class="math-var">v</span> = 0</span> بشکنید و قدرمطلق جابه‌جایی هر بخش را با هم جمع کنید. همچنین در شتاب متغیر، هر چهار فرمول (۱.۱ تا ۱.۴) بی‌اعتبارند.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section class="sec-body" aria-labelledby="sec-02">
+      <h2 id="sec-02" class="sec-head">
+        <span class="sec-num">۰۲</span>
+        <span class="sec-title">قوانین نیوتن و نیروهای متداول</span>
+      </h2>
+      <p>
+        دینامیک شتاب جسم را به برآیند نیروهای خارجی وارد بر آن پیوند می‌دهد. نقطهٔ شروع هر مسئلهٔ دینامیکی، رسم نمودار آزاد جسم (<span class="bidi-ltr">FBD</span>) و انتخاب محورهایی هم‌راستا با جهت شتاب است.
+      </p>
+
+      <div class="callout callout-note">
+        <div class="callout-title">قوانین نیوتن و چارچوب مرجع لخت</div>
+        <p>
+          قانون دوم نیوتن (<span class="math">Σ<span class="vec">F</span> = <span class="math-var">m</span><span class="vec">a</span></span>) تنها در <mark>چارچوب مرجع لخت</mark> (بدون شتاب) برقرار است. جفت نیروهای کنش و واکنش در قانون سوم (<span class="math"><span class="vec">F</span><sub>AB</sub> = −<span class="vec">F</span><sub>BA</sub></span>) همواره بر <strong>دو جسم متفاوت</strong> وارد می‌شوند و هیچ‌گاه یکدیگر را در نمودار آزاد یک جسم خنثی نمی‌کنند <span class="source-tag">[منبع: هالیدی و رزنیک، فصل ۵]</span>.
+        </p>
+      </div>
+
+      <div class="callout callout-formula" role="region" aria-label="فرمول‌های ۲.۱ تا ۲.۵">
+        <div class="formula-header">
+          <span>فرمول‌های ۲.۱ تا ۲.۵ · معادلهٔ حرکت و نیروهای پایه</span>
+          <span class="bidi-ltr">m = const, v ≪ c</span>
+        </div>
+        <div class="formula-rows">
+          <div class="formula-row">
+            <div class="formula-code">(۲.۱)</div>
+            <div class="formula-eq">Σ<span class="vec">F</span> = <span class="math-var">m</span><span class="vec">a</span></div>
+            <div class="formula-note">معادلهٔ برداری حرکت؛ در هر محور جداگانه نوشته می‌شود</div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۲.۲)</div>
+            <div class="formula-eq"><span class="math-var">f</span><sub>s</sub> ≤ μ<sub>s</sub><span class="math-var">N</span></div>
+            <div class="formula-note">اصطکاک ایستایی؛ تساوی تنها در آستانهٔ لغزش (<span class="math"><span class="math-var">f</span><sub>s,max</sub> = μ<sub>s</sub><span class="math-var">N</span></span>)</div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۲.۳)</div>
+            <div class="formula-eq"><span class="math-var">f</span><sub>k</sub> = μ<sub>k</sub><span class="math-var">N</span></div>
+            <div class="formula-note">اصطکاک جنبشی؛ خلاف جهت حرکت نسبی، معمولاً <span class="math">μ<sub>k</sub> &lt; μ<sub>s</sub></span></div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۲.۴)</div>
+            <div class="formula-eq"><span class="math-var">F</span><sub>spring</sub> = −<span class="math-var">k</span><span class="math-var">x</span></div>
+            <div class="formula-note">نیروی بازگردانندهٔ فنر (قانون هوک، در محدودهٔ کشسان)</div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۲.۵)</div>
+            <div class="formula-eq"><span class="math-var">a</span><sub>c</sub> = <span class="frac"><span class="frac-num"><span class="math-var">v</span><sup>2</sup></span><span class="frac-den"><span class="math-var">r</span></span></span>, &nbsp; Σ<span class="math-var">F</span><sub>r</sub> = <span class="math-var">m</span><span class="frac"><span class="frac-num"><span class="math-var">v</span><sup>2</sup></span><span class="frac-den"><span class="math-var">r</span></span></span></div>
+            <div class="formula-note">شتاب و نیروی مرکزگرا در مسیر دایره‌ای به شعاع <span class="math"><span class="math-var">r</span></span></div>
+          </div>
+        </div>
+        <div class="formula-footer">
+          <p>
+            <strong>شرط اعتبار:</strong> جرم <span class="math"><span class="math-var">m</span></span> ثابت و تندی بسیار کمتر از سرعت نور (<span class="math"><span class="math-var">v</span> ≪ <span class="math-var">c</span></span>).
+          </p>
+          <p>
+            <strong>کلید یکاها (<span class="bidi-ltr">SI</span>):</strong> نیرو <span class="math"><span class="math-var">F</span>, <span class="math-var">N</span>, <span class="math-var">f</span> (N = kg·m/s<sup>2</sup>)</span>، جرم <span class="math"><span class="math-var">m</span> (kg)</span>، ضرایب اصطکاک <span class="math">μ<sub>s</sub>, μ<sub>k</sub></span> (بدون یکا)، ثابت فنر <span class="math"><span class="math-var">k</span> (N/m)</span>، شعاع <span class="math"><span class="math-var">r</span> (m)</span>.
+          </p>
+        </div>
+      </div>
+
+      <figure>
+        <div class="figure-plate">
+          <svg viewBox="0 0 640 220" width="640" height="220" role="img" aria-labelledby="fbd-title-fa fbd-desc-fa">
+            <title id="fbd-title-fa">شکل ۲.۱ — نمودار آزاد جسم روی سطح شیب‌دار زبر</title>
+            <desc id="fbd-desc-fa">جسمی به جرم m روی سطح شیب‌دار با زاویه θ. محور x موازی سطح رو به پایین و محور y عمود بر سطح رو به بالا. بردارهای نیروی عمودی N، اصطکاک f، وزن mg و دو مؤلفه mg sin θ و mg cos θ به همراه دو معادلهٔ محوری نشان داده شده‌اند.</desc>
+            <defs>
+              <marker id="arr-dark-fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="diag-arrow"/>
+              </marker>
+              <marker id="arr-pri-fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="diag-arrow-primary"/>
+              </marker>
+            </defs>
+
+            <rect x="0" y="0" width="640" height="220" class="diag-canvas"/>
+
+            <!-- Incline & Ground -->
+            <line x1="36" y1="192" x2="352" y2="192" class="diag-edge"/>
+            <polygon points="60,192 332,192 332,35" class="diag-group"/>
+            <line x1="60" y1="192" x2="332" y2="35" class="diag-edge"/>
+            <!-- Angle arc at base -->
+            <path d="M 104,192 A 44,44 0 0,0 98,170" class="diag-edge-dashed"/>
+            <text x="112" y="185" class="diag-label" direction="ltr">θ</text>
+
+            <!-- Coordinate Axes (+x down-slope, +y outward normal) -->
+            <line x1="187" y1="100" x2="105" y2="147" class="diag-edge-dashed" marker-end="url(#arr-dark-fa)"/>
+            <text x="90" y="158" class="diag-sublabel" direction="ltr">+x</text>
+            <line x1="187" y1="100" x2="142" y2="22" class="diag-edge-dashed" marker-end="url(#arr-dark-fa)"/>
+            <text x="130" y="18" class="diag-sublabel" direction="ltr">+y</text>
+
+            <!-- Block of mass m -->
+            <g transform="translate(195, 114) rotate(-30)">
+              <rect x="-28" y="-32" width="56" height="32" class="diag-node-secondary"/>
+              <text x="0" y="-12" text-anchor="middle" class="diag-title" direction="ltr">m</text>
+            </g>
+
+            <!-- Force Vectors from Center of Mass (187, 100) -->
+            <!-- Normal Force N -->
+            <line x1="187" y1="100" x2="154" y2="43" class="diag-edge" marker-end="url(#arr-dark-fa)"/>
+            <text x="160" y="38" class="diag-label" direction="ltr">N</text>
+
+            <!-- Friction f (up-slope) -->
+            <line x1="187" y1="100" x2="238" y2="71" class="diag-edge" marker-end="url(#arr-dark-fa)"/>
+            <text x="245" y="68" class="diag-label" direction="ltr">f</text>
+
+            <!-- Weight mg (straight down) -->
+            <line x1="187" y1="100" x2="187" y2="178" class="diag-edge-primary" marker-end="url(#arr-pri-fa)"/>
+            <text x="172" y="188" class="diag-label-primary" direction="ltr">mg</text>
+
+            <!-- Decomposed Weight Components -->
+            <line x1="187" y1="100" x2="221" y2="159" class="diag-edge-dashed" marker-end="url(#arr-pri-fa)"/>
+            <text x="227" y="166" class="diag-label-primary" direction="ltr">mg cos θ</text>
+
+            <line x1="187" y1="100" x2="153" y2="120" class="diag-edge-dashed" marker-end="url(#arr-pri-fa)"/>
+            <text x="80" y="122" class="diag-label-primary" direction="ltr">mg sin θ</text>
+
+            <!-- Projection helper -->
+            <line x1="221" y1="159" x2="187" y2="178" class="diag-edge-dashed"/>
+            <!-- Inner angle theta -->
+            <path d="M 187,132 A 32,32 0 0,0 203,128" class="diag-edge"/>
+            <text x="193" y="145" class="diag-sublabel" direction="ltr">θ</text>
+
+            <!-- Axis Equations Summary Plate -->
+            <rect x="386" y="24" width="234" height="168" class="diag-node"/>
+            <rect x="386" y="24" width="234" height="30" class="diag-node-primary"/>
+            <text x="503" y="44" text-anchor="middle" class="diag-label-primary">معادلات حرکت در محورهای مایل</text>
+
+            <text x="606" y="76" text-anchor="start" direction="rtl" class="diag-sublabel">محور عمود بر سطح (<tspan direction="ltr">aᵧ = 0</tspan>):</text>
+            <text x="400" y="98" class="diag-mono" direction="ltr">ΣFy = N − mg cos θ = 0</text>
+            <text x="400" y="116" class="diag-label-primary" direction="ltr">⇒ N = mg cos θ</text>
+
+            <line x1="400" y1="130" x2="606" y2="130" class="diag-group"/>
+
+            <text x="606" y="149" text-anchor="start" direction="rtl" class="diag-sublabel">محور موازی سطح (جهت لغزش <tspan direction="ltr">+x</tspan>):</text>
+            <text x="400" y="172" class="diag-mono" direction="ltr">ΣFx = mg sin θ − f = ma</text>
+          </svg>
+        </div>
+        <figcaption>
+          <strong>شکل ۲.۱.</strong> نمودار آزاد جسم روی سطح شیب‌دار زبر با زاویهٔ <span class="math">θ</span>. انتخاب محور <span class="math"><span class="math-var">x</span></span> موازی سطح، شتاب عمودی را صفر می‌کند (<span class="math"><span class="math-var">a</span><sub>y</sub> = 0</span>) و بلافاصله <span class="math"><span class="math-var">N</span> = <span class="math-var">mg</span> cos θ</span> را به دست می‌دهد.
+        </figcaption>
+      </figure>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">
+          <span class="trap-sigil" aria-hidden="true">▲</span>
+          <span>دام امتحانی · <span class="math"><span class="math-var">N</span></span> همیشه برابر <span class="math"><span class="math-var">mg</span></span> نیست و <span class="math"><span class="math-var">f</span><sub>s</sub></span> همیشه برابر <span class="math">μ<sub>s</sub><span class="math-var">N</span></span> نیست</span>
+        </div>
+        <p>
+          روی سطح شیب‌دار یا هنگام اعمال نیروی مایل، نیروی عمودی تکیه‌گاه را همیشه از <span class="math">Σ<span class="math-var">F</span><sub>y</sub> = 0</span> محاسبه کنید (نه با جای‌گذاری خودکار <span class="math"><span class="math-var">N</span> = <span class="math-var">mg</span></span>). همچنین تا زمانی که جسم ساکن است و نیروی محرک موازی کمتر از <span class="math">μ<sub>s</sub><span class="math-var">N</span></span> باشد، اصطکاک ایستایی دقیقاً برابر نیروی محرک است، نه برابر بیشینهٔ <span class="math">μ<sub>s</sub><span class="math-var">N</span></span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section class="sec-body" aria-labelledby="sec-03">
+      <h2 id="sec-03" class="sec-head">
+        <span class="sec-num">۰۳</span>
+        <span class="sec-title">کار، انرژی و توان</span>
+      </h2>
+      <p>
+        رویکرد انرژی رابطه‌ای اسکالر (نرده‌ای) میان تندی و مکان برقرار می‌کند و برای مسیرهای خمیده یا نیروهایی که جهتشان مدام تغییر می‌کند، بسیار سریع‌تر از حل معادلات شتاب است
+        <span class="source-tag">[منبع: سروای و جویت، فصل ۷ و ۸]</span>.
+      </p>
+
+      <div class="callout callout-formula" role="region" aria-label="فرمول‌های ۳.۱ تا ۳.۶">
+        <div class="formula-header">
+          <span>فرمول‌های ۳.۱ تا ۳.۶ · کار، انرژی مکانیکی و توان</span>
+          <span class="bidi-ltr">E = K + U</span>
+        </div>
+        <div class="formula-rows">
+          <div class="formula-row">
+            <div class="formula-code">(۳.۱)</div>
+            <div class="formula-eq"><span class="math-var">W</span> = <span class="math-var">F</span> Δ<span class="math-var">x</span> cos θ</div>
+            <div class="formula-note">کار نیروی ثابت <span class="math"><span class="math-var">F</span></span> با زاویهٔ <span class="math">θ</span> نسبت به جابه‌جایی <span class="math">Δ<span class="math-var">x</span></span></div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۳.۲)</div>
+            <div class="formula-eq"><span class="math-var">K</span> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span class="math-var">m</span><span class="math-var">v</span><sup>2</sup></div>
+            <div class="formula-note">انرژی جنبشی انتقالی (همواره غیرمنفی)</div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۳.۳)</div>
+            <div class="formula-eq"><span class="math-var">U</span><sub>g</sub> = <span class="math-var">mgh</span>, &nbsp; <span class="math-var">U</span><sub>s</sub> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span class="math-var">k</span><span class="math-var">x</span><sup>2</sup></div>
+            <div class="formula-note">انرژی پتانسیل گرانشی (نزدیک سطح زمین) و کشسانی فنر</div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۳.۴)</div>
+            <div class="formula-eq"><span class="math-var">W</span><sub>net</sub> = Δ<span class="math-var">K</span> = <span class="math-var">K</span><sub>2</sub> − <span class="math-var">K</span><sub>1</sub></div>
+            <div class="formula-note">قضیهٔ کار و انرژی جنبشی (برای همهٔ نیروها)</div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۳.۵)</div>
+            <div class="formula-eq"><span class="math-var">K</span><sub>1</sub> + <span class="math-var">U</span><sub>1</sub> + <span class="math-var">W</span><sub>nc</sub> = <span class="math-var">K</span><sub>2</sub> + <span class="math-var">U</span><sub>2</sub></div>
+            <div class="formula-note">تراز انرژی مکانیکی با کار نیروهای غیرپایستار <span class="math"><span class="math-var">W</span><sub>nc</sub></span></div>
+          </div>
+          <div class="formula-row">
+            <div class="formula-code">(۳.۶)</div>
+            <div class="formula-eq"><span class="math-var">P</span><sub>avg</sub> = <span class="frac"><span class="frac-num"><span class="math-var">W</span></span><span class="frac-den">Δ<span class="math-var">t</span></span></span>, &nbsp; <span class="math-var">P</span> = <span class="vec">F</span>·<span class="vec">v</span> = <span class="math-var">Fv</span> cos θ</div>
+            <div class="formula-note">توان متوسط و توان لحظه‌ای</div>
+          </div>
+        </div>
+        <div class="formula-footer">
+          <p>
+            <strong>شرط اعتبار:</strong> (۳.۱) برای نیروی ثابت؛ برای نیروی متغیر <span class="math"><span class="math-var">W</span> = ∫ <span class="math-var">F</span><sub>x</sub> d<span class="math-var">x</span></span>. اگر <span class="math"><span class="math-var">W</span><sub>nc</sub> = 0</span> باشد، انرژی مکانیکی <span class="math"><span class="math-var">E</span> = <span class="math-var">K</span> + <span class="math-var">U</span></span> پایسته می‌ماند.
+          </p>
+          <p>
+            <strong>کلید یکاها (<span class="bidi-ltr">SI</span>):</strong> کار و انرژی <span class="math"><span class="math-var">W</span>, <span class="math-var">K</span>, <span class="math-var">U</span> (J = N·m)</span>، ارتفاع <span class="math"><span class="math-var">h</span> (m)</span>، توان <span class="math"><span class="math-var">P</span> (W = J/s)</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="جدول ۳.۱ مقایسه نیروهای پایستار و غیرپایستار">
+        <table>
+          <caption><strong>جدول ۳.۱.</strong> مقایسهٔ نیروهای پایستار و غیرپایستار برای تشخیص سریع پایستگی انرژی مکانیکی.</caption>
+          <thead>
+            <tr>
+              <th scope="col">نوع نیرو</th>
+              <th scope="col">نمونه‌های رایج</th>
+              <th scope="col">وابستگی کار به مسیر</th>
+              <th scope="col">انرژی پتانسیل</th>
+              <th scope="col">اثر بر انرژی مکانیکی <span class="math"><span class="math-var">E</span> = <span class="math-var">K</span> + <span class="math-var">U</span></span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">پایستار</th>
+              <td>گرانش، نیروی فنر کشسان</td>
+              <td>مستقل از مسیر (فقط ابتدا و انتها)</td>
+              <td>تعریف‌پذیر (<span class="math"><span class="math-var">U</span><sub>g</sub>, <span class="math-var">U</span><sub>s</sub></span>)</td>
+              <td>تغییری ایجاد نمی‌کند (<span class="math">Δ<span class="math-var">E</span> = 0</span>)</td>
+            </tr>
+            <tr>
+              <th scope="row">غیرپایستار اتلافی</th>
+              <td>اصطکاک جنبشی، مقاومت هوا</td>
+              <td>وابسته به طول مسیر</td>
+              <td>ندارد</td>
+              <td><span class="math"><span class="math-var">W</span><sub>nc</sub> &lt; 0</span> (کاهش <span class="math"><span class="math-var">E</span></span>، تبدیل به گرما)</td>
+            </tr>
+            <tr>
+              <th scope="row">غیرپایستار خارجی / عمودی</th>
+              <td>نیروی کشش دست، نیروی عمودی <span class="math"><span class="math-var">N</span></span></td>
+              <td>وابسته به مسیر (برای <span class="math"><span class="math-var">N</span></span>: معمولاً <span class="math"><span class="math-var">W</span> = 0</span>)</td>
+              <td>ندارد</td>
+              <td>با توجه به جهت نیرو مثبت، منفی یا صفر</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">فرمول‌یاب سریع · نیرو یا انرژی؟</div>
+        <ul>
+          <li>اگر مسئله <strong>زمان <span class="math"><span class="math-var">t</span></span></strong> یا <strong>شتاب <span class="math"><span class="math-var">a</span></span></strong> را می‌خواهد ← مستقیم به سراغ نمودار آزاد، قانون دوم نیوتن (۲.۱) و معادلات سینماتیک (۱.۱ تا ۱.۴) بروید.</li>
+          <li>اگر مسئله <strong>تندی <span class="math"><span class="math-var">v</span></span></strong> را بر حسب <strong>ارتفاع <span class="math"><span class="math-var">h</span></span></strong>، <strong>طول مسیر <span class="math"><span class="math-var">L</span></span></strong> یا <strong>فشردگی فنر <span class="math"><span class="math-var">x</span></span></strong> می‌خواهد (به‌ویژه در مسیرهای خمیده) ← از تراز انرژی مکانیکی (۳.۵) استفاده کنید و از محاسبهٔ شتاب صرف‌نظر نمایید.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section class="sec-body" aria-labelledby="sec-04">
+      <h2 id="sec-04" class="sec-head">
+        <span class="sec-num">۰۴</span>
+        <span class="sec-title">بررسی عددی سریع</span>
+      </h2>
+      <p>
+        این نمونه نشان می‌دهد چگونه در آزمون، نمودار آزاد (بخش ۰۲) و تراز انرژی (بخش ۰۳) را در سه گام کوتاه با هم ترکیب کنیم و پاسخ را با کنترل یکا بسنجیم.
+      </p>
+
+      <div class="callout callout-example">
+        <div class="callout-title">نمونهٔ عددی سریع · لغزش روی سطح شیب‌دار زبر</div>
+        <p>
+          جسمی به جرم <span class="math"><span class="math-var">m</span> = 4.0 kg</span> از حال سکون (<span class="math"><span class="math-var">v</span><sub>0</sub> = 0</span>) از بالای سطح شیب‌داری به طول <span class="math"><span class="math-var">L</span> = 5.0 m</span>، زاویهٔ <span class="math">θ = 30°</span> و ضریب اصطکاک جنبشی <span class="math">μ<sub>k</sub> = 0.20</span> رها می‌شود (<span class="math"><span class="math-var">g</span> = 9.8 m/s<sup>2</sup></span>). تندی جسم در پایین سطح چقدر است؟
+        </p>
+
+        <div class="check-step">
+          <p><strong>گام ۱ (نیروی عمودی و اصطکاک، شکل ۲.۱ و ۲.۳).</strong> روی محور عمود بر سطح داریم:</p>
+          <div class="eq-display">
+            <span class="math-var">N</span> = <span class="math-var">mg</span> cos 30° = 4.0 × 9.8 × 0.8660 ≈ 33.95 N, &emsp;
+            <span class="math-var">f</span><sub>k</sub> = μ<sub>k</sub><span class="math-var">N</span> = 0.20 × 33.95 ≈ 6.79 N.
+          </div>
+        </div>
+
+        <div class="check-step">
+          <p><strong>گام ۲ (تراز کار و انرژی، رابطهٔ ۳.۵).</strong> با گرفتن مبدأ پتانسیل در پایین سطح (<span class="math"><span class="math-var">h</span> = <span class="math-var">L</span> sin 30° = 2.5 m</span>) و کار منفی اصطکاک <span class="math"><span class="math-var">W</span><sub>nc</sub> = −<span class="math-var">f</span><sub>k</sub><span class="math-var">L</span></span>:</p>
+          <div class="eq-display">
+            <span class="math-var">K</span><sub>2</sub> = <span class="math-var">U</span><sub>1</sub> + <span class="math-var">W</span><sub>nc</sub> = <span class="math-var">mgh</span> − <span class="math-var">f</span><sub>k</sub><span class="math-var">L</span> = (4.0)(9.8)(2.5) − (6.79)(5.0) = 98.0 − 33.95 = 64.05 J.
+          </div>
+        </div>
+
+        <div class="check-step">
+          <p><strong>گام ۳ (تندی نهایی و کنترل یکا).</strong> از <span class="math"><span class="math-var">K</span><sub>2</sub> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span class="math-var">mv</span><sup>2</sup></span> داریم:</p>
+          <div class="eq-display">
+            <span class="math-var">v</span> = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body"><span class="frac"><span class="frac-num">2<span class="math-var">K</span><sub>2</sub></span><span class="frac-den"><span class="math-var">m</span></span></span></span></span> = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body"><span class="frac"><span class="frac-num">2 × 64.05</span><span class="frac-den">4.0</span></span></span></span> = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">32.025</span></span> ≈ <strong>5.66 m/s</strong>.
+          </div>
+          <p class="sanity-note">
+            <strong>کنترل سریع:</strong> یکای <span class="math">√(J/kg)</span> برابر <span class="math">m/s</span> است و در شکل پارامتری <span class="math"><span class="math-var">v</span> = √(2<span class="math-var">gL</span>(sin θ − μ<sub>k</sub> cos θ))</span> جرم <span class="math"><span class="math-var">m</span></span> حذف می‌شود.
+          </p>
+        </div>
+      </div>
+
+      <p>برای راستی‌آزمایی عددی و مقایسهٔ پاسخ روش انرژی با روش شتاب و قانون دوم نیوتن:</p>
+      <pre tabindex="0" aria-label="کد پایتون راستی‌آزمایی عددی"><code>import math
+g, L, theta, mu_k = 9.8, 5.0, math.radians(30), 0.20
+v_energy = math.sqrt(2 * g * L * (math.sin(theta) - mu_k * math.cos(theta)))
+a_newton = g * (math.sin(theta) - mu_k * math.cos(theta))
+v_newton = math.sqrt(2 * a_newton * L)
+# v_energy = 5.659 m/s | v_newton = 5.659 m/s (matches 5.66 m/s)</code></pre>
+    </section>
+
+    <!-- Section 05 -->
+    <section class="sec-body" aria-labelledby="sec-05">
+      <h2 id="sec-05" class="sec-head">
+        <span class="sec-num">۰۵</span>
+        <span class="sec-title">مرور ۶۰ ثانیه‌ای و خودآزمون سریع</span>
+      </h2>
+
+      <div class="callout callout-summary">
+        <div class="callout-title">مرور ۶۰ ثانیه‌ای پیش از آزمون</div>
+        <ul>
+          <li>پیش از به کار بردن رابطه‌های (۱.۱) تا (۱.۴)، بررسی کنید که آیا شتاب واقعاً ثابت است؛ روی مسیر خمیده یا فنر، شتاب ثابت نیست و باید از انرژی (۳.۵) استفاده کرد.</li>
+          <li>در هر مسئلهٔ دینامیکی، پیش از نوشتن عددها، نمودار آزاد (<span class="bidi-ltr">FBD</span>) را رسم کنید و نیروی عمودی <span class="math"><span class="math-var">N</span></span> را از تعادل محور عمود بر سطح بیابید.</li>
+          <li>در اصطکاک ایستایی، ابتدا بیشینهٔ <span class="math"><span class="math-var">f</span><sub>s,max</sub> = μ<sub>s</sub><span class="math-var">N</span></span> را با نیروی محرک مقایسه کنید؛ تنها در آستانهٔ حرکت تساوی برقرار است.</li>
+          <li>در پایان حل، یکای پاسخ و یک حالت حدی ساده (مانند <span class="math">μ<sub>k</sub> = 0</span> یا <span class="math">θ = 0°</span>) را در پنج ثانیه بررسی کنید.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>خودآزمون سریع (پاسخ در زیر ۳ دقیقه)</h3>
+        <ol class="exercise-list">
+          <li class="exercise-item">
+            <span class="exercise-num">۱.</span>
+            <span>خودرویی با شتاب ثابت از تندی <span class="math">20 m/s</span> در مسافت <span class="math">50 m</span> متوقف می‌شود و زمان داده نشده است. کدام رابطهٔ سینماتیکی مستقیم به شتاب <span class="math"><span class="math-var">a</span></span> می‌رسد و مقدار آن چند است؟</span>
+          </li>
+          <li class="exercise-item">
+            <span class="exercise-num">۲.</span>
+            <span>جعبه‌ای به جرم <span class="math">5.0 kg</span> روی سطح افقی با ضریب اصطکاک ایستایی <span class="math">μ<sub>s</sub> = 0.40</span> ساکن است (<span class="math"><span class="math-var">g</span> = 9.8 m/s<sup>2</sup></span>). اگر نیروی افقی <span class="math">12 N</span> به آن وارد شود، اندازهٔ نیروی اصطکاک چقدر است؟</span>
+          </li>
+          <li class="exercise-item">
+            <span class="exercise-num">۳.</span>
+            <span>مهره‌ای از حال سکون روی یک سیم خمیدهٔ بدون اصطکاک به ارتفاع عمودی <span class="math"><span class="math-var">h</span> = 1.8 m</span> به پایین می‌لغزد. چرا معادلهٔ <span class="math"><span class="math-var">v</span><sup>2</sup> − <span class="math-var">v</span><sub>0</sub><sup>2</sup> = 2<span class="math-var">a</span>Δ<span class="math-var">x</span></span> اینجا مجاز نیست و تندی مهره در پایین مسیر چند است؟</span>
+          </li>
+        </ol>
+
+        <div class="quick-key">
+          <div class="quick-key-title">کلید کنترل سریع</div>
+          <p><strong>۱.</strong> رابطهٔ (۱.۳) مستقل از زمان ← <span class="math"><span class="math-var">a</span> = (0 − 20<sup>2</sup>) / (2 × 50) = −4.0 m/s<sup>2</sup></span>.</p>
+          <p><strong>۲.</strong> <span class="math"><span class="math-var">f</span><sub>s,max</sub> = μ<sub>s</sub><span class="math-var">mg</span> = 0.40 × 49 = 19.6 N &gt; 12 N</span>؛ جعبه حرکت نمی‌کند، پس <span class="math"><span class="math-var">f</span><sub>s</sub> = 12 N</span> (نه <span class="math">19.6 N</span>).</p>
+          <p><strong>۳.</strong> شتاب روی مسیر خمیده از نظر اندازه و جهت متغیر است؛ از پایستگی انرژی مکانیکی (۳.۵) داریم <span class="math"><span class="math-var">v</span> = √(2<span class="math-var">gh</span>) = √35.28 ≈ 5.94 m/s</span>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

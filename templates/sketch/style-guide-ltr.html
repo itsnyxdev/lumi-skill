@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-template="sketch" data-palette="cobalt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sketch design guide · Sketch</title>
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="doc-toolbar" aria-label="Sheet controls">
+  <a href="style-guide-rtl.html" lang="fa">فارسی</a>
+  <a href="sample-ltr.html">Sample</a>
+  <select aria-label="Palette" id="paletteSelect"><option value="cobalt">Cobalt</option><option value="sky">Sky</option><option value="matcha">Matcha</option><option value="latte">Latte</option><option value="berry">Berry</option><option value="coral">Coral</option></select>
+  <button type="button" onclick="window.print()">Print</button>
+  <span aria-live="polite" class="sr-only"></span>
+</nav>
+<main id="main-content" tabindex="-1" class="guide">
+<section class="sheet">
+<header class="sheet-head">
+  <div class="title-block"><span>Sketch design guide</span><span>Sheet 1</span></div>
+  <h1>Drawing sheet layout</h1>
+  <div class="instructions">
+    <p>Keep the origin fixed across sheets so students can overlay their drawings on the answer key.</p>
+    <aside>Paper size<bdi dir="ltr">A4</bdi></aside>
+  </div>
+</header>
+<figure class="drawing-field answer-box answer-box-grid">
+<svg class="diag-drawing" role="img" viewBox="0 0 170 130">
+  <title>Drawing grid</title>
+  <desc>The origin is nine cells from the left and eight from the bottom.</desc>
+  <defs>
+    <pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path class="hatch" d="M0 0H5 M0 0V5" style="stroke-width:.36"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="170" height="130" stroke="none" fill="url(#grid)"/>
+  <g class="measure"><circle cx="45" cy="90" r="1.1"/><path d="M41 90h8 M45 86v8"/></g>
+  <text x="41" y="96">O</text>
+</svg>
+</figure>
+<div class="calibration">
+  <span>Check at actual print size</span>
+  <svg viewBox="0 0 50 7" aria-hidden="true">
+    <path class="measure" d="M0 3v4 M0 5H50 M50 3v4 M10 4v2 M20 4v2 M30 4v2 M40 4v2"/>
+    <text x="25" y="3">50 mm</text>
+  </svg>
+</div>
+<div class="details">
+  <div>
+    <h2>Positioning the field</h2>
+    <table>
+<thead><tr><th scope="col">Dimension</th><th scope="col">Millimetres</th></tr></thead>
+<tbody>
+<tr><td>Field width and height</td><td><bdi dir="ltr">170 × 130</bdi></td></tr>
+<tr><td>Top inset</td><td>70</td></tr>
+<tr><td>Origin from left, base</td><td><bdi dir="ltr">(45, 40)</bdi></td></tr>
+</tbody>
+</table>
+  </div>
+  <aside>Print at actual size and measure the check line with a ruler.</aside>
+</div>
+</section>
+<section class="sheet">
+<header class="sheet-head">
+  <div class="title-block"><span>Sketch design guide</span><span>Sheet 2</span></div>
+  <h2>Linework and type</h2>
+  <div class="instructions">
+    <p>Use weight and dash patterns to keep centre and dimension lines distinct on a photocopy.</p>
+    <aside>Example scale<bdi dir="ltr">1:1</bdi></aside>
+  </div>
+</header>
+<h3>Line conventions</h3><table>
+<thead><tr><th scope="col">Purpose</th><th scope="col">Specimen</th><th scope="col">Weight</th></tr></thead>
+<tbody>
+<tr><td>Outline</td><td><svg aria-hidden="true" class="line-specimen" viewBox="0 0 55 7"><path class="outline" d="M0 3.5H55"/></svg></td><td><bdi dir="ltr">.55 mm</bdi></td></tr>
+<tr><td>Centreline</td><td><svg aria-hidden="true" class="line-specimen" viewBox="0 0 55 7"><path class="axis" d="M0 3.5H55"/></svg></td><td><bdi dir="ltr">.25 mm</bdi></td></tr>
+<tr><td>Dimension</td><td><svg aria-hidden="true" class="line-specimen" viewBox="0 0 55 7"><path class="measure" d="M0 3.5H55"/></svg></td><td><bdi dir="ltr">.28 mm</bdi></td></tr>
+</tbody>
+</table><h3>Type at print size</h3><table>
+<thead><tr><th scope="col">Role</th><th scope="col">Face</th><th scope="col">Points</th></tr></thead>
+<tbody>
+<tr><td>Title</td><td>Vazirmatn Bold</td><td>22</td></tr>
+<tr><td>Exercise</td><td>Vazirmatn Bold</td><td>17</td></tr>
+<tr><td>Prompt</td><td>Vazirmatn Regular</td><td>11.5</td></tr>
+</tbody>
+</table><h3>Answer areas</h3><p>Rule written answers at 8 mm intervals. For locating points, use a 5 mm grid. Leave only the origin for freehand work.</p><div class="answer-box answer-box-sm"></div><h3>Coordinate direction</h3><p>The horizontal axis points right in both languages. Set coordinates and equations left to right.</p><p class="formula">A = (20, 25)   B = (60, 25)</p></section>
+</main>
+<script>
+  const palette = document.getElementById("paletteSelect");
+  palette.addEventListener("change", () => {
+    document.documentElement.dataset.palette = palette.value;
+    document.querySelector("[aria-live]").textContent = palette.selectedOptions[0].text;
+  });
+</script>
+</body>
+</html>

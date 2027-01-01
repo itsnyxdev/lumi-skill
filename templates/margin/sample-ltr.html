@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dijkstra's Algorithm and Shortest Paths in Weighted Graphs — Active-Recall Sheet</title>
+  <link rel="stylesheet" href="template.css">
+  <style>
+    @page {
+      @top-left { content: "Session 07 · Dijkstra's Algorithm"; }
+      @top-right { content: "Algorithm Design (CS 302)"; }
+    }
+    @page :first {
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="dirStatus" class="sr-only" aria-live="polite"></div>
+
+  <div class="doc-shell">
+    <nav class="doc-toolbar no-print" aria-label="Study mode controls">
+      <div class="doc-toolbar-group">
+        <span class="toolbar-label">Study mode:</span>
+        <button type="button" id="blankCueToggle" class="toolbar-btn" aria-pressed="false">Blank-Cue Class Mode (Ruled)</button>
+      </div>
+      <div class="doc-toolbar-group">
+        <button type="button" class="toolbar-btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <header class="doc-header">
+        <div class="doc-meta">
+          <span>Course: Algorithm Design (CS 302)</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>Session 07</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>Date: November 9, 2026</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>Reading: CLRS, 4th ed., Ch. 22 (pp. 620–627)</span>
+        </div>
+        <h1 class="doc-title">Dijkstra's Algorithm and Shortest Paths in Weighted Graphs</h1>
+        <p class="doc-essential-q">
+          <span class="doc-essential-label">Essential Question:</span>
+          How does Dijkstra's algorithm guarantee shortest paths from a single source by greedily settling the closest unvisited vertex, and why does even a single negative edge weight break that guarantee?
+        </p>
+      </header>
+
+      <section class="cornell-intro" aria-label="Orientation and notation">
+        <p>
+          Throughout this session, assume a weighted directed graph <span class="math-inline">G = (V, E)</span> with non-negative edge weights <span class="math-inline">w(u, v) ≥ 0</span> and source vertex <span class="math-inline">s ∈ V</span>. For each vertex <span class="math-inline">v</span>, <span class="math-inline">d[v]</span> stores the current shortest-path estimate from <span class="math-inline">s</span>, and <span class="math-inline">π[v]</span> records the predecessor on the shortest-path tree.
+        </p>
+      </section>
+
+      <section class="cornell-grid" id="cornellGrid" aria-label="Cornell study notes">
+        <div class="cornell-fold-bar" aria-hidden="true">
+          <div class="fold-bar-cue">Recall Cues</div>
+          <div class="fold-bar-notes">
+            <span class="fold-bar-notes-title">Lecture Notes</span>
+            <span class="fold-bar-hint"><span class="fold-mark">✂</span>Fold along dashed seam to hide notes and self-test</span>
+          </div>
+        </div>
+
+        <!-- Row 01 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="Cue column row 01">
+            <span class="cue-index">01</span>
+            <h2>Problem Setup &amp; Relaxation</h2>
+            <ul class="cue-questions">
+              <li>What is the core precondition on edge weights for Dijkstra's algorithm?</li>
+              <li>When exactly does edge relaxation update <span class="math-inline">d[v]</span> and <span class="math-inline">π[v]</span>?</li>
+              <li>How are <span class="math-inline">d[v]</span> and <span class="math-inline">π[v]</span> initialized before the main loop starts?</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              In the single-source shortest-paths problem, the goal is to find the <mark>minimum total path weight</mark> from source <span class="math-inline">s</span> to every reachable vertex <span class="math-inline">v ∈ V</span> <span class="source-tag">[Source: CLRS, §22.1, p. 606]</span>. Before the search begins, we initialize <span class="math-inline">d[s] = 0</span>, and for every other vertex set <span class="math-inline">d[v] = ∞</span> and <span class="math-inline">π[v] = NIL</span>.
+            </p>
+            <p>
+              During execution, the algorithm repeatedly asks: does reaching <span class="math-inline">u</span> and then traversing edge <span class="math-inline">(u, v)</span> yield a shorter path to <span class="math-inline">v</span>? Testing and applying this improvement is called <strong>edge relaxation</strong>.
+            </p>
+
+            <div class="callout-formula">
+              <div class="callout-title">Edge Relaxation Rule</div>
+              <div class="formula-expr" dir="ltr">if d[u] + w(u, v) &lt; d[v]:   d[v] = d[u] + w(u, v),   π[v] = u</div>
+              <p class="formula-caption">
+                Here <span class="math-inline">d[u]</span> is the current distance estimate from <span class="math-inline">s</span> to <span class="math-inline">u</span>, <span class="math-inline">w(u, v) ≥ 0</span> is the weight of directed edge <span class="math-inline">(u, v)</span>, and <span class="math-inline">π[v]</span> is the predecessor of <span class="math-inline">v</span> on the best path found so far.
+              </p>
+            </div>
+
+            <div class="callout-tip">
+              <div class="callout-title">Recall heuristic · FIFO queue or priority queue?</div>
+              <p>
+                When every edge has equal weight (weight 1), breadth-first search (<code>BFS</code>) with a standard FIFO queue suffices in <span class="math-inline">O(V + E)</span> time. As soon as edge weights differ, swapping the FIFO queue for a <strong>min-priority queue</strong> turns <code>BFS</code> into Dijkstra's algorithm.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 02 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="Cue column row 02">
+            <span class="cue-index">02</span>
+            <h2>Greedy Invariant &amp; Settled Set</h2>
+            <ul class="cue-questions">
+              <li>What distinguishes the settled set <span class="math-inline">S</span> from the priority queue <span class="math-inline">Q</span> at each step?</li>
+              <li>Why is <span class="math-inline">d[u]</span> guaranteed to equal the true shortest distance when <span class="math-inline">u</span> is popped?</li>
+              <li>Why does a 4-edge path beat a 2-edge path in Figure 1?</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              Dijkstra's algorithm maintains two disjoint sets of vertices: the settled set <span class="math-inline">S</span>, whose true shortest-path distances are finalized, and the min-priority queue <span class="math-inline">Q</span>, holding all remaining vertices keyed by <span class="math-inline">d[u]</span>. In each iteration, the algorithm extracts vertex <span class="math-inline">u</span> with the smallest <span class="math-inline">d[u]</span> from <span class="math-inline">Q</span>, adds <span class="math-inline">u</span> to <span class="math-inline">S</span>, and relaxes all outgoing edges of <span class="math-inline">u</span> <span class="source-tag">[Source: CLRS, §22.3, p. 620]</span>.
+            </p>
+
+            <div class="callout-note">
+              <div class="callout-title">Core invariant · Greedy settling property</div>
+              <p>
+                Whenever all edge weights are non-negative (<span class="math-inline">w(u, v) ≥ 0</span>), at the moment vertex <span class="math-inline">u</span> with minimum <span class="math-inline">d[u]</span> is extracted from <span class="math-inline">Q</span>, <mark><span class="math-inline">d[u] = δ(s, u)</span></mark> holds exactly. No detour through remaining vertices in <span class="math-inline">Q</span> can produce a smaller total distance, because appending non-negative edges can only maintain or increase path weight <span class="source-tag">[Source: CLRS, Theorem 22.6]</span>.
+              </p>
+            </div>
+
+            <figure>
+              <div class="figure-frame">
+                <svg viewBox="0 0 460 192" role="img" aria-labelledby="fig1-title-en fig1-desc-en" dir="ltr">
+                  <title id="fig1-title-en">5-vertex weighted directed graph for tracing Dijkstra's algorithm</title>
+                  <desc id="fig1-desc-en">Directed weighted graph with vertices S, A, B, C, and T. Optimal path S to B (2) to A (1) to C (2) to T (1) with total weight 6 is drawn as bold solid lines; non-optimal edges S to A (4), B to C (5), and A to T (8) are drawn as dashed lines.</desc>
+                  <defs>
+                    <marker id="arr-pri-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="diag-arrow-primary"/>
+                    </marker>
+                    <marker id="arr-mut-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="diag-arrow-muted"/>
+                    </marker>
+                  </defs>
+                  <rect x="0" y="0" width="460" height="192" class="diag-canvas"/>
+
+                  <!-- Non-optimal edges (dashed for B&W photocopy proof) -->
+                  <line x1="66" y1="87" x2="155" y2="50" class="diag-edge-dashed" marker-end="url(#arr-mut-en)"/>
+                  <line x1="196" y1="145" x2="284" y2="132" class="diag-edge-dashed" marker-end="url(#arr-mut-en)"/>
+                  <line x1="196" y1="44" x2="390" y2="60" class="diag-edge-dashed" marker-end="url(#arr-mut-en)"/>
+
+                  <!-- Optimal shortest path: S -> B -> A -> C -> T (solid bold) -->
+                  <line x1="66" y1="103" x2="155" y2="140" class="diag-edge-primary" marker-end="url(#arr-pri-en)"/>
+                  <line x1="175" y1="127" x2="175" y2="64" class="diag-edge-primary" marker-end="url(#arr-pri-en)"/>
+                  <line x1="192" y1="53" x2="288" y2="117" class="diag-edge-primary" marker-end="url(#arr-pri-en)"/>
+                  <line x1="322" y1="118" x2="394" y2="73" class="diag-edge-primary" marker-end="url(#arr-pri-en)"/>
+
+                  <!-- Edge weight labels -->
+                  <text x="104" y="61" class="diag-sublabel" text-anchor="middle">4</text>
+                  <text x="104" y="135" class="diag-mono" text-anchor="middle">2</text>
+                  <text x="162" y="99" class="diag-mono" text-anchor="middle">1</text>
+                  <text x="242" y="152" class="diag-sublabel" text-anchor="middle">5</text>
+                  <text x="249" y="80" class="diag-mono" text-anchor="middle">2</text>
+                  <text x="295" y="42" class="diag-sublabel" text-anchor="middle">8</text>
+                  <text x="366" y="109" class="diag-mono" text-anchor="middle">1</text>
+
+                  <!-- Vertices -->
+                  <circle cx="48" cy="95" r="19" class="diag-terminal"/>
+                  <text x="48" y="94" class="diag-label-primary" text-anchor="middle">S</text>
+                  <text x="48" y="107" class="diag-sublabel" text-anchor="middle">d=0</text>
+
+                  <circle cx="175" cy="42" r="19" class="diag-node-primary"/>
+                  <text x="175" y="41" class="diag-label-primary" text-anchor="middle">A</text>
+                  <text x="175" y="54" class="diag-sublabel" text-anchor="middle">d=3</text>
+
+                  <circle cx="175" cy="148" r="19" class="diag-node-primary"/>
+                  <text x="175" y="147" class="diag-label-primary" text-anchor="middle">B</text>
+                  <text x="175" y="160" class="diag-sublabel" text-anchor="middle">d=2</text>
+
+                  <circle cx="305" cy="128" r="19" class="diag-node-primary"/>
+                  <text x="305" y="127" class="diag-label-primary" text-anchor="middle">C</text>
+                  <text x="305" y="140" class="diag-sublabel" text-anchor="middle">d=5</text>
+
+                  <circle cx="412" cy="62" r="19" class="diag-terminal"/>
+                  <text x="412" y="61" class="diag-label-primary" text-anchor="middle">T</text>
+                  <text x="412" y="74" class="diag-sublabel" text-anchor="middle">d=6</text>
+
+                  <!-- Legend -->
+                  <line x1="20" y1="180" x2="48" y2="180" class="diag-edge-primary"/>
+                  <text x="54" y="184" class="diag-sublabel">S→B→A→C→T (total = 6)</text>
+                  <line x1="236" y1="180" x2="264" y2="180" class="diag-edge-dashed"/>
+                  <text x="270" y="184" class="diag-sublabel">non-optimal edge (e.g. S→A→T = 12)</text>
+                </svg>
+              </div>
+              <figcaption>
+                <strong>Figure 1.</strong> 5-vertex weighted directed graph (S, A, B, C, T). The shortest path <span class="math-inline">S → B → A → C → T</span> of total weight <strong>6</strong> beats the more direct <span class="math-inline">S → A → T</span> of weight <strong>12</strong>; Dijkstra minimizes total edge weight rather than edge count.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Row 03 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="Cue column row 03">
+            <span class="cue-index">03</span>
+            <h2>Step-by-Step Trace &amp; Code</h2>
+            <ul class="cue-questions">
+              <li>In Figure 1, why does <span class="math-inline">d[A]</span> drop from 4 to 3 after <span class="math-inline">B</span> is settled?</li>
+              <li>How does lazy deletion work in a <code>heapq</code> implementation?</li>
+              <li>Why push a new pair onto the heap instead of calling <code>decrease-key</code>?</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              To see how estimates evolve in practice, we trace Figure 1 step by step and then write the standard binary-heap implementation in Python.
+            </p>
+
+            <div class="callout-example">
+              <div class="callout-title">Worked example · Tracing Dijkstra on Figure 1 from source S</div>
+              <ul>
+                <li><strong>Init:</strong> <span class="math-inline">d = {S: 0, A: ∞, B: ∞, C: ∞, T: ∞}</span>.</li>
+                <li><strong>Step 1 (pop <span class="math-inline">S</span>, <span class="math-inline">d=0</span>):</strong> Relax <span class="math-inline">S → A</span> and <span class="math-inline">S → B</span>; updates give <span class="math-inline">d[A] = 4</span> (<span class="math-inline">π[A]=S</span>) and <span class="math-inline">d[B] = 2</span> (<span class="math-inline">π[B]=S</span>).</li>
+                <li><strong>Step 2 (pop <span class="math-inline">B</span>, <span class="math-inline">d=2</span>):</strong> Since <span class="math-inline">2 + 1 = 3 &lt; 4</span>, update <span class="math-inline">d[A] = 3</span> and <span class="math-inline">π[A] = B</span>; also set <span class="math-inline">d[C] = 2 + 5 = 7</span> (<span class="math-inline">π[C]=B</span>).</li>
+                <li><strong>Step 3 (pop <span class="math-inline">A</span>, <span class="math-inline">d=3</span>):</strong> Edge <span class="math-inline">A → C</span> gives <span class="math-inline">3 + 2 = 5 &lt; 7</span>, so <span class="math-inline">d[C] = 5</span> (<span class="math-inline">π[C]=A</span>); edge <span class="math-inline">A → T</span> sets <span class="math-inline">d[T] = 3 + 8 = 11</span> (<span class="math-inline">π[T]=A</span>).</li>
+                <li><strong>Step 4 (pop <span class="math-inline">C</span>, <span class="math-inline">d=5</span>, then <span class="math-inline">T</span>, <span class="math-inline">d=6</span>):</strong> Edge <span class="math-inline">C → T</span> gives <span class="math-inline">5 + 1 = 6 &lt; 11</span>, so <span class="math-inline">d[T] = 6</span> (<span class="math-inline">π[T]=C</span>). Following predecessors backward yields <span class="math-inline">S → B → A → C → T</span> with total weight <strong>6</strong>.</li>
+              </ul>
+            </div>
+
+            <p>
+              Python's standard <code>heapq</code> module does not expose an in-place <code>decrease-key</code> operation. The idiomatic solution is to push the updated <code>(dist[v], v)</code> pair and discard outdated entries when they pop (<mark>lazy deletion</mark>):
+            </p>
+
+            <pre dir="ltr" class="bidi-ltr"><code>import heapq
+
+def dijkstra(graph, start):
+    dist = {v: float("inf") for v in graph}
+    dist[start] = 0
+    pq = [(0, start)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d &gt; dist[u]:          # skip stale heap entry
+            continue
+        for v, w in graph[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                heapq.heappush(pq, (dist[v], v))
+    return dist</code></pre>
+          </div>
+        </article>
+
+        <!-- Row 04 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="Cue column row 04">
+            <span class="cue-index">04</span>
+            <h2>Complexity &amp; Data Structures</h2>
+            <ul class="cue-questions">
+              <li>What is Dijkstra's runtime with a binary heap, and when does it beat an array?</li>
+              <li>Which priority-queue structure is faster on a very dense graph (<span class="math-inline">E ≈ V²</span>)?</li>
+              <li>What capability does Bellman–Ford provide that Dijkstra lacks?</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              Dijkstra's runtime depends on how the priority queue implements three operations: build, extract-min (<span class="math-inline">|V|</span> times), and decrease-key or push (at most <span class="math-inline">|E|</span> times). The best choice depends on graph density—the ratio of <span class="math-inline">|E|</span> to <span class="math-inline">|V|²</span> <span class="source-tag">[Source: CLRS, §22.3, p. 625]</span>.
+            </p>
+
+            <div class="callout-formula">
+              <div class="callout-title">Dijkstra Time Complexity</div>
+              <div class="formula-expr" dir="ltr">Binary heap: O((|V| + |E|) log |V|)   |   Unsorted array: O(|V|²)</div>
+              <p class="formula-caption">
+                On sparse graphs (<span class="math-inline">|E| = O(|V|)</span>), a binary heap cuts runtime to <span class="math-inline">O(|V| log |V|)</span>; on dense graphs (<span class="math-inline">|E| = Θ(|V|²)</span>), a flat array avoids the <span class="math-inline">log |V|</span> factor.
+              </p>
+            </div>
+
+            <div class="table-wrap" tabindex="0">
+              <table>
+                <caption><strong>Table 1.</strong> Comparison of single-source shortest-path algorithms and priority-queue structures <span class="source-tag">[Source: CLRS, Ch. 22]</span>.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Algorithm / Structure</th>
+                    <th scope="col">Negative weights?</th>
+                    <th scope="col">Time complexity</th>
+                    <th scope="col">Best use case</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>BFS</code> (FIFO queue)</td>
+                    <td>No (unweighted)</td>
+                    <td class="num"><span class="math-inline">O(V + E)</span></td>
+                    <td>Unweighted graphs</td>
+                  </tr>
+                  <tr>
+                    <td>Dijkstra (flat array)</td>
+                    <td>No (<span class="math-inline">w ≥ 0</span>)</td>
+                    <td class="num"><span class="math-inline">O(V²)</span></td>
+                    <td>Dense graphs (<span class="math-inline">E ≈ V²</span>)</td>
+                  </tr>
+                  <tr>
+                    <td>Dijkstra (binary heap)</td>
+                    <td>No (<span class="math-inline">w ≥ 0</span>)</td>
+                    <td class="num"><span class="math-inline">O((V + E) log V)</span></td>
+                    <td>Sparse graphs &amp; general use</td>
+                  </tr>
+                  <tr>
+                    <td>Bellman–Ford</td>
+                    <td>Yes*</td>
+                    <td class="num"><span class="math-inline">O(VE)</span></td>
+                    <td>Graphs with negative edges</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="table-footnote">*Bellman–Ford also detects reachable negative-weight cycles.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 05 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="Cue column row 05">
+            <span class="cue-index">05</span>
+            <h2>Boundaries &amp; Negative Weights</h2>
+            <ul class="cue-questions">
+              <li>Why does Dijkstra return the wrong distance on a 3-vertex graph with a negative edge?</li>
+              <li>What is the fastest algorithm if a graph has negative weights but no cycles (<code>DAG</code>)?</li>
+              <li>Does adding a constant <span class="math-inline">+C</span> to every edge weight fix negative edges?</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              A common misconception is that adding a large positive constant <span class="math-inline">+C</span> to every edge weight eliminates negative edges without changing the answer. That trick is <strong>invalid</strong>: a path with <span class="math-inline">k</span> edges increases in total weight by <span class="math-inline">k · C</span>, unfairly penalizing multi-hop paths and altering which path is shortest.
+            </p>
+
+            <div class="callout-warning">
+              <div class="callout-title"><span class="callout-sigil" aria-hidden="true">▲</span>Common pitfall · One negative edge breaks the settling invariant</div>
+              <p>
+                Consider three vertices with edges <span class="math-inline">S → A</span> (weight 4), <span class="math-inline">S → B</span> (weight 5), and <span class="math-inline">B → A</span> (weight −3). Dijkstra extracts and settles <span class="math-inline">A</span> first at <span class="math-inline">d[A] = 4</span>; when <span class="math-inline">B</span> is processed later, the shorter path <span class="math-inline">S → B → A</span> of weight <span class="math-inline">5 + (−3) = 2</span> either goes unapplied or violates the settled invariant. With negative weights, use <strong>Bellman–Ford</strong> (<span class="math-inline">O(VE)</span>) on general graphs, or relax edges in <strong>topological order</strong> (<span class="math-inline">O(V + E)</span>) on a directed acyclic graph (<code>DAG</code>) <span class="source-tag">[Source: CLRS, §22.2–22.3]</span>.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Zone 3: End-of-Session Synthesis, Write-In Recall Box & Mastery Self-Check -->
+      <section class="cornell-summary" aria-label="Session synthesis and self-check">
+        <div class="cornell-summary-band">
+          <h2 class="cornell-summary-title">Session Synthesis</h2>
+          <p>
+            Dijkstra's algorithm maintains distance estimates <span class="math-inline">d[v]</span> and greedily extracts the closest unsettled vertex from a min-priority queue, finalizing one vertex's shortest distance per step and relaxing its outgoing edges to improve neighbors. This guarantee relies strictly on non-negative edge weights (<span class="math-inline">w ≥ 0</span>); even one negative edge can lower the true distance to a vertex already settled. In practice, use <code>BFS</code> for unweighted graphs, Dijkstra with a binary heap and lazy deletion for sparse non-negative graphs, and Bellman–Ford or topological relaxation (<code>DAG</code>) whenever negative weights appear.
+          </p>
+        </div>
+
+        <div class="cornell-recall-section">
+          <h3>Write-In Recall Check (without looking back at the notes)</h3>
+          <p>
+            1) In the <code>heapq</code> implementation in Row 03, what exact role does <code>if d &gt; dist[u]: continue</code> play? 2) If edge <code>C → T</code> in Figure 1 changes from weight <code>1</code> to <code>7</code>, what becomes the new shortest path from <code>S</code> to <code>T</code> and its total weight? <em>(Compare your written answer against Rows 03 and 04 afterward.)</em>
+          </p>
+          <div class="answer-box" aria-label="Write-in recall answer space"></div>
+
+          <h3>End-of-Session Self-Check</h3>
+          <ul class="task-list">
+            <li class="task-item"><input type="checkbox" aria-label="Folded sheet self-test"><span>I folded the sheet along the seam and answered all 15 cue questions aloud without peeking.</span></li>
+            <li class="task-item"><input type="checkbox" aria-label="Negative weight counterexample"><span>I can draw a 3-vertex counterexample showing why a negative edge breaks the greedy invariant.</span></li>
+            <li class="task-item"><input type="checkbox" aria-label="Algorithm selection and runtimes"><span>I can state when to choose <code>BFS</code>, Dijkstra (array vs. binary heap), or Bellman–Ford with their runtimes.</span></li>
+            <li class="task-item"><input type="checkbox" aria-label="Spaced review tracker"><span>Spaced review: ☐ 24 hours later (oral recall from cue column) · ☐ 7 days later (rewrite <code>dijkstra</code> from memory).</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('blankCueToggle');
+      var grid = document.getElementById('cornellGrid');
+      var status = document.getElementById('dirStatus');
+      if (!btn || !grid) return;
+      btn.addEventListener('click', function () {
+        var active = grid.classList.toggle('is-blank-cues');
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (status) {
+          status.textContent = active ? 'Blank-cue class mode enabled.' : 'Filled-cue study mode enabled.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

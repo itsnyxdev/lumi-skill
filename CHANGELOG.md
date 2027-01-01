@@ -5,7 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.3.0] - 2026-12-31
+## [1.3.0-beta.2] - 2027-01-01
+
+### Changed
+- Refined Breeze, Folio, Margin, Sketch, Spark, and Chalk for distinct study and print workflows.
+- Load template fonts from versioned CDN URLs with system fallback in offline HTML.
+- Package runtime files only. Template previews and style guides are available in the repository.
+- Align widget dark surfaces and motion with Material 3 Expressive.
+
+### Fixed
+- Removed flashing during widget hover transitions and added reduced-motion handling.
+- Rendered widget formulas with native MathML, including on interactive updates.
+
+## [1.3.0-beta.1] - 2026-12-31
 
 ### Added
 - **`Template × Palette` Visual Design System (`templates/`)**: Added 6 distinct RTL/LTR-optimized templates (`breeze` default, `folio`, `spark`, `chalk` locked monochrome, `sketch`, `margin`), 5 shared palettes (`sky`, `matcha`, `latte`, `berry`, `coral`), 6 signature palettes (`glacier`, `oxford`, `amber`, `graphite`, `cobalt`, `linen`), `templates/_base.css`, `templates/palettes.css`, and unified Figma/Typst/LaTeX/HTML spec in `templates/DESIGN.md`.

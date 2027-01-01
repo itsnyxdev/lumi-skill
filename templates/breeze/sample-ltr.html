@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-template="breeze" data-palette="glacier">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leader election in Raft — Breeze</title>
+  <link rel="stylesheet" href="./template.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to text</a>
+<main class="doc-shell" id="main-content" tabindex="-1">
+<section class="sheet">
+  <div class="running"><b>Distributed systems</b><span>01　The problem</span></div>
+  <header class="opening"><h1>Leader election in Raft</h1><p class="lead">Five servers work together. Their leader falls silent. What keeps two candidates from winning the same election?</p></header>
+  <aside class="thesis-plate">
+    <p class="thesis-claim">At most one leader can win in a given term.</p>
+    <p>A candidate needs more than half of all votes. Each server can vote for only one candidate per term.</p>
+  </aside>
+  <h2>What starts an election?</h2>
+  <p>The leader sends regular heartbeats. If a follower hears nothing before its election timer expires, it advances the term, becomes a candidate and votes for itself. It then asks its peers to vote.</p>
+  <figure class="diagram-figure">
+    <svg class="diag-view narrow-flow" viewBox="0 0 300 252" width="300" role="img">
+      <title>From follower to leader</title>
+      <desc>Timeout triggers candidacy. A majority elects the leader. A higher term returns the leader to follower.</desc>
+      <path class="diag-edge" d="M150 46v48l-6-6m6 6 6-6M150 138v48l-6-6m6 6 6-6M90 206H12V26H90l-6-6m6 6-6 6"/>
+      <rect x="90" y="6" width="120" height="40" class="diag-node"/>
+      <rect x="90" y="96" width="120" height="42" class="diag-node-primary"/>
+      <rect x="90" y="186" width="120" height="40" class="diag-vote"/>
+      <g class="diag-title"><text x="150" y="32">Follower</text><text x="150" y="122">Candidate</text><text x="150" y="212" class="diag-inverse">Leader</text></g>
+      <g class="diag-sublabel"><text x="220" y="76">Timeout</text><text x="220" y="168">Majority</text><text x="66" y="76">Higher term</text></g>
+    </svg>
+    <svg class="diag-view wide-flow" viewBox="0 0 600 172" width="600" role="img">
+      <title>From follower to leader</title>
+      <desc>Timeout triggers candidacy. A majority elects the leader. A higher term returns the leader to follower.</desc>
+      <g transform="translate(0 0)">
+        <path class="diag-edge" d="M114 64H240m-10-8 10 8-10 8M360 64H486m-10-8 10 8-10 8"/>
+        <path class="diag-edge" d="M540 92v24q0 16-16 16H76q-16 0-16-16V94m-8 10 8-10 8 10"/>
+        <rect x="6" y="36" width="108" height="56" rx="28" class="diag-node"/>
+        <rect x="240" y="36" width="120" height="56" rx="28" class="diag-node-primary"/>
+        <rect x="486" y="36" width="108" height="56" rx="28" class="diag-vote"/>
+      </g>
+      <g class="diag-title">
+        <text x="60" y="70">Follower</text>
+        <text x="300" y="70">Candidate</text>
+        <text x="540" y="70" class="diag-inverse">Leader</text>
+      </g>
+      <g class="diag-sublabel">
+        <text x="178" y="48">Timeout</text>
+        <text x="422" y="48">Majority</text>
+        <text x="300" y="160">Message from a higher term</text>
+      </g>
+    </svg>
+    <figcaption><span class="fig-label">Fig. 1</span>　A successful election and the leader’s return to follower.</figcaption>
+  </figure>
+  <h2>What does the term tell us?</h2>
+  <p>A term is a logical counter. Imagine a server in term 5 receiving a late heartbeat from the leader of term 4. It can reject the stale message simply by comparing the terms, even when clocks disagree.</p>
+  <aside class="callout callout-note"><strong>Make a prediction</strong>
+    <p>Two candidates each receive two votes. The fifth server is silent. Can either candidate win?</p>
+  </aside>
+</section>
+<section class="sheet">
+  <div class="running"><b>Distributed systems</b><span>02　The proof</span></div>
+  <header class="opening"><h2>Why are three votes enough?</h2><p class="lead">Pick two groups of three from five servers. Even if you choose as many different members as possible, the groups share at least one server.</p></header>
+  <figure class="diagram-figure">
+    <svg class="diag-view" viewBox="0 0 560 146" width="560" role="img">
+      <title>Two possible majorities</title>
+      <desc>S3 is in both sets of three.</desc>
+      <rect x="14" y="16" width="310" height="96" rx="48" class="diag-node-primary"/>
+      <rect x="236" y="34" width="310" height="96" rx="48" class="diag-edge-dashed"/>
+      <circle cx="280" cy="74" r="32" class="diag-vote"/>
+      <circle cx="280" cy="74" r="38" class="diag-edge-primary"/>
+      <g class="diag-label-primary" transform="translate(0 80)">
+        <text x="76">S1</text><text x="178">S2</text>
+        <text class="diag-inverse" x="280">S3</text>
+        <text x="382">S4</text><text x="484">S5</text>
+      </g>
+    </svg>
+    <figcaption><span class="fig-label">Fig. 2</span>　Both groups would need S3 to reach three votes.</figcaption>
+  </figure>
+  <p>For both groups to elect different candidates in one term, S3 would have to vote for both. The voting rule forbids that, so two candidates cannot both win.</p>
+  <h2>How many votes make a majority?</h2>
+  <p>Halve the number of voting members, round down and add one. Count every member, including those that are offline.</p>
+  <div class="formula-expr" dir="ltr">q = floor(N / 2) + 1</div>
+  <table>
+    <thead><tr><th scope="col">Servers</th><th scope="col">Votes needed</th><th scope="col">May be absent</th></tr></thead>
+    <tbody>
+      <tr><td>3</td><td>2</td><td>1</td></tr>
+      <tr><td>4</td><td>3</td><td>1</td></tr>
+      <tr><td>5</td><td>3</td><td>2</td></tr>
+      <tr><td>7</td><td>4</td><td>3</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout callout-example"><strong>If the vote splits</strong>
+    <p>In a two–two split, neither side reaches three votes. After another timeout a candidate can start an election in a new term.</p>
+  </aside>
+</section>
+<section class="sheet">
+  <div class="running"><b>Distributed systems</b><span>03　Practice</span></div>
+  <header class="opening"><h2>When should a vote be saved?</h2><p class="lead">S3 grants a vote and crashes immediately. When it restarts, how can it tell which candidate it voted for?</p></header>
+  <h2>Save before replying</h2>
+  <p>Assume the server already checked the term and the freshness of the candidate’s log. This excerpt only handles voting in the current term.</p>
+  <div class="code-block">
+    <div class="code-header">Pseudocode for saving a vote</div>
+    <pre dir="ltr"><code><span class="tok-kw">if</span> votedFor != null and votedFor != candidate:
+    <span class="tok-kw">return</span> reject
+
+votedFor = candidate
+<span class="tok-fn">persist</span>(currentTerm, votedFor)
+<span class="tok-kw">return</span> grant</code></pre>
+  </div>
+  <aside class="callout callout-warning"><strong>What can go wrong?</strong>
+    <p>If the reply goes out before the vote reaches durable storage, a restart could let the server vote for another candidate in the same term.</p>
+  </aside>
+  <h2>Try it</h2>
+  <p>Three servers in a group of seven are offline. Can the remaining four elect a leader? What changes if one of the four already voted for a different candidate in this term?</p>
+  <div class="answer-box" aria-hidden="true"></div>
+  <details aria-live="polite">
+    <summary>Worked answer</summary>
+    <p>Four votes are required. All four can elect one candidate together. With one vote committed elsewhere, that candidate can collect only three votes this term.</p>
+  </details>
+  <footer class="doc-footer"><span>Reading</span><a class="source-tag" href="https://raft.github.io/raft.pdf">Ongaro &amp; Ousterhout (2014), §5.2</a></footer>
+</section>
+  <nav class="doc-control">
+    <a href="sample-rtl.html" lang="fa">فارسی</a>
+    <a href="style-guide-ltr.html">Design guide</a>
+  </nav>
+</main>
+</body>
+</html>

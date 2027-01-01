@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/**']
   pull_request:
   workflow_dispatch:
 
@@ -34,3 +34,6 @@ jobs:
 
       - name: Run unit and integration tests
         run: python3 -m unittest discover -s tests -v
+
+      - name: Build Skill package
+        run: python3 scripts/package_skill.py "$RUNNER_TEMP/lumi-skill.skill"

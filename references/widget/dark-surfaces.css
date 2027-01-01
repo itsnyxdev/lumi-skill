@@ -1,0 +1,15 @@
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --md-sys-color-surface-container-lowest: #0F0D13;
+      --md-sys-color-surface: #141218;
+      --md-sys-color-surface-dim: var(--md-sys-color-surface);
+      --md-sys-color-surface-container-low: #1D1B20;
+      --md-sys-color-surface-container: #211F26;
+      --md-sys-color-surface-container-high: #2B2930;
+      --md-sys-color-surface-container-highest: #36343B;
+      --md-sys-color-surface-bright: #3B383E;
+      --md-sys-color-on-surface: #E6E0E9;
+      --md-sys-color-on-surface-variant: #CAC4D0;
+      --md-sys-color-outline: #938F99;
+      --md-sys-color-outline-variant: #49454F;
+    }

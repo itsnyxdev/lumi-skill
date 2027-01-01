@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-template="sketch" data-palette="cobalt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>راهنمای طراحی کاربرگ · Sketch</title>
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">پرش به متن</a>
+<nav class="doc-toolbar" aria-label="ابزار کاربرگ">
+  <a href="style-guide-ltr.html" lang="en">English</a>
+  <a href="sample-rtl.html">نمونه</a>
+  <select aria-label="انتخاب رنگ" id="paletteSelect"><option value="cobalt">کبالت</option><option value="sky">آسمانی</option><option value="matcha">ماچا</option><option value="latte">لاته</option><option value="berry">توتی</option><option value="coral">مرجانی</option></select>
+  <button type="button" onclick="window.print()">چاپ</button>
+  <span aria-live="polite" class="sr-only"></span>
+</nav>
+<main id="main-content" tabindex="-1" class="guide">
+<section class="sheet">
+<header class="sheet-head">
+  <div class="title-block"><span>راهنمای طراحی کاربرگ</span><span>برگ ۱</span></div>
+  <h1>ساختار کاربرگ ترسیم</h1>
+  <div class="instructions">
+    <p>جای مبدأ را روی همهٔ برگ‌ها ثابت نگه دارید تا دانشجو بتواند طرح و پاسخ را روی هم بگذارد.</p>
+    <aside>قطع کاغذ<bdi dir="ltr">A4</bdi></aside>
+  </div>
+</header>
+<figure class="drawing-field answer-box answer-box-grid">
+<svg class="diag-drawing" role="img" viewBox="0 0 170 130">
+  <title>شبکهٔ ترسیم</title>
+  <desc>مبدأ از چپ ۹ خانه و از پایین ۸ خانه فاصله دارد.</desc>
+  <defs>
+    <pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path class="hatch" d="M0 0H5 M0 0V5" style="stroke-width:.36"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="170" height="130" stroke="none" fill="url(#grid)"/>
+  <g class="measure"><circle cx="45" cy="90" r="1.1"/><path d="M41 90h8 M45 86v8"/></g>
+  <text x="41" y="96">O</text>
+</svg>
+</figure>
+<div class="calibration">
+  <span>کنترل چاپ در اندازهٔ واقعی</span>
+  <svg viewBox="0 0 50 7" aria-hidden="true">
+    <path class="measure" d="M0 3v4 M0 5H50 M50 3v4 M10 4v2 M20 4v2 M30 4v2 M40 4v2"/>
+    <text x="25" y="3">50 mm</text>
+  </svg>
+</div>
+<div class="details">
+  <div>
+    <h2>جای میدان رسم</h2>
+    <table>
+<thead><tr><th scope="col">اندازه</th><th scope="col">میلی‌متر</th></tr></thead>
+<tbody>
+<tr><td>عرض و ارتفاع میدان</td><td><bdi dir="ltr">170 × 130</bdi></td></tr>
+<tr><td>فاصله از بالای کاغذ</td><td>70</td></tr>
+<tr><td>مبدأ از چپ و پایین میدان</td><td><bdi dir="ltr">(45, 40)</bdi></td></tr>
+</tbody>
+</table>
+  </div>
+  <aside>در چاپ، اندازهٔ واقعی را انتخاب کنید و طول خط سنجش را با خط‌کش بسنجید.</aside>
+</div>
+</section>
+<section class="sheet">
+<header class="sheet-head">
+  <div class="title-block"><span>راهنمای طراحی کاربرگ</span><span>برگ ۲</span></div>
+  <h2>نشانه‌ها و اندازه‌ها</h2>
+  <div class="instructions">
+    <p>ضخامت و الگوی خط را طوری انتخاب کنید که محور و اندازه در فتوکپی هم قابل تشخیص باشند.</p>
+    <aside>مقیاس نمونه<bdi dir="ltr">1:1</bdi></aside>
+  </div>
+</header>
+<h3>راهنمای خطوط</h3><table>
+<thead><tr><th scope="col">کاربرد</th><th scope="col">نمونه</th><th scope="col">ضخامت</th></tr></thead>
+<tbody>
+<tr><td>لبهٔ قطعه</td><td><svg aria-hidden="true" class="line-specimen" viewBox="0 0 55 7"><path class="outline" d="M0 3.5H55"/></svg></td><td><bdi dir="ltr">.55 mm</bdi></td></tr>
+<tr><td>محور تقارن</td><td><svg aria-hidden="true" class="line-specimen" viewBox="0 0 55 7"><path class="axis" d="M0 3.5H55"/></svg></td><td><bdi dir="ltr">.25 mm</bdi></td></tr>
+<tr><td>خط اندازه</td><td><svg aria-hidden="true" class="line-specimen" viewBox="0 0 55 7"><path class="measure" d="M0 3.5H55"/></svg></td><td><bdi dir="ltr">.28 mm</bdi></td></tr>
+</tbody>
+</table><h3>قلم و اندازهٔ چاپ</h3><table>
+<thead><tr><th scope="col">کاربرد</th><th scope="col">قلم</th><th scope="col">پوینت</th></tr></thead>
+<tbody>
+<tr><td>عنوان اصلی</td><td>نوتو کوفی ضخیم</td><td>22</td></tr>
+<tr><td>عنوان تمرین</td><td>نوتو کوفی ضخیم</td><td>17</td></tr>
+<tr><td>متن تمرین</td><td>وزیرمتن معمولی</td><td>11.5</td></tr>
+</tbody>
+</table><h3>فضای پاسخ</h3><p>برای محاسبات از خطوط با فاصلهٔ ۸ میلی‌متر استفاده کنید. در تمرین مکان‌یابی، شبکهٔ ۵ میلی‌متری بگذارید. در رسم آزاد، تنها مبدأ را نگه دارید.</p><div class="answer-box answer-box-sm"></div><h3>جهت اعداد و مختصات</h3><p>محور افقی در هر دو زبان به سمت راست است. مختصات و فرمول‌ها را از چپ به راست بنویسید.</p><p class="formula">A = (20, 25)   B = (60, 25)</p></section>
+</main>
+<script>
+  const palette = document.getElementById("paletteSelect");
+  palette.addEventListener("change", () => {
+    document.documentElement.dataset.palette = palette.value;
+    document.querySelector("[aria-live]").textContent = palette.selectedOptions[0].text;
+  });
+</script>
+</body>
+</html>

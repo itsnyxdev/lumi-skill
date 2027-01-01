@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Lumi Template: folio — Visual Design Tokens
+   Default Direction: Option 1 (Recommended) — Contemporary University Press
+   Typography: Markazi Text (RTL OFL-1.1) + Source Serif 4 (LTR OFL-1.1)
+               + IBM Plex Mono (Code OFL-1.1) — 2 families + 1 monospace.
+   Palette Contract: 12 Lumi semantic tokens + 5 press tokens + 23 --diag-*
+   Palettes: oxford (default) + sky, matcha, latte, berry, coral on #FFFFFF.
+   ========================================================================== */
+
+:root {
+  /* --- 12 Core Lumi Semantic Tokens (Signature Palette: oxford) --- */
+  --bg: #FFFFFF;               /* Pure white book paper canvas */
+  --surface: #FFFFFF;          /* Formula strips, figures, controls */
+  --surface-tonal: #F6F5F3;    /* Quiet tint for code listings & summary only */
+
+  --primary: #7C2D36;          /* Deep oxblood (9.19:1 on #FFF, 8.43:1 on tonal) */
+  --primary-soft: #F6ECEB;     /* Text selection, <mark> & primary diagram node */
+
+  --secondary: #8A6232;        /* Antique brass rules (5.42:1 on #FFF) */
+  --secondary-soft: #F5EFE4;   /* Secondary diagram node fill */
+
+  --accent: #8C3218;           /* Venetian rust cautions (8.13:1 on #FFF) */
+  --accent-soft: #F9ECE7;      /* Accent diagram node fill */
+
+  --text: #1C1917;             /* Warm charcoal press ink (17.49:1 on #FFF) */
+  --text-muted: #57504A;       /* Metadata, captions, scholia (7.92:1 on #FFF) */
+  --border: #DFDBD4;           /* Quiet hairline dividers */
+
+  /* --- Press-Precision Supporting Tokens --- */
+  --primary-hover: #5E2028;    /* Pressed link & diagram primary ink (12.26:1) */
+  --secondary-ink: #6E4C23;    /* Deepened brass for remark/proof titles (7.72:1) */
+  --accent-ink: #6B2410;       /* Deepened rust for diagram accent ink (11.14:1) */
+  --rule-ink: #2C2622;         /* Booktabs, opener & summary rules (14.92:1) */
+  --border-strong: #766F66;    /* Interactive controls, code & quote rules (4.96:1) */
+
+  /* --- Font Stacks (Option 1: Markazi Text + Source Serif 4 + IBM Plex Mono) ---
+     To switch to Option 2: --font-rtl-display: 'Mirza', ...; --font-rtl-body: 'Parastoo', ...;
+     To switch to Option 3: --font-rtl-display: 'Mikhak', ...; --font-rtl-body: 'Noto Naskh Arabic', ...;
+  */
+  --font-rtl-display: 'Markazi Text', 'Noto Naskh Arabic', serif;
+  --font-rtl-body: 'Markazi Text', 'Noto Naskh Arabic', serif;
+  --font-ltr-serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Active Role Stacks (default LTR; overridden for [dir="rtl"] below) */
+  --font-heading: var(--font-ltr-serif);
+  --font-body: var(--font-ltr-serif);
+  --font-ui: var(--font-ltr-serif);
+
+  /* --- Type Scale (Screen Values; Print pt Locked in @media print) --- */
+  --fs-chapter-num: 3.25rem;   /* 52px screen | 38pt print */
+  --fs-cover-title: 2.5rem;    /* 40px screen | 28pt print */
+  --fs-h1: 2rem;               /* 32px screen | 22pt print */
+  --fs-h2: 1.35rem;            /* 21.5px screen | 15pt print */
+  --fs-h3: 1.125rem;           /* 18px screen | 12.5pt print */
+  --fs-subtitle: 1.06rem;      /* 17px screen | 12pt print */
+  --fs-body: 1.0625rem;        /* 17px LTR screen | 16.5px RTL | 11.5pt print */
+  --fs-block-title: 0.95rem;   /* 15px screen | 11pt print */
+  --fs-table: 0.875rem;        /* 14px screen | 9.5pt print */
+  --fs-note: 0.85rem;          /* 13.5px screen | 9.5pt print */
+  --fs-code: 0.85rem;          /* 13.5px screen | 8.75pt print */
+  --fs-meta: 0.85rem;          /* 13.5px screen | 8.5pt-9pt print */
+
+  /* --- Line-Height Rhythm (LTR Default; RTL Overrides Below) --- */
+  --lh-tight: 1.0;
+  --lh-h1: 1.22;
+  --lh-h2: 1.30;
+  --lh-h3: 1.35;
+  --lh-subtitle: 1.40;
+  --lh-body: 1.65;             /* 1.55 in print */
+  --lh-note: 1.45;
+  --lh-code: 1.48;
+
+  /* --- Spacing Scale (Aligned to layout-spec.md) --- */
+  --space-1: 0.25rem;          /* 4px  | 1.5mm */
+  --space-2: 0.5rem;           /* 8px  | 2.5mm */
+  --space-3: 0.75rem;          /* 12px | 3.5mm */
+  --space-4: 1rem;             /* 16px | 4.5mm */
+  --space-5: 1.25rem;          /* 20px | 5mm   */
+  --space-6: 1.5rem;           /* 24px | 6.5mm */
+  --space-8: 2rem;             /* 32px | 8-9mm */
+  --space-10: 2.5rem;          /* 40px | 10mm  */
+
+  /* --- Book Layout Geometry (from layout-spec.md) --- */
+  --measure: 68ch;
+  --col-max: 660px;
+  --margin-lane: 200px;
+  --margin-gap: 32px;
+
+  /* --- Press Rules & Radii --- */
+  --rule-hairline: 0.5pt;
+  --rule-thin: 0.75pt;
+  --rule-mid: 1pt;
+  --rule-heavy: 1.5pt;
+  --rule-bar: 2.5pt;
+  --radius-none: 0px;
+  --radius-sm: 2px;
+
+  /* --- 23 Diagram, Shape & Flowchart Tokens (University Press Plate) --- */
+  --diag-bg: #FFFFFF;
+  --diag-node-fill: #F6F5F3;
+  --diag-node-stroke: #766F66;
+  --diag-primary-fill: #F6ECEB;
+  --diag-primary-stroke: #7C2D36;
+  --diag-primary-text: #5E2028;       /* 10.57:1 on --diag-primary-fill */
+  --diag-secondary-fill: #F5EFE4;
+  --diag-secondary-stroke: #8A6232;
+  --diag-secondary-text: #6E4C23;     /* 6.74:1 on --diag-secondary-fill */
+  --diag-accent-fill: #F9ECE7;
+  --diag-accent-stroke: #8C3218;
+  --diag-accent-text: #6B2410;        /* 9.64:1 on --diag-accent-fill */
+  --diag-group-fill: #FFFFFF;
+  --diag-group-stroke: #DFDBD4;
+  --diag-edge: #2C2622;
+  --diag-edge-muted: #57504A;
+  --diag-text: #1C1917;
+  --diag-text-muted: #57504A;
+  --diag-radius: 2px;
+  --diag-stroke-w: 1.25px;
+  --diag-edge-w: 1.4px;
+  --diag-font: var(--font-ui);
+  --diag-font-mono: var(--font-mono);
+
+  /* --- Motion (Subtle Screen Transitions Only) --- */
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+}
+
+/* ==========================================================================
+   RTL / Persian Typography Role Overrides
+   ========================================================================== */
+
+[dir="rtl"],
+:lang(fa),
+:lang(ar) {
+  --font-heading: var(--font-rtl-display);
+  --font-body: var(--font-rtl-body);
+  --font-ui: var(--font-rtl-body);
+  --fs-body: 1.03125rem;       /* 16.5px screen | 11.5pt print */
+  --lh-h1: 1.32;
+  --lh-h2: 1.45;
+  --lh-h3: 1.45;
+  --lh-subtitle: 1.55;
+  --lh-body: 1.85;
+  --lh-note: 1.65;
+}
+
+/* ==========================================================================
+   Shared Lumi Palette Overrides (Pure #FFFFFF Paper Preserved)
+   ========================================================================== */
+
+:root[data-palette="sky"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-tonal: #EAF2FA;
+  --primary: #0369A1;
+  --primary-hover: #074F79;
+  --primary-soft: #E2F2FC;
+  --secondary: #334E68;
+  --secondary-ink: #243B53;
+  --secondary-soft: #EAF2FA;
+  --accent: #9A3412;
+  --accent-ink: #7C2D12;
+  --accent-soft: #FFEDD5;
+  --text: #0F1B2A;
+  --text-muted: #46586C;
+  --rule-ink: #1B2A3C;
+  --border: #CEDBE8;
+  --border-strong: #667A8E;
+
+  --diag-node-fill: #EAF2FA;
+  --diag-node-stroke: #667A8E;
+  --diag-primary-fill: #E2F2FC;
+  --diag-primary-stroke: #0369A1;
+  --diag-primary-text: #074F79;
+  --diag-secondary-fill: #EAF2FA;
+  --diag-secondary-stroke: #334E68;
+  --diag-secondary-text: #243B53;
+  --diag-accent-fill: #FFEDD5;
+  --diag-accent-stroke: #9A3412;
+  --diag-accent-text: #7C2D12;
+  --diag-group-stroke: #CEDBE8;
+  --diag-edge: #1B2A3C;
+  --diag-edge-muted: #46586C;
+  --diag-text: #0F1B2A;
+  --diag-text-muted: #46586C;
+}
+
+:root[data-palette="matcha"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-tonal: #EBF2EC;
+  --primary: #2E6041;
+  --primary-hover: #20472F;
+  --primary-soft: #E4F0E7;
+  --secondary: #3E5447;
+  --secondary-ink: #2B3D32;
+  --secondary-soft: #EBF2EC;
+  --accent: #9A3412;
+  --accent-ink: #7C2D12;
+  --accent-soft: #FFEDD5;
+  --text: #17221B;
+  --text-muted: #4A5A4E;
+  --rule-ink: #203026;
+  --border: #CFDCD2;
+  --border-strong: #687A6C;
+
+  --diag-node-fill: #EBF2EC;
+  --diag-node-stroke: #687A6C;
+  --diag-primary-fill: #E4F0E7;
+  --diag-primary-stroke: #2E6041;
+  --diag-primary-text: #20472F;
+  --diag-secondary-fill: #EBF2EC;
+  --diag-secondary-stroke: #3E5447;
+  --diag-secondary-text: #2B3D32;
+  --diag-accent-fill: #FFEDD5;
+  --diag-accent-stroke: #9A3412;
+  --diag-accent-text: #7C2D12;
+  --diag-group-stroke: #CFDCD2;
+  --diag-edge: #203026;
+  --diag-edge-muted: #4A5A4E;
+  --diag-text: #17221B;
+  --diag-text-muted: #4A5A4E;
+}
+
+:root[data-palette="latte"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-tonal: #F1EBE0;
+  --primary: #7A4B2E;
+  --primary-hover: #5C3720;
+  --primary-soft: #F5EAE1;
+  --secondary: #594D43;
+  --secondary-ink: #423931;
+  --secondary-soft: #F1EBE0;
+  --accent: #9A3412;
+  --accent-ink: #7C2D12;
+  --accent-soft: #FEF3C7;
+  --text: #261E18;
+  --text-muted: #5E5045;
+  --rule-ink: #362B23;
+  --border: #DDD3C5;
+  --border-strong: #7A6D60;
+
+  --diag-node-fill: #F1EBE0;
+  --diag-node-stroke: #7A6D60;
+  --diag-primary-fill: #F5EAE1;
+  --diag-primary-stroke: #7A4B2E;
+  --diag-primary-text: #5C3720;
+  --diag-secondary-fill: #F1EBE0;
+  --diag-secondary-stroke: #594D43;
+  --diag-secondary-text: #423931;
+  --diag-accent-fill: #FEF3C7;
+  --diag-accent-stroke: #9A3412;
+  --diag-accent-text: #7C2D12;
+  --diag-group-stroke: #DDD3C5;
+  --diag-edge: #362B23;
+  --diag-edge-muted: #5E5045;
+  --diag-text: #261E18;
+  --diag-text-muted: #5E5045;
+}
+
+:root[data-palette="berry"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-tonal: #F2EBF0;
+  --primary: #7A2454;
+  --primary-hover: #5C193E;
+  --primary-soft: #F6E7F0;
+  --secondary: #544650;
+  --secondary-ink: #3E333B;
+  --secondary-soft: #F2EBF0;
+  --accent: #991B1B;
+  --accent-ink: #7F1D1D;
+  --accent-soft: #FEE2E2;
+  --text: #221920;
+  --text-muted: #5A4B56;
+  --rule-ink: #32252F;
+  --border: #DDD0D9;
+  --border-strong: #786873;
+
+  --diag-node-fill: #F2EBF0;
+  --diag-node-stroke: #786873;
+  --diag-primary-fill: #F6E7F0;
+  --diag-primary-stroke: #7A2454;
+  --diag-primary-text: #5C193E;
+  --diag-secondary-fill: #F2EBF0;
+  --diag-secondary-stroke: #544650;
+  --diag-secondary-text: #3E333B;
+  --diag-accent-fill: #FEE2E2;
+  --diag-accent-stroke: #991B1B;
+  --diag-accent-text: #7F1D1D;
+  --diag-group-stroke: #DDD0D9;
+  --diag-edge: #32252F;
+  --diag-edge-muted: #5A4B56;
+  --diag-text: #221920;
+  --diag-text-muted: #5A4B56;
+}
+
+:root[data-palette="coral"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-tonal: #F7ECE8;
+  --primary: #B8402C;
+  --primary-hover: #8C2E1E;
+  --primary-soft: #FCEAE6;
+  --secondary: #594642;
+  --secondary-ink: #423431;
+  --secondary-soft: #F7ECE8;
+  --accent: #991B1B;
+  --accent-ink: #7F1D1D;
+  --accent-soft: #FEE2E2;
+  --text: #241917;
+  --text-muted: #5D4B47;
+  --rule-ink: #352522;
+  --border: #E2D2CD;
+  --border-strong: #7D6A66;
+
+  --diag-node-fill: #F7ECE8;
+  --diag-node-stroke: #7D6A66;
+  --diag-primary-fill: #FCEAE6;
+  --diag-primary-stroke: #B8402C;
+  --diag-primary-text: #8C2E1E;
+  --diag-secondary-fill: #F7ECE8;
+  --diag-secondary-stroke: #594642;
+  --diag-secondary-text: #423431;
+  --diag-accent-fill: #FEE2E2;
+  --diag-accent-stroke: #991B1B;
+  --diag-accent-text: #7F1D1D;
+  --diag-group-stroke: #E2D2CD;
+  --diag-edge: #352522;
+  --diag-edge-muted: #5D4B47;
+  --diag-text: #241917;
+  --diag-text-muted: #5D4B47;
+}

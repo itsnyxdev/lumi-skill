@@ -63,12 +63,12 @@ REQUIRED_DIAG_CLASSES = (
 )
 
 PERSIAN_FONTS = {
-    "breeze": ("Vazirmatn", "IBM+Plex+Sans+Arabic"),
-    "folio": ("Amiri", "Noto+Naskh+Arabic", "Vazirmatn"),
-    "spark": ("IBM+Plex+Sans+Arabic", "Vazirmatn"),
-    "chalk": ("Noto+Naskh+Arabic", "Vazirmatn"),
-    "sketch": ("Vazirmatn", "IBM+Plex+Sans+Arabic"),
-    "margin": ("Amiri", "Vazirmatn"),
+    "breeze": ("Vazirmatn", "Estedad"),
+    "folio": ("Markazi Text",),
+    "spark": ("Normal Sans", "IBM Plex Sans"),
+    "chalk": ("Sahel",),
+    "sketch": ("Vazirmatn", "Noto Kufi Arabic"),
+    "margin": ("Arad", "Source Sans 3", "Inconsolata"),
 }
 
 
@@ -170,8 +170,13 @@ class TestPersianTypographyAndCSSDiscipline(unittest.TestCase):
                 self.assertIn(".bidi-ltr", css)
                 for fn in ("sample.html", "style-guide.html"):
                     html = (TEMPLATES_DIR / tpl / fn).read_text(encoding="utf-8")
+                    self.assertIn("template.css", html)
+                    self.assertIn("fonts.css", css)
+                    source = (TEMPLATES_DIR / tpl / "fonts.css").read_text(encoding="utf-8")
+                    self.assertIn("https://cdn.jsdelivr.net/", source)
+                    self.assertNotIn("data:font/", source)
                     for font in PERSIAN_FONTS[tpl]:
-                        self.assertIn(font, html, f"Missing Google Font {font} in {tpl}/{fn}")
+                        self.assertIn(font, source, f"Missing font {font} in {tpl}/{fn}")
 
     def test_zero_important_balanced_braces_and_spacing_tokens(self) -> None:
         for tpl in TEMPLATES:
@@ -184,11 +189,11 @@ class TestPersianTypographyAndCSSDiscipline(unittest.TestCase):
 
     def test_distinct_typography_and_no_banned_fonts(self) -> None:
         expected_display = {
-            "breeze": "Plus Jakarta Sans",
+            "breeze": "Estedad",
             "folio": "Source Serif 4",
-            "spark": "Barlow Condensed",
-            "chalk": "Work Sans",
-            "sketch": "Outfit",
+            "spark": "IBM Plex Sans",
+            "chalk": "Sahel",
+            "sketch": "Noto Kufi Arabic",
             "margin": "Source Sans 3",
         }
         self.assertEqual(len(set(expected_display.values())), len(TEMPLATES), "Display fonts must be unique")
@@ -264,6 +269,18 @@ class TestPersianTypographyAndCSSDiscipline(unittest.TestCase):
 
 
 class TestPDFAndWCAG22(unittest.TestCase):
+    def test_chalk_bilingual_sheets(self) -> None:
+        root = TEMPLATES_DIR / "chalk"
+        for name in ("sample", "style-guide"):
+            self.assertEqual((root / f"{name}.html").read_bytes(), (root / f"{name}-ltr.html").read_bytes())
+            for direction, language in (("rtl", "fa"), ("ltr", "en")):
+                with self.subTest(name=name, direction=direction):
+                    html = (root / f"{name}-{direction}.html").read_text(encoding="utf-8")
+                    self.assertIn(f'lang="{language}"', html)
+                    self.assertIn(f'dir="{direction}"', html)
+                    self.assertIn('href="template.css"', html)
+                    self.assertNotIn("fonts.googleapis.com", html)
+
     def test_dual_engine_pdf_rules(self) -> None:
         for tpl in TEMPLATES:
             css = strip_css_comments((TEMPLATES_DIR / tpl / "template.css").read_text(encoding="utf-8"))

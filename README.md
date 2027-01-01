@@ -8,7 +8,7 @@
 
 <p><strong>English</strong> · <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a></p>
 
-![Version](https://img.shields.io/badge/version-v1.3.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.3.0--beta.2-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-20_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -122,6 +122,8 @@ The repository root **is** the Skill package (`SKILL.md` at root).
   # or
   ln -s /path/to/lumi-skill ~/.gemini/skills/lumi
   ```
+
+Template HTML loads its fonts directly from versioned CDN URLs. Without a connection, it uses system fallback fonts. Exported PDFs embed the fonts available at export time.
 
 ### 3. Start Studying
 

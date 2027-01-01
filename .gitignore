@@ -20,3 +20,11 @@ generation-report.md
 .DS_Store
 Thumbs.db
 *~
+
+# Generated booklet proofs
+/templates/*/sample*.pdf
+/templates/*/style-guide*.pdf
+/templates/*/design/pages/
+/templates/*/design/before.jpg
+/lumi-skill.skill
+/SHA256SUMS

@@ -3,331 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>breeze living style guide — Lumi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Design guide — Breeze</title>
   <link rel="stylesheet" href="./template.css">
-  <style>
-    .sg-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-      gap: 0.75rem;
-      margin-block: 0.85rem 1.25rem;
-    }
-    .sg-swatch {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xs);
-      background: var(--bg);
-      overflow: hidden;
-    }
-    .sg-chip {
-      height: 44px;
-      border-block-end: 1px solid var(--border);
-    }
-    .sg-meta {
-      padding: 0.45rem 0.6rem;
-      font-size: 0.78rem;
-      line-height: 1.38;
-    }
-    .sg-name {
-      display: block;
-      font-family: var(--font-mono);
-      font-weight: 600;
-      color: var(--text);
-    }
-    .sg-val {
-      display: block;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .sg-type-row {
-      padding-block: 0.65rem;
-      border-block-end: 1px solid var(--border);
-    }
-    .sg-type-row:last-child { border-block-end: 0; }
-    .sg-type-spec {
-      display: block;
-      margin-block-start: 0.2rem;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-    .sg-state-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-      margin-block: 0.75rem 1.15rem;
-    }
-    .sg-focus-demo {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-    .sg-select {
-      font-family: var(--font-display);
-      font-size: var(--text-xs);
-      font-weight: 600;
-      min-height: 32px;
-      padding: 0.2rem 0.55rem;
-      border: 1px solid var(--border-control);
-      border-radius: var(--radius-sm);
-      background: var(--bg);
-      color: var(--text);
-      cursor: pointer;
-    }
-  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <main id="main-content" class="doc-shell" tabindex="-1">
-    <header class="doc-header">
-      <h1 class="doc-title">breeze living style guide</h1>
-      <div class="doc-meta">
-        <div class="doc-meta-items">
-          <span class="doc-badge">breeze · Technical brief</span>
-          <span class="doc-meta-sep" aria-hidden="true">·</span>
-          <span>Single-blue + slate system</span>
-        </div>
-        <div class="doc-controls-group no-print">
-          <label class="sr-only" for="paletteSelect">Color palette</label>
-          <select id="paletteSelect" class="sg-select" aria-label="Switch color palette">
-            <option value="glacier">Palette: glacier (signature)</option>
-            <option value="sky">Palette: sky</option>
-            <option value="matcha">Palette: matcha</option>
-            <option value="latte">Palette: latte</option>
-            <option value="berry">Palette: berry</option>
-            <option value="coral">Palette: coral</option>
-          </select>
-          <button type="button" class="doc-control" id="dirToggle" aria-pressed="false" aria-label="Switch style guide layout direction to RTL">
-            <span id="dirToggleLabel">Preview RTL</span>
-          </button>
-          <span id="dirStatus" class="sr-only" aria-live="polite"></span>
-        </div>
-      </div>
-
-      <section class="thesis-plate" aria-label="Template specification summary">
-        <p class="thesis-claim">Breeze pairs Plus Jakarta Sans headings with Public Sans prose and a single glacier blue accent. Keeping notes as unboxed indented text lets the framed thesis plate and its oversized figures anchor the entire brief.</p>
-        <dl class="thesis-metrics">
-          <div class="thesis-metric">
-            <dt class="thesis-metric-label">Dials (F / D / O)</dt>
-            <dd class="thesis-metric-value">6 / 6 / 2</dd>
-          </div>
-          <div class="thesis-metric">
-            <dt class="thesis-metric-label">Body measure</dt>
-            <dd class="thesis-metric-value">68 ch</dd>
-          </div>
-          <div class="thesis-metric">
-            <dt class="thesis-metric-label">Primary accent hues</dt>
-            <dd class="thesis-metric-value">1 blue</dd>
-          </div>
-        </dl>
-      </section>
-    </header>
-
-    <article class="doc-body">
-      <h2>Single-blue palette plus cool slate clears AA+ contrast</h2>
-      <p>Use the palette selector above to verify live <code>[data-palette]</code> re-tokenization across every surface, text ink, and SVG diagram token without leaving Breeze's single-accent discipline.</p>
-
-      <div class="sg-grid">
-        <div class="sg-swatch"><div class="sg-chip" style="background:var(--bg)"></div><div class="sg-meta"><span class="sg-name">--bg</span><span class="sg-val">#FFFFFF · canvas</span></div></div>
-        <div class="sg-swatch"><div class="sg-chip" style="background:var(--surface)"></div><div class="sg-meta"><span class="sg-name">--surface</span><span class="sg-val">#F4F8FB · thesis plate</span></div></div>
-        <div class="sg-swatch"><div class="sg-chip" style="background:var(--surface-tonal)"></div><div class="sg-meta"><span class="sg-name">--surface-tonal</span><span class="sg-val">#EEF3F7 · code/table</span></div></div>
-        <div class="sg-swatch"><div class="sg-chip" style="background:var(--text)"></div><div class="sg-meta"><span class="sg-name">--text</span><span class="sg-val">#0F1D2B · 16.95:1</span></div></div>
-        <div class="sg-swatch"><div class="sg-chip" style="background:var(--text-muted)"></div><div class="sg-meta"><span class="sg-name">--text-muted</span><span class="sg-val">#46586B · 7.25:1</span></div></div>
-        <div class="sg-swatch"><div class="sg-chip" style="background:var(--primary)"></div><div class="sg-meta"><span class="sg-name">--primary</span><span class="sg-val">#035E8C · 6.97:1</span></div></div>
-        <div class="sg-swatch"><div class="sg-chip" style="background:var(--primary-ink)"></div><div class="sg-meta"><span class="sg-name">--primary-ink</span><span class="sg-val">#064769 · 8.62:1 soft</span></div></div>
-        <div class="sg-swatch"><div class="sg-chip" style="background:var(--secondary)"></div><div class="sg-meta"><span class="sg-name">--secondary</span><span class="sg-val">#334E68 · slate-navy</span></div></div>
-      </div>
-
-      <h2>All-sans typography separates Breeze from serif themes</h2>
-      <div class="sg-type-row">
-        <div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;letter-spacing:-0.028em;line-height:1.14;">Brief display title</div>
-        <span class="sg-type-spec">.doc-title · Plus Jakarta Sans 800 · clamp(1.75rem, 3.6vw, 2.3rem) / 1.14</span>
-      </div>
-      <div class="sg-type-row">
-        <div style="font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;letter-spacing:-0.022em;color:var(--primary-ink);">Section heading H2</div>
-        <span class="sg-type-spec">h2 · Plus Jakarta Sans 700 · 1.32rem / 1.20 · hairline bottom</span>
-      </div>
-      <div class="sg-type-row">
-        <p style="margin:0;">Body copy uses Public Sans at 15.5px with 1.52 line height inside a 68ch measure, combining <mark>key-term highlights</mark>, <code class="bidi-ltr">Fira_Code</code>, <a href="#components">underlined links</a>, and compact citations <span class="source-tag">§5.2</span>.</p>
-        <span class="sg-type-spec">p · Public Sans 400 · 0.96875rem / 1.52 · max-width 68ch</span>
-      </div>
-
-      <h2 id="components">Unboxed indented callouts keep the thesis plate singular</h2>
-
-      <div class="callout callout-note">
-        <div class="callout-title"><span class="callout-kicker">Definition</span><span>Formal note (.callout-note)</span></div>
-        <p>Indented text anchored by a 2.5px glacier blue rule and short label—zero rounded card box <span class="source-tag">p. 14</span>.</p>
-      </div>
-
-      <div class="callout callout-tip">
-        <div class="callout-title"><span class="callout-kicker">Tuning</span><span>Practical tip (.callout-tip)</span></div>
-        <p>Cool slate-navy rule and label reserved for operational heuristics without introducing teal <span class="source-tag">§5.6</span>.</p>
-      </div>
-
-      <div class="callout callout-warning">
-        <div class="callout-title"><span class="callout-kicker">Hazard</span><span>Failure mode (.callout-warning)</span></div>
-        <p>Heavy 3px midnight-slate rule emphasizing invariants and durability traps without ochre tinting <span class="source-tag">§5.2</span>.</p>
-      </div>
-
-      <div class="callout callout-example">
-        <div class="callout-title"><span class="callout-kicker">Trace</span><span>Worked example (.callout-example)</span></div>
-        <div class="callout-example-body">
-          <ol class="trace-list">
-            <li><span class="trace-tag">step 1</span><span>Unboxed trace list aligned on a clean monospace timestamp column.</span></li>
-            <li><span class="trace-tag">step 2</span><span>Hairline row separators scan cleanly on screen and print without box clutter.</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="callout callout-formula">
-        <div class="callout-title">Invariant plate (.callout-formula)</div>
-        <div class="formula-expr">T(n) = T(n / 2) + O(1) &nbsp;&rArr;&nbsp; T(n) = O(log n)</div>
-        <p class="formula-note">Compact horizontal-ruled display strip in Fira Code.</p>
-      </div>
-
-      <div class="callout callout-summary">
-        <div class="callout-title">Implications band (.callout-summary)</div>
-        <p>Unboxed closing band ruled in glacier blue to state next actions rather than recapping earlier paragraphs.</p>
-      </div>
-
-      <h2>Tables, light tonal code, and interactive states</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Component geometry specifications">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Component</th>
-              <th scope="col">Framing</th>
-              <th scope="col" class="num">Radius (px)</th>
-              <th scope="col">Print behavior</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>.thesis-plate</code></td>
-              <td>Sole framed card (3px top rule)</td>
-              <td class="num">8</td>
-              <td>16pt oversized figures</td>
-            </tr>
-            <tr>
-              <td><code>.callout-note</code></td>
-              <td>Unboxed indented text + 2.5px rule</td>
-              <td class="num">0</td>
-              <td><code>break-inside: avoid</code></td>
-            </tr>
-            <tr>
-              <td><code>pre / .code-block</code></td>
-              <td>Light tonal surface + 1px border</td>
-              <td class="num">5</td>
-              <td>Unified light tint</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="code-block">
-        <div class="code-header">
-          <span>quorum.py · Light tonal code surface</span>
-          <span>Fira Code</span>
-        </div>
-        <pre><code><span class="tok-kw">def</span> <span class="tok-fn">quorum_size</span>(nodes):
-    <span class="tok-cmt"># Strict majority guarantees pairwise overlap</span>
-    <span class="tok-kw">return</span> (nodes <span class="tok-op">//</span> <span class="tok-num">2</span>) <span class="tok-op">+</span> <span class="tok-num">1</span></code></pre>
-      </div>
-
-      <div class="sg-state-row">
-        <button type="button" class="doc-control">Default</button>
-        <button type="button" class="doc-control sg-focus-demo">Focus visible</button>
-        <button type="button" class="doc-control" aria-pressed="true">Pressed</button>
-        <button type="button" class="doc-control" disabled>Disabled</button>
-      </div>
-
-      <div class="answer-box answer-box-sm">
-        <textarea aria-label="Default small answer box specimen" placeholder="Default writing box (.answer-box-sm). Click to inspect focus ring."></textarea>
-      </div>
-      <div class="callout callout-error">
-        <div class="callout-title">Processing error (.callout-error)</div>
-        <p>Could not render citation <code>§5.9</code> because that section is absent from the source file.</p>
-      </div>
-      <div class="empty-state">
-        <strong>No annotations yet</strong>
-        Highlight a term or add a reflection answer above to populate your brief.
-      </div>
-
-      <h2>Diagram, shape and flowchart theme</h2>
-      <figure class="diagram-figure">
-        <svg viewBox="0 0 680 184" role="img" aria-labelledby="breeze-sg-diag-title breeze-sg-diag-desc">
-          <title id="breeze-sg-diag-title">Breeze single-blue flowchart specimen</title>
-          <desc id="breeze-sg-diag-desc">Terminal start pill flows into a process node inside a dashed subgraph, then into a decision diamond branching to a glacier-blue verified outcome or slate retry path.</desc>
-          <defs>
-            <marker id="sg-breeze-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-              <path class="diag-arrow" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
-            </marker>
-            <marker id="sg-breeze-arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-              <path class="diag-arrow-primary" d="M 1 1.5 L 8.5 5 L 1 8.5 z"/>
-            </marker>
-          </defs>
-          <rect class="diag-group" x="152" y="16" width="356" height="148"/>
-          <text class="diag-group-label" x="166" y="34">Verification pipeline</text>
-          <rect class="diag-terminal" x="20" y="68" width="100" height="44"/>
-          <text class="diag-label diag-label-primary" x="70" y="94" text-anchor="middle">Start</text>
-          <rect class="diag-node" x="172" y="64" width="132" height="52"/>
-          <text class="diag-label" x="238" y="86" text-anchor="middle">Parse source</text>
-          <text class="diag-sublabel" x="238" y="103" text-anchor="middle">extract claims</text>
-          <polygon class="diag-decision" points="410,54 474,90 410,126 346,90"/>
-          <text class="diag-label diag-label-accent" x="410" y="94" text-anchor="middle">Valid?</text>
-          <rect class="diag-node-primary" x="536" y="40" width="124" height="46"/>
-          <text class="diag-label diag-label-primary" x="598" y="67" text-anchor="middle">Export brief</text>
-          <rect class="diag-node-secondary" x="536" y="110" width="124" height="46"/>
-          <text class="diag-label diag-label-secondary" x="598" y="137" text-anchor="middle">Flag gap</text>
-          <line class="diag-edge-primary" x1="120" y1="90" x2="170" y2="90" marker-end="url(#sg-breeze-arr-p)"/>
-          <line class="diag-edge" x1="304" y1="90" x2="344" y2="90" marker-end="url(#sg-breeze-arr)"/>
-          <path class="diag-edge-primary" d="M 474 90 L 505 90 L 505 63 L 534 63" marker-end="url(#sg-breeze-arr-p)"/>
-          <path class="diag-edge-dashed" d="M 410 126 L 410 133 L 534 133" marker-end="url(#sg-breeze-arr)"/>
-          <text class="diag-sublabel" x="502" y="54" text-anchor="middle">yes</text>
-          <text class="diag-sublabel" x="472" y="148" text-anchor="middle">no / retry</text>
-        </svg>
-        <figcaption><span class="fig-label">Figure SG-1.</span> Native SVG flowchart kit using single-blue <code>--diag-*</code> tokens. Switches automatically with <code>data-palette</code>.</figcaption>
-      </figure>
-
-      <h2>Persian typography specimen</h2>
-      <div class="callout callout-note" dir="rtl" lang="fa">
-        <div class="callout-title">نمونه تایپوگرافی فارسی (Vazirmatn + IBM Plex Sans Arabic)</div>
-        <p>در الگوی «بریز»، تیترها و متن با فونت <strong>وزیرمتن</strong> و برچسب‌ها، جدول‌ها و نمودارها با <span class="bidi-ltr" dir="ltr" lang="en">IBM Plex Sans Arabic</span> تنظیم می‌شوند؛ عبارت‌های فنی مانند <code class="bidi-ltr" dir="ltr" lang="en">RequestVote</code> و ارجاع‌های <span class="source-tag">[Source: §5.1]</span> به‌صورت چپ‌به‌راست ایزوله می‌مانند.</p>
-      </div>
-    </article>
-
-    <footer class="doc-footer">
-      <span>Lumi template · <strong>breeze</strong></span>
-      <span><a href="./sample.html">Raft leader election sample</a></span>
-    </footer>
-  </main>
-
-  <script>
-    (function () {
-      const btn = document.getElementById('dirToggle');
-      const label = document.getElementById('dirToggleLabel');
-      const pal = document.getElementById('paletteSelect');
-      if (btn && label) {
-        btn.addEventListener('click', function () {
-          const isRtl = document.documentElement.dir === 'rtl';
-          document.documentElement.dir = isRtl ? 'ltr' : 'rtl';
-          document.documentElement.lang = isRtl ? 'en' : 'fa';
-          btn.setAttribute('aria-pressed', String(!isRtl));
-          label.textContent = isRtl ? 'Preview RTL' : 'Back to LTR';
-          const status = document.getElementById('dirStatus');
-          if (status) {
-            status.textContent = isRtl ? 'Layout switched to left-to-right.' : 'Layout switched to right-to-left.';
-          }
-        });
-      }
-      if (pal) {
-        pal.addEventListener('change', function () {
-          document.documentElement.setAttribute('data-palette', pal.value);
-        });
-      }
-    })();
-  </script>
+<a class="skip-link" href="#main-content">Skip to text</a>
+<main class="doc-shell" id="main-content" tabindex="-1">
+<section class="sheet">
+  <div class="running"><b>Breeze</b><span>01　Type and colour</span></div>
+  <header class="opening"><h1>Design guide</h1><p class="lead">Set headings in Estedad and reading text in Vazirmatn. Use size and weight to distinguish roles. Reserve colour for emphasis.</p></header>
+  <table>
+    <thead><tr><th scope="col">Role</th><th scope="col">Weight</th><th scope="col">Pixels</th><th scope="col">Points</th></tr></thead>
+    <tbody>
+      <tr><td>Document title</td><td>700</td><td>40</td><td>30</td></tr>
+      <tr><td>Page title</td><td>700</td><td>32</td><td>24</td></tr>
+      <tr><td>Section heading</td><td>700</td><td>24</td><td>18</td></tr>
+      <tr><td>Key finding</td><td>700</td><td>20</td><td>15</td></tr>
+      <tr><td>Lead</td><td>400</td><td>18</td><td>13.5</td></tr>
+      <tr><td>Body</td><td>400</td><td>16</td><td>12</td></tr>
+      <tr><td>Caption</td><td>400</td><td>14</td><td>10.5</td></tr>
+    </tbody>
+  </table>
+  <h2>Glacier tones</h2>
+  <div class="swatches"><span style="--tone:var(--surface-tonal)">surface-tonal</span><span style="--tone:var(--primary-soft)">primary-soft</span><span style="--tone:var(--border)">border</span><span style="--tone:var(--primary)">primary</span><span style="--tone:var(--primary-ink)">primary-ink</span><span style="--tone:var(--text)">text</span></div>
+  <p>The pale blue canvas turns white on paper. Use the lightest tone for table headers, light blue for the main finding and deep ink for headings and prose.</p>
+  <label class="doc-control">Preview palette
+    <select id="paletteSelect" onchange="document.documentElement.dataset.palette=this.value">
+      <option value="glacier">Glacier</option><option value="sky">Sky</option><option value="matcha">Matcha</option><option value="latte">Latte</option><option value="berry">Berry</option><option value="coral">Coral</option>
+    </select>
+  </label>
+  <aside class="callout callout-note"><strong>Base unit</strong>
+    <p>Each step equals 2 CSS pixels or 1.5 points. All text uses a line height of 1.6 times its size. Use a half step for hairlines.</p>
+  </aside>
+</section>
+<section class="sheet">
+  <div class="running"><b>Breeze</b><span>02　Components and layout</span></div>
+  <header class="opening"><h2>From question to practice</h2><p class="lead">Open each section with a problem. Give readers a brief statement of the result so they know what to look for in the explanation.</p></header>
+  <aside class="thesis-plate"><p class="thesis-claim">At most one leader can win in a given term.</p></aside>
+  <h2>Figures and captions</h2>
+  <p>Solid and dashed outlines distinguish the groups even in a photocopy. The caption explains why the shared member matters.</p>
+  <figure class="diagram-figure">
+    <svg class="diag-view" viewBox="0 0 560 146" width="560" role="img">
+      <title>Two possible majorities</title>
+      <desc>S3 is in both sets of three.</desc>
+      <rect x="14" y="16" width="310" height="96" rx="48" class="diag-node-primary"/>
+      <rect x="236" y="34" width="310" height="96" rx="48" class="diag-edge-dashed"/>
+      <circle cx="280" cy="74" r="32" class="diag-vote"/>
+      <circle cx="280" cy="74" r="38" class="diag-edge-primary"/>
+      <g class="diag-label-primary" transform="translate(0 80)">
+        <text x="76">S1</text><text x="178">S2</text>
+        <text class="diag-inverse" x="280">S3</text>
+        <text x="382">S4</text><text x="484">S5</text>
+      </g>
+    </svg>
+    <figcaption><span class="fig-label">Fig. 1</span>　Both groups would need S3 to reach three votes.</figcaption>
+  </figure>
+  <h2>Formulas and code</h2>
+  <p>Keep formulas and code left to right, including in Persian text. Here N is the total number of voting members.</p>
+  <div class="formula-expr" dir="ltr">q = floor(N / 2) + 1</div>
+  <h2>Print and review</h2>
+  <p>Keep body text within 560 pixels. Tables and figures can span the full column. Leave space for handwritten work. Answers expand in print.</p>
+  <details aria-live="polite" class="screen-only"><summary>Before printing</summary><p>Check column headings, number order and code wrapping at actual size.</p></details>
+</section>
+  <nav class="doc-control">
+    <a href="style-guide-rtl.html" lang="fa">فارسی</a>
+    <a href="sample-ltr.html">Sample lesson</a>
+  </nav>
+</main>
 </body>
 </html>

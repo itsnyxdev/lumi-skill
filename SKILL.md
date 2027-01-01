@@ -14,7 +14,7 @@ compatibility: >-
   Optional PDF/DOCX libraries are probed at runtime.
 metadata:
   author: Lumi Skill Contributors
-  version: "1.3.0"
+  version: "1.3.0-beta.2"
 ---
 
 # Lumi — Personal Learning & Study Agent
@@ -70,6 +70,7 @@ Route `/lumi-*` requests to the corresponding command guide (load only the file 
 - **Anki Format Reference**: [references/anki-format.md](./references/anki-format.md)
 - **SVG Guidelines**: [references/svg-guidelines.md](./references/svg-guidelines.md)
 - **Widget Guidelines (M3 Expressive)**: [references/widget-guidelines.md](./references/widget-guidelines.md)
+- **Widget Component Kit (M3 Expressive)**: [references/widget-components.md](./references/widget-components.md)
 - **Visual Design System (`Template × Palette`)**: [templates/DESIGN.md](./templates/DESIGN.md)
 
 ## Non-Negotiable Rules

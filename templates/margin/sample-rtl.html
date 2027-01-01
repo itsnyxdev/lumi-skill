@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الگوریتم دایکسترا و کوتاه‌ترین مسیر در گراف‌های وزن‌دار — برگهٔ یادگیری فعال</title>
+  <link rel="stylesheet" href="template.css">
+  <style>
+    @page rtl-page {
+      @top-right { content: "جلسهٔ ۰۷ · الگوریتم دایکسترا"; }
+      @top-left { content: "طراحی الگوریتم‌ها (CS 302)"; }
+    }
+    @page rtl-page:first {
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+  <div id="dirStatus" class="sr-only" aria-live="polite"></div>
+
+  <div class="doc-shell">
+    <nav class="doc-toolbar no-print" aria-label="ابزارهای مطالعه">
+      <div class="doc-toolbar-group">
+        <span class="toolbar-label">حالت مطالعه:</span>
+        <button type="button" id="blankCueToggle" class="toolbar-btn" aria-pressed="false">حالت کلاسی (ستون یادآوری خط‌دار)</button>
+      </div>
+      <div class="doc-toolbar-group">
+        <button type="button" class="toolbar-btn" onclick="window.print()">چاپ / ذخیرهٔ PDF</button>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <header class="doc-header">
+        <div class="doc-meta">
+          <span>درس: طراحی الگوریتم‌ها (<span class="bidi-ltr">CS 302</span>)</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>جلسهٔ ۰۷</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>تاریخ: ۱۸ آبان ۱۴۰۵</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>منبع: <span class="bidi-ltr">CLRS</span>، ویرایش چهارم، فصل ۲۲ (صص. ۶۲۰–۶۲۷)</span>
+        </div>
+        <h1 class="doc-title">الگوریتم دایکسترا و کوتاه‌ترین مسیر در گراف‌های وزن‌دار</h1>
+        <p class="doc-essential-q">
+          <span class="doc-essential-label">پرسش محوری جلسه:</span>
+          الگوریتم دایکسترا چگونه با انتخاب حریصانهٔ نزدیک‌ترین رأسِ تثبیت‌نشده، کوتاه‌ترین مسیر از یک مبدأ را به همهٔ رأس‌ها می‌یابد و چرا وجود حتی یک یال با وزن منفی این تضمین را از بین می‌برد؟
+        </p>
+      </header>
+
+      <section class="cornell-intro" aria-label="مقدمه و نمادگذاری">
+        <p>
+          در سراسر این جلسه، گراف جهت‌دار و وزن‌دار <span class="math-inline">G = (V, E)</span> با تابع وزن نامنفی <span class="math-inline">w(u, v) ≥ 0</span> و رأس مبدأ <span class="math-inline">s ∈ V</span> مفروض است. برای هر رأس <span class="math-inline">v</span>، متغیر <span class="math-inline">d[v]</span> برآورد فعلی کوتاه‌ترین فاصله از <span class="math-inline">s</span> و <span class="math-inline">π[v]</span> رأس پدر در درخت کوتاه‌ترین مسیرها را نشان می‌دهد.
+        </p>
+      </section>
+
+      <section class="cornell-grid" id="cornellGrid" aria-label="یادداشت‌های کرنل">
+        <div class="cornell-fold-bar" aria-hidden="true">
+          <div class="fold-bar-cue">پرسش‌های یادآوری</div>
+          <div class="fold-bar-notes">
+            <span class="fold-bar-notes-title">یادداشت‌های درس</span>
+            <span class="fold-bar-hint"><span class="fold-mark">✂</span>برای خودآزمایی از روی خط‌چین تا بزنید</span>
+          </div>
+        </div>
+
+        <!-- Row 01 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="ستون یادآوری ردیف ۰۱">
+            <span class="cue-index">۰۱</span>
+            <h2>مسئله و آزادسازی یال</h2>
+            <ul class="cue-questions">
+              <li>پیش‌شرط اصلی روی وزن یال‌ها در الگوریتم دایکسترا چیست؟</li>
+              <li>عمل «آزادسازی یال» دقیقاً چه زمانی مقدار <span class="math-inline">d[v]</span> و <span class="math-inline">π[v]</span> را تغییر می‌دهد؟</li>
+              <li>مقادیر اولیهٔ <span class="math-inline">d[v]</span> و <span class="math-inline">π[v]</span> پیش از شروع حلقهٔ اصلی چگونه تنظیم می‌شوند؟</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              در مسئلهٔ کوتاه‌ترین مسیر تک‌مبدأیی، هدف یافتن <mark>کمترین مجموع وزن مسیر</mark> از رأس مبدأ <span class="math-inline">s</span> به هر رأس دسترس‌پذیر <span class="math-inline">v ∈ V</span> است <span class="source-tag">[منبع: CLRS، §۲۲.۱، ص. ۶۰۶]</span>. پیش از آغاز جست‌وجو، مقدار اولیهٔ <span class="math-inline">d[s] = 0</span> و برای تمام رأس‌های دیگر <span class="math-inline">d[v] = ∞</span> و <span class="math-inline">π[v] = NIL</span> قرار می‌گیرد.
+            </p>
+            <p>
+              الگوریتم در طول اجرا بارها این پرسش را می‌پرسد: آیا عبور از رأس <span class="math-inline">u</span> و سپس پیمودن یال <span class="math-inline">(u, v)</span>، مسیر کوتاه‌تری به <span class="math-inline">v</span> می‌سازد یا خیر؟ به این بررسی و به‌روزرسانی، <strong>آزادسازی یال</strong> (<span class="bidi-ltr">Edge Relaxation</span>) می‌گویند.
+            </p>
+
+            <div class="callout-formula">
+              <div class="callout-title">رابطهٔ آزادسازی یال (<span class="bidi-ltr">Edge Relaxation</span>)</div>
+              <div class="formula-expr" dir="ltr">if d[u] + w(u, v) &lt; d[v]:   d[v] = d[u] + w(u, v),   π[v] = u</div>
+              <p class="formula-caption">
+                در این رابطه، <span class="math-inline">d[u]</span> برآورد کنونی فاصله از مبدأ تا <span class="math-inline">u</span>، <span class="math-inline">w(u, v) ≥ 0</span> وزن یال <span class="math-inline">(u, v)</span> و <span class="math-inline">π[v]</span> رأس پیشین در کوتاه‌ترین مسیر یافته‌شده تا <span class="math-inline">v</span> است.
+              </p>
+            </div>
+
+            <div class="callout-tip">
+              <div class="callout-title">قاعدهٔ یادآوری · صف معمولی یا صف اولویت؟</div>
+              <p>
+                اگر همهٔ یال‌ها هم‌وزن باشند (وزن ۱)، جست‌وجوی اول‌سطح (<code>BFS</code>) با صف معمولی کافی است و زمان <span class="math-inline">O(V + E)</span> دارد؛ اما به محض متفاوت شدن وزن یال‌ها، کافی است صف معمولی را با <strong>صف اولویت کمینه</strong> جایگزین کنیم تا به ساختار دایکسترا برسیم.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 02 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="ستون یادآوری ردیف ۰۲">
+            <span class="cue-index">۰۲</span>
+            <h2>ناوردای حریصانه و تثبیت رأس</h2>
+            <ul class="cue-questions">
+              <li>تفاوت دو مجموعهٔ <span class="math-inline">S</span> (تثبیت‌شده) و <span class="math-inline">Q</span> (صف اولویت) در هر گام چیست؟</li>
+              <li>چرا می‌توان مطمئن بود نخستین باری که رأس <span class="math-inline">u</span> از صف بیرون می‌آید، فاصلهٔ واقعی آن نهایی شده است؟</li>
+              <li>چرا در شکل ۱ مسیر چهاریاله از مسیر دویاله کوتاه‌تر است؟</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              الگوریتم دایکسترا رأس‌ها را در دو مجموعهٔ جدا نگه می‌دارد: مجموعهٔ <span class="math-inline">S</span> شامل رأس‌هایی که کوتاه‌ترین فاصلهٔ آن‌ها نهایی شده است، و صف اولویت <span class="math-inline">Q</span> شامل رأس‌های باقی‌مانده بر پایهٔ مقدار <span class="math-inline">d[u]</span>. در هر تکرار، رأس <span class="math-inline">u</span> با کمترین <span class="math-inline">d[u]</span> از <span class="math-inline">Q</span> استخراج شده، به <span class="math-inline">S</span> افزوده می‌شود و تمام یال‌های خروجی آن آزادسازی می‌شوند <span class="source-tag">[منبع: CLRS، §۲۲.۳، ص. ۶۲۰]</span>.
+            </p>
+
+            <div class="callout-note">
+              <div class="callout-title">ناوردای اصلی · خاصیت تثبیت حریصانه</div>
+              <p>
+                هرگاه تمام وزن یال‌ها نامنفی باشند (<span class="math-inline">w(u, v) ≥ 0</span>)، در لحظه‌ای که رأس <span class="math-inline">u</span> با کمترین مقدار <span class="math-inline">d[u]</span> از صف اولویت <span class="math-inline">Q</span> استخراج می‌شود، داریم <mark><span class="math-inline">d[u] = δ(s, u)</span></mark>؛ یعنی هیچ مسیر دیگری از میان رأس‌های باقی‌مانده در <span class="math-inline">Q</span> نمی‌تواند فاصله‌ای کمتر از <span class="math-inline">d[u]</span> ایجاد کند، زیرا افزودن یال‌های نامنفی تنها طول مسیر را بیشتر یا برابر نگه می‌دارد <span class="source-tag">[منبع: CLRS، قضیهٔ ۲۲.۶]</span>.
+              </p>
+            </div>
+
+            <figure>
+              <div class="figure-frame">
+                <svg viewBox="0 0 460 192" role="img" aria-labelledby="fig1-title-fa fig1-desc-fa" dir="ltr">
+                  <title id="fig1-title-fa">گراف وزن‌دار ۵ رأسی برای ردیابی الگوریتم دایکسترا</title>
+                  <desc id="fig1-desc-fa">گراف جهت‌دار با رأس‌های S، A، B، C و T. مسیر کوتاه‌ترین وزن S به B (۲) به A (۱) به C (۲) به T (۱) با مجموع وزن ۶ با خط ممتد پررنگ و یال‌های غیراختصاصی S به A (۴)، B به C (۵) و A به T (۸) با خط‌چین نشان داده شده‌اند.</desc>
+                  <defs>
+                    <marker id="arr-pri-fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="diag-arrow-primary"/>
+                    </marker>
+                    <marker id="arr-mut-fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="diag-arrow-muted"/>
+                    </marker>
+                  </defs>
+                  <rect x="0" y="0" width="460" height="192" class="diag-canvas"/>
+
+                  <!-- Non-optimal edges (dashed for B&W photocopy proof) -->
+                  <line x1="66" y1="87" x2="155" y2="50" class="diag-edge-dashed" marker-end="url(#arr-mut-fa)"/>
+                  <line x1="196" y1="145" x2="284" y2="132" class="diag-edge-dashed" marker-end="url(#arr-mut-fa)"/>
+                  <line x1="196" y1="44" x2="390" y2="60" class="diag-edge-dashed" marker-end="url(#arr-mut-fa)"/>
+
+                  <!-- Optimal shortest path: S -> B -> A -> C -> T (solid bold) -->
+                  <line x1="66" y1="103" x2="155" y2="140" class="diag-edge-primary" marker-end="url(#arr-pri-fa)"/>
+                  <line x1="175" y1="127" x2="175" y2="64" class="diag-edge-primary" marker-end="url(#arr-pri-fa)"/>
+                  <line x1="192" y1="53" x2="288" y2="117" class="diag-edge-primary" marker-end="url(#arr-pri-fa)"/>
+                  <line x1="322" y1="118" x2="394" y2="73" class="diag-edge-primary" marker-end="url(#arr-pri-fa)"/>
+
+                  <!-- Edge weight labels -->
+                  <text x="104" y="61" class="diag-sublabel" text-anchor="middle">4</text>
+                  <text x="104" y="135" class="diag-mono" text-anchor="middle">2</text>
+                  <text x="162" y="99" class="diag-mono" text-anchor="middle">1</text>
+                  <text x="242" y="152" class="diag-sublabel" text-anchor="middle">5</text>
+                  <text x="249" y="80" class="diag-mono" text-anchor="middle">2</text>
+                  <text x="295" y="42" class="diag-sublabel" text-anchor="middle">8</text>
+                  <text x="366" y="109" class="diag-mono" text-anchor="middle">1</text>
+
+                  <!-- Vertices -->
+                  <circle cx="48" cy="95" r="19" class="diag-terminal"/>
+                  <text x="48" y="94" class="diag-label-primary" text-anchor="middle">S</text>
+                  <text x="48" y="107" class="diag-sublabel" text-anchor="middle">d=0</text>
+
+                  <circle cx="175" cy="42" r="19" class="diag-node-primary"/>
+                  <text x="175" y="41" class="diag-label-primary" text-anchor="middle">A</text>
+                  <text x="175" y="54" class="diag-sublabel" text-anchor="middle">d=3</text>
+
+                  <circle cx="175" cy="148" r="19" class="diag-node-primary"/>
+                  <text x="175" y="147" class="diag-label-primary" text-anchor="middle">B</text>
+                  <text x="175" y="160" class="diag-sublabel" text-anchor="middle">d=2</text>
+
+                  <circle cx="305" cy="128" r="19" class="diag-node-primary"/>
+                  <text x="305" y="127" class="diag-label-primary" text-anchor="middle">C</text>
+                  <text x="305" y="140" class="diag-sublabel" text-anchor="middle">d=5</text>
+
+                  <circle cx="412" cy="62" r="19" class="diag-terminal"/>
+                  <text x="412" y="61" class="diag-label-primary" text-anchor="middle">T</text>
+                  <text x="412" y="74" class="diag-sublabel" text-anchor="middle">d=6</text>
+
+                  <!-- Legend -->
+                  <line x1="20" y1="180" x2="48" y2="180" class="diag-edge-primary"/>
+                  <text x="54" y="184" class="diag-sublabel"><tspan direction="ltr">S→B→A→C→T</tspan> (مجموع = ۶)</text>
+                  <line x1="246" y1="180" x2="274" y2="180" class="diag-edge-dashed"/>
+                  <text x="280" y="184" class="diag-sublabel">یال غیربهینه (مثلاً <tspan direction="ltr">S→A→T = 12</tspan>)</text>
+                </svg>
+              </div>
+              <figcaption>
+                <strong>شکل ۱.</strong> گراف وزن‌دار جهت‌دار با ۵ رأس (<span class="bidi-ltr">S, A, B, C, T</span>). مسیر بهینهٔ <span class="math-inline">S → B → A → C → T</span> با وزن کل <strong>۶</strong> از مسیر مستقیم‌تر <span class="math-inline">S → A → T</span> با وزن <strong>۱۲</strong> کم‌هزینه‌تر است؛ دایکسترا مجموع وزن‌ها را کمینه می‌کند نه تعداد یال‌ها را.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Row 03 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="ستون یادآوری ردیف ۰۳">
+            <span class="cue-index">۰۳</span>
+            <h2>ردیابی گام‌به‌گام و پیاده‌سازی</h2>
+            <ul class="cue-questions">
+              <li>در شکل ۱ چرا پس از تثبیت <span class="math-inline">B</span>، مقدار <span class="math-inline">d[A]</span> از ۴ به ۳ کاهش می‌یابد؟</li>
+              <li>روش «حذف تنبل» (<span class="bidi-ltr">lazy deletion</span>) در پیاده‌سازی با <code>heapq</code> چگونه کار می‌کند؟</li>
+              <li>چرا به جای عملیات <code>decrease-key</code>، جفت جدیدی وارد هرم می‌کنیم؟</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              برای درک دقیق نحوهٔ تغییر برآوردها، گراف شکل ۱ را گام‌به‌گام ردیابی می‌کنیم و سپس نسخهٔ استاندارد آن را با هرم دودویی پایتون می‌نویسیم.
+            </p>
+
+            <div class="callout-example">
+              <div class="callout-title">مثال حل‌شده · ردیابی دایکسترا روی گراف شکل ۱ از مبدأ <span class="bidi-ltr">S</span></div>
+              <ul>
+                <li><strong>آغاز:</strong> <span class="math-inline">d = {S: 0, A: ∞, B: ∞, C: ∞, T: ∞}</span>.</li>
+                <li><strong>گام ۱ (استخراج <span class="math-inline">S</span> با <span class="math-inline">d=0</span>):</strong> یال‌های <span class="math-inline">S → A</span> و <span class="math-inline">S → B</span> آزادسازی می‌شوند؛ نتیجه: <span class="math-inline">d[A] = 4</span> (<span class="math-inline">π[A]=S</span>) و <span class="math-inline">d[B] = 2</span> (<span class="math-inline">π[B]=S</span>).</li>
+                <li><strong>گام ۲ (استخراج <span class="math-inline">B</span> با <span class="math-inline">d=2</span>):</strong> چون <span class="math-inline">2 + 1 = 3 &lt; 4</span>، مقدار <span class="math-inline">d[A]</span> به ۳ و <span class="math-inline">π[A]</span> به <span class="math-inline">B</span> تغییر می‌کند؛ همچنین <span class="math-inline">d[C] = 2 + 5 = 7</span> (<span class="math-inline">π[C]=B</span>).</li>
+                <li><strong>گام ۳ (استخراج <span class="math-inline">A</span> با <span class="math-inline">d=3</span>):</strong> یال <span class="math-inline">A → C</span> مقدار <span class="math-inline">3 + 2 = 5 &lt; 7</span> را می‌دهد، پس <span class="math-inline">d[C] = 5</span> (<span class="math-inline">π[C]=A</span>)؛ یال <span class="math-inline">A → T</span> می‌دهد <span class="math-inline">d[T] = 3 + 8 = 11</span> (<span class="math-inline">π[T]=A</span>).</li>
+                <li><strong>گام ۴ (استخراج <span class="math-inline">C</span> با <span class="math-inline">d=5</span> و سپس <span class="math-inline">T</span> با <span class="math-inline">d=6</span>):</strong> یال <span class="math-inline">C → T</span> مقدار <span class="math-inline">5 + 1 = 6 &lt; 11</span> را می‌دهد، پس <span class="math-inline">d[T] = 6</span> (<span class="math-inline">π[T]=C</span>). با دنبال کردن پدرها از مقصد به مبدأ، کوتاه‌ترین مسیر <span class="math-inline">S → B → A → C → T</span> با وزن کل <strong>۶</strong> به دست می‌آید.</li>
+              </ul>
+            </div>
+
+            <p>
+              کتابخانهٔ استاندارد <code>heapq</code> در پایتون عملیات <code>decrease-key</code> را به‌طور مستقیم ارائه نمی‌دهد. راهکار استاندارد، درج نسخهٔ تازهٔ <code>(dist[v], v)</code> در هرم و نادیده گرفتن ورودی‌های قدیمی هنگام استخراج (<mark>حذف تنبل</mark>) است:
+            </p>
+
+            <pre dir="ltr" class="bidi-ltr"><code>import heapq
+
+def dijkstra(graph, start):
+    dist = {v: float("inf") for v in graph}
+    dist[start] = 0
+    pq = [(0, start)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d &gt; dist[u]:          # skip stale heap entry
+            continue
+        for v, w in graph[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                heapq.heappush(pq, (dist[v], v))
+    return dist</code></pre>
+          </div>
+        </article>
+
+        <!-- Row 04 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="ستون یادآوری ردیف ۰۴">
+            <span class="cue-index">۰۴</span>
+            <h2>پیچیدگی زمانی و انتخاب ساختار داده</h2>
+            <ul class="cue-questions">
+              <li>پیچیدگی دایکسترا با هرم دودویی چقدر است و چه زمانی از نسخهٔ آرایه‌ای سریع‌تر است؟</li>
+              <li>در گراف بسیار چگال (<span class="math-inline">E ≈ V²</span>) کدام ساختار داده برای صف اولویت بهتر عمل می‌کند؟</li>
+              <li>بلمن–فورد چه قابلیتی دارد که دایکسترا فاقد آن است؟</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              هزینهٔ اجرایی دایکسترا به چگونگی پیاده‌سازی سه عمل اصلی صف اولویت بستگی دارد: ساخت صف، استخراج کمینه (<span class="math-inline">|V|</span> بار) و کاهش کلید یا درج تازه (حداکثر <span class="math-inline">|E|</span> بار). انتخاب ساختار دادهٔ مناسب به نسبت تعداد یال‌ها به مربع تعداد رأس‌ها (چگالی گراف) وابسته است <span class="source-tag">[منبع: CLRS، §۲۲.۳، ص. ۶۲۵]</span>.
+            </p>
+
+            <div class="callout-formula">
+              <div class="callout-title">پیچیدگی زمانی دایکسترا</div>
+              <div class="formula-expr" dir="ltr">Binary heap: O((|V| + |E|) log |V|)   |   Unsorted array: O(|V|²)</div>
+              <p class="formula-caption">
+                در گراف‌های تُنُک (<span class="math-inline">|E| = O(|V|)</span>) هرم دودویی زمان را به <span class="math-inline">O(|V| log |V|)</span> کاهش می‌دهد، اما در گراف‌های چگال (<span class="math-inline">|E| = Θ(|V|²)</span>) آرایهٔ ساده از عامل <span class="math-inline">log |V|</span> جلوگیری می‌کند.
+              </p>
+            </div>
+
+            <div class="table-wrap" tabindex="0">
+              <table>
+                <caption><strong>جدول ۱.</strong> مقایسهٔ الگوریتم‌های کوتاه‌ترین مسیر تک‌مبدأیی و ساختارهای دادهٔ صف اولویت <span class="source-tag">[منبع: CLRS، فصل ۲۲]</span>.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">الگوریتم / ساختار</th>
+                    <th scope="col">وزن منفی؟</th>
+                    <th scope="col">پیچیدگی زمانی</th>
+                    <th scope="col">کاربرد بهینه</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>BFS</code> (صف معمولی)</td>
+                    <td>خیر (هم‌وزن)</td>
+                    <td class="num"><span class="math-inline">O(V + E)</span></td>
+                    <td>گراف‌های بدون وزن</td>
+                  </tr>
+                  <tr>
+                    <td>دایکسترا (آرایهٔ ساده)</td>
+                    <td>خیر (<span class="math-inline">w ≥ 0</span>)</td>
+                    <td class="num"><span class="math-inline">O(V²)</span></td>
+                    <td>گراف‌های چگال (<span class="math-inline">E ≈ V²</span>)</td>
+                  </tr>
+                  <tr>
+                    <td>دایکسترا (هرم دودویی)</td>
+                    <td>خیر (<span class="math-inline">w ≥ 0</span>)</td>
+                    <td class="num"><span class="math-inline">O((V + E) log V)</span></td>
+                    <td>گراف‌های تُنُک و کاربردهای رایج</td>
+                  </tr>
+                  <tr>
+                    <td>بلمن–فورد</td>
+                    <td>بله*</td>
+                    <td class="num"><span class="math-inline">O(VE)</span></td>
+                    <td>وجود یال با وزن منفی</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="table-footnote">*بلمن–فورد علاوه بر پشتیبانی از وزن منفی، وجود دور با مجموع وزن منفی را نیز تشخیص می‌دهد.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 05 -->
+        <article class="cornell-row">
+          <aside class="cornell-cue" aria-label="ستون یادآوری ردیف ۰۵">
+            <span class="cue-index">۰۵</span>
+            <h2>مرز کاربرد و یال‌های منفی</h2>
+            <ul class="cue-questions">
+              <li>چرا در مثال سه‌رأسی با یال منفی، دایکسترا فاصلهٔ اشتباه برمی‌گرداند؟</li>
+              <li>اگر گراف بدون دور جهت‌دار (<span class="bidi-ltr">DAG</span>) باشد و وزن منفی داشته باشد، سریع‌ترین روش چیست؟</li>
+              <li>آیا افزودن یک عدد ثابت مثبت به همهٔ وزن‌ها مشکل وزن منفی را حل می‌کند؟</li>
+            </ul>
+          </aside>
+          <div class="cornell-notes">
+            <p>
+              بزرگ‌ترین خطای مفهومی هنگام استفاده از دایکسترا، فرض کردن این است که می‌توان با افزودن یک مقدار ثابت مثبت <span class="math-inline">+C</span> به تمام یال‌ها وزن‌های منفی را حذف کرد. این ترفند <strong>نادرست</strong> است، زیرا مسیری که <span class="math-inline">k</span> یال دارد به اندازهٔ <span class="math-inline">k · C</span> سنگین‌تر می‌شود و ترتیب بهینه بودن مسیرها به هم می‌ریزد.
+            </p>
+
+            <div class="callout-warning">
+              <div class="callout-title"><span class="callout-sigil" aria-hidden="true">▲</span>دام رایج · یک یال منفی ناوردای تثبیت را می‌شکند</div>
+              <p>
+                گراف سه‌رأسی با یال‌های <span class="math-inline">S → A</span> (وزن ۴)، <span class="math-inline">S → B</span> (وزن ۵) و <span class="math-inline">B → A</span> (وزن ۳−) را در نظر بگیرید. دایکسترا ابتدا <span class="math-inline">A</span> را با <span class="math-inline">d[A] = 4</span> استخراج و تثبیت می‌کند؛ سپس هنگام بررسی <span class="math-inline">B</span>، مسیر کوتاه‌تر <span class="math-inline">S → B → A</span> به طول <span class="math-inline">5 + (−3) = 2</span> را یا نادیده می‌گیرد یا ناچار به بازگشایی مجدد رأس تثبیت‌شده می‌شود. در حضور وزن منفی، برای گراف عمومی از <strong>بلمن–فورد</strong> (<span class="math-inline">O(VE)</span>) و برای گراف جهت‌دار بدون دور (<code>DAG</code>) از آزادسازی بر پایهٔ <strong>مرتب‌سازی توپولوژیک</strong> (<span class="math-inline">O(V + E)</span>) استفاده کنید <span class="source-tag">[منبع: CLRS، §۲۲.۲–۲۲.۳]</span>.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Zone 3: End-of-Session Synthesis, Write-In Recall Box & Mastery Self-Check -->
+      <section class="cornell-summary" aria-label="جمع‌بندی و خودآزمایی پایان جلسه">
+        <div class="cornell-summary-band">
+          <h2 class="cornell-summary-title">جمع‌بندی جلسه</h2>
+          <p>
+            الگوریتم دایکسترا با نگهداری برآورد فاصلهٔ <span class="math-inline">d[v]</span> و استخراج حریصانهٔ کمترین رأسِ تثبیت‌نشده از صف اولویت، در هر گام کوتاه‌ترین فاصلهٔ یک رأس را قطعی می‌کند و با آزادسازی یال‌های خروجی آن، مسیر همسایگان را بهبود می‌بخشد. این درستی کاملاً به شرط نامنفی بودن وزن‌ها (<span class="math-inline">w ≥ 0</span>) وابسته است و وجود حتی یک یال منفی می‌تواند فاصلهٔ رأسی را که پیش‌تر تثبیت شده کاهش دهد. در عمل، برای گراف‌های بدون وزن از <code>BFS</code>، برای گراف‌های نامنفی تُنُک از دایکسترا با هرم دودویی و حذف تنبل، و در حضور وزن منفی از بلمن–فورد یا ترتیب توپولوژیک (<code>DAG</code>) استفاده می‌کنیم.
+          </p>
+        </div>
+
+        <div class="cornell-recall-section">
+          <h3>تمرین یادآوری نوشتاری (بدون نگاه کردن به یادداشت‌ها)</h3>
+          <p>
+            ۱) در پیاده‌سازی <code>heapq</code> در ردیف ۰۳، خط <code>if d &gt; dist[u]: continue</code> دقیقاً چه وظیفه‌ای دارد؟ ۲) اگر در شکل ۱ وزن یال <code>C → T</code> از <code>1</code> به <code>7</code> تغییر کند، کوتاه‌ترین مسیر از <code>S</code> به <code>T</code> و وزن کل آن چه خواهد شد؟ <em>(پس از نوشتن، پاسخ خود را با ردیف‌های ۰۳ و ۰۴ بسنجید.)</em>
+          </p>
+          <div class="answer-box" aria-label="فضای نوشتاری پاسخ یادآوری"></div>
+
+          <h3>خودآزمایی پایان جلسه</h3>
+          <ul class="task-list">
+            <li class="task-item"><input type="checkbox" aria-label="خودآزمایی تا زدن برگه"><span>برگه را از روی خط‌چین تا زدم و به همهٔ ۱۵ پرسش ستون یادآوری بدون نگاه کردن پاسخ دادم.</span></li>
+            <li class="task-item"><input type="checkbox" aria-label="مثال نقض وزن منفی"><span>می‌توانم با یک مثال سه‌رأسی توضیح دهم چرا وزن منفی ناوردای تثبیت حریصانه را نقض می‌کند.</span></li>
+            <li class="task-item"><input type="checkbox" aria-label="مقایسه پیچیدگی الگوریتم‌ها"><span>می‌توانم شرط انتخاب میان <code>BFS</code>، دایکسترا (آرایه / هرم دودویی) و بلمن–فورد را با پیچیدگی زمانی بیان کنم.</span></li>
+            <li class="task-item"><input type="checkbox" aria-label="مرور فاصله‌دار"><span>مرور فاصله‌دار: ☐ ۲۴ ساعت بعد (خودآزمایی شفاهی از ستون یادآوری) · ☐ ۷ روز بعد (بازنویسی تابع <code>dijkstra</code> بدون منبع).</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('blankCueToggle');
+      var grid = document.getElementById('cornellGrid');
+      var status = document.getElementById('dirStatus');
+      if (!btn || !grid) return;
+      btn.addEventListener('click', function () {
+        var active = grid.classList.toggle('is-blank-cues');
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (status) {
+          status.textContent = active ? 'حالت کلاسی با ستون یادآوری خط‌دار فعال شد.' : 'حالت مطالعه با پرسش‌های یادآوری فعال شد.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* Upstream: https://github.com/aminabedi68/Estedad (SIL OFL 1.1) */
+@font-face {
+  font-family: "Estedad";
+  src: url("https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@cec98500d306944a613b4622f2f8cc126be6c864/fonts/webfonts/Estedad%5Bwght%5D.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Upstream: https://github.com/rastikerdar/vazirmatn (SIL OFL 1.1) */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@082fd58575a641950b7e466a45cca5922e9e1e6a/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}

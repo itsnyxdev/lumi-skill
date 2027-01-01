@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>margin Template Style Guide — Botanical Stationery Notebook</title>
+  <link rel="stylesheet" href="template.css">
+  <style>
+    @page {
+      @top-left { content: "margin Template Style Guide"; }
+      @top-right { content: "Lumi Design System · Active-Recall Cornell Sheet"; }
+    }
+    @page :first {
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="dirStatus" class="sr-only" aria-live="polite"></div>
+
+  <div class="doc-shell">
+    <nav class="doc-toolbar no-print" aria-label="Style guide controls">
+      <div class="doc-toolbar-group">
+        <label class="toolbar-label" for="paletteSelect">Palette:</label>
+        <select id="paletteSelect" class="palette-select" aria-label="Select color palette">
+          <option value="linen" selected>linen (default pine &amp; rust)</option>
+          <option value="sky">sky</option>
+          <option value="matcha">matcha</option>
+          <option value="latte">latte</option>
+          <option value="berry">berry</option>
+          <option value="coral">coral</option>
+        </select>
+        <button type="button" id="blankCueToggle" class="toolbar-btn" aria-pressed="false">Preview Blank-Cue Class Mode</button>
+      </div>
+      <div class="doc-toolbar-group">
+        <button type="button" class="toolbar-btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <header class="doc-header">
+        <div class="doc-meta">
+          <span>Template: margin</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>Option 1: Botanical Stationery Notebook</span>
+          <span class="doc-meta-sep" aria-hidden="true">·</span>
+          <span>OFL 1.1 Fonts: Arad + Source Sans 3 + Inconsolata</span>
+        </div>
+        <h1 class="doc-title"><code>margin</code> Design System &amp; Style Guide</h1>
+        <p class="doc-essential-q">
+          <span class="doc-essential-label">Design Identity:</span>
+          An active-recall Cornell study sheet pairing pure white notes paper (<code>#FFFFFF</code>) with a whisper-light writable cue margin (<code>--cue-bg</code>) and an exact <strong>70.0mm</strong> physical fold seam (1/3 of A4) — built for colour print, 1-bit B&amp;W classroom photocopies, and stylus tablets.
+        </p>
+      </header>
+
+      <!-- Section 1: Palette & Contrast -->
+      <section class="sg-section" aria-labelledby="sg-sec-1">
+        <h2 id="sg-sec-1" class="sg-section-title">1. Semantic Tokens &amp; WCAG 2.2 AA Contrast Audit</h2>
+        <p>
+          The default <code>linen</code> palette uses deep pine (<code>#1F4E3D</code>) for structural ink and warm rust (<code>#9A4A2E</code>) strictly for common pitfalls. All five shared Lumi palettes (<code>sky</code>, <code>matcha</code>, <code>latte</code>, <code>berry</code>, <code>coral</code>) preserve <code>#FFFFFF</code> notes paper and keep the cue column light and writable.
+        </p>
+
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-bg"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--bg</span><span class="sg-swatch-meta">#FFFFFF · Notes canvas</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-cue"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--cue-bg</span><span class="sg-swatch-meta">#F5F8F6 · Writable cue (&lt;4% ink)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-tonal"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--surface-tonal</span><span class="sg-swatch-meta">#F3F6F4 · Code, formulas, summary</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-primary"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--primary</span><span class="sg-swatch-meta">#1F4E3D · 9.48:1 (AAA)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-primary-soft"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--primary-soft</span><span class="sg-swatch-meta">#E9F2EC · Selection &amp; primary node</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-secondary"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--secondary</span><span class="sg-swatch-meta">#4E5A53 · 7.21:1 (AAA)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-accent"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--accent</span><span class="sg-swatch-meta">#9A4A2E · 6.19:1 (AA+)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-text"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--text</span><span class="sg-swatch-meta">#1B221E · 16.23:1 (AAA)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-muted"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--text-muted</span><span class="sg-swatch-meta">#4E5A53 · 7.21:1 (AAA)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-border"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--border</span><span class="sg-swatch-meta">#D4DCD7 · Writing rules &amp; hairlines</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-border-strong"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--border-strong</span><span class="sg-swatch-meta">#66756C · 4.85:1 (AA UI)</span></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-chip sg-swatch-mark"></div><div class="sg-swatch-info"><span class="sg-swatch-name">--mark-bg</span><span class="sg-swatch-meta">#E1EFE6 · Dotted B&amp;W underline</span></div></div>
+        </div>
+
+        <div class="table-wrap" tabindex="0">
+          <table>
+            <caption><strong>Table 1.</strong> Computed WCAG 2.2 contrast ratios for default <code>linen</code> text and UI tokens.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Hex</th>
+                <th scope="col">vs #FFFFFF</th>
+                <th scope="col">vs --cue-bg</th>
+                <th scope="col">WCAG Level</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--text</code></td><td class="num">#1B221E</td><td class="num">16.23:1</td><td class="num">15.18:1</td><td>AAA</td></tr>
+              <tr><td><code>--primary</code></td><td class="num">#1F4E3D</td><td class="num">9.48:1</td><td class="num">8.87:1</td><td>AAA</td></tr>
+              <tr><td><code>--text-muted</code></td><td class="num">#4E5A53</td><td class="num">7.21:1</td><td class="num">6.75:1</td><td>AAA</td></tr>
+              <tr><td><code>--accent</code></td><td class="num">#9A4A2E</td><td class="num">6.19:1</td><td class="num">5.79:1</td><td>AA+</td></tr>
+              <tr><td><code>--border-strong</code></td><td class="num">#66756C</td><td class="num">4.85:1</td><td class="num">4.54:1</td><td>AA (UI)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Typography & BiDi -->
+      <section class="sg-section" aria-labelledby="sg-sec-2">
+        <h2 id="sg-sec-2" class="sg-section-title">2. Typography Scale &amp; Bilingual Specimen</h2>
+        <p>
+          Loaded from versioned CDN URLs via <code>fonts.css</code>: <strong>Source Sans 3</strong> (OFL-1.1, Variable) for LTR, <strong>Arad</strong> (OFL-1.1, Variable) for Persian/Arabic RTL, and <strong>Inconsolata</strong> (OFL-1.1) for code and formulas.
+        </p>
+
+        <div class="sg-type-list">
+          <div class="sg-type-row">
+            <span class="sg-type-meta">Cover · 24pt / 34px</span>
+            <span class="cover-title">Algorithm Design — Course Binder</span>
+          </div>
+          <div class="sg-type-row">
+            <span class="sg-type-meta">H1 · 18pt / 26.5px</span>
+            <span class="doc-title">Dijkstra's Algorithm and Shortest Paths</span>
+          </div>
+          <div class="sg-type-row">
+            <span class="sg-type-meta">Cue H2 · 11pt / 16px</span>
+            <strong style="color: var(--primary);">01 · Problem Setup &amp; Relaxation</strong>
+          </div>
+          <div class="sg-type-row">
+            <span class="sg-type-meta">Body · 11pt / 16px · LH 1.55</span>
+            <span>In weighted graph <span class="math-inline">G = (V, E)</span> with non-negative edges, <mark>edge relaxation</mark> updates estimates via <code>heapq.heappop(pq)</code>. Persian specimen: <span lang="fa" dir="rtl">الگوریتم دایکسترا با وزن‌های نامنفی</span>.</span>
+          </div>
+          <div class="sg-type-row">
+            <span class="sg-type-meta">Code · 8.5pt / 13.2px</span>
+            <code>d[v] = min(d[v], d[u] + w(u, v))  # O((V + E) log V)</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Spacing & A4 Cornell Grid Diagram -->
+      <section class="sg-section" aria-labelledby="sg-sec-3">
+        <h2 id="sg-sec-3" class="sg-section-title">3. Spacing Scale, Writing Pitch &amp; A4 Cornell Grid</h2>
+        <div class="sg-ruler-grid">
+          <div class="sg-ruler-item"><span>--space-1 (4px / 1.5mm)</span><div class="sg-ruler-bar sg-bar-1"></div></div>
+          <div class="sg-ruler-item"><span>--space-2 (8px / 2.5mm)</span><div class="sg-ruler-bar sg-bar-2"></div></div>
+          <div class="sg-ruler-item"><span>--space-3 (12px / 3.5mm)</span><div class="sg-ruler-bar sg-bar-3"></div></div>
+          <div class="sg-ruler-item"><span>--space-4 (16px / 4.5mm)</span><div class="sg-ruler-bar sg-bar-4"></div></div>
+          <div class="sg-ruler-item"><span>--space-6 (24px / 6.0mm)</span><div class="sg-ruler-bar sg-bar-6"></div></div>
+          <div class="sg-ruler-item"><span>--write-pitch (28px / 7.5mm)</span><div class="sg-ruler-bar sg-bar-pitch"></div></div>
+        </div>
+
+        <figure>
+          <div class="figure-frame">
+            <svg viewBox="0 0 520 190" role="img" aria-labelledby="grid-title-en grid-desc-en" dir="ltr">
+              <title id="grid-title-en">A4 Cornell Sheet Geometry (210 × 297 mm)</title>
+              <desc id="grid-desc-en">Scaled diagram of an LTR A4 Cornell sheet with 18mm left binding margin, 52mm writable cue column, dashed fold seam at 70.0mm from the binding edge, 126mm notes column, and 14mm outer margin.</desc>
+              <rect x="0" y="0" width="520" height="190" class="diag-canvas"/>
+              <!-- A4 sheet outline scaled 2x: 420px wide (210mm) starting at x=50 -->
+              <rect x="50" y="18" width="420" height="148" class="diag-group"/>
+              <!-- Binding margin 18mm = 36px (left edge in LTR) -->
+              <rect x="50" y="18" width="36" height="148" class="diag-node-secondary"/>
+              <circle cx="68" cy="64" r="5" fill="#FFFFFF" stroke="var(--diag-secondary-stroke)" stroke-width="1.2"/>
+              <circle cx="68" cy="124" r="5" fill="#FFFFFF" stroke="var(--diag-secondary-stroke)" stroke-width="1.2"/>
+              <text x="68" y="97" class="diag-sublabel" text-anchor="middle">18mm</text>
+              <!-- Cue column 52mm = 104px -->
+              <rect x="86" y="34" width="104" height="116" class="diag-node-primary"/>
+              <text x="138" y="88" class="diag-label-primary" text-anchor="middle">Cue (52mm)</text>
+              <text x="138" y="105" class="diag-sublabel" text-anchor="middle">29.2% writable</text>
+              <!-- Notes column 126mm = 252px -->
+              <rect x="190" y="34" width="252" height="116" class="diag-canvas" stroke="var(--diag-node-stroke)" stroke-width="1"/>
+              <text x="316" y="88" class="diag-title" text-anchor="middle">Notes Column (126mm / 70.8%)</text>
+              <text x="316" y="106" class="diag-sublabel" text-anchor="middle">120mm measure · 58–68 ch @ 11pt</text>
+              <!-- Outer margin 14mm = 28px -->
+              <rect x="442" y="18" width="28" height="148" class="diag-node"/>
+              <text x="456" y="96" class="diag-sublabel" text-anchor="middle">14mm</text>
+              <!-- Fold line at 70.0mm from left binding edge (x = 50 + 140 = 190) -->
+              <line x1="190" y1="12" x2="190" y2="174" class="diag-edge-dashed"/>
+              <text x="260" y="184" class="diag-mono" text-anchor="middle">✂ Fold seam = 70.0mm (1/3 A4 from binding edge)</text>
+            </svg>
+          </div>
+          <figcaption><strong>Figure 1.</strong> LTR A4 sheet geometry: 18mm binder punch margin (ISO 838) + 52mm writable Cue track = <strong>70.0mm</strong> exact 1/3 A4 fold seam, paired with a 126mm Notes track and 14mm outer margin.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 4: Rules, Marks & Diagram Kit -->
+      <section class="sg-section" aria-labelledby="sg-sec-4">
+        <h2 id="sg-sec-4" class="sg-section-title">4. Stationery Rules, Functional Marks &amp; Diagram Kit (<code>.diag-*</code>)</h2>
+        <div class="sg-rule-grid">
+          <div class="sg-rule-card"><strong>Cue Binding Spine (2.5pt solid)</strong><div class="sg-rule-sample sg-rule-spine"></div><span>Anchors the cue column to the binder edge.</span></div>
+          <div class="sg-rule-card"><strong>Physical Fold Seam (1pt dashed · ✂)</strong><div class="sg-rule-sample sg-rule-fold"></div><span>Marks the exact 70.0mm crease in colour &amp; B&amp;W.</span></div>
+          <div class="sg-rule-card"><strong>Booktabs Rule (1.5pt --rule-ink)</strong><div class="sg-rule-sample sg-rule-booktabs"></div><span>Header closure, table frames, summary capstone.</span></div>
+          <div class="sg-rule-card"><strong>Writing Rule (0.5pt --border)</strong><div class="sg-rule-sample sg-rule-hairline"></div><span>7.5mm print / 28px screen handwriting pitch.</span></div>
+        </div>
+
+        <figure>
+          <div class="figure-frame">
+            <svg viewBox="0 0 500 130" role="img" aria-labelledby="kit-title-en kit-desc-en" dir="ltr">
+              <title id="kit-title-en">margin Template Diagram Kit</title>
+              <desc id="kit-desc-en">Themed SVG diagram showcasing .diag-group, .diag-terminal, .diag-node-primary, .diag-decision, .diag-node-secondary, .diag-node-accent, and solid vs dashed edges.</desc>
+              <defs>
+                <marker id="kit-arr-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="diag-arrow"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="500" height="130" class="diag-canvas"/>
+              <rect x="12" y="14" width="476" height="102" class="diag-group"/>
+              <text x="24" y="30" class="diag-group-label">.diag-group · Active-Recall Loop</text>
+
+              <rect x="24" y="48" width="84" height="40" rx="20" class="diag-terminal"/>
+              <text x="66" y="72" class="diag-label-primary" text-anchor="middle">Capture</text>
+
+              <rect x="136" y="48" width="90" height="40" class="diag-node-primary"/>
+              <text x="181" y="72" class="diag-label-primary" text-anchor="middle">Write Cues</text>
+
+              <polygon points="292,40 338,68 292,96 246,68" class="diag-decision"/>
+              <text x="292" y="72" class="diag-label-secondary" text-anchor="middle">Recall?</text>
+
+              <rect x="372" y="32" width="102" height="32" class="diag-node-secondary"/>
+              <text x="423" y="52" class="diag-label-secondary" text-anchor="middle">Check Mastery</text>
+
+              <rect x="372" y="74" width="102" height="32" class="diag-node-accent"/>
+              <text x="423" y="94" class="diag-label-accent" text-anchor="middle">Review Pitfall</text>
+
+              <line x1="108" y1="68" x2="134" y2="68" class="diag-edge-primary" marker-end="url(#kit-arr-en)"/>
+              <line x1="226" y1="68" x2="244" y2="68" class="diag-edge-primary" marker-end="url(#kit-arr-en)"/>
+              <line x1="338" y1="62" x2="370" y2="48" class="diag-edge-primary" marker-end="url(#kit-arr-en)"/>
+              <line x1="338" y1="74" x2="370" y2="90" class="diag-edge-dashed" marker-end="url(#kit-arr-en)"/>
+            </svg>
+          </div>
+          <figcaption><strong>Figure 2.</strong> Live <code>.diag-*</code> SVG classes — switch palettes above to verify automatic re-tokenization and contrast.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 5: Complete Component Gallery -->
+      <section class="sg-section" aria-labelledby="sg-sec-5">
+        <h2 id="sg-sec-5" class="sg-section-title">5. Complete Component Gallery (Live Blank-Cue Toggle)</h2>
+
+        <div class="cornell-grid" id="sgCornellGrid">
+          <div class="cornell-fold-bar" aria-hidden="true">
+            <div class="fold-bar-cue">Recall Cues</div>
+            <div class="fold-bar-notes">
+              <span class="fold-bar-notes-title">Lecture Notes</span>
+              <span class="fold-bar-hint"><span class="fold-mark">✂</span>70.0mm physical fold seam</span>
+            </div>
+          </div>
+
+          <div class="cornell-row">
+            <aside class="cornell-cue" aria-label="Sample cue column">
+              <span class="cue-index">01</span>
+              <h2>Callout Silhouettes</h2>
+              <ul class="cue-questions">
+                <li>How do <code>NOTE</code>, <code>TIP</code>, <code>EXAMPLE</code>, and <code>WARNING</code> stay distinct in 1-bit B&amp;W photocopy?</li>
+                <li>What changes when you toggle Blank-Cue Class Mode above?</li>
+              </ul>
+            </aside>
+            <div class="cornell-notes">
+              <p>Body prose with a <mark>highlighted key term</mark> (dotted underline survives B&amp;W photocopy) and inline citation <span class="source-tag">[Source: Ch. 2]</span>.</p>
+
+              <div class="callout-note">
+                <div class="callout-title">Core Definition / Invariant (.callout-note)</div>
+                <p>2.5pt solid sidebar + 0.5pt top/bottom hairline brackets for formal rules.</p>
+              </div>
+
+              <div class="callout-tip">
+                <div class="callout-title">Memory Heuristic (.callout-tip)</div>
+                <p>1.5pt dashed sidebar for quick mental shortcuts and exam mnemonics.</p>
+              </div>
+
+              <div class="callout-example">
+                <div class="callout-title">Worked Example (.callout-example)</div>
+                <p>3pt double sidebar for concrete step-by-step traces (splittable across pages).</p>
+              </div>
+
+              <div class="callout-warning">
+                <div class="callout-title"><span class="callout-sigil" aria-hidden="true">▲</span>Common Pitfall (.callout-warning)</div>
+                <p><code>▲</code> sigil + 20mm top overbar + 2.5pt rust sidebar strictly for high-frequency traps.</p>
+              </div>
+
+              <div class="callout-formula">
+                <div class="callout-title">Formula Strip (.callout-formula)</div>
+                <div class="formula-expr" dir="ltr">T(n) = 2T(n/2) + Θ(n)  ⇒  T(n) = Θ(n log n)</div>
+              </div>
+
+              <pre dir="ltr" class="bidi-ltr"><code>def binary_search(arr, target):
+    lo, hi = 0, len(arr) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="cornell-summary">
+          <div class="cornell-summary-band">
+            <h3 class="cornell-summary-title">Session Synthesis &amp; Self-Check (.cornell-summary)</h3>
+            <p>Full-width breakout capstone band closing the 2-column grid, paired with a ruled <code>.answer-box-sm</code> write-in recall pad and print-ready <code>.task-list</code> checkboxes.</p>
+          </div>
+          <div class="cornell-recall-section">
+            <div class="answer-box answer-box-sm" aria-label="Sample compact write-in answer box"></div>
+            <ul class="task-list">
+              <li class="task-item"><input type="checkbox" checked aria-label="Completed check item"><span>Checked mastery item in print and screen.</span></li>
+              <li class="task-item"><input type="checkbox" aria-label="Open check item"><span>Open mastery item for pencil self-verification.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Cover Specimen & Print Checklist -->
+      <section class="sg-section" aria-labelledby="sg-sec-6">
+        <h2 id="sg-sec-6" class="sg-section-title">6. Course Binder Session Index Specimen &amp; Print Checklist</h2>
+        <div class="cover-page">
+          <div class="cover-band">CS 302 · Fall 2026</div>
+          <div class="cover-title">Algorithm Design</div>
+          <p class="cover-meta">Instructor: Dr. Sara Farhadi · Active-Recall Cornell Study Sheets</p>
+          <div class="table-wrap" tabindex="0">
+            <table class="session-index">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-num">Session</th>
+                  <th scope="col">Title &amp; Essential Question</th>
+                  <th scope="col" class="col-page">Page</th>
+                  <th scope="col" class="col-review">Spaced Review</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-num">06</td>
+                  <td>BFS &amp; Unweighted Shortest Paths<span class="session-eq-sub">Why does a FIFO queue guarantee layer-by-layer optimality?</span></td>
+                  <td class="col-page">19</td>
+                  <td class="col-review">☐ 24h · ☐ 7d</td>
+                </tr>
+                <tr>
+                  <td class="col-num">07</td>
+                  <td>Dijkstra's Algorithm in Weighted Graphs<span class="session-eq-sub">Why does a single negative edge break greedy settling?</span></td>
+                  <td class="col-page">23</td>
+                  <td class="col-review">☐ 24h · ☐ 7d</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var sel = document.getElementById('paletteSelect');
+      var btn = document.getElementById('blankCueToggle');
+      var grid = document.getElementById('sgCornellGrid');
+      var status = document.getElementById('dirStatus');
+      if (sel) {
+        sel.addEventListener('change', function () {
+          var val = sel.value;
+          if (val === 'linen') {
+            document.documentElement.removeAttribute('data-palette');
+          } else {
+            document.documentElement.setAttribute('data-palette', val);
+          }
+          if (status) status.textContent = 'Palette switched to ' + val + '.';
+        });
+      }
+      if (btn && grid) {
+        btn.addEventListener('click', function () {
+          var active = grid.classList.toggle('is-blank-cues');
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (status) status.textContent = active ? 'Blank-cue class mode preview enabled.' : 'Filled-cue preview enabled.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

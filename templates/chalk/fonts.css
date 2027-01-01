@@ -1,0 +1,17 @@
+/* Upstream: https://github.com/rastikerdar/sahel-font (SIL OFL 1.1) */
+@font-face {
+  font-family: "Sahel";
+  src: url("https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@81ea305068b028ce311807c574fef50f3d4e2c54/dist/Sahel.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Upstream: https://github.com/rastikerdar/sahel-font (SIL OFL 1.1) */
+@font-face {
+  font-family: "Sahel";
+  src: url("https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@81ea305068b028ce311807c574fef50f3d4e2c54/dist/Sahel-Black.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}

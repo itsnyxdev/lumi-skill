@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>spark Style Guide — Swiss Scientific Reference (Option 1)</title>
+  <link rel="stylesheet" href="template.css">
+  <style>
+    :root {
+      --running-title: 'spark Style Guide · Swiss Scientific Reference';
+      --running-scope: 'Lumi Design System · Option 1';
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="dirStatus" class="sr-only" aria-live="polite"></div>
+
+  <main id="main-content" class="sheet" tabindex="-1">
+    <nav class="sheet-toolbar" aria-label="Design system preview controls">
+      <div class="toolbar-group">
+        <label for="paletteSelect" class="toolbar-label">Palette:</label>
+        <select id="paletteSelect" class="toolbar-select">
+          <option value="">amber (Signature)</option>
+          <option value="sky">sky (Nordic Sky)</option>
+          <option value="matcha">matcha (Botanical Sage)</option>
+          <option value="latte">latte (Archival Umber)</option>
+          <option value="berry">berry (Editorial Mulberry)</option>
+          <option value="coral">coral (Terracotta Vermilion)</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button id="dirToggle" type="button" class="toolbar-btn" aria-pressed="false">Toggle Direction (LTR / RTL)</button>
+      </div>
+    </nav>
+
+    <header class="doc-header">
+      <div class="doc-meta-row">
+        <span class="doc-meta">Lumi Design System · Quick Revision &amp; Formula Sheet · FORMALITY 6 | DENSITY 7 | ORNAMENT 1</span>
+        <span class="sheet-code">Style Guide · spark</span>
+      </div>
+      <h1 class="doc-title">spark Template — Swiss Scientific Reference (Option 1)</h1>
+      <p class="doc-conventions">
+        <strong>System baseline:</strong> Pure white paper (<code>#FFFFFF</code>), <code>176mm</code> A4 Index-Rail Reference Grid (<code>16mm</code> rail + <code>4mm</code> gutter + <code>156mm</code> field), <code>11pt</code> print body (<code>1.72</code> RTL / <code>1.50</code> LTR leading), and <code>OFL-1.1</code> WOFF2 fonts served through jsDelivr.
+      </p>
+    </header>
+
+    <!-- 01 Identity & Colors -->
+    <section class="sec-body" aria-labelledby="sg-01">
+      <h2 id="sg-01" class="sec-head">
+        <span class="sec-num">01</span>
+        <span class="sec-title">Visual Identity &amp; Colour Tokens</span>
+      </h2>
+      <p>
+        The refined <strong>amber</strong> signature palette pairs Signal Vermilion (<code>#B83B0A</code>) with Cool Zinc ink (<code>#18181B</code>) on pure white paper while supporting live switching across all five shared Lumi palettes. Every text and diagram token is verified to meet or exceed WCAG 2.2 AA (≥ 4.5:1).
+      </p>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--primary);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--primary</span>
+            <span class="swatch-meta">#B83B0A · 5.73:1 (AA+)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--primary-ink);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--primary-ink</span>
+            <span class="swatch-meta">#9A2F06 · 7.55:1 (AAA)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--accent);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--accent</span>
+            <span class="swatch-meta">#991B1B · 8.31:1 (AAA)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--secondary);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--secondary</span>
+            <span class="swatch-meta">#3F3F46 · 10.44:1 (AAA)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--text);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--text</span>
+            <span class="swatch-meta">#18181B · 17.72:1 (AAA)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--text-muted);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--text-muted</span>
+            <span class="swatch-meta">#52525B · 7.73:1 (AAA)</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--surface-tonal);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--surface-tonal</span>
+            <span class="swatch-meta">#F4F4F5 · Ledger &amp; code strip</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--rule-ink);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--rule-ink</span>
+            <span class="swatch-meta">#27272A · 14.89:1 (AAA)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Typography & BiDi -->
+    <section class="sec-body" aria-labelledby="sg-02">
+      <h2 id="sg-02" class="sec-head">
+        <span class="sec-num">02</span>
+        <span class="sec-title">Typography Scale &amp; BiDi Specimen</span>
+      </h2>
+      <p>
+        Persian prose uses <strong>Normal Sans</strong> (Variable 100–900), Latin prose and math use <strong>IBM Plex Sans</strong> (with full Greek/scientific glyphs), and numerical checks use <strong>JetBrains Mono</strong> — all licensed under SIL OFL 1.1 and referenced by <code>fonts.css</code>. Inline BiDi isolation keeps equations and Persian phrases clean side by side: <span lang="fa" dir="rtl">مرور سریع و فرمول‌نامه</span> alongside <span class="math"><span class="math-var">F</span> = <span class="math-var">ma</span></span>.
+      </p>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Table 1 Typography scale">
+        <table>
+          <caption><strong>Table 1.</strong> Print A4 and screen typographic scale across RTL and LTR editions.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">Print Size</th>
+              <th scope="col">Leading (RTL / LTR)</th>
+              <th scope="col">Screen (Desktop / Phone)</th>
+              <th scope="col">Live Specimen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Sheet Title (<code>H1</code>)</th>
+              <td class="num">18pt</td>
+              <td class="num">1.30 / 1.20</td>
+              <td class="num">26px / 22px</td>
+              <td><strong>Classical Mechanics: Kinematics</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Index Rail (<code>.sec-num</code>)</th>
+              <td class="num">15pt</td>
+              <td class="num">1.00</td>
+              <td class="num">22px / 18px</td>
+              <td><strong style="color: var(--primary);">01 · 02 · 03 · 04</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Section Heading (<code>H2</code>)</th>
+              <td class="num">13pt</td>
+              <td class="num">1.35 / 1.25</td>
+              <td class="num">19px / 17px</td>
+              <td><strong>Newton's Laws and Common Forces</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Body Prose</th>
+              <td class="num">11pt</td>
+              <td class="num">1.72 / 1.50</td>
+              <td class="num">16px / 15px</td>
+              <td>Calm 68–75 CPL measure on pure white paper</td>
+            </tr>
+            <tr>
+              <th scope="row">Ledger Equations</th>
+              <td class="num">11.5pt</td>
+              <td class="num">1.45 (LTR)</td>
+              <td class="num">17px / 16px</td>
+              <td><span class="math"><span class="math-var">v</span><sup>2</sup> − <span class="math-var">v</span><sub>0</sub><sup>2</sup> = 2<span class="math-var">a</span>Δ<span class="math-var">x</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">Validity Strip, Tables &amp; Code</th>
+              <td class="num">9.5pt</td>
+              <td class="num">1.55 / 1.40</td>
+              <td class="num">14px / 13.5px</td>
+              <td><code>v_energy = math.sqrt(2 * g * h)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03 Spacing & Grid Blueprint -->
+    <section class="sec-body" aria-labelledby="sg-03">
+      <h2 id="sg-03" class="sec-head">
+        <span class="sec-num">03</span>
+        <span class="sec-title">Spacing Scale &amp; 176mm Index-Rail Grid</span>
+      </h2>
+      <p>
+        Fragile CSS <code>column-count</code> is replaced by an explicit <code>176mm</code> Index-Rail Reference Grid: a <code>16mm</code> leading rail for section and formula indices, a <code>4mm</code> gutter, and a <code>156mm</code> primary content field.
+      </p>
+
+      <div class="ruler-list" aria-label="Spacing token scale">
+        <div class="ruler-item">
+          <code>--space-1</code>
+          <div class="ruler-bar" style="width: 16px;"></div>
+          <span class="ruler-meta">4px / 1.5mm</span>
+        </div>
+        <div class="ruler-item">
+          <code>--space-2</code>
+          <div class="ruler-bar" style="width: 32px;"></div>
+          <span class="ruler-meta">8px / 2.2mm</span>
+        </div>
+        <div class="ruler-item">
+          <code>--space-4</code>
+          <div class="ruler-bar" style="width: 64px;"></div>
+          <span class="ruler-meta">16px / 4mm</span>
+        </div>
+        <div class="ruler-item">
+          <code>--space-6</code>
+          <div class="ruler-bar" style="width: 96px;"></div>
+          <span class="ruler-meta">24px / 6mm</span>
+        </div>
+        <div class="ruler-item">
+          <code>--space-8</code>
+          <div class="ruler-bar" style="width: 120px;"></div>
+          <span class="ruler-meta">30px / 7.5mm</span>
+        </div>
+      </div>
+
+      <figure>
+        <div class="figure-plate">
+          <svg viewBox="0 0 640 190" width="640" height="190" role="img" aria-labelledby="grid-title-en grid-desc-en">
+            <title id="grid-title-en">176mm Index-Rail Reference Grid Blueprint (A4 LTR)</title>
+            <desc id="grid-desc-en">Scaled A4 page diagram showing 20mm left binding margin, 14mm right outer margin, 16mm Index Rail, 4mm gutter, 156mm content field, and 3-track Formula Ledger geometry (16mm + 4mm + 80mm + 4mm + 72mm).</desc>
+            <rect x="0" y="0" width="640" height="190" class="diag-canvas"/>
+            <rect x="20" y="16" width="600" height="158" class="diag-node"/>
+            <!-- Left binding margin 20mm -->
+            <rect x="20" y="16" width="58" height="158" class="diag-node-secondary"/>
+            <text x="49" y="92" text-anchor="middle" class="diag-label">20mm</text>
+            <text x="49" y="109" text-anchor="middle" class="diag-sublabel">Spine</text>
+            <!-- Right outer margin 14mm -->
+            <rect x="580" y="16" width="40" height="158" class="diag-group"/>
+            <text x="600" y="98" text-anchor="middle" class="diag-sublabel">14mm</text>
+
+            <!-- Index Rail 16mm + Gutter 4mm + Content Field 156mm -->
+            <rect x="78" y="28" width="46" height="44" class="diag-node-primary"/>
+            <text x="101" y="55" text-anchor="middle" class="diag-label-primary">16mm</text>
+
+            <rect x="136" y="28" width="444" height="44" class="diag-node"/>
+            <text x="358" y="55" text-anchor="middle" class="diag-label">Primary Content Field (156mm · 68–75 CPL)</text>
+
+            <!-- 3-Track Formula Ledger -->
+            <rect x="78" y="88" width="46" height="68" class="diag-node-primary"/>
+            <text x="101" y="118" text-anchor="middle" class="diag-label-primary">(1.1)</text>
+            <text x="101" y="136" text-anchor="middle" class="diag-mono">16mm</text>
+
+            <rect x="136" y="88" width="227" height="68" class="diag-node"/>
+            <text x="249" y="118" text-anchor="middle" class="diag-label">Track 2: LTR Equation</text>
+            <text x="249" y="136" text-anchor="middle" class="diag-mono">80mm</text>
+
+            <rect x="375" y="88" width="205" height="68" class="diag-node-secondary"/>
+            <text x="477" y="118" text-anchor="middle" class="diag-label">Track 3: Condition / Note</text>
+            <text x="477" y="136" text-anchor="middle" class="diag-mono">72mm</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> Exact <code>176mm</code> A4 LTR grid geometry: <code>16mm + 4mm + 80mm + 4mm + 72mm = 176mm</code>. In RTL (<code>@page rtl-page</code>), spine and rail mirror cleanly to <code>inline-start</code> (right).</figcaption>
+      </figure>
+    </section>
+
+    <!-- 04 Rules, Grayscale & Diagram Kit -->
+    <section class="sec-body" aria-labelledby="sg-04">
+      <h2 id="sg-04" class="sec-head">
+        <span class="sec-num">04</span>
+        <span class="sec-title">Rule Grammar, Photocopy Proof &amp; Diagram Kit</span>
+      </h2>
+      <p>
+        Meaning is never carried by colour alone. Each block uses a unique rule geometry (solid, dashed, double, or top overbar with <code>▲</code>) plus dotted underlines on <code>&lt;mark&gt;</code> so 1-bit monochrome photocopies retain 100% of the visual hierarchy.
+      </p>
+
+      <div class="specimen-pair">
+        <div class="specimen-box">
+          <div class="callout callout-warning" style="margin: 0;">
+            <div class="callout-title"><span class="trap-sigil" aria-hidden="true">▲</span><span>Colour Print · Exam Trap</span></div>
+            <p><code>2.5pt</code> spine + <code>20mm</code> top overbar + <mark>key term</mark>.</p>
+          </div>
+        </div>
+        <div class="specimen-box specimen-grayscale">
+          <div class="callout callout-warning" style="margin: 0;">
+            <div class="callout-title"><span class="trap-sigil" aria-hidden="true">▲</span><span>Simulated B&amp;W Photocopy</span></div>
+            <p><code>2.5pt</code> spine + <code>20mm</code> top overbar + <mark>key term</mark>.</p>
+          </div>
+        </div>
+      </div>
+
+      <figure>
+        <div class="figure-plate">
+          <svg viewBox="0 0 640 130" width="640" height="130" role="img" aria-labelledby="kit-title-en kit-desc-en">
+            <title id="kit-title-en">spark .diag-* Schematic Diagram Kit</title>
+            <desc id="kit-desc-en">Live specimen of .diag-node-primary, .diag-decision, .diag-node-secondary, .diag-node-accent, and solid/dashed vector edges.</desc>
+            <defs>
+              <marker id="kit-arr-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="diag-arrow"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="640" height="130" class="diag-canvas"/>
+            <rect x="24" y="38" width="136" height="52" class="diag-node-primary"/>
+            <text x="92" y="61" text-anchor="middle" class="diag-label-primary">Given Data</text>
+            <text x="92" y="78" text-anchor="middle" class="diag-sublabel">.diag-node-primary</text>
+
+            <line x1="160" y1="64" x2="208" y2="64" class="diag-edge-primary" marker-end="url(#kit-arr-en)"/>
+
+            <polygon points="274,24 336,64 274,104 212,64" class="diag-decision"/>
+            <text x="274" y="68" text-anchor="middle" class="diag-label-primary">Constant a?</text>
+
+            <line x1="336" y1="64" x2="386" y2="38" class="diag-edge" marker-end="url(#kit-arr-en)"/>
+            <line x1="336" y1="64" x2="386" y2="92" class="diag-edge-dashed" marker-end="url(#kit-arr-en)"/>
+
+            <rect x="392" y="14" width="224" height="44" class="diag-node-secondary"/>
+            <text x="504" y="34" text-anchor="middle" class="diag-label">Yes → Kinematics (1.1–1.4)</text>
+            <text x="504" y="50" text-anchor="middle" class="diag-sublabel">.diag-node-secondary</text>
+
+            <rect x="392" y="72" width="224" height="44" class="diag-node-accent"/>
+            <text x="504" y="92" text-anchor="middle" class="diag-label-accent">No → Energy Balance (3.5)</text>
+            <text x="504" y="108" text-anchor="middle" class="diag-sublabel">.diag-node-accent</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> Live <code>.diag-*</code> diagram kit adapting automatically to all six Lumi palettes.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 05 Component Gallery -->
+    <section class="sec-body" aria-labelledby="sg-05">
+      <h2 id="sg-05" class="sec-head">
+        <span class="sec-num">05</span>
+        <span class="sec-title">Component Gallery &amp; Signature Element</span>
+      </h2>
+
+      <div class="callout callout-formula">
+        <div class="formula-header">
+          <span>Signature Element · Indexed Formula–Condition Ledger (Standard &amp; Wide Row)</span>
+          <span class="bidi-ltr">.callout-formula</span>
+        </div>
+        <div class="formula-rows">
+          <div class="formula-row">
+            <div class="formula-code">(1.3)</div>
+            <div class="formula-eq"><span class="math-var">v</span><sup>2</sup> − <span class="math-var">v</span><sub>0</sub><sup>2</sup> = 2<span class="math-var">a</span>Δ<span class="math-var">x</span></div>
+            <div class="formula-note">Standard 3-track row for compact equations</div>
+          </div>
+          <div class="formula-row formula-row--wide">
+            <div class="formula-code">(3.7)</div>
+            <div class="formula-eq"><span class="math-var">v</span> = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">2<span class="math-var">gL</span>(sin θ − μ<sub>k</sub> cos θ)</span></span></div>
+            <div class="formula-note"><code>.formula-row--wide</code>: long equation spans the full 156mm field with the condition note cleanly stacked underneath.</div>
+          </div>
+        </div>
+        <div class="formula-footer">
+          <p><strong>Valid when:</strong> Constant-acceleration motion or rough-incline mechanical energy balance.</p>
+          <p><strong>SI units:</strong> <span class="math"><span class="math-var">v</span> (m/s)</span>, <span class="math"><span class="math-var">L</span> (m)</span>, <span class="math"><span class="math-var">g</span> (m/s<sup>2</sup>)</span>.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-note">
+        <div class="callout-title">Operational Definition (<code>.callout-note</code>)</div>
+        <p>Solid <code>2pt</code> inline-start rule on pure white paper, aligned to the <code>156mm</code> content field <span class="source-tag">[Source: Lumi Spec]</span>.</p>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">Decision Shortcut (<code>.callout-tip</code>)</div>
+        <ul>
+          <li>Dashed <code>1.5pt</code> inline-start rule for exam-speed method selection → never competes with core laws.</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-example">
+        <div class="callout-title">Worked Micro-Check (<code>.callout-example</code>)</div>
+        <div class="check-step">
+          <p><strong>Step 1.</strong> Full-width <code>3pt double</code> inline-start rule for 3-step numerical substitutions (never uses a proof tombstone).</p>
+        </div>
+      </div>
+
+      <div class="callout callout-summary">
+        <div class="callout-title">60-Second Pre-Exam Recap (<code>.callout-summary</code>)</div>
+        <ul>
+          <li>Full-width tonal capstone band bounded by heavy <code>1.5pt</code> top and bottom rules before Rapid Self-Check drills.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 Print & A11y Checklist -->
+    <section class="sec-body" aria-labelledby="sg-06">
+      <h2 id="sg-06" class="sec-head">
+        <span class="sec-num">06</span>
+        <span class="sec-title">Print, Pagination &amp; WCAG 2.2 AA Checklist</span>
+      </h2>
+      <ul>
+        <li><strong>Dual-direction A4 geometry:</strong> <code>18mm 14mm 18mm 20mm</code> in LTR and <code>18mm 20mm 18mm 14mm</code> in <code>@page rtl-page</code>; running heads suppressed on <code>@page :first</code>.</li>
+        <li><strong>Pagination discipline:</strong> <code>orphans: 3; widows: 3</code>, repeating <code>thead</code>, and <code>break-inside: avoid</code> on table rows, figures, and short callouts (never on outer <code>table</code>).</li>
+        <li><strong>WCAG 2.2 AA:</strong> <code>.skip-link</code>, <code>aria-live="polite"</code> status region, <code>scope="col|row"</code> on all table headers, <code>prefers-reduced-motion</code>, <code>prefers-contrast: more</code>, and <code>forced-colors: active</code> with zero <code>!important</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var select = document.getElementById('paletteSelect');
+      var dirBtn = document.getElementById('dirToggle');
+      var status = document.getElementById('dirStatus');
+      if (select) {
+        select.addEventListener('change', function () {
+          if (select.value) {
+            document.documentElement.setAttribute('data-palette', select.value);
+          } else {
+            document.documentElement.removeAttribute('data-palette');
+          }
+          if (status) {
+            status.textContent = 'Active palette: ' + (select.value || 'amber');
+          }
+        });
+      }
+      if (dirBtn) {
+        dirBtn.addEventListener('click', function () {
+          var isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+          var next = isRtl ? 'ltr' : 'rtl';
+          document.documentElement.setAttribute('dir', next);
+          dirBtn.setAttribute('aria-pressed', String(!isRtl));
+          if (status) {
+            status.textContent = next === 'rtl' ? 'Page direction set to RTL' : 'Page direction set to LTR';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

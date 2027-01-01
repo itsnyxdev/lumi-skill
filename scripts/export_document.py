@@ -106,7 +106,12 @@ def load_template_css(template: str) -> str:
     tpl = resolve_template(template)
     css_path = TEMPLATES_DIR / tpl / "template.css"
     if css_path.is_file():
-        return css_path.read_text(encoding="utf-8")
+        css = css_path.read_text(encoding="utf-8")
+        font_import = '@import url("fonts.css");'
+        if font_import in css:
+            faces = css_path.with_name("fonts.css").read_text(encoding="utf-8")
+            css = css.replace(font_import, faces)
+        return css
     return (
         "body { max-width: 78ch; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.75; }\n"
         ".bidi-ltr { unicode-bidi: isolate; direction: ltr; }\n"
@@ -454,7 +459,39 @@ def export_document(
         import weasyprint  # type: ignore
 
         html_str = render_html(md_text, title=title, rtl=rtl, lang=lang, template=template, palette=palette)
-        weasyprint.HTML(string=html_str).write_pdf(str(output))
+        warned = False
+
+        def warn_if_font_unavailable(url: str) -> None:
+            nonlocal warned
+            if url.startswith("https://cdn.jsdelivr.net/") and not warned:
+                print("Warning: CDN font unavailable. PDF may use fallback fonts.", file=sys.stderr)
+                warned = True
+
+        try:
+            from weasyprint.urls import URLFetcher
+        except ImportError:
+            from weasyprint import default_url_fetcher
+
+            def fetch_resource(url: str):
+                try:
+                    return default_url_fetcher(url, timeout=10)
+                except Exception:
+                    warn_if_font_unavailable(url)
+                    raise
+
+            url_fetcher = fetch_resource
+        else:
+            class FontFetcher(URLFetcher):
+                def fetch(self, url, headers=None):
+                    try:
+                        return super().fetch(url, headers)
+                    except Exception:
+                        warn_if_font_unavailable(url)
+                        raise
+
+            url_fetcher = FontFetcher(timeout=10)
+
+        weasyprint.HTML(string=html_str, url_fetcher=url_fetcher).write_pdf(str(output))
         return output
 
     if target_fmt == "docx":

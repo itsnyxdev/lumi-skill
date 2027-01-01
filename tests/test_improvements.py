@@ -28,7 +28,7 @@ class TestImprovements(unittest.TestCase):
         end = text.find("\n---\n", 4)
         parsed = validate_skill._parse_yaml_subset(text[4:end])
         self.assertEqual(parsed["name"], "lumi")
-        self.assertEqual(parsed["metadata"]["version"], "1.3.0")
+        self.assertEqual(parsed["metadata"]["version"], "1.3.0-beta.2")
         self.assertIn("/lumi-help", parsed["description"])
 
     def test_markdown_skips_blank_intro_and_keeps_source_lines(self) -> None:

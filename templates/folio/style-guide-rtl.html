@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>راهنمای سبک قالب Folio — انتشارات دانشگاهی معاصر</title>
+  <link rel="stylesheet" href="template.css" />
+  <style>
+    @page rtl-page {
+      @top-right { content: "راهنمای سبک Folio · انتشارات دانشگاهی معاصر"; }
+      @top-left  { content: "سامانهٔ طراحی لومی"; }
+    }
+    @page rtl-page:first {
+      @top-right { content: none; }
+      @top-left  { content: none; }
+    }
+  </style>
+</head>
+<body class="style-guide-doc">
+  <a class="skip-link" href="#main-content">پرش به متن اصلی</a>
+  <div id="dirStatus" class="sr-only" aria-live="polite">جهت متن: راست‌به‌چپ (فارسی) · پالت فعال: oxford</div>
+
+  <nav class="doc-toolbar" aria-label="کنترل‌های پیش‌نمایش راهنمای سبک">
+    <div class="doc-toolbar-group">
+      <label for="paletteSelect">پالت رنگ:</label>
+      <select id="paletteSelect" aria-label="انتخاب پالت رنگ">
+        <option value="">oxford (امضای قالب)</option>
+        <option value="sky">sky (آبی آسمانی)</option>
+        <option value="matcha">matcha (سبز ماچا)</option>
+        <option value="latte">latte (قهوه‌ای آرشیوی)</option>
+        <option value="berry">berry (تمشکی تحریریه)</option>
+        <option value="coral">coral (مرجانی)</option>
+      </select>
+    </div>
+    <div class="doc-toolbar-group">
+      <span>گزینهٔ ۱ · انتشارات دانشگاهی معاصر · کاغذ سفید خالص</span>
+    </div>
+  </nav>
+
+  <div class="page-shell">
+    <main id="main-content" class="folio-article" tabindex="-1">
+      <header class="doc-header">
+        <div class="doc-header-main">
+          <h1 class="doc-title">راهنمای سبک قالب Folio</h1>
+          <p class="doc-subtitle">انتشارات دانشگاهی معاصر · جزوهٔ رسمی و فصل تک‌نگاری روی کاغذ سفید خالص</p>
+          <p class="doc-meta">سامانهٔ طراحی لومی · رسمیت ۹ / چگالی ۶ / تزیین ۲ · دوزبانهٔ فارسی (RTL) و انگلیسی (LTR)</p>
+        </div>
+        <div class="chapter-num" aria-label="نسخه ۲">
+          <span class="chapter-num-label">نسخه</span>
+          <span class="chapter-num-value">۰۲</span>
+        </div>
+      </header>
+
+      <p class="doc-lead">
+        قالب <strong>Folio</strong> تنها کهن‌الگوی کتاب‌گونه و تمام‌سریف/نسخ در مجموعهٔ قالب‌های لومی است. این قالب برای مطالعهٔ عمیق، خطی و طولانی روی ورق A4 چاپی یا PDF تبلت طراحی شده است: کاغذ سفید خالص (<code class="bidi-ltr">#FFFFFF</code>)، جوهر زرشکی آکسفورد (<code class="bidi-ltr">#7C2D36</code>)، بلوک‌های علمی بدون پس‌زمینهٔ رنگی، و حاشیه‌نویسی انطباقی بدون ستون خالی هدررفته.
+      </p>
+
+      <h2><span class="sec-num">۱</span>هویت بصری و توکن‌های رنگ (WCAG 2.2)</h2>
+      <p>
+        پالت پیش‌فرض <code>oxford</code> همراه با پنج پالت مشترک لومی (<code>sky</code>، <code>matcha</code>، <code>latte</code>، <code>berry</code>، <code>coral</code>) به‌صورت زنده در <code>template.css</code> تعریف شده‌اند و همگی کاغذ سفید خالص و خوانایی فتوکپی سیاه‌وسفید را حفظ می‌کنند.
+      </p>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--bg);"></div>
+          <div class="swatch-name">--bg / --surface</div>
+          <div class="swatch-meta"><bdi dir="ltr">#FFFFFF</bdi> · کاغذ خالص</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--surface-tonal);"></div>
+          <div class="swatch-name">--surface-tonal</div>
+          <div class="swatch-meta"><bdi dir="ltr">#F6F5F3</bdi> · کد و جمع‌بندی</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--primary);"></div>
+          <div class="swatch-name">--primary</div>
+          <div class="swatch-meta"><bdi dir="ltr">#7C2D36</bdi> · ۹٫۱۹:۱ (<bdi dir="ltr">AAA</bdi>)</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--secondary);"></div>
+          <div class="swatch-name">--secondary / --secondary-ink</div>
+          <div class="swatch-meta"><bdi dir="ltr">#8A6232 / #6E4C23</bdi> · ۷٫۷۲:۱ (<bdi dir="ltr">AAA</bdi>)</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--accent);"></div>
+          <div class="swatch-name">--accent</div>
+          <div class="swatch-meta"><bdi dir="ltr">#8C3218</bdi> · ۸٫۱۳:۱ (<bdi dir="ltr">AAA</bdi>)</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--text);"></div>
+          <div class="swatch-name">--text / --text-muted</div>
+          <div class="swatch-meta"><bdi dir="ltr">#1C1917</bdi> (۱۷٫۴۹:۱) / <bdi dir="ltr">#57504A</bdi> (۷٫۹۲:۱)</div>
+        </div>
+      </div>
+
+      <h2><span class="sec-num">۲</span>مقیاس تایپوگرافی و نمونهٔ دوزبانه</h2>
+      <p>
+        تمام قلم‌ها با مجوز آزاد SIL OFL 1.1 با نشانی نسخه‌دار از CDN بارگیری می‌شوند: <strong>Markazi Text</strong> برای عناوین، متن و جداول فارسی، <strong>Source Serif 4</strong> برای متن و عناوین انگلیسی، و <strong>IBM Plex Mono</strong> برای کد. در متن فارسی همیشه <code>letter-spacing: 0</code> و جداسازی <code class="bidi-ltr">dir="ltr"</code> برای فرمول‌ها و کد رعایت می‌شود؛ برای مثال <span class="math-inline">S<sub>N</sub>f(x) → ½[f(x⁺) + f(x⁻)]</span> و نیم‌فاصلهٔ درست در واژه‌هایی مانند «می‌شود»، «تکه‌به‌تکه» و «سری‌های».
+      </p>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="جدول مقیاس تایپوگرافی">
+        <table>
+          <caption><strong>جدول ۱.</strong> مقیاس تایپوگرافی چاپ A4 و نمایشگر در قالب Folio.</caption>
+          <thead>
+            <tr>
+              <th scope="col">نقش</th>
+              <th scope="col">چاپ A4</th>
+              <th scope="col">نمایشگر</th>
+              <th scope="col">فاصلهٔ خطوط (<bdi dir="ltr" style="white-space:nowrap">RTL / LTR</bdi>)</th>
+              <th scope="col">قلم فعال</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>شمارهٔ فصل (<code>.chapter-num</code>)</td>
+              <td class="num-col">38pt</td>
+              <td class="num-col">3.25rem</td>
+              <td>1.0 / 1.0</td>
+              <td>Markazi Text / Source Serif 4</td>
+            </tr>
+            <tr>
+              <td>عنوان فصل (<code>h1</code>)</td>
+              <td class="num-col">22pt</td>
+              <td class="num-col">2rem</td>
+              <td>1.32 / 1.22</td>
+              <td>Markazi Text / Source Serif 4</td>
+            </tr>
+            <tr>
+              <td>بخش اصلی (<code>h2</code>)</td>
+              <td class="num-col">15pt</td>
+              <td class="num-col">1.35rem</td>
+              <td>1.45 / 1.30</td>
+              <td>Markazi Text / Source Serif 4</td>
+            </tr>
+            <tr>
+              <td>متن اصلی (<code>p</code>)</td>
+              <td class="num-col">11.5pt</td>
+              <td class="num-col">16.5px / 17px</td>
+              <td>1.85 / 1.55</td>
+              <td>Markazi Text / Source Serif 4</td>
+            </tr>
+            <tr>
+              <td>حاشیه و جدول (<code dir="ltr">.margin-note, table</code>)</td>
+              <td class="num-col"><bdi dir="ltr">9.5pt</bdi></td>
+              <td class="num-col"><bdi dir="ltr">0.85–0.875rem</bdi></td>
+              <td><bdi dir="ltr">1.65 / 1.45</bdi></td>
+              <td><bdi dir="ltr">Markazi Text / Source Serif 4</bdi></td>
+            </tr>
+            <tr>
+              <td>کد (<code>pre code</code>)</td>
+              <td class="num-col">8.75pt</td>
+              <td class="num-col">0.85rem</td>
+              <td>1.48</td>
+              <td>IBM Plex Mono</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><span class="sec-num">۳</span>مقیاس فاصله‌گذاری و شبکهٔ کتاب A4</h2>
+      <p>
+        صفحهٔ چاپی A4 از شبکهٔ تک‌ستونهٔ نامتقارن کتاب بهره می‌برد: حاشیهٔ عطف ۳۴ میلی‌متر (سمت راست در فارسی، سمت چپ در انگلیسی)، حاشیهٔ بیرونی ۲۸ میلی‌متر، بالا ۲۴ میلی‌متر و پایین ۲۶ میلی‌متر؛ در نتیجه عرض بلوک متن دقیقاً ۱۴۸ میلی‌متر (۶۶ تا ۷۳ نویسه در هر سطر) است.
+      </p>
+
+      <div class="space-ruler" aria-label="خط‌کش توکن‌های فاصله‌گذاری">
+        <div class="space-row"><code>--space-1</code><div class="space-bar" style="width: 12px;"></div><span>4px / 1.5mm</span></div>
+        <div class="space-row"><code>--space-2</code><div class="space-bar" style="width: 24px;"></div><span>8px / 2.5mm</span></div>
+        <div class="space-row"><code>--space-3</code><div class="space-bar" style="width: 36px;"></div><span>12px / 3.5mm</span></div>
+        <div class="space-row"><code>--space-4</code><div class="space-bar" style="width: 48px;"></div><span>16px / 4.5mm</span></div>
+        <div class="space-row"><code>--space-5</code><div class="space-bar" style="width: 60px;"></div><span>20px / 5mm</span></div>
+        <div class="space-row"><code>--space-6</code><div class="space-bar" style="width: 72px;"></div><span>24px / 6.5mm</span></div>
+        <div class="space-row"><code>--space-8</code><div class="space-bar" style="width: 96px;"></div><span>32px / 8–9mm</span></div>
+        <div class="space-row"><code>--space-10</code><div class="space-bar" style="width: 120px;"></div><span>40px / 10mm</span></div>
+      </div>
+
+      <figure>
+        <svg class="diag-canvas" dir="ltr" viewBox="0 0 640 240" role="img" aria-labelledby="grid-title grid-desc">
+          <title id="grid-title">نمودار شبکه صفحه A4 و کیت نمودارهای Folio</title>
+          <desc id="grid-desc">نمای شماتیک حاشیه‌های نامتقارن A4 (۳۴ میلی‌متر عطف راست و ۲۸ میلی‌متر بیرونی چپ در RTL) همراه با نمونه گره‌های سامانه diag.</desc>
+          <rect class="diag-group" x="1" y="1" width="638" height="238" />
+          <!-- Left side: A4 page schematic (RTL binding on right) -->
+          <rect class="diag-node" x="16" y="20" width="174" height="200" />
+          <rect class="diag-node-primary" x="50" y="38" width="98" height="162" />
+          <text class="diag-title" x="99" y="114" text-anchor="middle" direction="rtl" unicode-bidi="isolate">بلوک متن</text>
+          <text class="diag-mono" x="99" y="132" text-anchor="middle" direction="ltr">148 × 247 mm</text>
+          <text class="diag-sublabel" x="169" y="122" text-anchor="middle" font-size="8.5" direction="ltr">34mm</text>
+          <text class="diag-sublabel" x="33" y="122" text-anchor="middle" font-size="8.5" direction="ltr">28mm</text>
+          <text class="diag-sublabel" x="99" y="32" text-anchor="middle" direction="rtl" unicode-bidi="isolate">سرصفحه ۲۴mm</text>
+          <text class="diag-sublabel" x="99" y="214" text-anchor="middle" direction="rtl" unicode-bidi="isolate">شماره صفحه ۲۶mm</text>
+          <!-- Right side: Diagram Kit showcase -->
+          <rect class="diag-group" x="210" y="20" width="406" height="200" />
+          <text class="diag-group-label" x="598" y="40" text-anchor="start" direction="rtl" unicode-bidi="isolate">کیت نمودار و فلوچارت</text>
+          <text class="diag-mono" x="478" y="40" text-anchor="end" direction="ltr">(.diag-*)</text>
+          <rect class="diag-node-primary" x="470" y="58" width="124" height="44" />
+          <text class="diag-label" x="532" y="84" text-anchor="middle">تعریف / قضیه</text>
+          <rect class="diag-node-secondary" x="330" y="58" width="112" height="44" />
+          <text class="diag-label" x="386" y="84" text-anchor="middle">اثبات / تذکر</text>
+          <rect class="diag-node-accent" x="226" y="58" width="84" height="44" />
+          <text class="diag-label" x="268" y="84" text-anchor="middle">هشدار</text>
+          <line class="diag-edge-primary" x1="470" y1="80" x2="444" y2="80" />
+          <polygon class="diag-arrow" points="442,80 449,76 449,84" />
+          <line class="diag-edge" x1="330" y1="80" x2="312" y2="80" />
+          <polygon class="diag-arrow" points="310,80 317,76 317,84" />
+          <!-- Second row: terminal + decision + io -->
+          <rect class="diag-terminal" x="470" y="136" width="124" height="36" />
+          <text class="diag-sublabel" x="532" y="158" text-anchor="middle">آغاز / پایان</text>
+          <polygon class="diag-decision" points="386,126 436,154 386,182 336,154" />
+          <text class="diag-sublabel" x="386" y="158" text-anchor="middle">شرط؟</text>
+          <polygon class="diag-io" points="236,136 314,136 302,172 224,172" />
+          <text class="diag-sublabel" x="269" y="158" text-anchor="middle">ورودی / خروجی</text>
+          <line class="diag-edge-dashed" x1="470" y1="154" x2="438" y2="154" />
+          <line class="diag-edge" x1="336" y1="154" x2="312" y2="154" />
+        </svg>
+        <figcaption><strong>شکل ۱.</strong> هندسهٔ شبکهٔ چاپی A4 (چپ) و نمادهای رسمی کیت نمودار Folio (راست) با تغییر رنگ خودکار روی هر ۶ پالت.</figcaption>
+      </figure>
+
+      <h2><span class="sec-num">۴</span>نگارخانهٔ کامل مؤلفه‌ها (ضد فتوکپی سیاه‌وسفید)</h2>
+      <p>
+        هر مؤلفه از نظر وزن خط، الگوی خط‌چین/دولایه، تورفتگی و نشانهٔ تایپوگرافی یکتاست تا در چاپ سیاه‌وسفید نیز بدون نیاز به رنگ به‌سادگی تفکیک شود.<sup class="note-ref" aria-label="یادداشت ۱">۱</sup>
+      </p>
+
+      <aside class="margin-note" aria-label="نمونه حاشیه‌نویسی">
+        <span class="note-num">[۱]</span> <strong>حاشیهٔ انطباقی.</strong> روی نمایشگرهای عریض (<bdi dir="ltr">≥ 1120px</bdi>) این یادداشت در ستون ۲۰۰ پیکسلی بیرونی شناور می‌شود و در چاپ A4 و گوشی به‌صورت یادداشت تورفته در جریان متن قرار می‌گیرد.
+      </aside>
+
+      <div class="callout callout-note">
+        <p class="callout-title">قضیه / تعریف · خط کناری ۲٫۵pt توپر + خطوط مویی بالا و پایین</p>
+        <p>برای بیان تعاریف، گزاره‌ها و قضایای شماره‌دار و قابل ارجاع استفاده می‌شود و هرگز پس‌زمینهٔ رنگی ندارد. از <mark>هایلایت نقطه‌چین</mark> برای اصطلاح کلیدی بهره ببرید <span class="source-tag">[منبع: راهنمای Folio]</span>.</p>
+      </div>
+
+      <div class="proof">
+        <p><span class="proof-lead">اثبات.</span> خط کناری ۱pt خط‌چین و نماد پایان اثبات، تمایز روشنی میان استدلال قیاسی و مثال عددی ایجاد می‌کند.<span class="qed" aria-label="پایان اثبات">∎</span></p>
+      </div>
+
+      <div class="callout callout-formula">
+        <p class="callout-title">رابطهٔ ۱.۱ · بلوک معادلهٔ شماره‌دار</p>
+        <div class="formula-row">
+          <div class="formula-expr" dir="ltr">∫<sub>−π</sub><sup>π</sup> cos(mx) cos(nx) dx = π δ<sub>mn</sub> &nbsp;&nbsp;(m, n ≥ 1)</div>
+          <div class="formula-num">(۱.۱)</div>
+        </div>
+      </div>
+
+      <div class="callout callout-example">
+        <p class="callout-title">مثال ۱.۱ · خط کناری دولایه (double) بدون ∎</p>
+        <p><strong>گام ۱.</strong> مثال‌های حل‌شده با برچسب‌های گام‌به‌گام توپر تنظیم می‌شوند و هرگز به <code>∎</code> ختم نمی‌شوند.</p>
+      </div>
+
+      <div class="callout callout-tip">
+        <p class="callout-title">تذکر ۱.۱ · خط کناری ۱pt توپر برنجی</p>
+        <p>مشاهدات تکمیلی، تقارن‌ها و نکته‌های کوتاه بدون قطع جریان اصلی قضیه و اثبات.</p>
+      </div>
+
+      <div class="callout callout-warning">
+        <p class="callout-title"><span class="caution-sigil" aria-hidden="true">▲</span>هشدار علمی · خط کناری ۲٫۵pt + خط بالایی ۲۴mm + نشانهٔ ▲</p>
+        <p>تله‌های تحلیلی و خطاهای مفهومی رایج که حتی در چاپ سیاه‌وسفید با نشانهٔ مثلث و خط بالایی فوراً دیده می‌شوند.</p>
+      </div>
+
+      <blockquote>
+        <p>«نقل‌قول تاریخی یا منبع دست‌اول با تورفتگی عمیق‌تر و خط کناری ۱٫۵pt.»</p>
+        <cite>— نام نویسنده، <em>عنوان اثر</em> (سال انتشار)</cite>
+      </blockquote>
+
+      <pre dir="ltr"><code># Isolated LTR computational check (IBM Plex Mono, 8.75pt print)
+def verify_orthogonality(n: int) -&gt; float:
+    return 0.0 if n != 0 else 1.0</code></pre>
+
+      <div class="callout callout-summary">
+        <p class="callout-title">جمع‌بندی و فهرست بررسی چاپ و دسترس‌پذیری</p>
+        <ul>
+          <li>سرصفحه‌های بومی در <code>@page rtl-page</code> و حذف خودکار در صفحهٔ اول (<code>:first</code>) با شمارهٔ صفحهٔ فارسی.</li>
+          <li>محافظت در برابر شکستن تیترها (<code>break-after: avoid</code>)، تکرار خودکار <code>thead</code> در جداول چندصفحه‌ای، و <code>orphans: 3; widows: 3</code>.</li>
+          <li>پشتیبانی کامل WCAG 2.2 AA شامل <code>.skip-link</code>، <code>prefers-reduced-motion</code>، <code>prefers-contrast: more</code> و <code>forced-colors: active</code> بدون هیچ <code>!important</code>.</li>
+        </ul>
+      </div>
+
+      <section class="exercises" aria-labelledby="sg-ex">
+        <h3 id="sg-ex">نمونهٔ تمرین‌های پایان فصل</h3>
+        <ol>
+          <li data-num="۱.۱."><strong>شماره‌گذاری آویزان.</strong> تمرین‌ها بدون کادرهای کارنامه یا چک‌باکس، با شمارهٔ توپر آویزان در ستون ۷ میلی‌متری چیده می‌شوند.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sel = document.getElementById('paletteSelect');
+      const status = document.getElementById('dirStatus');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        if (sel.value) {
+          document.documentElement.setAttribute('data-palette', sel.value);
+        } else {
+          document.documentElement.removeAttribute('data-palette');
+        }
+        if (status) {
+          status.textContent = 'جهت متن: راست‌به‌چپ (فارسی) · پالت فعال: ' + (sel.value || 'oxford');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

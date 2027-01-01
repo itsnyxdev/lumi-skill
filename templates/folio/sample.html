@@ -1,290 +1,276 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-template="folio" data-palette="oxford">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fourier series and Dirichlet convergence — Folio textbook</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./template.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 02 — Fourier Series and Dirichlet Convergence</title>
+  <link rel="stylesheet" href="template.css" />
+  <style>
+    @page {
+      @top-left  { content: "Real and Harmonic Analysis"; }
+      @top-right { content: "Chapter 02 · Fourier Series and Dirichlet Convergence"; }
+    }
+    @page :first {
+      @top-left  { content: none; }
+      @top-right { content: none; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <main id="main-content" class="doc-shell" tabindex="-1">
-    <header class="doc-header">
-      <div class="doc-header-main">
-        <h1 class="doc-title">Fourier series converge to jump midpoints, yet Gibbs overshoot never vanishes</h1>
-        <p class="doc-subtitle">Periodic representation, coefficient decay, and partial-sum behavior near discontinuities</p>
-        <div class="doc-meta">
-          <span class="doc-badge">Real and harmonic analysis</span>
-          <span>Sections 2.1 to 2.4</span>
-          <span class="doc-meta-sep" aria-hidden="true">·</span>
-          <span>Upper-division undergraduate</span>
-          <button type="button" class="doc-toggle no-print" id="dir-toggle" aria-pressed="false" aria-label="Toggle text direction between LTR and RTL">
-            Direction: <span id="dir-label">LTR</span>
-          </button>
-          <span id="dirStatus" class="sr-only" aria-live="polite"></span>
+  <div id="dirStatus" class="sr-only" aria-live="polite">Document direction: Left-to-Right (English)</div>
+
+  <div class="page-shell">
+    <main id="main-content" class="folio-article" tabindex="-1">
+      <header class="doc-header">
+        <div class="doc-header-main">
+          <h1 class="doc-title">Fourier Series and Dirichlet Convergence</h1>
+          <p class="doc-subtitle">Periodic representation, coefficient decay, and partial-sum behavior near discontinuities</p>
+          <p class="doc-meta">Real and Harmonic Analysis · Sections 2.1 to 2.4 · Upper-Division Undergraduate &amp; First-Year Graduate</p>
         </div>
-      </div>
-      <div class="chapter-num" aria-label="Chapter 02">
-        <span class="chapter-num-label">Chapter</span>
-        <span class="chapter-num-value">02</span>
-      </div>
-    </header>
+        <div class="chapter-num" aria-label="Chapter 02">
+          <span class="chapter-num-label">Chapter</span>
+          <span class="chapter-num-value">02</span>
+        </div>
+      </header>
 
-    <article class="doc-body">
       <p class="doc-lead">
-        A <span class="bidi-ltr" dir="ltr">2π</span>-periodic, piecewise continuously differentiable
-        function recovers its exact value from its Fourier series at every point of continuity and
-        settles to the midpoint <span class="bidi-ltr" dir="ltr">½[f(x<sup>+</sup>) + f(x<sup>−</sup>)]</span>
-        at each jump. Smoothness sets how fast coefficients decay, while any jump locks a permanent
-        <span class="bidi-ltr" dir="ltr">8.95%</span> overshoot in the supremum norm.
-      </p>
-
-      <h2>2.1 Orthogonality extracts each harmonic coefficient independently</h2>
-      <p>
-        For a real-valued, <span class="bidi-ltr" dir="ltr">2π</span>-periodic function
-        <span class="math-var bidi-ltr" dir="ltr">f</span> that is Riemann integrable on
-        <span class="bidi-ltr" dir="ltr">[−π, π]</span>, the trigonometric basis
-        <span class="bidi-ltr" dir="ltr">{1, cos(nx), sin(nx)}</span> is mutually orthogonal
-        <span class="source-tag">[Source: Stein &amp; Shakarchi, Ch. 2]</span>.<sup class="note-ref" aria-label="Margin note 1">1</sup><span class="margin-note" role="note">
-          <span class="margin-note-label"><span class="note-num">1</span>Historical context</span>
-          Joseph Fourier introduced trigonometric series in his 1807 memoir to the Institut de France and published <em>Théorie analytique de la chaleur</em> in 1822. Lagrange objected to representing discontinuous profiles with smooth cosines; rigorous justification arrived only after Cauchy and Dirichlet formalized continuity and integration.
-        </span>
-        Distinct basis terms vanish when multiplied and integrated over a full period. Projection
-        isolates every coefficient on its own.
+        Every <span class="math-inline">2π</span>-periodic, piecewise continuously differentiable function recovers its exact value from its Fourier series at every point of continuity and converges to the arithmetic mean of its one-sided limits, <span class="math-inline">½[f(x⁺) + f(x⁻)]</span>, at each jump discontinuity. Smoothness governs how rapidly the Fourier coefficients decay, whereas even a single jump locks a permanent 8.95% overshoot of the jump height in the supremum norm.
       </p>
 
       <blockquote>
-        <p>
-          “The equations of the propagation of heat express the most simple conditions, and the functions which represent the movement of heat are capable of taking arbitrary forms.”
-        </p>
+        <p>“The equations of the propagation of heat express the most simple conditions, and the functions which represent the movement of heat are capable of taking arbitrary forms.”</p>
         <cite>— Joseph Fourier, <em>The Analytical Theory of Heat</em> (1822) <span class="source-tag">[Source: Fourier, 1822]</span></cite>
       </blockquote>
 
+      <h2><span class="sec-num">2.1</span>Orthogonality and the Euler–Fourier Coefficients</h2>
+
+      <p>
+        For a real-valued, <span class="math-inline">2π</span>-periodic function <span class="math-inline">f</span> that is Riemann integrable on <span class="math-inline">[−π, π]</span>, the trigonometric system <span class="math-inline">{1, cos(nx), sin(nx)}<sub>n ≥ 1</sub></span> is pairwise orthogonal <span class="source-tag">[Source: Stein &amp; Shakarchi, Ch. 2]</span>.<sup class="note-ref" aria-label="Note 1">1</sup> The product of any two distinct basis elements integrates to zero over a full period; consequently, orthogonal projection extracts each harmonic coefficient independently of all others.
+      </p>
+
+      <aside class="margin-note" aria-label="Margin note 1">
+        <span class="note-num">[1]</span> <strong>Historical context.</strong> Joseph Fourier introduced trigonometric series in his 1807 memoir to the Institut de France and published <em>Théorie analytique de la chaleur</em> in 1822. Lagrange objected to representing discontinuous profiles with smooth cosines; rigorous justification arrived only after Cauchy and Dirichlet formalized continuity and integration.
+      </aside>
+
       <div class="callout callout-formula">
-        <div class="callout-title">Equations 2.1–2.3 · Euler–Fourier coefficient integrals</div>
+        <p class="callout-title">Equations 2.1–2.3 · Euler–Fourier Coefficient Integrals</p>
         <div class="formula-row">
-          <span class="formula-expr"><i>f</i>(<i>x</i>) ~ <i>a</i><sub>0</sub>/2 + &sum;<sub><i>n</i>=1</sub><sup>&infin;</sup> [ <i>a<sub>n</sub></i> cos(<i>nx</i>) + <i>b<sub>n</sub></i> sin(<i>nx</i>) ]</span>
-          <span class="eq-num">(2.1)</span>
+          <div class="formula-expr" dir="ltr">f(x) ∼ a₀/2 + ∑<sub>n=1</sub><sup>∞</sup> [ aₙ cos(nx) + bₙ sin(nx) ]</div>
+          <div class="formula-num">(2.1)</div>
         </div>
         <div class="formula-row">
-          <span class="formula-expr"><i>a<sub>n</sub></i> = (1/&pi;) &int;<sub>&minus;&pi;</sub><sup>&pi;</sup> <i>f</i>(<i>x</i>) cos(<i>nx</i>) <i>dx</i> &nbsp;&nbsp;(<i>n</i> &ge; 0)</span>
-          <span class="eq-num">(2.2)</span>
+          <div class="formula-expr" dir="ltr">aₙ = (1/π) ∫<sub>−π</sub><sup>π</sup> f(x) cos(nx) dx &nbsp;&nbsp;(n ≥ 0)</div>
+          <div class="formula-num">(2.2)</div>
         </div>
         <div class="formula-row">
-          <span class="formula-expr"><i>b<sub>n</sub></i> = (1/&pi;) &int;<sub>&minus;&pi;</sub><sup>&pi;</sup> <i>f</i>(<i>x</i>) sin(<i>nx</i>) <i>dx</i> &nbsp;&nbsp;(<i>n</i> &ge; 1)</span>
-          <span class="eq-num">(2.3)</span>
+          <div class="formula-expr" dir="ltr">bₙ = (1/π) ∫<sub>−π</sub><sup>π</sup> f(x) sin(nx) dx &nbsp;&nbsp;(n ≥ 1)</div>
+          <div class="formula-num">(2.3)</div>
         </div>
       </div>
 
       <p>
-        The tilde notation <span class="bidi-ltr" dir="ltr">~</span> is deliberate: it records
-        formal association between <span class="math-var bidi-ltr" dir="ltr">f</span> and its
-        Fourier series before convergence has been proved. A continuous periodic function can
-        in fact have a Fourier series that diverges at a dense set of points, a phenomenon
-        first constructed by du Bois-Reymond in 1873 <span class="source-tag">[Source: Katznelson, Ch. I]</span>.
+        The tilde notation <span class="math-inline">∼</span> in Eq. (2.1) is deliberate: it records a formal association between <span class="math-inline">f</span> and its Fourier series before convergence has been proved. A continuous periodic function can in fact possess a Fourier series that diverges on a dense set of points, a phenomenon first constructed by du Bois-Reymond in 1873 <span class="source-tag">[Source: Katznelson, Ch. I]</span>.
       </p>
 
       <div class="callout callout-tip">
-        <div class="callout-title">Remark 2.1 · Parity zeroes half the coefficients</div>
+        <p class="callout-title">Remark 2.1 · Parity and Halving the Integral</p>
         <p>
-          If <span class="bidi-ltr" dir="ltr">f(−x) = f(x)</span> (even), every sine
-          coefficient vanishes (<span class="bidi-ltr" dir="ltr">b<sub>n</sub> = 0</span>) and
-          <span class="bidi-ltr" dir="ltr">a<sub>n</sub> = (2/π) ∫<sub>0</sub><sup>π</sup> f(x) cos(nx) dx</span>.
-          Conversely, if <span class="bidi-ltr" dir="ltr">f(−x) = −f(x)</span> (odd), then
-          <span class="bidi-ltr" dir="ltr">a<sub>n</sub> = 0</span> for all <span class="bidi-ltr" dir="ltr">n ≥ 0</span>
-          and <span class="bidi-ltr" dir="ltr">b<sub>n</sub> = (2/π) ∫<sub>0</sub><sup>π</sup> f(x) sin(nx) dx</span>.
+          If <span class="math-inline">f</span> is even (<span class="math-inline">f(−x) = f(x)</span>), every sine coefficient vanishes (<span class="math-inline">bₙ = 0</span>) and <span class="math-inline">aₙ = (2/π) ∫<sub>0</sub><sup>π</sup> f(x) cos(nx) dx</span>. Symmetrically, if <span class="math-inline">f</span> is odd (<span class="math-inline">f(−x) = −f(x)</span>), then <span class="math-inline">aₙ = 0</span> for all <span class="math-inline">n ≥ 0</span> and <span class="math-inline">bₙ = (2/π) ∫<sub>0</sub><sup>π</sup> f(x) sin(nx) dx</span>.
         </p>
       </div>
 
-      <h2>2.2 Piecewise smoothness forces partial sums to jump midpoints</h2>
+      <h2><span class="sec-num">2.2</span>Pointwise Convergence and the Dirichlet–Jordan Theorem</h2>
+
       <p>
-        To replace the formal association <span class="bidi-ltr" dir="ltr">~</span> with an equality,
-        we impose mild regularity on <span class="math-var bidi-ltr" dir="ltr">f</span> and its
-        first derivative.<sup class="note-ref" aria-label="Margin note 2">2</sup><span class="margin-note" role="note">
-          <span class="margin-note-label"><span class="note-num">2</span>Dirichlet (1829)</span>
-          In Crelle’s Journal (Vol. 4), Peter Gustav Lejeune Dirichlet gave the first rigorous convergence proof for Fourier series by analyzing the Dirichlet kernel <span class="bidi-ltr" dir="ltr">D<sub>N</sub>(t) = sin((N + ½)t) / sin(t/2)</span> and requiring only finitely many extrema and jump discontinuities per period.
-        </span>
-        Denote the <span class="math-var bidi-ltr" dir="ltr">N</span>-th partial sum by
-        <span class="bidi-ltr" dir="ltr">S<sub>N</sub>f(x) = a<sub>0</sub>/2 + ∑<sub>n=1</sub><sup>N</sup> [a<sub>n</sub> cos(nx) + b<sub>n</sub> sin(nx)]</span>.
+        To replace the formal association <span class="math-inline">∼</span> with an equality, we impose mild regularity on <span class="math-inline">f</span> and its first derivative.<sup class="note-ref" aria-label="Note 2">2</sup> Denote the <span class="math-inline">N</span>-th partial sum by <span class="math-inline">S<sub>N</sub>f(x) = a₀/2 + ∑<sub>n=1</sub><sup>N</sup> [aₙ cos(nx) + bₙ sin(nx)]</span>.
+      </p>
+
+      <aside class="margin-note" aria-label="Margin note 2">
+        <span class="note-num">[2]</span> <strong>Dirichlet (1829).</strong> In Crelle's Journal (Vol. 4), Peter Gustav Lejeune Dirichlet gave the first rigorous convergence proof for Fourier series by analyzing the Dirichlet kernel <span class="math-inline">D<sub>N</sub>(t) = sin((N + ½)t) / (2 sin(t/2))</span> and requiring only finitely many extrema and jump discontinuities per period.
+      </aside>
+
+      <div class="callout callout-note">
+        <p class="callout-title">Theorem 2.1 · Dirichlet–Jordan Pointwise Convergence</p>
+        <p>
+          Let <span class="math-inline">f</span> be a <span class="math-inline">2π</span>-periodic function that is piecewise continuously differentiable on <span class="math-inline">[−π, π]</span> (having at most finitely many jump discontinuities where both one-sided limits <span class="math-inline">f(x⁺)</span> and <span class="math-inline">f(x⁻)</span> and one-sided derivatives exist). Then at every <span class="math-inline">x ∈ ℝ</span>, the partial sums converge to <mark>the arithmetic mean of the left- and right-hand limits</mark>:
+        </p>
+        <div class="math-display" dir="ltr">lim<sub>N → ∞</sub> S<sub>N</sub>f(x) = ½ [ f(x⁺) + f(x⁻) ].</div>
+        <p>
+          In particular, <span class="math-inline">S<sub>N</sub>f(x) → f(x)</span> wherever <span class="math-inline">f</span> is continuous <span class="source-tag">[Source: Stein &amp; Shakarchi, Ch. 2]</span>.
+        </p>
+      </div>
+
+      <p>
+        Analyzing the limiting behavior of <span class="math-inline">S<sub>N</sub>f(x)</span> rests directly on rewriting it as a convolution with the Dirichlet kernel.
       </p>
 
       <div class="callout callout-note">
-        <div class="callout-title">Theorem 2.1 · Dirichlet–Jordan pointwise convergence</div>
+        <p class="callout-title">Proposition 2.1 · Integral Representation via the Dirichlet Kernel</p>
         <p>
-          Let <span class="bidi-ltr" dir="ltr">f</span> be a <span class="bidi-ltr" dir="ltr">2π</span>-periodic
-          function that is piecewise continuously differentiable on
-          <span class="bidi-ltr" dir="ltr">[−π, π]</span> (having at most finitely many jump
-          discontinuities where both one-sided limits
-          <span class="bidi-ltr" dir="ltr">f(x<sup>+</sup>)</span> and
-          <span class="bidi-ltr" dir="ltr">f(x<sup>−</sup>)</span> and one-sided derivatives exist).
-          Then at every <span class="bidi-ltr" dir="ltr">x ∈ ℝ</span>, the partial sums converge to
-          <mark>the arithmetic mean of the left- and right-hand limits</mark>:
+          For any Riemann-integrable, <span class="math-inline">2π</span>-periodic function <span class="math-inline">f</span> and any integer <span class="math-inline">N ≥ 0</span>,
         </p>
-        <p class="bidi-ltr" dir="ltr" style="text-align:center; margin-block-start:0.5rem;">
-          lim<sub><i>N</i>&rarr;&infin;</sub> <i>S<sub>N</sub>f</i>(<i>x</i>) = &frac12;[ <i>f</i>(<i>x</i><sup>+</sup>) + <i>f</i>(<i>x</i><sup>&minus;</sup>) ].
-        </p>
+        <div class="math-display" dir="ltr">S<sub>N</sub>f(x) = (1/π) ∫<sub>−π</sub><sup>π</sup> f(x − t) D<sub>N</sub>(t) dt</div>
+        <div class="math-display" dir="ltr">D<sub>N</sub>(t) = ½ + ∑<sub>n=1</sub><sup>N</sup> cos(nt) = sin((N + ½)t) / (2 sin(t/2)).</div>
+      </div>
+
+      <div class="proof">
         <p>
-          In particular, <span class="bidi-ltr" dir="ltr">S<sub>N</sub>f(x) → f(x)</span> wherever
-          <span class="bidi-ltr" dir="ltr">f</span> is continuous
-          <span class="source-tag">[Source: Stein &amp; Shakarchi, Ch. 2]</span>.
+          <span class="proof-lead">Proof.</span>
+          Substituting Eqs. (2.2) and (2.3) into the definition of <span class="math-inline">S<sub>N</sub>f(x)</span> and interchanging the finite sum with the integral yields
+        </p>
+        <div class="math-display" dir="ltr">S<sub>N</sub>f(x) = (1/π) ∫<sub>−π</sub><sup>π</sup> f(y) [ ½ + ∑<sub>n=1</sub><sup>N</sup> (cos(nx)cos(ny) + sin(nx)sin(ny)) ] dy.</div>
+        <p>
+          By the cosine difference identity, the bracketed expression equals <span class="math-inline">D<sub>N</sub>(x − y)</span>. Setting <span class="math-inline">t = x − y</span> and using <span class="math-inline">2π</span>-periodicity of the integrand restores the interval <span class="math-inline">[−π, π]</span>. Finally, writing <span class="math-inline">2D<sub>N</sub>(t) = ∑<sub>n=−N</sub><sup>N</sup> e<sup>int</sup></span> and summing the finite geometric series for <span class="math-inline">t ≢ 0 (mod 2π)</span> produces the closed form <span class="math-inline">sin((N + ½)t) / (2 sin(t/2))</span>.<span class="qed" aria-label="End of proof">∎</span>
         </p>
       </div>
 
-      <h2>2.3 The unit square wave yields the Gregory–Leibniz series</h2>
+      <h2><span class="sec-num">2.3</span>Expansion of the Unit Square Wave</h2>
+
       <p>
-        Consider the <span class="bidi-ltr" dir="ltr">2π</span>-periodic odd square wave defined on
-        <span class="bidi-ltr" dir="ltr">(−π, π)</span> by
-        <span class="bidi-ltr" dir="ltr">f(x) = −1</span> for <span class="bidi-ltr" dir="ltr">−π &lt; x &lt; 0</span>,
-        <span class="bidi-ltr" dir="ltr">f(x) = +1</span> for <span class="bidi-ltr" dir="ltr">0 &lt; x &lt; π</span>,
-        and <span class="bidi-ltr" dir="ltr">f(0) = f(±π) = 0</span>.
+        Consider the <span class="math-inline">2π</span>-periodic odd square wave defined on <span class="math-inline">(−π, π)</span> by <span class="math-inline">f(x) = −1</span> for <span class="math-inline">−π &lt; x &lt; 0</span>, <span class="math-inline">f(x) = +1</span> for <span class="math-inline">0 &lt; x &lt; π</span>, and <span class="math-inline">f(0) = f(±π) = 0</span>. This function has jump discontinuities of height <span class="math-inline">2</span> at <span class="math-inline">x = 0</span> and <span class="math-inline">x = ±π</span>.
       </p>
 
       <div class="callout callout-example">
-        <div class="callout-title">Example 2.1 · Expanding the unit square wave</div>
+        <p class="callout-title">Example 2.1 · Expanding the Unit Square Wave</p>
         <p>
-          <strong>Step 1 (Parity).</strong> Because <span class="bidi-ltr" dir="ltr">f</span> is odd,
-          <span class="bidi-ltr" dir="ltr">a<sub>0</sub> = 0</span> and
-          <span class="bidi-ltr" dir="ltr">a<sub>n</sub> = 0</span> for all <span class="bidi-ltr" dir="ltr">n ≥ 1</span>.
+          <strong>Step 1 (Odd symmetry).</strong> Because <span class="math-inline">f</span> is odd, Remark 2.1 gives <span class="math-inline">a₀ = 0</span> and <span class="math-inline">aₙ = 0</span> for all <span class="math-inline">n ≥ 1</span>.
         </p>
+        <p class="step-lead">
+          <strong>Step 2 (Sine coefficients).</strong> Using the evenness of <span class="math-inline">f(x) sin(nx)</span>,
+        </p>
+        <div class="math-display" dir="ltr">bₙ = (2/π) ∫<sub>0</sub><sup>π</sup> sin(nx) dx = (2/(nπ)) [ 1 − (−1)ⁿ ] = 4/(nπ) &nbsp;(n odd), &nbsp; 0 &nbsp;(n even).</div>
+        <p class="step-lead">
+          <strong>Step 3 (Series and pointwise evaluation).</strong> Retaining only odd harmonics <span class="math-inline">n = 2k − 1</span> yields the partial sum
+        </p>
+        <div class="math-display" dir="ltr">S<sub>2K−1</sub>(x) = (4/π) ∑<sub>k=1</sub><sup>K</sup> sin((2k − 1)x) / (2k − 1).</div>
         <p>
-          <strong>Step 2 (Sine coefficients).</strong> Using the evenness of
-          <span class="bidi-ltr" dir="ltr">f(x) sin(nx)</span>:
-        </p>
-        <p class="bidi-ltr" dir="ltr" style="text-align:center;">
-          <i>b<sub>n</sub></i> = (2/&pi;) &int;<sub>0</sub><sup>&pi;</sup> sin(<i>nx</i>) <i>dx</i>
-          = (2 / (<i>n</i>&pi;)) [ 1 &minus; (&minus;1)<sup><i>n</i></sup> ]
-          = { 4 / (<i>n</i>&pi;) if <i>n</i> is odd; &nbsp; 0 if <i>n</i> is even }.
-        </p>
-        <p>
-          <strong>Step 3 (Series and evaluation).</strong> Retaining only odd harmonics
-          <span class="bidi-ltr" dir="ltr">n = 2k − 1</span> yields
-          <span class="bidi-ltr" dir="ltr">S<sub>2K−1</sub>(x) = (4/π) ∑<sub>k=1</sub><sup>K</sup> sin((2k−1)x)/(2k−1)</span>.
-          By Theorem 2.1, the series converges to <span class="bidi-ltr" dir="ltr">0</span> at
-          <span class="bidi-ltr" dir="ltr">x = 0</span> and to <span class="bidi-ltr" dir="ltr">1</span> at <span class="bidi-ltr" dir="ltr">x = π/2</span>,
-          recovering the classical Gregory–Leibniz formula
-          <span class="bidi-ltr" dir="ltr">π/4 = ∑<sub>k=0</sub><sup>∞</sup> (−1)<sup>k</sup>/(2k+1)</span>.
+          By Theorem 2.1, the series converges to the jump midpoint <span class="math-inline">0</span> at <span class="math-inline">x = 0</span> and to <span class="math-inline">1</span> at <span class="math-inline">x = π/2</span>, recovering the classical Gregory–Leibniz formula <span class="math-inline">π/4 = ∑<sub>k=0</sub><sup>∞</sup> (−1)ᵏ / (2k + 1)</span>.
         </p>
       </div>
 
-      <figure class="doc-figure">
-        <svg viewBox="0 0 640 246" role="img" aria-labelledby="gibbs-fig-title gibbs-fig-desc">
-          <title id="gibbs-fig-title">Square wave Fourier partial sums S3 and S29 showing Gibbs overshoot</title>
-          <desc id="gibbs-fig-desc">Plot over minus pi to pi comparing the step function square wave against partial sums S3 and S29. Near x equals 0+, S29 peaks at 1.179, illustrating the persistent 8.95 percent Gibbs overshoot above the jump of height 2.</desc>
-          <line class="diag-edge-dashed" x1="52" y1="52.9" x2="612" y2="52.9" stroke-opacity="0.45"/>
-          <line class="diag-edge-dashed" x1="52" y1="187.1" x2="612" y2="187.1" stroke-opacity="0.45"/>
-          <line class="diag-edge-accent" x1="52" y1="40.8" x2="612" y2="40.8" stroke-dasharray="2,4" opacity="0.75"/>
-          <line class="diag-edge" x1="52" y1="120" x2="612" y2="120" stroke-width="1"/>
-          <line class="diag-edge" x1="332" y1="22" x2="332" y2="216" stroke-width="1"/>
-
-          <polyline class="diag-edge-dashed" style="stroke: var(--diag-text);"
-            points="52,187.1 332,187.1 332,52.9 612,52.9"/>
-
-          <polyline class="diag-edge-secondary" opacity="0.9"
-            points="52.0,120.0 55.1,126.0 58.2,131.9 61.3,137.7 64.4,143.5 67.6,149.1 70.7,154.5 73.8,159.7 76.9,164.7 80.0,169.5 83.1,173.9 86.2,178.1 89.3,181.9 92.4,185.3 95.6,188.5 98.7,191.2 101.8,193.6 104.9,195.7 108.0,197.4 111.1,198.7 114.2,199.6 117.3,200.3 120.4,200.6 123.6,200.6 126.7,200.3 129.8,199.7 132.9,199.0 136.0,198.0 139.1,196.8 142.2,195.5 145.3,194.0 148.4,192.5 151.6,190.9 154.7,189.3 157.8,187.7 160.9,186.1 164.0,184.6 167.1,183.1 170.2,181.8 173.3,180.6 176.4,179.5 179.6,178.6 182.7,177.9 185.8,177.4 188.9,177.1 192.0,177.0 195.1,177.1 198.2,177.4 201.3,177.9 204.4,178.6 207.6,179.5 210.7,180.6 213.8,181.8 216.9,183.1 220.0,184.6 223.1,186.1 226.2,187.7 229.3,189.3 232.4,190.9 235.6,192.5 238.7,194.0 241.8,195.5 244.9,196.8 248.0,198.0 251.1,199.0 254.2,199.7 257.3,200.3 260.4,200.6 263.6,200.6 266.7,200.3 269.8,199.6 272.9,198.7 276.0,197.4 279.1,195.7 282.2,193.6 285.3,191.2 288.4,188.5 291.6,185.3 294.7,181.9 297.8,178.1 300.9,173.9 304.0,169.5 307.1,164.7 310.2,159.7 313.3,154.5 316.4,149.1 319.6,143.5 322.7,137.7 325.8,131.9 328.9,126.0 332.0,120.0 335.1,114.0 338.2,108.1 341.3,102.3 344.4,96.5 347.6,90.9 350.7,85.5 353.8,80.3 356.9,75.3 360.0,70.5 363.1,66.1 366.2,61.9 369.3,58.1 372.4,54.7 375.6,51.5 378.7,48.8 381.8,46.4 384.9,44.3 388.0,42.6 391.1,41.3 394.2,40.4 397.3,39.7 400.4,39.4 403.6,39.4 406.7,39.7 409.8,40.3 412.9,41.0 416.0,42.0 419.1,43.2 422.2,44.5 425.3,46.0 428.4,47.5 431.6,49.1 434.7,50.7 437.8,52.3 440.9,53.9 444.0,55.4 447.1,56.9 450.2,58.2 453.3,59.4 456.4,60.5 459.6,61.4 462.7,62.1 465.8,62.6 468.9,62.9 472.0,63.0 475.1,62.9 478.2,62.6 481.3,62.1 484.4,61.4 487.6,60.5 490.7,59.4 493.8,58.2 496.9,56.9 500.0,55.4 503.1,53.9 506.2,52.3 509.3,50.7 512.4,49.1 515.6,47.5 518.7,46.0 521.8,44.5 524.9,43.2 528.0,42.0 531.1,41.0 534.2,40.3 537.3,39.7 540.4,39.4 543.6,39.4 546.7,39.7 549.8,40.4 552.9,41.3 556.0,42.6 559.1,44.3 562.2,46.4 565.3,48.8 568.4,51.5 571.6,54.7 574.7,58.1 577.8,61.9 580.9,66.1 584.0,70.5 587.1,75.3 590.2,80.3 593.3,85.5 596.4,90.9 599.6,96.5 602.7,102.3 605.8,108.1 608.9,114.0 612.0,120.0"/>
-
-          <polyline class="diag-edge-primary"
-            points="52.0,120.0 53.6,142.0 55.1,162.1 56.7,178.6 58.2,190.4 59.8,197.1 61.3,199.2 62.9,197.5 64.4,193.6 66.0,188.7 67.6,184.4 69.1,181.5 70.7,180.6 72.2,181.4 73.8,183.7 75.3,186.5 76.9,189.2 78.4,191.0 80.0,191.7 81.6,191.1 83.1,189.5 84.7,187.5 86.2,185.5 87.8,184.2 89.3,183.7 90.9,184.1 92.4,185.3 94.0,186.9 95.6,188.5 97.1,189.6 98.7,190.0 100.2,189.6 101.8,188.6 103.3,187.3 104.9,186.0 106.4,185.1 108.0,184.7 109.6,185.1 111.1,185.9 112.7,187.1 114.2,188.2 115.8,189.0 117.3,189.3 118.9,189.0 120.4,188.2 122.0,187.2 123.6,186.2 125.1,185.5 126.7,185.2 128.2,185.5 129.8,186.2 131.3,187.1 132.9,188.0 134.4,188.7 136.0,188.9 137.6,188.7 139.1,188.0 140.7,187.2 142.2,186.3 143.8,185.7 145.3,185.5 146.9,185.7 148.4,186.3 150.0,187.1 151.6,187.9 153.1,188.5 154.7,188.7 156.2,188.5 157.8,187.9 159.3,187.2 160.9,186.4 162.4,185.8 164.0,185.6 165.6,185.8 167.1,186.4 168.7,187.1 170.2,187.9 171.8,188.4 173.3,188.6 174.9,188.4 176.4,187.9 178.0,187.2 179.6,186.4 181.1,185.9 182.7,185.7 184.2,185.9 185.8,186.4 187.3,187.1 188.9,187.9 190.4,188.4 192.0,188.6 193.6,188.4 195.1,187.9 196.7,187.1 198.2,186.4 199.8,185.9 201.3,185.7 202.9,185.9 204.4,186.4 206.0,187.2 207.6,187.9 209.1,188.4 210.7,188.6 212.2,188.4 213.8,187.9 215.3,187.1 216.9,186.4 218.4,185.8 220.0,185.6 221.6,185.8 223.1,186.4 224.7,187.2 226.2,187.9 227.8,188.5 229.3,188.7 230.9,188.5 232.4,187.9 234.0,187.1 235.6,186.3 237.1,185.7 238.7,185.5 240.2,185.7 241.8,186.3 243.3,187.2 244.9,188.0 246.4,188.7 248.0,188.9 249.6,188.7 251.1,188.0 252.7,187.1 254.2,186.2 255.8,185.5 257.3,185.2 258.9,185.5 260.4,186.2 262.0,187.2 263.6,188.2 265.1,189.0 266.7,189.3 268.2,189.0 269.8,188.2 271.3,187.1 272.9,185.9 274.4,185.1 276.0,184.7 277.6,185.1 279.1,186.0 280.7,187.3 282.2,188.6 283.8,189.6 285.3,190.0 286.9,189.6 288.4,188.5 290.0,186.9 291.6,185.3 293.1,184.1 294.7,183.7 296.2,184.2 297.8,185.5 299.3,187.5 300.9,189.5 302.4,191.1 304.0,191.7 305.6,191.0 307.1,189.2 308.7,186.5 310.2,183.7 311.8,181.4 313.3,180.6 314.9,181.5 316.4,184.4 318.0,188.7 319.6,193.6 321.1,197.5 322.7,199.2 324.2,197.1 325.8,190.4 327.3,178.6 328.9,162.1 330.4,142.0 332.0,120.0 333.6,98.0 335.1,77.9 336.7,61.4 338.2,49.6 339.8,42.9 341.3,40.8 342.9,42.5 344.4,46.4 346.0,51.3 347.6,55.6 349.1,58.5 350.7,59.4 352.2,58.6 353.8,56.3 355.3,53.5 356.9,50.8 358.4,49.0 360.0,48.3 361.6,48.9 363.1,50.5 364.7,52.5 366.2,54.5 367.8,55.8 369.3,56.3 370.9,55.9 372.4,54.7 374.0,53.1 375.6,51.5 377.1,50.4 378.7,50.0 380.2,50.4 381.8,51.4 383.3,52.7 384.9,54.0 386.4,54.9 388.0,55.3 389.6,54.9 391.1,54.1 392.7,52.9 394.2,51.8 395.8,51.0 397.3,50.7 398.9,51.0 400.4,51.8 402.0,52.8 403.6,53.8 405.1,54.5 406.7,54.8 408.2,54.5 409.8,53.8 411.3,52.9 412.9,52.0 414.4,51.3 416.0,51.1 417.6,51.3 419.1,52.0 420.7,52.8 422.2,53.7 423.8,54.3 425.3,54.5 426.9,54.3 428.4,53.7 430.0,52.9 431.6,52.1 433.1,51.5 434.7,51.3 436.2,51.5 437.8,52.1 439.3,52.8 440.9,53.6 442.4,54.2 444.0,54.4 445.6,54.2 447.1,53.6 448.7,52.9 450.2,52.1 451.8,51.6 453.3,51.4 454.9,51.6 456.4,52.1 458.0,52.8 459.6,53.6 461.1,54.1 462.7,54.3 464.2,54.1 465.8,53.6 467.3,52.9 468.9,52.1 470.4,51.6 472.0,51.4 473.6,51.6 475.1,52.1 476.7,52.9 478.2,53.6 479.8,54.1 481.3,54.3 482.9,54.1 484.4,53.6 486.0,52.8 487.6,52.1 489.1,51.6 490.7,51.4 492.2,51.6 493.8,52.1 495.3,52.9 496.9,53.6 498.4,54.2 500.0,54.4 501.6,54.2 503.1,53.6 504.7,52.8 506.2,52.1 507.8,51.5 509.3,51.3 510.9,51.5 512.4,52.1 514.0,52.9 515.6,53.7 517.1,54.3 518.7,54.5 520.2,54.3 521.8,53.7 523.3,52.8 524.9,52.0 526.4,51.3 528.0,51.1 529.6,51.3 531.1,52.0 532.7,52.9 534.2,53.8 535.8,54.5 537.3,54.8 538.9,54.5 540.4,53.8 542.0,52.8 543.6,51.8 545.1,51.0 546.7,50.7 548.2,51.0 549.8,51.8 551.3,52.9 552.9,54.1 554.4,54.9 556.0,55.3 557.6,54.9 559.1,54.0 560.7,52.7 562.2,51.4 563.8,50.4 565.3,50.0 566.9,50.4 568.4,51.5 570.0,53.1 571.6,54.7 573.1,55.9 574.7,56.3 576.2,55.8 577.8,54.5 579.3,52.5 580.9,50.5 582.4,48.9 584.0,48.3 585.6,49.0 587.1,50.8 588.7,53.5 590.2,56.3 591.8,58.6 593.3,59.4 594.9,58.5 596.4,55.6 598.0,51.3 599.6,46.4 601.1,42.5 602.7,40.8 604.2,42.9 605.8,49.6 607.3,61.4 608.9,77.9 610.4,98.0 612.0,120.0"/>
-
-          <circle cx="341.4" cy="40.8" r="3.2" style="fill: var(--diag-accent-stroke);"/>
-          <text class="diag-label diag-label-accent" x="350" y="33">Gibbs peak ≈ 1.179 (+8.95% of jump)</text>
-
-          <text class="diag-mono" x="44" y="56.5" text-anchor="end">+1</text>
-          <text class="diag-mono" x="44" y="123.5" text-anchor="end">0</text>
-          <text class="diag-mono" x="44" y="190.5" text-anchor="end">−1</text>
-
-          <text class="diag-mono" x="52" y="232" text-anchor="middle">−π</text>
-          <text class="diag-mono" x="192" y="232" text-anchor="middle">−π/2</text>
-          <text class="diag-mono" x="332" y="232" text-anchor="middle">0</text>
-          <text class="diag-mono" x="472" y="232" text-anchor="middle">π/2</text>
-          <text class="diag-mono" x="612" y="232" text-anchor="middle">π</text>
-
-          <line class="diag-edge-dashed" x1="70" y1="26" x2="90" y2="26" style="stroke: var(--diag-text);"/>
-          <text class="diag-label" x="95" y="29.5">f(x) square wave</text>
-          <line class="diag-edge-secondary" x1="196" y1="26" x2="216" y2="26"/>
-          <text class="diag-label diag-label-secondary" x="221" y="29.5">S₃(x)</text>
-          <line class="diag-edge-primary" x1="258" y1="26" x2="278" y2="26"/>
-          <text class="diag-label diag-label-primary" x="283" y="29.5">S₂₉(x)</text>
+      <figure>
+        <svg class="diag-canvas" viewBox="0 0 640 278" role="img" aria-labelledby="fig21-title fig21-desc">
+          <title id="fig21-title">Figure 2.1: Partial sums S3 and S29 of the unit square wave and Gibbs overshoot</title>
+          <desc id="fig21-desc">Vector plot over minus pi to pi comparing the dashed unit square wave against partial sums S3 and S29, highlighting the Gibbs peak at 1.179 (+8.95% of jump height) near x = 0.</desc>
+          <rect class="diag-group" x="1" y="1" width="638" height="276" />
+          <!-- Reference lines y = +1, y = -1, y = 1.179 -->
+          <line class="diag-edge-dashed" x1="60" y1="61.8" x2="600" y2="61.8" opacity="0.45" />
+          <line class="diag-edge-dashed" x1="60" y1="203.2" x2="600" y2="203.2" opacity="0.45" />
+          <line x1="330" y1="49.2" x2="410" y2="49.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" />
+          <!-- Axes -->
+          <line class="diag-edge" x1="56" y1="132.5" x2="606" y2="132.5" />
+          <line class="diag-edge" x1="330" y1="26" x2="330" y2="242" />
+          <!-- Square wave f(x) dashed -->
+          <polyline class="diag-edge-dashed" points="60,203.2 330,203.2 330,61.8 600,61.8" stroke-width="1.5" />
+          <!-- S_3(x) secondary curve -->
+          <polyline fill="none" stroke="var(--secondary)" stroke-width="1.5" points="60.0,132.5 67.7,148.5 75.4,164.0 83.1,178.1 90.9,190.5 98.6,200.8 106.3,208.6 114.0,213.9 121.7,216.8 129.4,217.3 137.1,215.9 144.9,213.0 152.6,209.1 160.3,204.7 168.0,200.5 175.7,196.8 183.4,194.1 195.0,192.5 206.6,194.1 214.3,196.8 222.0,200.5 229.7,204.7 237.4,209.1 245.1,213.0 252.9,215.9 260.6,217.3 268.3,216.8 276.0,213.9 283.7,208.6 291.4,200.8 299.1,190.5 306.9,178.1 314.6,164.0 322.3,148.5 330.0,132.5 337.7,116.5 345.4,101.0 353.1,86.9 360.9,74.5 368.6,64.2 376.3,56.4 384.0,51.1 391.7,48.2 399.4,47.7 407.1,49.1 414.9,52.0 422.6,55.9 430.3,60.3 438.0,64.5 445.7,68.2 453.4,70.9 465.0,72.5 476.6,70.9 484.3,68.2 492.0,64.5 499.7,60.3 507.4,55.9 515.1,52.0 522.9,49.1 530.6,47.7 538.3,48.2 546.0,51.1 553.7,56.4 561.4,64.2 569.1,74.5 576.9,86.9 584.6,101.0 592.3,116.5 600.0,132.5" />
+          <!-- S_29(x) primary curve -->
+          <polyline class="diag-edge-primary" points="60.0,132.5 61.9,162.0 63.9,187.3 65.8,205.2 67.7,214.3 69.6,215.5 71.6,211.3 73.5,204.9 75.4,199.3 77.4,196.5 79.3,197.0 81.2,199.9 83.1,203.8 85.1,206.8 87.0,207.9 88.9,206.9 90.9,204.5 92.8,201.8 94.7,199.9 96.6,199.6 98.6,200.9 100.5,203.0 102.4,205.0 104.4,206.1 106.3,205.9 108.2,204.5 110.1,202.7 112.1,201.2 114.0,200.7 117.9,202.6 121.7,205.2 125.6,204.6 129.4,202.0 133.3,201.4 137.1,203.6 141.0,205.0 144.9,203.6 148.7,201.6 152.6,202.1 156.4,204.2 160.3,204.7 164.1,202.9 168.0,201.6 171.9,202.8 175.7,204.6 179.6,204.1 183.4,202.3 187.3,201.8 191.1,203.5 195.0,204.7 198.9,203.5 202.7,201.8 206.6,202.3 210.4,204.1 214.3,204.6 218.1,202.8 222.0,201.6 225.9,202.9 229.7,204.7 233.6,204.2 237.4,202.1 241.3,201.6 245.1,203.6 249.0,205.0 252.9,203.6 256.7,201.4 260.6,202.0 264.4,204.6 268.3,205.2 272.1,202.6 276.0,200.7 279.9,202.7 283.7,205.9 285.6,206.1 287.6,205.0 289.5,203.0 291.4,200.9 293.4,199.6 295.3,199.9 297.2,201.8 299.1,204.5 301.1,206.9 303.0,207.9 304.9,206.8 306.9,203.8 308.8,199.9 310.7,197.0 312.6,196.5 314.6,199.3 316.5,204.9 318.4,211.3 320.4,215.5 322.3,214.3 324.2,205.2 326.1,187.3 328.1,162.0 330.0,132.5 331.9,103.0 333.9,77.7 335.8,59.8 337.7,50.7 339.6,49.5 341.6,53.7 343.5,60.1 345.4,65.7 347.4,68.5 349.3,68.0 351.2,65.1 353.1,61.2 355.1,58.2 357.0,57.1 358.9,58.1 360.9,60.5 362.8,63.2 364.7,65.1 366.6,65.4 368.6,64.1 370.5,62.0 372.4,60.0 374.4,58.9 376.3,59.1 378.2,60.5 380.1,62.3 384.0,64.3 387.9,62.4 391.7,59.8 395.6,60.4 399.4,63.0 403.3,63.6 407.1,61.4 411.0,60.0 414.9,61.4 418.7,63.4 422.6,62.9 426.4,60.8 430.3,60.3 434.1,62.1 438.0,63.4 441.9,62.2 445.7,60.4 449.6,60.9 453.4,62.7 457.3,63.2 461.1,61.5 465.0,60.3 468.9,61.5 472.7,63.2 476.6,62.7 480.4,60.9 484.3,60.4 488.1,62.2 492.0,63.4 495.9,62.1 499.7,60.3 503.6,60.8 507.4,62.9 511.3,63.4 515.1,61.4 519.0,60.0 522.9,61.4 526.7,63.6 530.6,63.0 534.4,60.4 538.3,59.8 542.1,62.4 546.0,64.3 549.9,62.3 553.7,59.1 555.6,58.9 557.6,60.0 559.5,62.0 561.4,64.1 563.4,65.4 565.3,65.1 567.2,63.2 569.1,60.5 571.1,58.1 573.0,57.1 574.9,58.2 576.9,61.2 578.8,65.1 580.7,68.0 582.6,68.5 584.6,65.7 586.5,60.1 588.4,53.7 590.4,49.5 592.3,50.7 594.2,59.8 596.1,77.7 598.1,103.0 600.0,132.5" />
+          <!-- Gibbs peak marker -->
+          <circle cx="339.0" cy="49.1" r="3.5" fill="var(--accent)" />
+          <rect class="diag-node-accent" x="352" y="18" width="166" height="24" />
+          <text class="diag-sublabel" x="435" y="34" text-anchor="middle" fill="var(--accent-ink)">Gibbs peak ≈ 1.179 (+8.95%)</text>
+          <!-- Axis labels -->
+          <text class="diag-mono" x="60" y="256" text-anchor="middle">−π</text>
+          <text class="diag-mono" x="195" y="256" text-anchor="middle">−π/2</text>
+          <text class="diag-mono" x="330" y="256" text-anchor="middle">0</text>
+          <text class="diag-mono" x="465" y="256" text-anchor="middle">π/2</text>
+          <text class="diag-mono" x="600" y="256" text-anchor="middle">π</text>
+          <text class="diag-mono" x="48" y="65" text-anchor="end">+1</text>
+          <text class="diag-mono" x="48" y="136" text-anchor="end">0</text>
+          <text class="diag-mono" x="48" y="207" text-anchor="end">−1</text>
+          <!-- Legend -->
+          <g transform="translate(74, 24)">
+            <rect class="diag-node" x="0" y="0" width="192" height="54" />
+            <line class="diag-edge-dashed" x1="10" y1="14" x2="28" y2="14" />
+            <text class="diag-sublabel" x="36" y="18">Square wave f(x)</text>
+            <line x1="10" y1="30" x2="28" y2="30" stroke="var(--secondary)" stroke-width="1.6" />
+            <text class="diag-sublabel" x="36" y="34">Partial sum S₃(x) (2 odd)</text>
+            <line class="diag-edge-primary" x1="10" y1="45" x2="28" y2="45" />
+            <text class="diag-sublabel" x="36" y="49">Partial sum S₂₉(x) (15 odd)</text>
+          </g>
         </svg>
         <figcaption>
-          <strong>Figure 2.1.</strong> Increasing the partial sum from <span class="bidi-ltr" dir="ltr">S<sub>3</sub>(x)</span> (2 odd harmonics) to <span class="bidi-ltr" dir="ltr">S<sub>29</sub>(x)</span> (15 odd harmonics) narrows the ringing toward <span class="bidi-ltr" dir="ltr">x = 0</span>, but keeps the peak pinned near <span class="bidi-ltr" dir="ltr">1.179</span>. Source: computed numerically from Eq. (2.1); limit equals <span class="bidi-ltr" dir="ltr">(2/π) Si(π) ≈ 1.17898</span>.
+          <strong>Figure 2.1.</strong> Increasing the partial sum from <span class="math-inline">S₃(x)</span> to <span class="math-inline">S₂₉(x)</span> compresses the ringing toward <span class="math-inline">x = 0</span>, while keeping the overshoot peak pinned near <span class="math-inline">1.179</span>. Source: computed numerically from Eq. (2.1); the limiting value equals <span class="math-inline">(2/π) Si(π) ≈ 1.17898</span>.
         </figcaption>
       </figure>
 
-      <h2>2.4 Smoothness sets coefficient decay while jumps lock an 8.95% overshoot</h2>
+      <h2><span class="sec-num">2.4</span>Smoothness, Coefficient Decay, and the Gibbs Phenomenon</h2>
+
       <p>
-        Pointwise convergence guarantees only that each fixed <span class="math-var bidi-ltr" dir="ltr">x</span>
-        settles to its limit as <span class="bidi-ltr" dir="ltr">N → ∞</span>; it does not prevent
-        moving spikes from persisting near a discontinuity.<sup class="note-ref" aria-label="Margin note 3">3</sup><span class="margin-note" role="note">
-          <span class="margin-note-label"><span class="note-num">3</span>Wilbraham–Gibbs constant</span>
-          First computed by Henry Wilbraham (1848) and independently popularized by J. Willard Gibbs (1899), the limiting peak satisfies <span class="bidi-ltr" dir="ltr">(2/π)∫<sub>0</sub><sup>π</sup> (sin t)/t dt ≈ 1.17898</span>, overshooting a jump of height 2 by <span class="bidi-ltr" dir="ltr">0.17898</span> (8.95% of the jump).
-        </span>
-        Smoothness of <span class="math-var bidi-ltr" dir="ltr">f</span> directly governs how fast
-        the Fourier coefficients decay and whether convergence is uniform across the circle
-        <span class="source-tag">[Source: Körner, §35]</span>.
+        Pointwise convergence guarantees only that each fixed <span class="math-inline">x</span> settles to its limit as <span class="math-inline">N → ∞</span>; it does not prevent moving spikes from persisting near a discontinuity.<sup class="note-ref" aria-label="Note 3">3</sup> The smoothness of <span class="math-inline">f</span> directly governs how rapidly the Fourier coefficients decay and whether convergence is uniform across the circle <span class="source-tag">[Source: Körner, §35]</span>.
       </p>
 
+      <aside class="margin-note" aria-label="Margin note 3">
+        <span class="note-num">[3]</span> <strong>Wilbraham–Gibbs constant.</strong> First computed by Henry Wilbraham (1848) and independently popularized by J. Willard Gibbs (1899), the limiting peak satisfies <span class="math-inline">(2/π) ∫<sub>0</sub><sup>π</sup> (sin t / t) dt ≈ 1.17898</span>, overshooting a jump of height 2 by <span class="math-inline">0.17898</span> (8.95% of the jump).
+      </aside>
+
       <div class="callout callout-warning">
-        <div class="callout-title">Caution · Pointwise convergence does not remove the 8.95% peak</div>
+        <p class="callout-title"><span class="caution-sigil" aria-hidden="true">▲</span>Caution · Pointwise Convergence Does Not Remove the 8.95% Peak</p>
         <p>
-          Even though <span class="bidi-ltr" dir="ltr">S<sub>N</sub>f(x) → f(x)</span> at every fixed
-          <span class="bidi-ltr" dir="ltr">x</span> and <span class="bidi-ltr" dir="ltr">‖S<sub>N</sub>f − f‖<sub>L²</sub> → 0</span>,
-          the supremum error near a jump discontinuity of height <span class="math-var bidi-ltr" dir="ltr">J</span>
-          never drops below approximately <span class="bidi-ltr" dir="ltr">0.0895 × J</span> (~9%).
-          The overshoot lobe compresses into a strip of width <span class="bidi-ltr" dir="ltr">O(1/N)</span>.
+          Even though <span class="math-inline">S<sub>N</sub>f(x) → f(x)</span> at every fixed <span class="math-inline">x</span> and <span class="math-inline">‖S<sub>N</sub>f − f‖<sub>L²</sub> → 0</span>, the supremum error near a jump discontinuity of height <span class="math-inline">J</span> never drops below approximately <span class="math-inline">0.0895 × J</span> (~9%). Increasing <span class="math-inline">N</span> merely compresses the overshoot lobe into a strip of width <span class="math-inline">O(1/N)</span> adjacent to the jump.
         </p>
       </div>
 
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Fourier convergence by regularity class">
+      <p>
+        Table 2.1 summarizes how regularity controls coefficient decay and determines whether Gibbs overshoot occurs.
+      </p>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table 2.1 Function regularity and Fourier convergence">
         <table>
-          <caption>Table 2.1. Higher regularity accelerates coefficient decay and removes jump overshoot on [−π, π]. Source: Stein &amp; Shakarchi (2003), Ch. 2; Katznelson (2004), Ch. I.</caption>
+          <caption>
+            <strong>Table 2.1.</strong> Higher regularity accelerates coefficient decay and removes jump overshoot on <span class="math-inline">[−π, π]</span>. <span class="source-tag">[Source: Stein &amp; Shakarchi (2003), Ch. 2; Katznelson (2004), Ch. I]</span>
+          </caption>
           <thead>
             <tr>
               <th scope="col">Function class</th>
               <th scope="col">Coefficient decay</th>
               <th scope="col">Pointwise</th>
               <th scope="col">Uniform</th>
-              <th scope="col" class="num">Overshoot (% jump)</th>
+              <th scope="col" class="num-col">Overshoot (% jump)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Smooth periodic (<span class="bidi-ltr" dir="ltr">C<sup>∞</sup></span>)</td>
-              <td><code class="bidi-ltr" dir="ltr">O(n<sup>−k</sup>)</code> for all <span class="bidi-ltr" dir="ltr">k</span></td>
-              <td>Everywhere to <span class="bidi-ltr" dir="ltr">f(x)</span></td>
+              <td>Smooth periodic (<span class="math-inline">C<sup>∞</sup></span>)</td>
+              <td><code>O(n^-k)</code> for all <span class="math-inline">k</span></td>
+              <td>Everywhere to <span class="math-inline">f(x)</span></td>
               <td>Yes (rapid)</td>
-              <td class="num">0.00%</td>
+              <td class="num-col">0.00%</td>
             </tr>
             <tr>
-              <td>Continuous piecewise-smooth (<span class="bidi-ltr" dir="ltr">C<sup>0</sup></span>, pw. <span class="bidi-ltr" dir="ltr">C<sup>1</sup></span>)</td>
-              <td><code class="bidi-ltr" dir="ltr">O(1/n<sup>2</sup>)</code></td>
-              <td>Everywhere to <span class="bidi-ltr" dir="ltr">f(x)</span></td>
+              <td>Continuous piecewise-smooth (<span class="math-inline">C⁰</span>, pw. <span class="math-inline">C¹</span>)</td>
+              <td><code>O(1/n^2)</code></td>
+              <td>Everywhere to <span class="math-inline">f(x)</span></td>
               <td>Yes (Weierstrass M-test)</td>
-              <td class="num">0.00%</td>
+              <td class="num-col">0.00%</td>
             </tr>
             <tr>
-              <td>Jump discontinuity (pw. <span class="bidi-ltr" dir="ltr">C<sup>1</sup></span>, square wave)</td>
-              <td><code class="bidi-ltr" dir="ltr">O(1/n)</code></td>
+              <td>Jump discontinuity (pw. <span class="math-inline">C¹</span>, square wave)</td>
+              <td><code>O(1/n)</code></td>
               <td>Midpoint at jumps</td>
               <td>No (away from jumps only)</td>
-              <td class="num">8.95%</td>
+              <td class="num-col">8.95%</td>
             </tr>
             <tr>
-              <td>Gibbs limit (<span class="bidi-ltr" dir="ltr">S<sub>N</sub>f</span> near <span class="bidi-ltr" dir="ltr">x<sub>0</sub> ± π/N</span>)</td>
-              <td><code class="bidi-ltr" dir="ltr">O(1/n)</code></td>
-              <td>Lobe shifts toward <span class="bidi-ltr" dir="ltr">x<sub>0</sub></span></td>
-              <td>No (<span class="bidi-ltr" dir="ltr">L<sup>∞</sup></span> error persists)</td>
-              <td class="num">8.95%</td>
+              <td>Gibbs limit (<span class="math-inline">S<sub>N</sub>f</span> near <span class="math-inline">x₀ ± π/N</span>)</td>
+              <td><code>O(1/n)</code></td>
+              <td>Lobe shifts toward <span class="math-inline">x₀</span></td>
+              <td>No (<span class="math-inline">L<sup>∞</sup></span> error persists)</td>
+              <td class="num-col">8.95%</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <pre class="bidi-ltr" dir="ltr"><code>import math
+      <p>
+        To verify the Gibbs peak numerically, the short listing below evaluates <span class="math-inline">S₂₉₉(x)</span> at <span class="math-inline">x = π / 300</span> and reports the overshoot relative to the jump height (<span class="math-inline">J = 2</span>):
+      </p>
 
-def square_wave_partial_sum(x: float, num_odd_terms: int) -> float:
+      <pre dir="ltr"><code>import math
+
+def square_wave_partial_sum(x: float, num_odd_terms: int) -&gt; float:
     return (4.0 / math.pi) * sum(
         math.sin((2 * k - 1) * x) / (2 * k - 1)
         for k in range(1, num_odd_terms + 1)
@@ -294,50 +280,30 @@ peak = square_wave_partial_sum(math.pi / 300.0, num_odd_terms=150)
 print(f"Peak = {peak:.5f}, overshoot = {(peak - 1.0) / 2.0:.4%}")
 # Peak = 1.17898, overshoot = 8.9490%</code></pre>
 
-      <h3>Verification before Section 2.5</h3>
-      <ul class="task-list">
-        <li class="task-item"><label><input type="checkbox" checked><span>Verify orthogonality of <span class="bidi-ltr" dir="ltr">cos(mx)</span> and <span class="bidi-ltr" dir="ltr">sin(nx)</span> on <span class="bidi-ltr" dir="ltr">[−π, π]</span>.</span></label></li>
-        <li class="task-item"><label><input type="checkbox"><span>Derive the <span class="bidi-ltr" dir="ltr">O(1/n<sup>2</sup>)</span> triangle-wave series by integrating the square wave term by term.</span></label></li>
-        <li class="task-item"><label><input type="checkbox" disabled><span>Complete Problem Set 2, Question 4 (requires Section 2.5 on Fejér summability).</span></label></li>
-      </ul>
-
-      <h3>Exercise 2.1: evaluate the sawtooth limit at π</h3>
-      <p>
-        If <span class="bidi-ltr" dir="ltr">f(x) = x</span> on <span class="bidi-ltr" dir="ltr">(−π, π)</span>
-        is extended <span class="bidi-ltr" dir="ltr">2π</span>-periodically, what value does its Fourier series converge to at <span class="bidi-ltr" dir="ltr">x = π</span>?
-      </p>
-      <div class="answer-box answer-box-sm" aria-label="Answer writing space"></div>
-
       <div class="callout callout-summary">
-        <div class="callout-title">Next step · Eliminate overshoot with Fejér means</div>
-        <p>
-          Section 2.5 replaces raw partial sums <span class="bidi-ltr" dir="ltr">S<sub>N</sub>f</span>
-          with their Cesàro averages <span class="bidi-ltr" dir="ltr">σ<sub>N</sub>f = (S<sub>0</sub> + ⋯ + S<sub>N−1</sub>)/N</span>.
-          That single change produces a non-negative kernel, removes the <span class="bidi-ltr" dir="ltr">8.95%</span>
-          Gibbs overshoot, and forces uniform convergence for every continuous periodic function.
-        </p>
+        <p class="callout-title">Chapter 2 Summary</p>
+        <ul>
+          <li>Orthogonality of the trigonometric basis in Eqs. (2.1)–(2.3) isolates each Fourier coefficient independently, and even or odd symmetry eliminates half of the integrals.</li>
+          <li>By Theorem 2.1 and the convolution identity of Proposition 2.1, the partial sums of any piecewise continuously differentiable function converge to <span class="math-inline">f(x)</span> at points of continuity and to the jump midpoint at discontinuities.</li>
+          <li>A jump discontinuity restricts coefficient decay to <span class="math-inline">O(1/n)</span> and locks an 8.95% Gibbs overshoot in the <span class="math-inline">L<sup>∞</sup></span> norm; Section 2.5 removes this overshoot by replacing raw partial sums with Cesàro averages (the Fejér kernel).</li>
+        </ul>
       </div>
-    </article>
-  </main>
 
-  <script>
-    (function () {
-      var btn = document.getElementById('dir-toggle');
-      var label = document.getElementById('dir-label');
-      if (!btn || !label) return;
-      btn.addEventListener('click', function () {
-        var html = document.documentElement;
-        var nextIsRtl = html.getAttribute('dir') !== 'rtl';
-        html.setAttribute('dir', nextIsRtl ? 'rtl' : 'ltr');
-        html.setAttribute('lang', nextIsRtl ? 'fa' : 'en');
-        btn.setAttribute('aria-pressed', nextIsRtl ? 'true' : 'false');
-        label.textContent = nextIsRtl ? 'RTL' : 'LTR';
-        var status = document.getElementById('dirStatus');
-        if (status) {
-          status.textContent = nextIsRtl ? 'Layout switched to right-to-left.' : 'Layout switched to left-to-right.';
-        }
-      });
-    })();
-  </script>
+      <section class="exercises" aria-labelledby="exercises-heading">
+        <h3 id="exercises-heading">Exercises for Chapter 2</h3>
+        <ol>
+          <li data-num="2.1.">
+            <strong>Sawtooth wave.</strong> Let <span class="math-inline">f(x) = x</span> on <span class="math-inline">(−π, π)</span> be extended <span class="math-inline">2π</span>-periodically to <span class="math-inline">ℝ</span>. Compute its Fourier coefficients and use Theorem 2.1 to determine the value to which the Fourier series converges at <span class="math-inline">x = π</span>.
+          </li>
+          <li data-num="2.2.">
+            <strong>Triangle wave and <span class="math-inline">O(1/n²)</span> decay.</strong> Compute the Fourier series of the continuous even function <span class="math-inline">g(x) = |x|</span> on <span class="math-inline">[−π, π]</span>. Show that convergence is uniform on <span class="math-inline">ℝ</span> and evaluate at <span class="math-inline">x = 0</span> to deduce <span class="math-inline">∑<sub>k=0</sub><sup>∞</sup> 1/(2k + 1)² = π²/8</span>.
+          </li>
+          <li data-num="2.3.">
+            <strong>Sign changes of the Dirichlet kernel.</strong> Using Proposition 2.1, prove that <span class="math-inline">(1/π) ∫<sub>−π</sub><sup>π</sup> D<sub>N</sub>(t) dt = 1</span>, and explain why the regions where <span class="math-inline">D<sub>N</sub>(t) &lt; 0</span> permit <span class="math-inline">S<sub>N</sub>f(x)</span> to overshoot the range of <span class="math-inline">f</span> (the Gibbs phenomenon).
+          </li>
+        </ol>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

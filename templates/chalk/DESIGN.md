@@ -1,55 +1,39 @@
-# Doc & Design System: Lumi `chalk` — Bold Photocopy Sheet
+# Chalk · Worked problems
 
-`chalk` is a locked-monochrome, zero-fill print study sheet engineered for laser printers, photocopiers, and toner-save draft output. Every surface stays pure white (`#FFFFFF`). Visual hierarchy comes from **heavy black sans weight** (`Work Sans 800/900`) and **exaggerated copier-proof stroke styles**—never background shading, never competing boxes around inline variables or code.
+Chalk is for a teacher handing out a solution that students can annotate and photocopy. A learner can cover the calculations and reconstruct them from the reasons. For a compact formula index use Spark. For extended reading use Breeze.
 
-## 0. Editorial dials
+## Reading order
 
-`FORMALITY: 7 | DENSITY: 6 | ORNAMENT: 1`
+1. Start with a question and its conditions. Give each sheet enough context to circulate separately.
+2. Place a short reason at the reading edge of each step. Align the calculation with it and keep every equation left to right. Below 680 px, read the reason before its calculation.
+3. Mark the result once with a rule. State the meaning of the sign and the units.
+4. Change one condition for independent practice. Leave writing space and put the answer key away from the prompt.
 
-## 1. Format, palette lock & signature element
+Definitions belong next to the first use. Put a warning at the exact step where the mistake occurs. Use direct words for these roles so students never need a border legend.
 
-- **Palette lock:** Always resolves to zero-fill `graphite` (`#FFFFFF` paper + `#000000` / `#1A1A1A` / `#4A4A4A` / `#666666` ink ramp), even if another `data-palette` attribute is supplied.
-- **Signature Element — The Toner-Free Stroke Key Bar (`.stroke-key`):** A compact single-row legend directly under the masthead pairing zero-fill stroke swatches with six exaggerated, copier-proof border styles:
-  1. **Definition (`.callout-note`):** `5px solid #000000` inline-start bar
-  2. **Law / Formula (`.callout-formula`):** `6px double #000000` full frame
-  3. **Pitfall (`.callout-warning`):** `2.5px dashed #000000` full frame
-  4. **Heuristic (`.callout-tip`):** `3px dotted #000000` full frame
-  5. **Worked case (`.callout-example`):** `1.5px solid #1A1A1A` L-bracket (inline-start + bottom)
-  6. **Next action (`.callout-summary`):** `3px solid #000000` top & bottom rules
+## Type and paper
 
-## 2. Typography (Heavy Black Sans Weight + Crisp Print Prose)
+- Set both languages in [Sahel](https://github.com/rastikerdar/sahel-font). Use Black (900) for headings and Regular (400) for prose. The two WOFF2 files load from Sahel’s upstream repository through jsDelivr. Code uses the system monospace.
+- A4 portrait. Reserve 20 mm at the binding edge, 16 mm at the outer edge, 16 mm above and 18 mm below. Keep a reason and its calculation together across page breaks.
+- Print Persian at 12 pt on 21 pt, English at 11.5 pt on 17 pt. Preserve Persian half-spaces and isolate Latin variables with `<bdi dir="ltr">`.
+- Graphite is locked. Paper, diagram nodes and table surfaces stay white. Use black for the strongest text and #4A4A4A for secondary information. Keep plot labels next to the curve or axis they identify.
 
-Without color, **weight is the strongest typographic lever**:
+## Authoring
 
-| Role | LTR family | RTL family | Weight |
-|---|---|---|---|
-| Document title & headings (`h1`–`h3`, `.callout-title`) | `Work Sans` | `Vazirmatn` | `800`–`900` (heavy black) |
-| Body prose (`p`, `li`) | `Literata` | `Noto Naskh Arabic` | `400` (`1.5` LTR / `1.85` RTL) |
-| Tables, labels, metadata | `Work Sans` | `Vazirmatn` | `500`–`700` |
-| Equations, inline variables, line-numbered code | `Source Code Pro` | `Source Code Pro` (`bidi-ltr`) | `500`–`600` |
+For ordinary Markdown exports, use a two-column table inside an example. Backticks isolate each calculation. See [the Persian source](design/example-fa.md) and [the English source](design/example-en.md). HTML exports reference both faces on jsDelivr.
 
-## 3. Unboxed Inline & Code Discipline
+For the complete sheet layout, start with [Persian](sample-rtl.html) or [English](sample-ltr.html). Keep the HTML next to `template.css` and `fonts.css`. The unsuffixed HTML files mirror English for existing tools.
 
-- **Inline `code` and `.source-tag` carry ZERO borders:** tiny gray boxes around inline variables and citations compete with the stroke grammar. Inline variables distinguish themselves via bold `Source Code Pro`; citations use clean muted `Work Sans`.
-- **Code blocks (`pre`) are UNBOXED with line numbers:** removing the rectangular border from `pre` guarantees that any framed rectangle on the sheet unambiguously signals a semantic callout (law, pitfall, or heuristic).
+## Diagrams
 
-## 4. Anti-patterns (BANNED)
-
-- Never add background tints or gray fills (every surface stays `#FFFFFF`).
-- Never draw boxes around inline `code`, `.source-tag`, or `pre` code blocks.
-- Never use thin `1px` dashed/dotted borders that collapse into muddy gray on photocopiers.
-- Never use `Inter`, `Calibri`, serif headings, emojis, or `!important`.
-
-## 5. Diagram, shape & flowchart theme (`--diag-*` + Mermaid)
-
-Zero-fill monochrome stroke grammar (`0px` corners, strictly `#FFFFFF` fills):
+Use the shared `--diag-*` tokens for inline SVG. Provide a title, a description and a caption that explains the observation. For Mermaid, use this configuration.
 
 ```js
 mermaid.initialize({
   theme: 'base',
   themeVariables: {
-    fontFamily: "'Work Sans', 'Vazirmatn', sans-serif",
-    fontSize: '12px',
+    fontFamily: 'Sahel, sans-serif',
+    fontSize: '15px',
     background: '#FFFFFF',
     primaryColor: '#FFFFFF',
     primaryBorderColor: '#000000',
@@ -62,14 +46,8 @@ mermaid.initialize({
     tertiaryTextColor: '#000000',
     lineColor: '#1A1A1A',
     clusterBkg: '#FFFFFF',
-    clusterBorder: '#666666',
+    clusterBorder: '#4A4A4A',
     textColor: '#1A1A1A'
   }
 });
 ```
-
-## 6. Persian typography, dual-engine PDF & WCAG 2.2 AA
-
-- **Persian pairing:** `Vazirmatn` (heavy 800/900 headings & UI) + `Noto Naskh Arabic` (body prose), RTL leading `1.85`, `letter-spacing: 0`, `hyphens: none`, `.bidi-ltr` isolation.
-- **PDF (Chromium/Playwright + WeasyPrint):** A4 portrait (`16mm 18mm`), zero-fill `#FFFFFF` print, running headers + `@page :first` suppression, `orphans: 3; widows: 3`, `thead { display: table-header-group; }`, `bookmark-level: 1|2|3`.
-- **WCAG 2.2 AA:** `.skip-link` -> `#main-content`, `.sr-only` + `#dirStatus`, `32px+` controls, `<th scope="col">`, accessible SVGs (`role="img"`, `<title>`, `<desc>`), `prefers-reduced-motion`, `prefers-contrast: more`, `forced-colors: active`.

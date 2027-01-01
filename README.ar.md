@@ -8,7 +8,7 @@
 
 <p><a href="README.md">English</a> · <a href="README.fa.md">فارسی</a> · <strong>العربية</strong></p>
 
-![Version](https://img.shields.io/badge/version-v1.3.0-00A8FF?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v1.3.0--beta.2-00A8FF?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-0EA5E9?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-00A8FF?style=for-the-badge&logo=python&logoColor=white)
 ![Commands](https://img.shields.io/badge/Commands-20_%2Flumi--*-0EA5E9?style=for-the-badge)
@@ -126,6 +126,8 @@
   # أو
   ln -s /path/to/lumi-skill ~/.gemini/skills/lumi
   ```
+
+تُحمّل مستندات HTML خطوط القوالب من روابط CDN محددة الإصدار. عند انقطاع الاتصال تُستخدم خطوط النظام البديلة. تتضمن ملفات PDF الخطوط المتاحة عند التصدير.
 
 ### 3. ابدأ الدراسة
 

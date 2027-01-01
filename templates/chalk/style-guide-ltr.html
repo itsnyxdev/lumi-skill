@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-template="chalk" data-palette="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The worked problem sheet</title>
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="doc-shell" id="main-content" tabindex="-1">
+    <nav class="languages" aria-live="polite" aria-label="Language">
+      <a href="style-guide-rtl.html" lang="fa" dir="rtl">فارسی</a>
+    </nav>
+    <article class="sheet">
+      <header class="running"><span>Chalk style guide</span><span>Type and layout</span></header>
+      <h1>The worked problem sheet</h1>
+      <p>Give each sheet one problem. Lead with a question, set each reason beside its calculation and change one variable for independent practice.</p>
+      <h2>Type in print</h2>
+      <p>Set headings in Sahel Black and body text in Sahel Regular. The table gives sizes in points.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Type scale in points">
+        <table>
+          <thead><tr><th scope="col">Role</th><th scope="col">Sahel weight</th><th scope="col">Persian</th><th scope="col">English</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sheet title</th><td>Black</td><td>24</td><td>24</td></tr>
+            <tr><th scope="row">Section</th><td>Black</td><td>18</td><td>18</td></tr>
+            <tr><th scope="row">Subheading</th><td>Black</td><td>14</td><td>14</td></tr>
+            <tr><th scope="row">Body and leading</th><td>Regular</td><td>12 on 21</td><td>11.5 on 17</td></tr>
+            <tr><th scope="row">Caption and table</th><td>Regular</td><td>10</td><td>10</td></tr>
+            <tr><th scope="row">Running head</th><td>Regular and Black</td><td>9</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Use black ink on white paper. Reserve dark grey for secondary text. The sheet must remain legible after monochrome copying.</p>
+      <h2>Page geometry</h2>
+      <p>On A4 paper, allow 16 mm above, 18 mm below, 20 mm at the binding edge and 16 mm outside. Limit prose to 130 mm.</p>
+      <div class="step">
+        <dt>Reason on the left, 80 mm wide</dt>
+        <dd dir="ltr">Calculation on the right, 86 mm wide</dd>
+      </div>
+      <p>Leave 8 mm between the columns, 4 mm between steps and 8 mm between sections. On a phone, each calculation follows its reason.</p>
+    </article>
+    <article class="sheet">
+      <header class="running"><span>Chalk style guide</span><span>Structure</span></header>
+      <h2>From question to result</h2>
+      <div class="paired">
+        <div>
+          <h3>Problem and figure</h3>
+          <p>Place the diagram beside the question. Draw the heat arrow entering the cylinder and label each transfer with its quantity and unit.</p>
+        </div>
+        <figure>
+          <svg class="diag-canvas" viewBox="0 0 330 160" role="img" aria-labelledby="cylinder-title cylinder-desc">
+            <title id="cylinder-title">Energy balance in a cylinder</title>
+            <desc id="cylinder-desc">500 J of heat enters from the left. The piston moves right as the gas does 180 J of work.</desc>
+            <path class="diag-edge-primary" d="M276 34H50V144H276"/>
+            <path class="diag-edge" d="M50 29H276M50 149H276M226 82H307V96H226"/>
+            <path class="diag-edge-dashed" d="M159 35V143"/>
+            <path class="diag-node" d="M210 35H226V143H210Z"/>
+            <path class="diag-edge" d="M210 55l16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16"/>
+            <path class="diag-arrow" d="M8 89H100m-11-7 11 7-11 7M237 65H320m-11-7 11 7-11 7"/>
+            <text class="diag-title" x="44" y="20">Q = 500 J</text>
+            <text class="diag-title" x="228" y="20">W = 180 J</text>
+            <text class="diag-label" x="106" y="125">∆U</text>
+          </svg>
+        </figure>
+      </div>
+      <p class="callout-note"><strong class="callout-title">Definition</strong> Define the sign of each quantity before the first equation.</p>
+      <section class="solution callout-example">
+        <h3>Worked example and result rule</h3>
+        <dl>
+          <div class="step">
+            <dt>Apply the first law to the closed system.</dt>
+            <dd dir="ltr">∆U = Q − W</dd>
+          </div>
+          <div class="step">
+            <dt>Subtract the work from the heat input.</dt>
+            <dd dir="ltr">∆U = 500 J − 180 J</dd>
+          </div>
+          <div class="step result">
+            <dt>Internal energy increases.</dt>
+            <dd dir="ltr">∆U = +320 J</dd>
+          </div>
+        </dl>
+      </section>
+      <p class="callout-warning"><strong class="callout-title">Warning</strong> Locate a likely error next to its step. For example, the sign of the work depends on the direction of piston travel.</p>
+      <p class="callout-tip"><strong class="callout-title">Tip</strong> Keep formulas and code left to right. A one-line calculation can check the result.</p>
+      <pre dir="ltr"><code>print(500 - 180)  # 320 J</code></pre>
+      <section class="exercise">
+        <h3>Practice and recap</h3>
+        <p>Leave 24 to 32 mm for handwriting. Put the answer key on a later sheet and check that the printed rule stays clear of the handwriting.</p>
+        <div class="answer-box" aria-hidden="true"></div>
+      </section>
+    </article>
+    <article class="sheet">
+      <header class="running"><span>Chalk style guide</span><span>Data and print</span></header>
+      <h2>Graphs, tables and formulas</h2>
+      <div class="paired">
+        <div>
+          <h3>Pressure and volume</h3>
+          <p>Draw a strong curve with dashed projections. Label the temperature beside the curve and show the direction with an arrow.</p>
+        </div>
+        <figure>
+          <svg class="diag-canvas" viewBox="0 0 330 218" role="img" aria-labelledby="pv-title pv-desc">
+            <title id="pv-title">Isothermal expansion</title>
+            <desc id="pv-desc">As volume rises from two to six litres, pressure falls from 12.5 to 4.2 bar.</desc>
+            <path class="diag-edge" d="M48 12V178H321M43 36H48M43 131H48M130 178v5M294 178v5"/>
+            <path class="diag-edge-dashed" d="M48 36H130V178M48 131H294V178"/>
+            <path class="diag-edge-primary" d="M130 36L134.1 42.8 L138.2 48.9 L142.3 54.5 L146.4 59.7 L150.5 64.4 L154.6 68.8 L158.7 72.8 L162.8 76.6 L166.9 80.1 L171.0 83.3 L175.1 86.4 L179.2 89.2 L183.3 91.9 L187.4 94.5 L191.5 96.9 L195.6 99.1 L199.7 101.2 L203.8 103.3 L207.9 105.2 L212.0 107.0 L216.1 108.7 L220.2 110.4 L224.3 112.0 L228.4 113.5 L232.5 114.9 L236.6 116.3 L240.7 117.6 L244.8 118.8 L248.9 120.0 L253.0 121.2 L257.1 122.3 L261.2 123.4 L265.3 124.4 L269.4 125.4 L273.5 126.4 L277.6 127.3 L281.7 128.2 L285.8 129.0 L289.9 129.9 L294.0 130.7"/>
+            <path class="diag-arrow" d="M194 90L201 102L187 104"/>
+            <circle class="diag-node" cx="130" cy="36" r="4"/>
+            <circle class="diag-node" cx="294" cy="131" r="4"/>
+            <g class="diag-label">
+              <text x="58" y="17">P (bar)</text>
+              <text x="247" y="213">V (L)</text>
+              <text x="36" y="42" text-anchor="end">12.5</text>
+              <text x="36" y="137" text-anchor="end">4.2</text>
+              <text x="130" y="201" text-anchor="middle">2</text>
+              <text x="294" y="201" text-anchor="middle">6</text>
+              <text x="215" y="66">T = 300 K</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <h3>Comparing values</h3>
+      <p>Place units in the column headings so they repeat on each page.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Cycle energy balance">
+        <table>
+          <thead><tr><th scope="col">Process</th><th scope="col">Volume (L)</th><th scope="col"><bdi dir="ltr">W (kJ)</bdi></th><th scope="col"><bdi dir="ltr">Q (kJ)</bdi></th><th scope="col"><bdi dir="ltr">∆U (kJ)</bdi></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Expansion</th><td><bdi dir="ltr">2 → 6</bdi></td><td><bdi dir="ltr">+2.74</bdi></td><td><bdi dir="ltr">+2.74</bdi></td><td>0</td></tr>
+            <tr><th scope="row">Compression</th><td><bdi dir="ltr">6 → 2</bdi></td><td><bdi dir="ltr">−2.74</bdi></td><td><bdi dir="ltr">−2.74</bdi></td><td>0</td></tr>
+            <tr><th scope="row">Cycle</th><td><bdi dir="ltr">2 → 6 → 2</bdi></td><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>When the formula applies</h3>
+      <div class="callout-formula">
+        <p dir="ltr">W = nRT ln(V<sub>2</sub> / V<sub>1</sub>)</p>
+      </div>
+      <p>The ideal gas must change volume reversibly at constant temperature.</p>
+      <aside class="callout-summary">
+        <h3>Before making copies</h3>
+        <p>Check a proof for stranded headings, misplaced minus signs, faint dashed lines and enough space to write by hand.</p>
+      </aside>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-template="breeze" data-palette="glacier">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>انتخاب رهبر در Raft — Breeze</title>
+  <link rel="stylesheet" href="./template.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">پرش به متن</a>
+<main class="doc-shell" id="main-content" tabindex="-1">
+<section class="sheet">
+  <div class="running"><b>سامانه‌های توزیع‌شده</b><span>۰۱　طرح مسئله</span></div>
+  <header class="opening"><h1>انتخاب رهبر در <bdi>Raft</bdi></h1><p class="lead">پنج سرور با هم کار می‌کنند. پیام‌های رهبر قطع می‌شود. چه چیزی جلوی انتخاب هم‌زمان دو رهبر را می‌گیرد؟</p></header>
+  <aside class="thesis-plate">
+    <p class="thesis-claim">در هر دوره حداکثر یک رهبر انتخاب می‌شود.</p>
+    <p>هر نامزد برای پیروزی به رأی بیش از نیمی از اعضا نیاز دارد. هر سرور در یک دوره فقط می‌تواند به یک نامزد رأی بدهد.</p>
+  </aside>
+  <h2>انتخابات از کجا شروع می‌شود؟</h2>
+  <p>رهبر در فاصله‌های کوتاه به پیروها پیام می‌فرستد. اگر پیرو تا پایان مهلت انتظار پیامی دریافت نکند، شمارهٔ دوره را یکی بالا می‌برد، نامزد می‌شود و به خودش رأی می‌دهد. سپس از بقیه درخواست رأی می‌کند.</p>
+  <figure class="diagram-figure">
+    <svg class="diag-view narrow-flow" viewBox="0 0 300 252" width="300" role="img">
+      <title>گذار از پیرو به رهبر</title>
+      <desc>پیرو با پایان مهلت نامزد می‌شود و با اکثریت رهبر می‌شود. رهبر با دیدن دورهٔ بالاتر به نقش پیرو برمی‌گردد.</desc>
+      <path class="diag-edge" d="M150 46v48l-6-6m6 6 6-6M150 138v48l-6-6m6 6 6-6M90 206H12V26H90l-6-6m6 6-6 6"/>
+      <rect x="90" y="6" width="120" height="40" class="diag-node"/>
+      <rect x="90" y="96" width="120" height="42" class="diag-node-primary"/>
+      <rect x="90" y="186" width="120" height="40" class="diag-vote"/>
+      <g class="diag-title"><text x="150" y="32">پیرو</text><text x="150" y="122">نامزد</text><text x="150" y="212" class="diag-inverse">رهبر</text></g>
+      <g class="diag-sublabel"><text x="220" y="76">پایان مهلت</text><text x="220" y="168">رأی اکثریت</text><text x="66" y="76">دورهٔ بالاتر</text></g>
+    </svg>
+    <svg class="diag-view wide-flow" viewBox="0 0 600 172" width="600" role="img">
+      <title>گذار از پیرو به رهبر</title>
+      <desc>پیرو با پایان مهلت نامزد می‌شود و با اکثریت رهبر می‌شود. رهبر با دیدن دورهٔ بالاتر به نقش پیرو برمی‌گردد.</desc>
+      <g transform="translate(600 0) scale(-1 1)">
+        <path class="diag-edge" d="M114 64H240m-10-8 10 8-10 8M360 64H486m-10-8 10 8-10 8"/>
+        <path class="diag-edge" d="M540 92v24q0 16-16 16H76q-16 0-16-16V94m-8 10 8-10 8 10"/>
+        <rect x="6" y="36" width="108" height="56" rx="28" class="diag-node"/>
+        <rect x="240" y="36" width="120" height="56" rx="28" class="diag-node-primary"/>
+        <rect x="486" y="36" width="108" height="56" rx="28" class="diag-vote"/>
+      </g>
+      <g class="diag-title">
+        <text x="540" y="70">پیرو</text>
+        <text x="300" y="70">نامزد</text>
+        <text x="60" y="70" class="diag-inverse">رهبر</text>
+      </g>
+      <g class="diag-sublabel">
+        <text x="422" y="48">پایان مهلت</text>
+        <text x="178" y="48">رأی اکثریت</text>
+        <text x="300" y="160">دریافت پیام از دورهٔ بالاتر</text>
+      </g>
+    </svg>
+    <figcaption><span class="fig-label">شکل ۱</span>　مسیر یک انتخابات موفق و بازگشت رهبر به نقش پیرو</figcaption>
+  </figure>
+  <h2>شمارهٔ دوره چه کمکی می‌کند؟</h2>
+  <p>دوره یک شمارندهٔ منطقی است. فرض کنید سروری وارد دورهٔ ۵ شده و تازه پیام رهبر دورهٔ ۴ به آن رسیده است. سرور بدون مقایسهٔ ساعت‌ها، از روی شمارهٔ دوره تشخیص می‌دهد که پیام قدیمی است و آن را رد می‌کند.</p>
+  <aside class="callout callout-note"><strong>پیش‌بینی کنید</strong>
+    <p>اگر دو نامزد هرکدام دو رأی بگیرند و سرور پنجم پاسخ ندهد، چه اتفاقی می‌افتد؟</p>
+  </aside>
+</section>
+<section class="sheet">
+  <div class="running"><b>سامانه‌های توزیع‌شده</b><span>۰۲　اثبات</span></div>
+  <header class="opening"><h2>چرا سه رأی کافی است؟</h2><p class="lead">از پنج سرور، دو گروه سه‌عضوی بسازید. حتی اگر تا جای ممکن اعضای متفاوتی انتخاب کنید، دست‌کم یک عضو مشترک می‌ماند.</p></header>
+  <figure class="diagram-figure">
+    <svg class="diag-view" viewBox="0 0 560 146" width="560" role="img">
+      <title>دو اکثریت ممکن</title>
+      <desc>سرور سوم در هر دو مجموعهٔ سه‌عضوی حضور دارد.</desc>
+      <rect x="14" y="16" width="310" height="96" rx="48" class="diag-node-primary"/>
+      <rect x="236" y="34" width="310" height="96" rx="48" class="diag-edge-dashed"/>
+      <circle cx="280" cy="74" r="32" class="diag-vote"/>
+      <circle cx="280" cy="74" r="38" class="diag-edge-primary"/>
+      <g class="diag-label-primary" transform="translate(0 80)">
+        <text x="76">S1</text><text x="178">S2</text>
+        <text class="diag-inverse" x="280">S3</text>
+        <text x="382">S4</text><text x="484">S5</text>
+      </g>
+    </svg>
+    <figcaption><span class="fig-label">شکل ۲</span>　هر دو گروه برای رسیدن به سه رأی به رأی سرور سوم نیاز دارند.</figcaption>
+  </figure>
+  <p>اگر هر دو گروه در یک دوره به نامزدهای متفاوتی رأی بدهند، سرور سوم باید دو بار و به دو نامزد رأی داده باشد. این کار خلاف قاعدهٔ رأی‌گیری است. پس دو نامزد نمی‌توانند در یک دوره برنده شوند.</p>
+  <h2>حد نصاب را چطور حساب کنیم؟</h2>
+  <p>تعداد کل اعضای دارای حق رأی را نصف کنید، حاصل را به پایین گرد کنید و یک واحد به آن اضافه کنید. اعضای غایب را هم در شمارش کل بیاورید.</p>
+  <div class="formula-expr" dir="ltr">q = floor(N / 2) + 1</div>
+  <table>
+    <thead><tr><th scope="col">تعداد سرورها</th><th scope="col">رأی لازم</th><th scope="col">حداکثر غایب</th></tr></thead>
+    <tbody>
+      <tr><td>۳</td><td>۲</td><td>۱</td></tr>
+      <tr><td>۴</td><td>۳</td><td>۱</td></tr>
+      <tr><td>۵</td><td>۳</td><td>۲</td></tr>
+      <tr><td>۷</td><td>۴</td><td>۳</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout callout-example"><strong>اگر آرا تقسیم شوند</strong>
+    <p>در مثال دو رأی در برابر دو رأی، هیچ‌کس به حد نصاب سه رأی نرسیده است. با پایان مهلت، نامزد می‌تواند انتخابات دیگری را در دورهٔ بعد آغاز کند.</p>
+  </aside>
+</section>
+<section class="sheet">
+  <div class="running"><b>سامانه‌های توزیع‌شده</b><span>۰۳　کاربرد</span></div>
+  <header class="opening"><h2>رأی را چه وقت ثبت کنیم؟</h2><p class="lead">سرور سوم به یک نامزد پاسخ مثبت می‌دهد و بلافاصله خاموش می‌شود. پس از راه‌اندازی دوباره، از کجا بداند به چه کسی رأی داده است؟</p></header>
+  <h2>اول ثبت، بعد پاسخ</h2>
+  <p>در این مثال، سرور شمارهٔ دوره و تازگی گزارش نامزد را از قبل بررسی کرده است. فقط مرحلهٔ ثبت رأی در دورهٔ جاری را می‌بینید.</p>
+  <div class="code-block">
+    <div class="code-header">شبه‌کد ثبت رأی</div>
+    <pre dir="ltr"><code><span class="tok-kw">if</span> votedFor != null and votedFor != candidate:
+    <span class="tok-kw">return</span> reject
+
+votedFor = candidate
+<span class="tok-fn">persist</span>(currentTerm, votedFor)
+<span class="tok-kw">return</span> grant</code></pre>
+  </div>
+  <aside class="callout callout-warning"><strong>خطر از دست رفتن رأی</strong>
+    <p>اگر پاسخ پیش از ثبت در حافظهٔ پایدار ارسال شود، سرور ممکن است پس از راه‌اندازی دوباره در همان دوره به نامزد دیگری رأی بدهد.</p>
+  </aside>
+  <h2>تمرین</h2>
+  <p>در یک شبکهٔ هفت‌عضوی، سه سرور از دسترس خارج شده‌اند. آیا چهار عضو دیگر می‌توانند رهبر انتخاب کنند؟ اگر یکی از آن چهار عضو به نامزد دیگری رأی داده باشد چه می‌شود؟</p>
+  <div class="answer-box" aria-hidden="true"></div>
+  <details aria-live="polite">
+    <summary>پاسخ تمرین</summary>
+    <p>حد نصاب چهار رأی است. اگر هر چهار عضو به یک نامزد رأی بدهند، برنده می‌شود. با یک رأی مخالف، آن نامزد حداکثر سه رأی می‌گیرد و در این دوره برنده نمی‌شود.</p>
+  </details>
+  <footer class="doc-footer"><span>منبع درس</span><a class="source-tag" href="https://raft.github.io/raft.pdf">Ongaro &amp; Ousterhout (2014), §5.2</a></footer>
+</section>
+  <nav class="doc-control">
+    <a href="sample-ltr.html" lang="en">English</a>
+    <a href="style-guide-rtl.html">راهنمای طراحی</a>
+  </nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>راهنمای سبک قالب spark — مرجع علمی سوئیسی (گزینه ۱)</title>
+  <link rel="stylesheet" href="template.css">
+  <style>
+    :root {
+      --running-title-rtl: 'راهنمای سبک قالب spark · مرجع علمی سوئیسی';
+      --running-scope-rtl: 'سامانهٔ طراحی لومی · ویرایش ۱۴۰۵';
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+  <div id="dirStatus" class="sr-only" aria-live="polite"></div>
+
+  <main id="main-content" class="sheet" tabindex="-1">
+    <nav class="sheet-toolbar" aria-label="کنترل‌های پیش‌نمایش سامانه طراحی">
+      <div class="toolbar-group">
+        <label for="paletteSelect" class="toolbar-label">پالت رنگ:</label>
+        <select id="paletteSelect" class="toolbar-select">
+          <option value="">amber (امضای قالب)</option>
+          <option value="sky">sky (آسمانی)</option>
+          <option value="matcha">matcha (مریم‌گلی)</option>
+          <option value="latte">latte (بایگانی)</option>
+          <option value="berry">berry (توتی)</option>
+          <option value="coral">coral (مرجانی)</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button id="dirToggle" type="button" class="toolbar-btn" aria-pressed="false">تغییر جهت (RTL / LTR)</button>
+      </div>
+    </nav>
+
+    <header class="doc-header">
+      <div class="doc-meta-row">
+        <span class="doc-meta">سامانهٔ طراحی لومی · مرور سریع و فرمول‌نامه · FORMALITY 6 | DENSITY 7 | ORNAMENT 1</span>
+        <span class="sheet-code">راهنمای سبک · spark</span>
+      </div>
+      <h1 class="doc-title">قالب spark — مرجع علمی سوئیسی (گزینهٔ ۱)</h1>
+      <p class="doc-conventions">
+        <strong>قراردادهای سامانه:</strong> کاغذ سفید خالص (<span class="bidi-ltr">#FFFFFF</span>)، شبکهٔ <span class="bidi-ltr">176mm</span> با ریل نمایهٔ <span class="bidi-ltr">16mm</span>، متن چاپی <span class="bidi-ltr">11pt</span> با فاصلهٔ سطر <span class="bidi-ltr">1.72</span> فارسی و <span class="bidi-ltr">1.50</span> انگلیسی، و فونت‌های آزاد داخلی <span class="bidi-ltr">OFL-1.1</span> بدون وابستگی شبکه‌ای.
+      </p>
+    </header>
+
+    <!-- 01 Identity & Colors -->
+    <section class="sec-body" aria-labelledby="sg-01">
+      <h2 id="sg-01" class="sec-head">
+        <span class="sec-num">۰۱</span>
+        <span class="sec-title">هویت بصری و توکن‌های رنگ</span>
+      </h2>
+      <p>
+        پالت امضای <strong>amber</strong> (شنگرفی دقیق <span class="bidi-ltr">#B83B0A</span> و جوهر زغالی <span class="bidi-ltr">#18181B</span>) روی کاغذ سفید خالص طراحی شده و در عین حال هر پنج پالت مشترک لومی را به‌صورت زنده پشتیبانی می‌کند. تمامی نسبت‌های کنتراست با استاندارد <span class="bidi-ltr">WCAG 2.2 AA/AAA</span> راستی‌آزمایی شده‌اند.
+      </p>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--primary);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--primary</span>
+            <span class="swatch-meta"><span class="bidi-ltr">#B83B0A · 5.73:1 (AA+)</span></span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--primary-ink);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--primary-ink</span>
+            <span class="swatch-meta"><span class="bidi-ltr">#9A2F06 · 7.55:1 (AAA)</span></span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--accent);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--accent</span>
+            <span class="swatch-meta"><span class="bidi-ltr">#991B1B · 8.31:1 (AAA)</span></span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--secondary);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--secondary</span>
+            <span class="swatch-meta"><span class="bidi-ltr">#3F3F46 · 10.44:1 (AAA)</span></span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--text);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--text</span>
+            <span class="swatch-meta"><span class="bidi-ltr">#18181B · 17.72:1 (AAA)</span></span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--text-muted);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--text-muted</span>
+            <span class="swatch-meta"><span class="bidi-ltr">#52525B · 7.73:1 (AAA)</span></span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--surface-tonal);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--surface-tonal</span>
+            <span class="swatch-meta"><span class="bidi-ltr">#F4F4F5</span> · نوار جدول و کد</span>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background: var(--rule-ink);"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">--rule-ink</span>
+            <span class="swatch-meta"><span class="bidi-ltr">#27272A · 14.89:1 (AAA)</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Typography & BiDi -->
+    <section class="sec-body" aria-labelledby="sg-02">
+      <h2 id="sg-02" class="sec-head">
+        <span class="sec-num">۰۲</span>
+        <span class="sec-title">مقیاس تایپوگرافی و قواعد دوزبانه</span>
+      </h2>
+      <p>
+        خانوادهٔ فارسی <strong>نرمال سنس (<span class="bidi-ltr">Normal Sans</span>)</strong>، خانوادهٔ لاتین <strong><span class="bidi-ltr">IBM Plex Sans</span></strong> و فونت کد <strong><span class="bidi-ltr">JetBrains Mono</span></strong> همگی با مجوز <span class="bidi-ltr">SIL OFL 1.1</span> به‌صورت محلی در <span class="bidi-ltr">fonts.css</span> تعبیه شده‌اند. در فارسی همواره <span class="bidi-ltr">letter-spacing: 0</span> و <span class="bidi-ltr">hyphens: none</span> برقرار است و نیم‌فاصله‌ها (مانند «فرمول‌نامه»، «می‌شود»، «برگهٔ مرور») بی‌نقص حفظ می‌شوند.
+      </p>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="جدول مقیاس تایپوگرافی">
+        <table>
+          <caption><strong>جدول ۱.</strong> مقیاس اندازه و فاصلهٔ سطر در چاپ <span class="bidi-ltr">A4</span> و نمایشگر.</caption>
+          <thead>
+            <tr>
+              <th scope="col">نقش تایپوگرافی</th>
+              <th scope="col">اندازهٔ چاپ</th>
+              <th scope="col">فاصلهٔ سطر (فارسی / انگلیسی)</th>
+              <th scope="col">نمایشگر (دسکتاپ / موبایل)</th>
+              <th scope="col">نمونهٔ زنده</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">عنوان برگه (<span class="bidi-ltr">H1</span>)</th>
+              <td class="num">18pt</td>
+              <td class="num">1.30 / 1.20</td>
+              <td class="num">26px / 22px</td>
+              <td><strong>مکانیک کلاسیک: سینماتیک و انرژی</strong></td>
+            </tr>
+            <tr>
+              <th scope="row" style="white-space: nowrap;">شمارهٔ ریل (<span class="bidi-ltr">.sec-num</span>)</th>
+              <td class="num">15pt</td>
+              <td class="num">1.00</td>
+              <td class="num">22px / 18px</td>
+              <td><strong style="color: var(--primary);">۰۱ · ۰۲ · ۰۳ · ۰۴</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">عنوان بخش (<span class="bidi-ltr">H2</span>)</th>
+              <td class="num">13pt</td>
+              <td class="num">1.35 / 1.25</td>
+              <td class="num">19px / 17px</td>
+              <td><strong>قوانین نیوتن و نیروهای متداول</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">متن اصلی (<span class="bidi-ltr">Body</span>)</th>
+              <td class="num">11pt</td>
+              <td class="num">1.72 / 1.50</td>
+              <td class="num">16px / 15px</td>
+              <td>خوانایی آرام با ۶۸ تا ۷۵ نویسه در هر سطر</td>
+            </tr>
+            <tr>
+              <th scope="row">معادلات (<span class="bidi-ltr">.formula-eq</span>)</th>
+              <td class="num">11.5pt</td>
+              <td class="num">1.45 (LTR)</td>
+              <td class="num">17px / 16px</td>
+              <td><span class="math"><span class="math-var">v</span><sup>2</sup> − <span class="math-var">v</span><sub>0</sub><sup>2</sup> = 2<span class="math-var">a</span>Δ<span class="math-var">x</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">نوار اعتبار، جداول و کد</th>
+              <td class="num">9.5pt</td>
+              <td class="num">1.55 / 1.40</td>
+              <td class="num">14px / 13.5px</td>
+              <td><code>v_energy = math.sqrt(2 * g * h)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03 Spacing & Grid Blueprint -->
+    <section class="sec-body" aria-labelledby="sg-03">
+      <h2 id="sg-03" class="sec-head">
+        <span class="sec-num">۰۳</span>
+        <span class="sec-title">مقیاس فاصله‌گذاری و شبکهٔ ریل نمایه (<span class="bidi-ltr">176mm</span>)</span>
+      </h2>
+      <p>
+        به جای چندستونه‌کردن شکننده، کل صفحهٔ <span class="bidi-ltr">A4</span> روی یک شبکهٔ <span class="bidi-ltr">176mm</span> متشکل از ریل نمایهٔ <span class="bidi-ltr">16mm</span>، شیار <span class="bidi-ltr">4mm</span> و میدان محتوای <span class="bidi-ltr">156mm</span> قفل می‌شود.
+      </p>
+
+      <div class="ruler-list" aria-label="مقیاس فاصله‌گذاری">
+        <div class="ruler-item">
+          <span class="bidi-ltr">--space-1</span>
+          <div class="ruler-bar" style="width: 16px;"></div>
+          <span class="ruler-meta bidi-ltr">4px / 1.5mm</span>
+        </div>
+        <div class="ruler-item">
+          <span class="bidi-ltr">--space-2</span>
+          <div class="ruler-bar" style="width: 32px;"></div>
+          <span class="ruler-meta bidi-ltr">8px / 2.2mm</span>
+        </div>
+        <div class="ruler-item">
+          <span class="bidi-ltr">--space-4</span>
+          <div class="ruler-bar" style="width: 64px;"></div>
+          <span class="ruler-meta bidi-ltr">16px / 4mm</span>
+        </div>
+        <div class="ruler-item">
+          <span class="bidi-ltr">--space-6</span>
+          <div class="ruler-bar" style="width: 96px;"></div>
+          <span class="ruler-meta bidi-ltr">24px / 6mm</span>
+        </div>
+        <div class="ruler-item">
+          <span class="bidi-ltr">--space-8</span>
+          <div class="ruler-bar" style="width: 120px;"></div>
+          <span class="ruler-meta bidi-ltr">30px / 7.5mm</span>
+        </div>
+      </div>
+
+      <figure>
+        <div class="figure-plate">
+          <svg viewBox="0 0 640 190" width="640" height="190" role="img" aria-labelledby="grid-title-fa grid-desc-fa">
+            <title id="grid-title-fa">نقشهٔ شبکهٔ ریل نمایه ۱۷۶ میلی‌متری در صفحهٔ A4 راست‌به‌چپ</title>
+            <desc id="grid-desc-fa">نمایش حاشیهٔ عطف ۲۰ میلی‌متری در راست، حاشیهٔ بیرونی ۱۴ میلی‌متری در چپ، ریل نمایهٔ ۱۶ میلی‌متری، شیار ۴ میلی‌متری و میدان محتوای ۱۵۶ میلی‌متری همراه با ساختار سه-ریلی نوار فرمول–شرط.</desc>
+            <rect x="0" y="0" width="640" height="190" class="diag-canvas"/>
+            <!-- Outer A4 Frame -->
+            <rect x="20" y="16" width="600" height="158" class="diag-node"/>
+            <!-- Left outer margin 14mm -->
+            <rect x="20" y="16" width="40" height="158" class="diag-group"/>
+            <text x="40" y="98" text-anchor="middle" class="diag-sublabel" direction="ltr">14mm</text>
+            <!-- Right binding margin 20mm (RTL spine) -->
+            <rect x="562" y="16" width="58" height="158" class="diag-node-secondary"/>
+            <text x="591" y="92" text-anchor="middle" class="diag-label" direction="ltr">20mm</text>
+            <text x="591" y="109" text-anchor="middle" class="diag-sublabel">عطف</text>
+
+            <!-- Content Field 156mm + Gutter 4mm + Index Rail 16mm -->
+            <rect x="60" y="28" width="444" height="44" class="diag-node"/>
+            <text x="282" y="55" text-anchor="middle" class="diag-label">میدان محتوای اصلی (156mm · ۶۸–۷۵ نویسه در سطر)</text>
+
+            <rect x="516" y="28" width="46" height="44" class="diag-node-primary"/>
+            <text x="539" y="55" text-anchor="middle" class="diag-label-primary" direction="ltr">16mm</text>
+
+            <!-- 3-Track Formula Ledger -->
+            <rect x="60" y="88" width="205" height="68" class="diag-node-secondary"/>
+            <text x="162" y="118" text-anchor="middle" class="diag-label">ستون ۳: شرط و راهنما</text>
+            <text x="162" y="136" text-anchor="middle" class="diag-mono" direction="ltr">72mm</text>
+
+            <rect x="277" y="88" width="227" height="68" class="diag-node"/>
+            <text x="390" y="118" text-anchor="middle" class="diag-label">ستون ۲: معادلهٔ LTR</text>
+            <text x="390" y="136" text-anchor="middle" class="diag-mono" direction="ltr">80mm</text>
+
+            <rect x="516" y="88" width="46" height="68" class="diag-node-primary"/>
+            <text x="539" y="118" text-anchor="middle" class="diag-label-primary">(۱.۱)</text>
+            <text x="539" y="136" text-anchor="middle" class="diag-mono" direction="ltr">16mm</text>
+          </svg>
+        </div>
+        <figcaption><strong>شکل ۱.</strong> هندسهٔ شبکهٔ <span class="bidi-ltr">176mm</span> در چاپ راست‌به‌چپ (<span class="bidi-ltr">@page rtl-page</span>): جمع سه ریل نوار فرمول (<span class="bidi-ltr">16 + 4 + 80 + 4 + 72 = 176mm</span>).</figcaption>
+      </figure>
+    </section>
+
+    <!-- 04 Rules, Grayscale & Diagram Kit -->
+    <section class="sec-body" aria-labelledby="sg-04">
+      <h2 id="sg-04" class="sec-head">
+        <span class="sec-num">۰۴</span>
+        <span class="sec-title">دستور خط‌ها، مقاومت در فتوکپی و کیت نمودار</span>
+      </h2>
+      <p>
+        معنا هرگز تنها بر رنگ تکیه ندارد: هر کادر دارای ضخامت خط و الگوی متمایز (ممتد، خط‌چین، دولایه، یا نوار بالایی با علامت <span class="bidi-ltr">▲</span>) است تا در فتوکپی سیاه‌وسفید صددرصد خوانا بماند.
+      </p>
+
+      <div class="specimen-pair">
+        <div class="specimen-box">
+          <div class="callout callout-warning" style="margin: 0;">
+            <div class="callout-title"><span class="trap-sigil" aria-hidden="true">▲</span><span>نسخهٔ رنگی · دام امتحانی</span></div>
+            <p>خط کناری <span class="bidi-ltr">2.5pt</span> + نوار بالایی <span class="bidi-ltr">20mm</span> + <mark>نکتهٔ کلیدی</mark>.</p>
+          </div>
+        </div>
+        <div class="specimen-box specimen-grayscale">
+          <div class="callout callout-warning" style="margin: 0;">
+            <div class="callout-title"><span class="trap-sigil" aria-hidden="true">▲</span><span>شبیه‌سازی فتوکپی سیاه‌وسفید</span></div>
+            <p>خط کناری <span class="bidi-ltr">2.5pt</span> + نوار بالایی <span class="bidi-ltr">20mm</span> + <mark>نکتهٔ کلیدی</mark>.</p>
+          </div>
+        </div>
+      </div>
+
+      <figure>
+        <div class="figure-plate">
+          <svg viewBox="0 0 640 130" width="640" height="130" role="img" aria-labelledby="kit-title-fa kit-desc-fa">
+            <title id="kit-title-fa">کیت نمودار .diag-* قالب spark</title>
+            <desc id="kit-desc-fa">نمونهٔ گره‌های primary، secondary، accent، لوزی تصمیم و یال‌های خطی و خط‌چین با کلاس‌های استاندارد .diag-*.</desc>
+            <defs>
+              <marker id="kit-arr-fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="diag-arrow"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="640" height="130" class="diag-canvas"/>
+            <rect x="480" y="38" width="136" height="52" class="diag-node-primary"/>
+            <text x="548" y="61" text-anchor="middle" class="diag-label-primary">دادهٔ مسئله</text>
+            <text x="548" y="78" text-anchor="middle" class="diag-sublabel" direction="ltr">.diag-node-primary</text>
+
+            <line x1="480" y1="64" x2="432" y2="64" class="diag-edge-primary" marker-end="url(#kit-arr-fa)"/>
+
+            <polygon points="366,24 428,64 366,104 304,64" class="diag-decision"/>
+            <text x="366" y="68" text-anchor="middle" class="diag-label-primary">شتاب ثابت؟</text>
+
+            <line x1="304" y1="64" x2="254" y2="38" class="diag-edge" marker-end="url(#kit-arr-fa)"/>
+            <line x1="304" y1="64" x2="254" y2="92" class="diag-edge-dashed" marker-end="url(#kit-arr-fa)"/>
+
+            <rect x="24" y="14" width="224" height="44" class="diag-node-secondary"/>
+            <text x="136" y="34" text-anchor="middle" class="diag-label">بله ← سینماتیک (۱.۱–۱.۴)</text>
+            <text x="136" y="50" text-anchor="middle" class="diag-sublabel" direction="ltr">.diag-node-secondary</text>
+
+            <rect x="24" y="72" width="224" height="44" class="diag-node-accent"/>
+            <text x="136" y="92" text-anchor="middle" class="diag-label-accent">خیر ← تراز انرژی (۳.۵)</text>
+            <text x="136" y="108" text-anchor="middle" class="diag-sublabel" direction="ltr">.diag-node-accent</text>
+          </svg>
+        </div>
+        <figcaption><strong>شکل ۲.</strong> نمونهٔ زندهٔ کلاس‌های <span class="bidi-ltr">.diag-*</span> که با تغییر پالت در نوار بالا به‌صورت خودکار به‌روزرسانی می‌شوند.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 05 Component Gallery -->
+    <section class="sec-body" aria-labelledby="sg-05">
+      <h2 id="sg-05" class="sec-head">
+        <span class="sec-num">۰۵</span>
+        <span class="sec-title">گالری کامل اجزا و عنصر امضای قالب</span>
+      </h2>
+
+      <div class="callout callout-formula">
+        <div class="formula-header">
+          <span>عنصر امضا · نوار فرمول–شرط نمایه‌دار (حالت استاندارد و عریض)</span>
+          <span class="bidi-ltr">.callout-formula</span>
+        </div>
+        <div class="formula-rows">
+          <div class="formula-row">
+            <div class="formula-code">(۱.۳)</div>
+            <div class="formula-eq"><span class="math-var">v</span><sup>2</sup> − <span class="math-var">v</span><sub>0</sub><sup>2</sup> = 2<span class="math-var">a</span>Δ<span class="math-var">x</span></div>
+            <div class="formula-note">ردیف سه-ستونی استاندارد برای معادلات فشرده</div>
+          </div>
+          <div class="formula-row formula-row--wide">
+            <div class="formula-code">(۳.۷)</div>
+            <div class="formula-eq"><span class="math-var">v</span> = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">2<span class="math-var">gL</span>(sin θ − μ<sub>k</sub> cos θ)</span></span></div>
+            <div class="formula-note">حالت <code>.formula-row--wide</code>: معادلهٔ بلند کل عرض ۱۵۶ میلی‌متری را می‌گیرد و توضیح زیر آن قرار می‌گیرد.</div>
+          </div>
+        </div>
+        <div class="formula-footer">
+          <p><strong>شرط اعتبار:</strong> حرکت با شتاب ثابت یا تراز انرژی مکانیکی روی سطح شیب‌دار زبر.</p>
+          <p><strong>یکاها (<span class="bidi-ltr">SI</span>):</strong> <span class="math"><span class="math-var">v</span> (m/s)</span>، <span class="math"><span class="math-var">L</span> (m)</span>، <span class="math"><span class="math-var">g</span> (m/s<sup>2</sup>)</span>.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-note">
+        <div class="callout-title">تعریف عملیاتی (<code>.callout-note</code>)</div>
+        <p>خط کناری ممتد <span class="bidi-ltr">2pt</span> روی کاغذ سفید خالص، هم‌تراز با میدان <span class="bidi-ltr">156mm</span> <span class="source-tag">[منبع: قراردادهای لومی]</span>.</p>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">میانبر انتخاب فرمول (<code>.callout-tip</code>)</div>
+        <ul>
+          <li>خط کناری خط‌چین <span class="bidi-ltr">1.5pt</span> برای قواعد تصمیم سریع ← بدون رقابت با قوانین اصلی.</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-example">
+        <div class="callout-title">نمونهٔ عددی سریع (<code>.callout-example</code>)</div>
+        <div class="check-step">
+          <p><strong>گام ۱.</strong> خط کناری دولایه <span class="bidi-ltr">3pt double</span> در تمام عرض <span class="bidi-ltr">176mm</span> برای جای‌گذاری‌های عددی سه‌گامه بدون نشان پایان اثبات.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-summary">
+        <div class="callout-title">مرور ۶۰ ثانیه‌ای پیش از آزمون (<code>.callout-summary</code>)</div>
+        <ul>
+          <li>نوار پایانی با پس‌زمینهٔ خنثی و خط‌های سنگین بالا و پایین (<span class="bidi-ltr">1.5pt</span>) پیش از خودآزمون سریع.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 Print & A11y Checklist -->
+    <section class="sec-body" aria-labelledby="sg-06">
+      <h2 id="sg-06" class="sec-head">
+        <span class="sec-num">۰۶</span>
+        <span class="sec-title">چک‌لیست چاپ، صفحه‌بندی و دسترس‌پذیری <span class="bidi-ltr">WCAG 2.2 AA</span></span>
+      </h2>
+      <ul>
+        <li><strong>صفحهٔ <span class="bidi-ltr">A4</span> دوجانبه:</strong> حاشیه‌های <span class="bidi-ltr">18mm 20mm 18mm 14mm</span> در <span class="bidi-ltr">@page rtl-page</span> و <span class="bidi-ltr">18mm 14mm 18mm 20mm</span> در <span class="bidi-ltr">LTR</span>؛ سرصفحه در صفحهٔ اول حذف می‌شود.</li>
+        <li><strong>جلوگیری از شکست ناقص:</strong> <code>orphans: 3; widows: 3</code>، تکرار سرستون <code>thead</code>، و <code>break-inside: avoid</code> روی ردیف‌های جدول، شکل‌ها و کادرهای کوتاه (هرگز روی کل <code>table</code>).</li>
+        <li><strong>دسترس‌پذیری:</strong> لینک پرش <code>.skip-link</code>، ناحیهٔ <code>aria-live="polite"</code>، برچسب <code>scope="col|row"</code> روی همهٔ سرستون‌ها، <code>prefers-reduced-motion</code>، <code>prefers-contrast: more</code> و <code>forced-colors: active</code> با صفر <code>!important</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var select = document.getElementById('paletteSelect');
+      var dirBtn = document.getElementById('dirToggle');
+      var status = document.getElementById('dirStatus');
+      if (select) {
+        select.addEventListener('change', function () {
+          if (select.value) {
+            document.documentElement.setAttribute('data-palette', select.value);
+          } else {
+            document.documentElement.removeAttribute('data-palette');
+          }
+          if (status) {
+            status.textContent = 'پالت رنگ فعال شد: ' + (select.value || 'amber');
+          }
+        });
+      }
+      if (dirBtn) {
+        dirBtn.addEventListener('click', function () {
+          var isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+          var next = isRtl ? 'ltr' : 'rtl';
+          document.documentElement.setAttribute('dir', next);
+          dirBtn.setAttribute('aria-pressed', String(!isRtl));
+          if (status) {
+            status.textContent = next === 'rtl' ? 'جهت صفحه راست‌به‌چپ شد' : 'Page direction set to LTR';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

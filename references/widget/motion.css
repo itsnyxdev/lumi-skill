@@ -1,0 +1,64 @@
+:root {
+  --md-sys-motion-spring-fast-spatial-duration: 360ms;
+  --md-sys-motion-spring-fast-spatial: linear(0, 0.0077 1.25%, 0.0292 2.50%, 0.0700 4.00%, 0.1237 5.50%, 0.1760 6.75%, 0.2452 8.25%, 0.5328 14.00%, 0.6513 16.50%, 0.7579 19.00%, 0.8499 21.50%, 0.9191 23.75%, 0.9809 26.25%, 1.0275 28.75%, 1.0628 31.50%, 1.0778 33.25%, 1.0886 35.25%, 1.0939 37.25%, 1.0944 39.50%, 1.0814 44.50%, 1.0186 58.75%, 1.0065 62.75%, 0.9979 67.00%, 0.9925 72.00%, 0.9910 77.75%, 1);
+  --md-sys-motion-spring-default-spatial-duration: 440ms;
+  --md-sys-motion-spring-default-spatial: linear(0, 0.0054 1.25%, 0.0245 2.75%, 0.0546 4.25%, 0.1004 6.00%, 0.1462 7.50%, 0.1963 9.00%, 0.4295 15.50%, 0.5400 18.75%, 0.6394 22.00%, 0.7193 25.00%, 0.7875 28.00%, 0.8483 31.25%, 0.8967 34.50%, 0.9341 37.75%, 0.9640 41.25%, 0.9874 45.25%, 1.0034 49.75%, 1.0122 54.75%, 1.0147 64.00%, 1);
+  --md-sys-motion-spring-slow-spatial-duration: 600ms;
+  --md-sys-motion-spring-slow-spatial: linear(0, 0.0053 1.25%, 0.0240 2.75%, 0.0536 4.25%, 0.0985 6.00%, 0.1436 7.50%, 0.2015 9.25%, 0.4323 15.75%, 0.5334 18.75%, 0.6326 22.00%, 0.7188 25.25%, 0.7864 28.25%, 0.8468 31.50%, 0.8951 34.75%, 0.9325 38.00%, 0.9643 41.75%, 0.9875 45.75%, 1.0033 50.25%, 1.0121 55.25%, 1.0147 64.75%, 1);
+  --md-sys-motion-spring-fast-effects-duration: 150ms;
+  --md-sys-motion-spring-fast-effects: linear(0, 0.0040 1.00%, 0.0189 2.25%, 0.0423 3.50%, 0.0790 5.00%, 0.1616 7.75%, 0.3630 13.75%, 0.4660 17.00%, 0.5584 20.25%, 0.6388 23.50%, 0.7072 26.75%, 0.7684 30.25%, 0.8182 33.75%, 0.8606 37.50%, 0.8995 42.00%, 0.9294 46.75%, 0.9535 52.25%, 0.9713 58.50%, 0.9835 65.50%, 0.9915 73.75%, 1);
+  --md-sys-motion-spring-default-effects-duration: 240ms;
+  --md-sys-motion-spring-default-effects: linear(0, 0.0043 1.00%, 0.0202 2.25%, 0.0453 3.50%, 0.0842 5.00%, 0.1628 7.50%, 0.3632 13.25%, 0.4621 16.25%, 0.5582 19.50%, 0.6415 22.75%, 0.7119 26.00%, 0.7743 29.50%, 0.8246 33.00%, 0.8670 36.75%, 0.9054 41.25%, 0.9346 46.00%, 0.9568 51.25%, 0.9739 57.50%, 0.9853 64.50%, 0.9928 73.00%, 1);
+  --md-sys-motion-spring-slow-effects-duration: 330ms;
+  --md-sys-motion-spring-slow-effects: linear(0, 0.0041 1.00%, 0.0192 2.25%, 0.0430 3.50%, 0.0803 5.00%, 0.1558 7.50%, 0.3673 13.75%, 0.4632 16.75%, 0.5567 20.00%, 0.6381 23.25%, 0.7072 26.50%, 0.7689 30.00%, 0.8190 33.50%, 0.8616 37.25%, 0.9006 41.75%, 0.9304 46.50%, 0.9543 52.00%, 0.9720 58.25%, 0.9839 65.25%, 0.9918 73.50%, 1);
+}
+
+/* Inline after component styles. Keep the hit box outside the painted shape. */
+:is(.btn,.tool-btn,.choice-btn,.m3-btn-group__item,.m3-split__lead,.m3-split__trail,.icon-btn) {
+  --height: 40px;
+  --square: 12px;
+  --pressed: 8px;
+  --round: calc(var(--height) / 2);
+  --corner: var(--round);
+  position: relative;
+  box-sizing: border-box;
+  height: var(--height);
+  min-height: 0;
+  padding-block: 0;
+  border-radius: var(--corner);
+}
+button[data-size="xs"] { --height: 32px; }
+button[data-size="m"] { --height: 56px; --square: 16px; --pressed: 12px; }
+button[data-size="l"] { --height: 96px; --square: 28px; --pressed: 16px; }
+button[data-size="xl"] { --height: 136px; --square: 28px; --pressed: 16px; }
+button[data-shape="square"], button[aria-pressed="true"] { --corner: var(--square); }
+:where(button)[data-shape="square"][aria-pressed="true"] { --corner: var(--round); }
+button:enabled:active { --corner: var(--pressed); }
+:is(.btn,.tool-btn,.choice-btn,.m3-btn-group__item,.m3-split__lead,.m3-split__trail,.icon-btn)::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+}
+.m3-btn-group { width: 100%; }
+.m3-btn-group > .m3-btn-group__item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .popover-menu, .m3-menu {
+    transition: scale var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial),
+      opacity var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+    @starting-style { scale: 0.95; opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: opacity var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects) !important;
+    scroll-behavior: auto !important;
+  }
+}

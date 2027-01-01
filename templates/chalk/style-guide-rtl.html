@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-template="chalk" data-palette="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>برگهٔ حل مسئله</title>
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">رفتن به متن</a>
+  <main class="doc-shell" id="main-content" tabindex="-1">
+    <nav class="languages" aria-live="polite" aria-label="زبان">
+      <a href="style-guide-ltr.html" lang="en" dir="ltr">English</a>
+    </nav>
+    <article class="sheet">
+      <header class="running"><span>راهنمای قالب Chalk</span><span>قلم و صفحه</span></header>
+      <h1>برگهٔ حل مسئله</h1>
+      <p>هر برگ Chalk به یک مسئله اختصاص دارد. پرسش را بالای برگ بنویسید، دلیل هر گام را کنار محاسبه بیاورید و در پایان یکی از داده‌ها را برای تمرین تغییر دهید.</p>
+      <h2>قلم و اندازه در چاپ</h2>
+      <p>برای تیترها از ساحل سیاه و برای متن از ساحل معمولی استفاده کنید. اندازه‌ها در جدول برحسب پوینت‌اند.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="اندازه‌ها برحسب پوینت">
+        <table>
+          <thead><tr><th scope="col">کاربرد</th><th scope="col">وزن ساحل</th><th scope="col">فارسی</th><th scope="col">انگلیسی</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">عنوان برگ</th><td>سیاه</td><td>۲۴</td><td>۲۴</td></tr>
+            <tr><th scope="row">عنوان بخش</th><td>سیاه</td><td>۱۸</td><td>۱۸</td></tr>
+            <tr><th scope="row">تیتر فرعی</th><td>سیاه</td><td>۱۴</td><td>۱۴</td></tr>
+            <tr><th scope="row">متن و فاصلهٔ سطر</th><td>معمولی</td><td>۱۲ روی ۲۱</td><td>۱۱٫۵ روی ۱۷</td></tr>
+            <tr><th scope="row">شرح شکل و جدول</th><td>معمولی</td><td>۱۰</td><td>۱۰</td></tr>
+            <tr><th scope="row">سرصفحه</th><td>معمولی و سیاه</td><td>۹</td><td>۹</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>از کاغذ سفید و جوهر مشکی استفاده کنید. متن توضیحی می‌تواند خاکستری تیره باشد. رنگ و زمینهٔ پُر در انتقال معنا نقشی ندارند.</p>
+      <h2>قطع و فاصله‌ها</h2>
+      <p>روی کاغذ A4، از بالا ۱۶، از پایین ۱۸، از سمت صحافی ۲۰ و از لبهٔ بیرونی ۱۶ میلی‌متر فاصله بگذارید. عرض بندهای پیوسته را به ۱۳۰ میلی‌متر محدود کنید.</p>
+      <div class="step">
+        <dt>دلیل در سمت راست، با عرض ۸۰ میلی‌متر</dt>
+        <dd dir="rtl">محاسبه در سمت چپ، با عرض ۸۶ میلی‌متر</dd>
+      </div>
+      <p>بین دو ستون ۸ میلی‌متر فاصله بگذارید. فاصلهٔ گام‌ها ۴ و فاصلهٔ بخش‌ها ۸ میلی‌متر است. در موبایل، محاسبه زیر دلیل قرار می‌گیرد.</p>
+    </article>
+    <article class="sheet">
+      <header class="running"><span>راهنمای قالب Chalk</span><span>ساختار حل</span></header>
+      <h2>از صورت مسئله تا پاسخ</h2>
+      <div class="paired">
+        <div>
+          <h3>صورت مسئله و شکل</h3>
+          <p>کنار صورت مسئله، جهت هر انتقال را با پیکان و مقدارش را با واحد نشان دهید. نقطهٔ شروع پیکان گرما بیرون سیلندر است.</p>
+        </div>
+        <figure>
+          <svg class="diag-canvas" viewBox="0 0 330 160" role="img" aria-labelledby="cylinder-title cylinder-desc">
+            <title id="cylinder-title">تراز انرژی سیلندر</title>
+            <desc id="cylinder-desc">۵۰۰ ژول گرما از چپ وارد گاز می‌شود. پیستون به راست می‌رود و ۱۸۰ ژول کار انجام می‌شود.</desc>
+            <path class="diag-edge-primary" d="M276 34H50V144H276"/>
+            <path class="diag-edge" d="M50 29H276M50 149H276M226 82H307V96H226"/>
+            <path class="diag-edge-dashed" d="M159 35V143"/>
+            <path class="diag-node" d="M210 35H226V143H210Z"/>
+            <path class="diag-edge" d="M210 55l16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16m-16 33 16-16"/>
+            <path class="diag-arrow" d="M8 89H100m-11-7 11 7-11 7M237 65H320m-11-7 11 7-11 7"/>
+            <text class="diag-title" x="44" y="20">Q = 500 J</text>
+            <text class="diag-title" x="228" y="20">W = 180 J</text>
+            <text class="diag-label" x="106" y="125">∆U</text>
+          </svg>
+        </figure>
+      </div>
+      <p class="callout-note"><strong class="callout-title">تعریف</strong> علامت هر کمیت را پیش از نخستین رابطه مشخص کنید.</p>
+      <section class="solution callout-example">
+        <h3>نمونهٔ حل و خط پاسخ</h3>
+        <dl>
+          <div class="step">
+            <dt>برای دستگاه بسته، قانون اول را می‌نویسیم.</dt>
+            <dd dir="ltr">∆U = Q − W</dd>
+          </div>
+          <div class="step">
+            <dt>کار گاز را از گرمای ورودی کم می‌کنیم.</dt>
+            <dd dir="ltr">∆U = 500 J − 180 J</dd>
+          </div>
+          <div class="step result">
+            <dt>انرژی درونی گاز افزایش می‌یابد.</dt>
+            <dd dir="ltr">∆U = +320 J</dd>
+          </div>
+        </dl>
+      </section>
+      <p class="callout-warning"><strong class="callout-title">هشدار</strong> خطای محتمل را کنار همان گام توضیح دهید. برای نمونه، علامت کار به جهت حرکت پیستون بستگی دارد.</p>
+      <p class="callout-tip"><strong class="callout-title">نکته</strong> رابطه و کد را از چپ به راست بنویسید. برای کنترل عددی، نتیجه را با یک خط کد بسنجید.</p>
+      <pre dir="ltr"><code>print(500 - 180)  # 320 J</code></pre>
+      <section class="exercise">
+        <h3>تمرین و جمع‌بندی</h3>
+        <p>برای نوشتن پاسخ ۲۴ تا ۳۲ میلی‌متر جا بگذارید و کلید را به برگ بعد ببرید. در فتوکپی باید خط پاسخ از نوشتهٔ دست جدا بماند.</p>
+        <div class="answer-box" aria-hidden="true"></div>
+      </section>
+    </article>
+    <article class="sheet">
+      <header class="running"><span>راهنمای قالب Chalk</span><span>داده و چاپ</span></header>
+      <h2>نمودار، جدول و فرمول</h2>
+      <div class="paired">
+        <div>
+          <h3>نمودار فشار و حجم</h3>
+          <p>منحنی فرایند را پررنگ و خطوط راهنما را منقطع بکشید. دما را کنار منحنی بنویسید تا نیازی به راهنمای جداگانه نباشد.</p>
+        </div>
+        <figure>
+          <svg class="diag-canvas" viewBox="0 0 330 218" role="img" aria-labelledby="pv-title pv-desc">
+            <title id="pv-title">انبساط هم‌دما</title>
+            <desc id="pv-desc">با افزایش حجم از دو به شش لیتر، فشار از ۱۲٫۵ به ۴٫۲ بار می‌رسد.</desc>
+            <path class="diag-edge" d="M48 12V178H321M43 36H48M43 131H48M130 178v5M294 178v5"/>
+            <path class="diag-edge-dashed" d="M48 36H130V178M48 131H294V178"/>
+            <path class="diag-edge-primary" d="M130 36L134.1 42.8 L138.2 48.9 L142.3 54.5 L146.4 59.7 L150.5 64.4 L154.6 68.8 L158.7 72.8 L162.8 76.6 L166.9 80.1 L171.0 83.3 L175.1 86.4 L179.2 89.2 L183.3 91.9 L187.4 94.5 L191.5 96.9 L195.6 99.1 L199.7 101.2 L203.8 103.3 L207.9 105.2 L212.0 107.0 L216.1 108.7 L220.2 110.4 L224.3 112.0 L228.4 113.5 L232.5 114.9 L236.6 116.3 L240.7 117.6 L244.8 118.8 L248.9 120.0 L253.0 121.2 L257.1 122.3 L261.2 123.4 L265.3 124.4 L269.4 125.4 L273.5 126.4 L277.6 127.3 L281.7 128.2 L285.8 129.0 L289.9 129.9 L294.0 130.7"/>
+            <path class="diag-arrow" d="M194 90L201 102L187 104"/>
+            <circle class="diag-node" cx="130" cy="36" r="4"/>
+            <circle class="diag-node" cx="294" cy="131" r="4"/>
+            <g class="diag-label">
+              <text x="58" y="17">P (bar)</text>
+              <text x="247" y="213">V (L)</text>
+              <text x="36" y="42" text-anchor="end">12.5</text>
+              <text x="36" y="137" text-anchor="end">4.2</text>
+              <text x="130" y="201" text-anchor="middle">2</text>
+              <text x="294" y="201" text-anchor="middle">6</text>
+              <text x="215" y="66">T = 300 K</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <h3>مقایسهٔ مقادیر</h3>
+      <p>یکاها را در سرستون بنویسید تا در هر صفحه تکرار شوند.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="تراز انرژی چرخه">
+        <table>
+          <thead><tr><th scope="col">فرایند</th><th scope="col">حجم (لیتر)</th><th scope="col"><bdi dir="ltr">W (kJ)</bdi></th><th scope="col"><bdi dir="ltr">Q (kJ)</bdi></th><th scope="col"><bdi dir="ltr">∆U (kJ)</bdi></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">انبساط</th><td><bdi dir="ltr">2 → 6</bdi></td><td><bdi dir="ltr">+2.74</bdi></td><td><bdi dir="ltr">+2.74</bdi></td><td>0</td></tr>
+            <tr><th scope="row">تراکم</th><td><bdi dir="ltr">6 → 2</bdi></td><td><bdi dir="ltr">−2.74</bdi></td><td><bdi dir="ltr">−2.74</bdi></td><td>0</td></tr>
+            <tr><th scope="row">چرخه</th><td><bdi dir="ltr">2 → 6 → 2</bdi></td><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>شرط کاربرد فرمول</h3>
+      <div class="callout-formula">
+        <p dir="ltr">W = nRT ln(V<sub>2</sub> / V<sub>1</sub>)</p>
+      </div>
+      <p>گاز باید آرمانی و تغییر حجم، هم‌دما و برگشت‌پذیر باشد.</p>
+      <aside class="callout-summary">
+        <h3>بازبینی پیش از تکثیر</h3>
+        <p>جدا نشدن عنوان از متن، جهت علامت منفی و عددها، خوانایی خط‌چین و جای کافی برای دست‌خط را در یک نسخهٔ چاپی بررسی کنید.</p>
+      </aside>
+    </article>
+  </main>
+</body>
+</html>
